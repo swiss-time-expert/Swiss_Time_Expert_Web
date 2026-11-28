@@ -137,7 +137,6 @@
       border: none;
     }
 
-    /* Interne HUD-Befehlsleiste: auch im Vollbildmodus stets sichtbar */
     .train-hud-dock {
       position: absolute;
       bottom: 14px;
@@ -199,7 +198,6 @@
       margin-bottom: 10px;
     }
 
-    /* Bauteilkarte-Popup bei Klick */
     #train-spec-popup {
       position: absolute;
       top: 16px;
@@ -222,7 +220,6 @@
       display: block;
     }
 
-    /* Vergrößerte Darstellung im Vollbildmodus */
     #canvas-container-train:fullscreen #train-spec-popup,
     #canvas-container-train:-webkit-full-screen #train-spec-popup {
       top: 28px;
@@ -307,189 +304,183 @@
       text-align: right;
     }
 
-    /* 3D-Viewer ETA 6498-1 (Helles Design) */
-    .eta-module-wrapper {
-      background: #ffffff;
-      border: 1px solid #dcdcdc;
-      border-radius: 8px;
-      padding: 18px;
+    @keyframes etaSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* =========================================================================
+       EXTERNE 3D-„SANDWICH“-EXPLOSIONSANSICHT — ETA 6498-1 (DARK STUDIO)
+       ========================================================================= */
+    .eta-embed-card {
+      background: #0d131f;
+      border: 1px solid #24324a;
+      border-top: 4px solid #d4af37;
+      border-radius: 10px;
+      padding: 16px;
       margin: 25px 0;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      box-shadow: 0 10px 28px rgba(10, 18, 32, 0.22);
+      color: #f1f5f9;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
-    .eta-top-bar {
+    .eta-embed-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 12px;
     }
-    .eta-heading {
+    .eta-embed-title {
+      margin: 0;
+      color: #f8fafc;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .eta-embed-sub {
+      margin: 2px 0 0 0;
+      color: #94a3b8;
+      font-size: 0.8rem;
+    }
+    .eta-specs-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .eta-spec-pill {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid #3b4c66;
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .eta-open-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f3c64f !important;
+      text-decoration: none;
+      padding: 6px 12px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .eta-open-link:hover {
+      background: #2c3e55;
+      border-color: #f3c64f;
+    }
+    .eta-iframe {
+      width: 100%;
+      height: 620px;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      display: block;
+      background: radial-gradient(circle at center, #1b263b 0%, #090d16 100%);
+    }
+    .eta-embed-card:fullscreen,
+    .eta-embed-card:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: none !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      border: none !important;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 18px;
+      box-sizing: border-box;
+      background: #0d131f;
+    }
+    .eta-embed-card:fullscreen .eta-iframe,
+    .eta-embed-card:-webkit-full-screen .eta-iframe {
+      flex: 1 1 auto;
+      height: auto !important;
+    }
+    .eta-embed-card:fullscreen .eta-credits-box,
+    .eta-embed-card:-webkit-full-screen .eta-credits-box {
+      display: none;
+    }
+    .eta-credits-box {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid #24324a;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+    .eta-credits-box a {
+      color: #f3c64f;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    .eta-credits-box a:hover {
+      color: #ffffff;
+    }
+
+    /* Interaktive 3D-Montagewerkbank nach Zyklen */
+    .atelier-embed-card {
+      background: #ffffff;
+      border: 1px solid #dcdcdc;
+      border-top: 4px solid #b8860b;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 25px 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .atelier-embed-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .atelier-embed-title {
       margin: 0;
       color: #1a365d;
       font-size: 1.05rem;
       font-weight: 700;
     }
-    .eta-subhint {
+    .atelier-embed-sub {
       margin: 2px 0 0 0;
       color: #5a6778;
       font-size: 0.82rem;
     }
-    .eta-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .atelier-open-link {
+      display: inline-flex;
       align-items: center;
-      font-size: 0.85rem;
-      color: #1a365d;
-    }
-    .eta-toolbar select, .eta-toolbar button {
-      background: #f8f9fa;
-      color: #1a365d;
-      border: 1px solid #c5d0de;
-      padding: 6px 10px;
+      gap: 6px;
+      background: #1a365d;
+      color: #ffffff !important;
+      text-decoration: none;
+      padding: 7px 13px;
       border-radius: 6px;
-      cursor: pointer;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
+      transition: background 0.15s;
     }
-    .eta-toolbar select:hover, .eta-toolbar button:hover {
-      background: #e9eef5;
+    .atelier-open-link:hover {
+      background: #b8860b;
     }
-    #canvas-container-eta {
+    .atelier-iframe {
       width: 100%;
-      height: 480px;
-      background-color: #ffffff;
-      border: 1px solid #e4e8ee;
+      height: 850px;
+      border: 1px solid #e2e8f0;
       border-radius: 8px;
-      position: relative;
-      overflow: hidden;
-    }
-    #eta-loader {
-      position: absolute;
-      inset: 0;
-      background: rgba(255, 255, 255, 0.92);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 15;
-      color: #1a365d;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: opacity 0.35s ease;
-      text-align: center;
-      padding: 16px;
-    }
-    .eta-spinner {
-      width: 34px;
-      height: 34px;
-      border: 3px solid #d9e2ec;
-      border-top-color: #1a365d;
-      border-radius: 50%;
-      animation: etaSpin 0.85s linear infinite;
-      margin-bottom: 10px;
-    }
-    @keyframes etaSpin {
-      to { transform: rotate(360deg); }
-    }
-    #eta-selected-bar {
-      margin-top: 12px;
-      padding: 10px 14px;
-      background: #f4f7fb;
-      border-left: 4px solid #1a365d;
-      border-radius: 6px;
-      display: none;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    #eta-selected-bar.visible {
-      display: flex;
-    }
-    #eta-selected-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #5a6778;
       display: block;
-    }
-    #eta-selected-name {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #1a365d;
-      word-break: break-word;
-    }
-    #eta-selected-raw {
-      font-size: 0.76rem;
-      color: #6c757d;
-      margin-left: 6px;
-      font-weight: 400;
-    }
-    #eta-clear-btn {
-      background: #ffffff;
-      color: #1a365d;
-      border: 1px solid #c5d0de;
-      padding: 5px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.78rem;
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-    #eta-clear-btn:hover {
-      background: #e9eef5;
-    }
-    .eta-slider-box {
-      margin-top: 12px;
-      padding: 10px 14px;
-      background: #f8f9fa;
-      border: 1px solid #e4e8ee;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .eta-slider-box label {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #1a365d;
-      white-space: nowrap;
-    }
-    .eta-slider-box input[type="range"] {
-      flex-grow: 1;
-      cursor: pointer;
-      accent-color: #1a365d;
-    }
-    .eta-slider-val {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #1a365d;
-      min-width: 44px;
-      text-align: right;
-    }
-    .eta-credits-box {
-      margin-top: 12px;
-      padding: 12px 16px;
-      background: #f8f9fa;
-      border: 1px solid #e2e6ec;
-      border-radius: 6px;
-      font-size: 0.83rem;
-      line-height: 1.55;
-      color: #3a4654;
-    }
-    .eta-credits-box a {
-      color: #1a365d;
-      font-weight: 600;
-      text-decoration: underline;
-    }
-    .eta-credits-box a:hover {
-      color: #d9534f;
+      background: #0b1933;
     }
   </style>
 
-  <!-- Einheitliche Import Map für Three.js r160 (geteilt für Räderwerk, ETA 6498-1 und Federhaus) -->
+  <!-- Einheitliche Import Map für Three.js r160 -->
   <script type="importmap">
     {
       "imports": {
@@ -639,50 +630,57 @@
         </div>
       </div>
 
-      <!-- 1B. INTERAKTIVE 3D-EXPLOSIONSANSICHT DES KOMPLETTEN UHRWERKS ETA 6498-1 -->
-      <div class="eta-module-wrapper" id="eta-6498-section">
-        <div class="eta-top-bar">
+      <!-- 1B. EXTERNE 3D-„SANDWICH“-EXPLOSIONSANSICHT — KALIBER ETA 6498-1 -->
+      <div class="eta-embed-card" id="eta-6498-section">
+        <div class="eta-embed-top">
           <div>
-            <h3 class="eta-heading">🔧 Interaktive 3D-Explosionsansicht — Kaliber ETA 6498-1</h3>
-            <p class="eta-subhint">Linksklick: drehen • Klick auf Bauteil: deutscher Name • Mausrad: zoomen • Rechtsklick: verschieben</p>
+            <h3 class="eta-embed-title">🔧 Interaktive 3D-Explosionsansicht — Kaliber ETA 6498-1 (Savonnette / Armbanduhr-Architektur)</h3>
+            <p class="eta-embed-sub">Schichtweise Öffnung („Sandwich“) • Anker- und Impulssteine fest mit den Bauteilen verbunden • Schrauben nach außen gezogen</p>
           </div>
-          <div class="eta-toolbar">
-            <label for="eta-explode-axis">Achse:</label>
-            <select id="eta-explode-axis">
-              <option value="vertical-y" selected>Vertikal (Y-Achse)</option>
-              <option value="vertical-z">Vertikal (Z-Achse)</option>
-              <option value="radial">Radial 3D</option>
-            </select>
-            <button type="button" id="eta-reset-cam">Zentrieren</button>
-          </div>
+          <button type="button" id="eta-fullscreen-btn" class="eta-open-link" style="cursor:pointer;">⛶ Vollbild</button>
         </div>
 
-        <div id="canvas-container-eta">
-          <div id="eta-loader">
-            <div class="eta-spinner"></div>
-            <div id="eta-loader-text">Kaliber ETA 6498-1 wird geladen...</div>
-          </div>
+        <div class="eta-specs-strip">
+          <span class="eta-spec-pill">Ø 36,60 mm (16 ½''')</span>
+          <span class="eta-spec-pill">Höhe: 4,50 mm</span>
+          <span class="eta-spec-pill">18’000 A/h (2,5 Hz)</span>
+          <span class="eta-spec-pill">Gangreserve: 46 h</span>
+          <span class="eta-spec-pill">17 Steine</span>
+          <span class="eta-spec-pill">Hebewinkel: 44° • ETACHRON &amp; INCABLOC</span>
         </div>
 
-        <div id="eta-selected-bar" aria-live="polite">
-          <div>
-            <span id="eta-selected-label">Ausgewähltes Bauteil</span>
-            <span id="eta-selected-name">—</span><span id="eta-selected-raw"></span>
-          </div>
-          <button type="button" id="eta-clear-btn">Auswahl aufheben</button>
-        </div>
-
-        <div class="eta-slider-box">
-          <label for="eta-explode-slider">⚙️ Explosionsansicht steuern:</label>
-          <input type="range" id="eta-explode-slider" min="0" max="100" value="0" step="0.5">
-          <span class="eta-slider-val" id="eta-explode-val">0%</span>
-        </div>
+        <iframe
+          src="explose-eta6498.html"
+          class="eta-iframe"
+          title="Interaktive 3D-Explosionsansicht — Kaliber ETA 6498-1"
+          allow="fullscreen"
+          loading="lazy">
+        </iframe>
 
         <div class="eta-credits-box">
-          <strong>Quellenangabe, Urheber &amp; Lizenz:</strong> Referenz-CAD-Modell <em>ETA 6498-1 Complete Watch Movement</em> verfügbar auf
+          <strong>Architekturhinweis &amp; Quellen:</strong> Die Familie <strong>ETA 6497-1</strong> (<em>Lépine</em>, Aufzugswelle und kleine Sekunde um 180°) und <strong>ETA 6498-1</strong> (<em>Savonnette</em>, Aufzugswelle auf 3 Uhr und kleine Sekunde auf 6 Uhr um 90°) teilt dieselben Funktionsbauteile, Maße und Schmiervorschriften. Referenz-CAD-Modell <em>ETA 6498-1 Complete Watch Movement</em> verfügbar auf
           <a href="https://grabcad.com/library/eta-6498-1-complete-watch-movement-1" target="_blank" rel="noopener noreferrer">GrabCAD (Community-Bibliothek)</a>.
-          Bitte beachten Sie die Nutzungsbedingungen und Lizenzbestimmungen der Originaldatei auf GrabCAD. 3D-Aufbereitung, glTF/GLB-Export und interaktive Integration erstellt für <strong>Swiss Time Expert</strong>.
+          Interaktive 3D-Integration und Lehrinhalte erstellt für <strong>Swiss Time Expert</strong>.
         </div>
+      </div>
+
+      <!-- 1C. INTERAKTIVE 3D-MONTAGEWERKBANK NACH ZYKLEN — KALIBER ETA 6498-1 -->
+      <div class="atelier-embed-card" id="atelier-assemblage-section">
+        <div class="atelier-embed-top">
+          <div>
+            <h3 class="atelier-embed-title">🛠️ Praktische 3D-Übung — Werkmontage nach Zyklen (ETA 6498-1)</h3>
+            <p class="atelier-embed-sub">Greifen Sie jedes Bauteil auf der Werkbank (Touch oder Maus) und setzen Sie es auf die Werkplatte: Schrauben rasten automatisch ein.</p>
+          </div>
+          <a href="assemblage-eta6498.html" target="_blank" rel="noopener noreferrer" class="atelier-open-link">↗ Werkbank in neuem Tab öffnen</a>
+        </div>
+
+        <iframe
+          src="assemblage-eta6498.html"
+          class="atelier-iframe"
+          title="Virtuelle 3D-Werkbank — Interaktive Montage nach Zyklen Kaliber ETA 6498-1"
+          allow="fullscreen"
+          loading="lazy">
+        </iframe>
       </div>
 
       <!-- 2. STATIC IMAGE WITH PINS -->
@@ -722,7 +720,7 @@
         <li><strong>Die Federhaustrommel:</strong> Zylindrisches Gehäuse, das die Zugfeder aufnimmt und die äußere Verzahnung trägt, die in das Minuten- bzw. Zentrumstrieb eingreift.</li>
         <li><strong>Die Zugfeder:</strong> Im Inneren aufgerollte elastische Bandfeder, deren äußeres Ende an der Trommelinnenwand fixiert ist.</li>
         <li><strong>Die Federhauswelle:</strong> Zwischen Brücke und Werkplatte gelagerte Achse mit einem Federhauskern, der mit einem Haken zur Befestigung des inneren Federendes versehen ist.</li>
-        <li><strong>Der Federhausdeckel:</strong> Verschlusselement der Trommel, das ebenfalls zur Führung und Lagerung der Welle beiträgt.</li>
+        <li><strong>Der Federhausdeckel:</strong> Verschlusselement der Trommel, das ebenfalls zur Führung und Lagerung der Welle beitrgt.</li>
       </ul>
 
       <!-- 3. INTERACTIVE 3D BARREL -->
@@ -847,7 +845,7 @@
   
   <footer>© 2026 Swiss Time Expert. Alle Rechte vorbehalten.</footer>
 
-  <!-- Einheitliches Three.js r160 Skript für Räderwerk, ETA 6498-1 und Federhaus -->
+  <!-- Einheitliches Three.js r160 Skript für Räderwerk und Federhaus -->
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -901,7 +899,6 @@
       controlsTrain.autoRotate = true;
       controlsTrain.autoRotateSpeed = 1.35;
 
-      // Bedienwerkzeuge: 'orbit' | 'pan' + 🔍 + und 🔍 − Zoom-Tasten (auch gedrückt haltbar)
       const toolOrbitBtn = document.getElementById('train-tool-orbit');
       const toolPanBtn = document.getElementById('train-tool-pan');
       const zoomInBtn = document.getElementById('train-zoom-in');
@@ -983,90 +980,18 @@
       const popupCloseBtn = document.getElementById('train-popup-close');
 
       const TRAIN_SPECS_DE = [
-        {
-          match: /tambour|barillet|barrel|drum|federhaus/i,
-          name: 'Federhaustrommel',
-          teeth: '72 bis 80 Zähne',
-          material: 'Vergoldetes Messing (CuZn37)',
-          role: 'Speicherung und Abgabe des Zugfeder-Drehmoments'
-        },
-        {
-          match: /arbre|albero|shaft|asse|arbor|welle/i,
-          name: 'Federhauswelle',
-          teeth: 'Aufzugvierkant',
-          material: 'Vergüteter polierter Stahl',
-          role: 'Lagerung und Aufziehen der Zugfeder'
-        },
-        {
-          match: /centre|center|grande\s*moyenne|minuten/i,
-          name: 'Minutenrad (Zentrumsrad)',
-          teeth: '64 bis 80 Zähne (1 Umdr. / Stunde)',
-          material: 'Vergoldetes Messing & Stahltrieb',
-          role: 'Hauptkraftübertragung & Zeigerwerkantrieb'
-        },
-        {
-          match: /troisi[eè]me|third|petite\s*moyenne|kleinboden|dritt/i,
-          name: 'Kleinbodenrad (Drittes Rad)',
-          teeth: '60 bis 75 Zähne',
-          material: 'Vergoldetes Messing & vergütetes Stahltrieb',
-          role: 'Zwischenübersetzung im Räderwerk'
-        },
-        {
-          match: /seconde|fourth|second|sekund/i,
-          name: 'Sekundenrad',
-          teeth: '60 bis 70 Zähne (1 Umdr. / Minute)',
-          material: 'Vergoldetes Messing & vergütetes Stahltrieb',
-          role: 'Sekundenanzeige & Anbindung an die Hemmung'
-        },
-        {
-          match: /[eé]chappement|escape|steigrad|hemmungsrad/i,
-          name: 'Hemmungsrad (Steigrad)',
-          teeth: '15 geneigte Sperr-/Impulszähne',
-          material: 'Gehärteter vergüteter Stahl',
-          role: 'Impulsübertragung auf den Anker'
-        },
-        {
-          match: /ancre|pallet|palette|lev[eé]e/i,
-          name: 'Schweizer Anker & Hebesteine',
-          teeth: '2 Hebesteine (Eingang / Ausgang)',
-          material: 'Polierter Stahl & Synthetischer Rubin (Korund)',
-          role: 'Sperren und Aufrechterhalten der Unruhschwingung'
-        },
-        {
-          match: /balancier|balance|unruh/i,
-          name: 'Unruhreif (Unruh)',
-          teeth: 'Ohne Verzahnung (Schwingsystem)',
-          material: 'Glucydur / Vergoldetes Messing & Unruhwelle',
-          role: 'Isochroner Taktgeber (2,5 – 4 Hz)'
-        },
-        {
-          match: /spiral|hairspring/i,
-          name: 'Spiralfeder (Unruhspirale)',
-          teeth: '12 bis 16 konzentrische Umgänge',
-          material: 'Nivarox-Legierung / Gebläuter Stahl',
-          role: 'Rückstellmoment für die Unruhschwingung'
-        },
-        {
-          match: /aiguille|lancetta|hand|index|zeiger/i,
-          name: 'Anzeigezeiger / Index',
-          teeth: 'Auf Welle aufgesetzt',
-          material: 'Flammengebläuter Stahl',
-          role: 'Visuelle Anzeige der Drehbewegung'
-        },
-        {
-          match: /pignon|pinion|trieb/i,
-          name: 'Feintrieb (Ritzel)',
-          teeth: '8 bis 12 Triebstöcke (Epizykloidenprofil)',
-          material: 'Spiegelpolierter vergüteter Stahl',
-          role: 'Drehmomentaufnahme zwischen den Rädern'
-        },
-        {
-          match: /rubis|ruby|pierre|jewel|lagerstein/i,
-          name: 'Lagerstein / Hebestein (Rubin)',
-          teeth: 'Ohne Verzahnung',
-          material: 'Synthetischer Rubin (Al₂O₃)',
-          role: 'Minimale Reibung an Lager- und Impulsflächen'
-        }
+        { match: /tambour|barillet|barrel|drum|federhaus/i, name: 'Federhaustrommel', teeth: '72 bis 80 Zähne', material: 'Vergoldetes Messing (CuZn37)', role: 'Speicherung und Abgabe des Zugfeder-Drehmoments' },
+        { match: /arbre|albero|shaft|asse|arbor|welle/i, name: 'Federhauswelle', teeth: 'Aufzugvierkant', material: 'Vergüteter polierter Stahl', role: 'Lagerung und Aufziehen der Zugfeder' },
+        { match: /centre|center|grande\s*moyenne|minuten/i, name: 'Minutenrad (Zentrumsrad)', teeth: '64 bis 80 Zähne (1 Umdr. / Stunde)', material: 'Vergoldetes Messing & Stahltrieb', role: 'Hauptkraftübertragung & Zeigerwerkantrieb' },
+        { match: /troisi[eè]me|third|petite\s*moyenne|kleinboden|dritt/i, name: 'Kleinbodenrad (Drittes Rad)', teeth: '60 bis 75 Zähne', material: 'Vergoldetes Messing & vergütetes Stahltrieb', role: 'Zwischenübersetzung im Räderwerk' },
+        { match: /seconde|fourth|second|sekund/i, name: 'Sekundenrad', teeth: '60 bis 70 Zähne (1 Umdr. / Minute)', material: 'Vergoldetes Messing & vergütetes Stahltrieb', role: 'Sekundenanzeige & Anbindung an die Hemmung' },
+        { match: /[eé]chappement|escape|steigrad|hemmungsrad/i, name: 'Hemmungsrad (Steigrad)', teeth: '15 geneigte Sperr-/Impulszähne', material: 'Gehärteter vergüteter Stahl', role: 'Impulsübertragung auf den Anker' },
+        { match: /ancre|pallet|palette|lev[eé]e/i, name: 'Schweizer Anker & Hebesteine', teeth: '2 Hebesteine (Eingang / Ausgang)', material: 'Polierter Stahl & Synthetischer Rubin (Korund)', role: 'Sperren und Aufrechterhalten der Unruhschwingung' },
+        { match: /balancier|balance|unruh/i, name: 'Unruhreif (Unruh)', teeth: 'Ohne Verzahnung (Schwingsystem)', material: 'Glucydur / Vergoldetes Messing & Unruhwelle', role: 'Isochroner Taktgeber (2,5 – 4 Hz)' },
+        { match: /spiral|hairspring/i, name: 'Spiralfeder (Unruhspirale)', teeth: '12 bis 16 konzentrische Umgänge', material: 'Nivarox-Legierung / Gebläuter Stahl', role: 'Rückstellmoment für die Unruhschwingung' },
+        { match: /aiguille|lancetta|hand|index|zeiger/i, name: 'Anzeigezeiger / Index', teeth: 'Auf Welle aufgesetzt', material: 'Flammengebläuter Stahl', role: 'Visuelle Anzeige der Drehbewegung' },
+        { match: /pignon|pinion|trieb/i, name: 'Feintrieb (Ritzel)', teeth: '8 bis 12 Triebstöcke (Epizykloidenprofil)', material: 'Spiegelpolierter vergüteter Stahl', role: 'Drehmomentaufnahme zwischen den Rädern' },
+        { match: /rubis|ruby|pierre|jewel|lagerstein/i, name: 'Lagerstein / Hebestein (Rubin)', teeth: 'Ohne Verzahnung', material: 'Synthetischer Rubin (Al₂O₃)', role: 'Minimale Reibung an Lager- und Impulsflächen' }
       ];
 
       function formatGermanComponentLabel(rawText) {
@@ -1331,482 +1256,167 @@
     }
 
     // =========================================================================
-    // 1. INTERAKTIVE 3D-EXPLOSIONSANSICHT — KALIBER ETA 6498-1
+    // 2. INTERAKTIVER 3D-VIEWER FEDERHAUS (GLEICHES THREE.JS r160)
     // =========================================================================
-    const ETA_MODEL_URL = '../ETA6498-1_Web.glb';
-    const etaContainer = document.getElementById('canvas-container-eta');
+    const containerBarillet = document.getElementById('canvas-container-barillet');
+    if (containerBarillet) {
+      const sceneBarillet = new THREE.Scene();
+      sceneBarillet.background = new THREE.Color(0xffffff);
+      sceneBarillet.environment = sharedEnvMap;
 
-    if (etaContainer) {
-      const sceneEta = new THREE.Scene();
-      sceneEta.background = new THREE.Color(0xffffff);
-
-      const cameraEta = new THREE.PerspectiveCamera(
-        40,
-        etaContainer.clientWidth / etaContainer.clientHeight,
-        0.01,
+      const cameraBarillet = new THREE.PerspectiveCamera(
+        45,
+        containerBarillet.clientWidth / containerBarillet.clientHeight,
+        0.1,
         1000
       );
-      cameraEta.position.set(0, 3.2, 4.6);
+      cameraBarillet.position.set(0, 25, 40);
 
-      const rendererEta = new THREE.WebGLRenderer({ antialias: true });
-      rendererEta.setSize(etaContainer.clientWidth, etaContainer.clientHeight);
-      rendererEta.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      rendererEta.toneMapping = THREE.ACESFilmicToneMapping;
-      rendererEta.toneMappingExposure = 1.15;
-      etaContainer.appendChild(rendererEta.domElement);
+      const rendererBarillet = new THREE.WebGLRenderer({ antialias: true });
+      rendererBarillet.setSize(containerBarillet.clientWidth, containerBarillet.clientHeight);
+      rendererBarillet.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      rendererBarillet.toneMapping = THREE.ACESFilmicToneMapping;
+      rendererBarillet.toneMappingExposure = 1.15;
+      containerBarillet.appendChild(rendererBarillet.domElement);
 
-      if (!sharedEnvMap) {
-        const pmremEta = new THREE.PMREMGenerator(rendererEta);
-        sharedEnvMap = pmremEta.fromScene(new RoomEnvironment(), 0.04).texture;
-      }
-      sceneEta.environment = sharedEnvMap;
+      const controlsBarillet = new OrbitControls(cameraBarillet, rendererBarillet.domElement);
+      controlsBarillet.enableDamping = true;
+      controlsBarillet.dampingFactor = 0.05;
 
-      const lightTop = new THREE.DirectionalLight(0xffffff, 1.8);
-      lightTop.position.set(5, 10, 7);
-      sceneEta.add(lightTop);
+      const dirLight1 = new THREE.DirectionalLight(0xffffff, 1.4);
+      dirLight1.position.set(20, 40, 20);
+      sceneBarillet.add(dirLight1);
 
-      const lightFill = new THREE.DirectionalLight(0xdbe8ff, 0.9);
-      lightFill.position.set(-6, -4, -5);
-      sceneEta.add(lightFill);
+      const dirLight2 = new THREE.DirectionalLight(0x88bbff, 0.7);
+      dirLight2.position.set(-20, -20, -20);
+      sceneBarillet.add(dirLight2);
 
-      const controlsEta = new OrbitControls(cameraEta, rendererEta.domElement);
-      controlsEta.enableDamping = true;
-      controlsEta.dampingFactor = 0.06;
+      const partsBarillet = [];
+      const barilletLoader = new GLTFLoader();
 
-      let etaModelRoot = null;
-      const etaExplodeItems = [];
-      const etaPickableMeshes = [];
-      const etaInitialCamPos = new THREE.Vector3();
-
-      let etaSelectedMesh = null;
-      let etaPrevEmissive = null;
-      let etaPrevEmissiveIntensity = 0;
-
-      const selectedBar = document.getElementById('eta-selected-bar');
-      const selectedNameEl = document.getElementById('eta-selected-name');
-      const selectedRawEl = document.getElementById('eta-selected-raw');
-      const clearBtn = document.getElementById('eta-clear-btn');
-      const loaderEl = document.getElementById('eta-loader');
-      const loaderTextEl = document.getElementById('eta-loader-text');
-
-      const HOROLOGY_DICT_DE = [
-        [/\bmain\s*plate\b|\bbase\s*plate\b|\bplate\b/i, 'Werkplatte (Platine)'],
-        [/\bbarrel\s*bridge\b/i, 'Federhausbrücke'],
-        [/\btrain\s*(wheel\s*)?bridge\b|\bgear\s*train\s*bridge\b/i, 'Räderwerkbrücke'],
-        [/\bbalance\s*(cock|bridge)\b/i, 'Unruhkloben'],
-        [/\bpallet\s*(fork\s*)?(cock|bridge)\b|\bescapement\s*bridge\b/i, 'Ankerkloben'],
-        [/\bbridge\b/i, 'Brücke'],
-        [/\bbarrel\s*drum\b|\bdrum\b/i, 'Federhaustrommel'],
-        [/\bbarrel\s*cover\b|\bcover\b/i, 'Federhausdeckel'],
-        [/\bbarrel\s*arbor\b|\barbor\b/i, 'Federhauswelle'],
-        [/\bmainspring\b|\bmain\s*spring\b/i, 'Zugfeder'],
-        [/\bbarrel\b/i, 'Federhaus'],
-        [/\bratchet\s*wheel\b|\bratchet\b/i, 'Sperrrad'],
-        [/\bcrown\s*wheel\b/i, 'Kronrad'],
-        [/\bwinding\s*stem\b|\bstem\b/i, 'Aufzugwelle'],
-        [/\bwinding\s*pinion\b/i, 'Aufzugtrieb'],
-        [/\bsliding\s*pinion\b|\bclutch\s*wheel\b/i, 'Kupplungstrieb'],
-        [/\bsetting\s*lever\b/i, 'Winkelhebel'],
-        [/\byoke\b/i, 'Kupplungshebel (Wippe)'],
-        [/\bclick\s*spring\b/i, 'Sperrklinkenfeder'],
-        [/\bclick\b/i, 'Sperrklinke'],
-        [/\bsetting\s*wheel\b/i, 'Stellrad'],
-        [/\bminute\s*wheel\b/i, 'Wechselrad'],
-        [/\bhour\s*wheel\b/i, 'Stundenrad'],
-        [/\bcannon\s*pinion\b/i, 'Minutenrohr'],
-        [/\bcenter\s*wheel\b|\bcentre\s*wheel\b/i, 'Minutenrad (Zentrumsrad)'],
-        [/\bthird\s*wheel\b/i, 'Kleinbodenrad (Drittes Rad)'],
-        [/\bfourth\s*wheel\b|\bsecond\s*wheel\b/i, 'Sekundenrad'],
-        [/\bescape\s*wheel\b|\bescapement\s*wheel\b/i, 'Hemmungsrad (Steigrad)'],
-        [/\bwheel\b/i, 'Rad'],
-        [/\bpinion\b/i, 'Trieb'],
-        [/\bpallet\s*fork\b|\bpallet\b|\banchor\b/i, 'Anker'],
-        [/\bbalance\s*wheel\b|\bbalance\b/i, 'Unruh'],
-        [/\bhairspring\b|\bbalance\s*spring\b|\bspiral\b/i, 'Spiralfeder'],
-        [/\bregulator\b|\bindex\b/i, 'Rückerzeiger'],
-        [/\bstud\b/i, 'Spiralklötzchen'],
-        [/\bincabloc\b|\bshock\s*absorber\b/i, 'Stoßsicherung (Incabloc)'],
-        [/\bjewel\b|\bruby\b/i, 'Lagerstein (Rubin)'],
-        [/\bscrew\b/i, 'Schraube'],
-        [/\bspring\b/i, 'Feder'],
-        [/\bwasher\b/i, 'Unterlegscheibe'],
-        [/\bpin\b/i, 'Stift']
-      ];
-
-      function cleanEtaName(raw) {
-        if (!raw) return 'Unbenanntes Bauteil';
-        return raw
-          .replace(/\.(sldprt|sldasm|igs|iges|step|stp|glb|gltf|blend)$/i, '')
-          .replace(/[_-]+/g, ' ')
-          .replace(/\s*\.\d+$/, '')
-          .replace(/\s+/g, ' ')
-          .trim() || 'Unbenanntes Bauteil';
-      }
-
-      function translatePartToGerman(cleanName) {
-        for (const [pattern, deLabel] of HOROLOGY_DICT_DE) {
-          if (pattern.test(cleanName)) {
-            return deLabel;
-          }
-        }
-        return cleanName;
-      }
-
-      function resolveEtaPartName(mesh) {
-        let cur = mesh;
-        const genericRe = /^(mesh|object|node|part|solid|group|body|untitled)(_|\s|-|\d|\.)*$/i;
-        let rawFound = '';
-        while (cur && cur !== etaModelRoot) {
-          if (cur.name && !genericRe.test(cur.name.trim())) {
-            rawFound = cur.name;
-            break;
-          }
-          cur = cur.parent;
-        }
-        if (!rawFound) {
-          rawFound = mesh.name || mesh.parent?.name || '';
-        }
-        const cleaned = cleanEtaName(rawFound);
-        const translated = translatePartToGerman(cleaned);
-        return { translated, cleaned };
-      }
-
-      function clearEtaSelection() {
-        if (etaSelectedMesh && etaSelectedMesh.material && 'emissive' in etaSelectedMesh.material) {
-          etaSelectedMesh.material.emissive.copy(etaPrevEmissive);
-          etaSelectedMesh.material.emissiveIntensity = etaPrevEmissiveIntensity;
-        }
-        etaSelectedMesh = null;
-        etaPrevEmissive = null;
-        selectedNameEl.textContent = '—';
-        selectedRawEl.textContent = '';
-        selectedBar.classList.remove('visible');
-      }
-
-      function selectEtaMesh(mesh) {
-        if (etaSelectedMesh === mesh) return;
-        clearEtaSelection();
-
-        etaSelectedMesh = mesh;
-        const { translated, cleaned } = resolveEtaPartName(mesh);
-        selectedNameEl.textContent = translated;
-        selectedRawEl.textContent = translated.toLowerCase() !== cleaned.toLowerCase() ? `(${cleaned})` : '';
-        selectedBar.classList.add('visible');
-
-        if (mesh.material && 'emissive' in mesh.material) {
-          mesh.material = mesh.material.clone();
-          etaPrevEmissive = mesh.material.emissive.clone();
-          etaPrevEmissiveIntensity = mesh.material.emissiveIntensity ?? 1;
-          mesh.material.emissive.setHex(0x8c6928);
-          mesh.material.emissiveIntensity = 0.65;
-        }
-      }
-
-      clearBtn.addEventListener('click', clearEtaSelection);
-
-      const etaLoader = new GLTFLoader();
-      etaLoader.load(
-        ETA_MODEL_URL,
+      barilletLoader.load(
+        '../barillet_fix.glb',
         (gltf) => {
-          etaModelRoot = gltf.scene;
+          const model = gltf.scene;
+          sceneBarillet.add(model);
 
-          const box = new THREE.Box3().setFromObject(etaModelRoot);
-          const center = box.getCenter(new THREE.Vector3());
-          const size = box.getSize(new THREE.Vector3());
-          const maxDim = Math.max(size.x, size.y, size.z) || 1;
-
-          etaModelRoot.scale.setScalar(3.0 / maxDim);
-          box.setFromObject(etaModelRoot);
-          box.getCenter(center);
-          etaModelRoot.position.sub(center);
-
-          sceneEta.add(etaModelRoot);
-          etaModelRoot.updateMatrixWorld(true);
-
-          const origin = new THREE.Vector3(0, 0, 0);
-
-          etaModelRoot.traverse((child) => {
+          model.traverse((child) => {
             if (child.isMesh) {
-              if (child.material) {
-                child.material.needsUpdate = true;
-              }
-              etaPickableMeshes.push(child);
+              const initialPos = child.position.clone();
+              const name = child.name.toLowerCase();
 
-              const mBox = new THREE.Box3().setFromObject(child);
-              const mCenter = mBox.getCenter(new THREE.Vector3());
-              etaExplodeItems.push({
+              let targetOffset = 0;
+              let labelType = 'tambour';
+
+              if (name.includes('albero') || name.includes('shaft') || name.includes('asse') || name.includes('pinion') || name.includes('arbor')) {
+                targetOffset = 0;
+                labelType = 'arbre';
+              } else if (name.includes('coperchio') || name.includes('cover')) {
+                targetOffset = 18;
+                labelType = 'coperchio';
+              } else if (name.includes('molla') || name.includes('spring')) {
+                targetOffset = 6;
+                labelType = 'molla';
+              } else {
+                targetOffset = -15;
+                labelType = 'tambour';
+              }
+
+              partsBarillet.push({
                 mesh: child,
-                origPos: child.position.clone(),
-                worldOffset: mCenter.clone().sub(origin),
-                parent: child.parent
+                initialPos,
+                targetOffset,
+                labelId: 'label-' + labelType
               });
             }
           });
-
-          cameraEta.position.set(0, 3.1, 4.4);
-          etaInitialCamPos.copy(cameraEta.position);
-          controlsEta.target.set(0, 0, 0);
-          controlsEta.update();
-
-          loaderEl.style.opacity = '0';
-          setTimeout(() => loaderEl.remove(), 350);
         },
-        (xhr) => {
-          if (xhr.total > 0 && loaderTextEl) {
-            loaderTextEl.textContent = `Ladevorgang: ${Math.round((xhr.loaded / xhr.total) * 100)}%`;
-          }
-        },
-        (err) => {
-          console.error('Fehler beim Laden der ETA 6498-1 GLB-Datei:', err);
-          if (loaderTextEl) {
-            loaderTextEl.innerHTML =
-              'Fehler beim Laden der 3D-Datei.<br><small>Bitte prüfen Sie, ob "ETA6498-1_Web.glb" im übergeordneten Ordner liegt.</small>';
-          }
+        undefined,
+        (error) => {
+          console.error('Error loading barrel GLB file:', error);
         }
       );
 
-      const etaRaycaster = new THREE.Raycaster();
-      const etaPointer = new THREE.Vector2();
-      let etaDownPos = { x: 0, y: 0 };
+      function updateBarilletLabelsPosition() {
+        partsBarillet.forEach((p) => {
+          const lbl = document.getElementById(p.labelId);
+          if (!lbl || lbl.style.display === 'none') return;
 
-      rendererEta.domElement.addEventListener('pointerdown', (ev) => {
-        if (ev.button !== 0) return;
-        etaDownPos = { x: ev.clientX, y: ev.clientY };
-      });
+          const tempV = p.mesh.position.clone();
+          tempV.project(cameraBarillet);
 
-      rendererEta.domElement.addEventListener('pointerup', (ev) => {
-        if (ev.button !== 0) return;
-        const dist = Math.hypot(ev.clientX - etaDownPos.x, ev.clientY - etaDownPos.y);
-        if (dist > 5 || etaPickableMeshes.length === 0) return;
+          const x = (tempV.x * 0.5 + 0.5) * containerBarillet.clientWidth;
+          const y = (tempV.y * -0.5 + 0.5) * containerBarillet.clientHeight;
 
-        const rect = rendererEta.domElement.getBoundingClientRect();
-        etaPointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
-        etaPointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
-
-        etaRaycaster.setFromCamera(etaPointer, cameraEta);
-        const hits = etaRaycaster.intersectObjects(etaPickableMeshes, false);
-        if (hits.length > 0) {
-          selectEtaMesh(hits[0].object);
-        }
-      });
-
-      const etaSlider = document.getElementById('eta-explode-slider');
-      const etaValText = document.getElementById('eta-explode-val');
-      const etaAxisSel = document.getElementById('eta-explode-axis');
-
-      function updateEtaExplode() {
-        const factor = parseFloat(etaSlider.value) / 100;
-        etaValText.textContent = `${Math.round(factor * 100)}%`;
-        const mode = etaAxisSel.value;
-
-        etaExplodeItems.forEach((item) => {
-          if (factor === 0) {
-            item.mesh.position.copy(item.origPos);
-            return;
-          }
-
-          const shift = new THREE.Vector3();
-          const spread = factor * 3.4;
-
-          if (mode === 'vertical-y') {
-            shift.set(
-              item.worldOffset.x * spread * 0.28,
-              item.worldOffset.y * spread * 2.5,
-              item.worldOffset.z * spread * 0.28
-            );
-          } else if (mode === 'vertical-z') {
-            shift.set(
-              item.worldOffset.x * spread * 0.28,
-              item.worldOffset.y * spread * 0.28,
-              item.worldOffset.z * spread * 2.5
-            );
-          } else {
-            shift.copy(item.worldOffset).multiplyScalar(spread * 1.85);
-          }
-
-          if (item.parent) {
-            const pScale = new THREE.Vector3();
-            item.parent.getWorldScale(pScale);
-            const localShift = shift.clone();
-            localShift.x /= pScale.x || 1;
-            localShift.y /= pScale.y || 1;
-            localShift.z /= pScale.z || 1;
-
-            const pQuat = new THREE.Quaternion();
-            item.parent.getWorldQuaternion(pQuat);
-            localShift.applyQuaternion(pQuat.invert());
-
-            item.mesh.position.copy(item.origPos).add(localShift);
-          }
+          lbl.style.left = (x - 30) + 'px';
+          lbl.style.top = (y - 15) + 'px';
         });
       }
 
-      etaSlider.addEventListener('input', updateEtaExplode);
-      etaAxisSel.addEventListener('change', updateEtaExplode);
+      function updateBarilletExplosion(t) {
+        partsBarillet.forEach((p) => {
+          p.mesh.position.x = p.initialPos.x + (p.targetOffset * t);
+          p.mesh.position.y = p.initialPos.y;
+          p.mesh.position.z = p.initialPos.z;
+        });
 
-      document.getElementById('eta-reset-cam').addEventListener('click', () => {
-        cameraEta.position.copy(etaInitialCamPos);
-        controlsEta.target.set(0, 0, 0);
-        controlsEta.update();
-      });
+        const showLabels = t > 0.05;
+        ['label-arbre', 'label-tambour', 'label-molla', 'label-coperchio'].forEach((id) => {
+          const lbl = document.getElementById(id);
+          if (lbl) lbl.style.display = showLabels ? 'block' : 'none';
+        });
+
+        if (showLabels) {
+          updateBarilletLabelsPosition();
+        }
+      }
+
+      const sliderBarillet = document.getElementById('exploder-barillet');
+      const valScaleBarillet = document.getElementById('val-scale-barillet');
+      if (sliderBarillet) {
+        sliderBarillet.addEventListener('input', (event) => {
+          const t = Number(event.target.value) / 100;
+          updateBarilletExplosion(t);
+          if (valScaleBarillet) valScaleBarillet.innerText = event.target.value + '%';
+        });
+      }
 
       window.addEventListener('resize', () => {
-        if (!etaContainer) return;
-        cameraEta.aspect = etaContainer.clientWidth / etaContainer.clientHeight;
-        cameraEta.updateProjectionMatrix();
-        rendererEta.setSize(etaContainer.clientWidth, etaContainer.clientHeight);
+        cameraBarillet.aspect = containerBarillet.clientWidth / containerBarillet.clientHeight;
+        cameraBarillet.updateProjectionMatrix();
+        rendererBarillet.setSize(containerBarillet.clientWidth, containerBarillet.clientHeight);
       });
 
-      function animateEta() {
-        requestAnimationFrame(animateEta);
-        controlsEta.update();
-        rendererEta.render(sceneEta, cameraEta);
+      function animateBarillet() {
+        requestAnimationFrame(animateBarillet);
+        controlsBarillet.update();
+        rendererBarillet.render(sceneBarillet, cameraBarillet);
+
+        if (sliderBarillet && Number(sliderBarillet.value) > 5) {
+          updateBarilletLabelsPosition();
+        }
       }
-      animateEta();
+      animateBarillet();
+    }
 
-      // =========================================================================
-      // 2. INTERAKTIVER 3D-VIEWER FEDERHAUS (GLEICHES THREE.JS r160)
-      // =========================================================================
-      const containerBarillet = document.getElementById('canvas-container-barillet');
-      if (containerBarillet) {
-        const sceneBarillet = new THREE.Scene();
-        sceneBarillet.background = new THREE.Color(0xffffff);
-        sceneBarillet.environment = sharedEnvMap;
-
-        const cameraBarillet = new THREE.PerspectiveCamera(
-          45,
-          containerBarillet.clientWidth / containerBarillet.clientHeight,
-          0.1,
-          1000
-        );
-        cameraBarillet.position.set(0, 25, 40);
-
-        const rendererBarillet = new THREE.WebGLRenderer({ antialias: true });
-        rendererBarillet.setSize(containerBarillet.clientWidth, containerBarillet.clientHeight);
-        rendererBarillet.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        rendererBarillet.toneMapping = THREE.ACESFilmicToneMapping;
-        rendererBarillet.toneMappingExposure = 1.15;
-        containerBarillet.appendChild(rendererBarillet.domElement);
-
-        const controlsBarillet = new OrbitControls(cameraBarillet, rendererBarillet.domElement);
-        controlsBarillet.enableDamping = true;
-        controlsBarillet.dampingFactor = 0.05;
-
-        const dirLight1 = new THREE.DirectionalLight(0xffffff, 1.4);
-        dirLight1.position.set(20, 40, 20);
-        sceneBarillet.add(dirLight1);
-
-        const dirLight2 = new THREE.DirectionalLight(0x88bbff, 0.7);
-        dirLight2.position.set(-20, -20, -20);
-        sceneBarillet.add(dirLight2);
-
-        const partsBarillet = [];
-        const barilletLoader = new GLTFLoader();
-
-        barilletLoader.load(
-          '../barillet_fix.glb',
-          (gltf) => {
-            const model = gltf.scene;
-            sceneBarillet.add(model);
-
-            model.traverse((child) => {
-              if (child.isMesh) {
-                const initialPos = child.position.clone();
-                const name = child.name.toLowerCase();
-
-                let targetOffset = 0;
-                let labelType = 'tambour';
-
-                if (name.includes('albero') || name.includes('shaft') || name.includes('asse') || name.includes('pinion') || name.includes('arbor')) {
-                  targetOffset = 0;
-                  labelType = 'arbre';
-                } else if (name.includes('coperchio') || name.includes('cover')) {
-                  targetOffset = 18;
-                  labelType = 'coperchio';
-                } else if (name.includes('molla') || name.includes('spring')) {
-                  targetOffset = 6;
-                  labelType = 'molla';
-                } else {
-                  targetOffset = -15;
-                  labelType = 'tambour';
-                }
-
-                partsBarillet.push({
-                  mesh: child,
-                  initialPos,
-                  targetOffset,
-                  labelId: 'label-' + labelType
-                });
-              }
-            });
-          },
-          undefined,
-          (error) => {
-            console.error('Error loading barrel GLB file:', error);
-          }
-        );
-
-        function updateBarilletLabelsPosition() {
-          partsBarillet.forEach((p) => {
-            const lbl = document.getElementById(p.labelId);
-            if (!lbl || lbl.style.display === 'none') return;
-
-            const tempV = p.mesh.position.clone();
-            tempV.project(cameraBarillet);
-
-            const x = (tempV.x * 0.5 + 0.5) * containerBarillet.clientWidth;
-            const y = (tempV.y * -0.5 + 0.5) * containerBarillet.clientHeight;
-
-            lbl.style.left = (x - 30) + 'px';
-            lbl.style.top = (y - 15) + 'px';
-          });
+    // Vollbild auf derselben Seite für die Explosionsansicht ETA 6498-1
+    const etaCard = document.getElementById('eta-6498-section');
+    const etaFsBtn = document.getElementById('eta-fullscreen-btn');
+    if (etaCard && etaFsBtn) {
+      etaFsBtn.addEventListener('click', () => {
+        if (document.fullscreenElement !== etaCard) {
+          etaCard.requestFullscreen?.().catch((e) => console.warn(e));
+        } else {
+          document.exitFullscreen?.();
         }
+      });
 
-        function updateBarilletExplosion(t) {
-          partsBarillet.forEach((p) => {
-            p.mesh.position.x = p.initialPos.x + (p.targetOffset * t);
-            p.mesh.position.y = p.initialPos.y;
-            p.mesh.position.z = p.initialPos.z;
-          });
-
-          const showLabels = t > 0.05;
-          ['label-arbre', 'label-tambour', 'label-molla', 'label-coperchio'].forEach((id) => {
-            const lbl = document.getElementById(id);
-            if (lbl) lbl.style.display = showLabels ? 'block' : 'none';
-          });
-
-          if (showLabels) {
-            updateBarilletLabelsPosition();
-          }
-        }
-
-        const sliderBarillet = document.getElementById('exploder-barillet');
-        const valScaleBarillet = document.getElementById('val-scale-barillet');
-        if (sliderBarillet) {
-          sliderBarillet.addEventListener('input', (event) => {
-            const t = Number(event.target.value) / 100;
-            updateBarilletExplosion(t);
-            if (valScaleBarillet) valScaleBarillet.innerText = event.target.value + '%';
-          });
-        }
-
-        window.addEventListener('resize', () => {
-          cameraBarillet.aspect = containerBarillet.clientWidth / containerBarillet.clientHeight;
-          cameraBarillet.updateProjectionMatrix();
-          rendererBarillet.setSize(containerBarillet.clientWidth, containerBarillet.clientHeight);
-        });
-
-        function animateBarillet() {
-          requestAnimationFrame(animateBarillet);
-          controlsBarillet.update();
-          rendererBarillet.render(sceneBarillet, cameraBarillet);
-
-          if (sliderBarillet && Number(sliderBarillet.value) > 5) {
-            updateBarilletLabelsPosition();
-          }
-        }
-        animateBarillet();
-      }
+      document.addEventListener('fullscreenchange', () => {
+        const isFs = document.fullscreenElement === etaCard;
+        etaFsBtn.textContent = isFs ? '✕ Beenden' : '⛶ Vollbild';
+        etaFsBtn.style.background = isFs ? '#b8860b' : '';
+        etaFsBtn.style.color = isFs ? '#ffffff' : '';
+      });
     }
   </script>
   
