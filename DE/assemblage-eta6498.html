@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="de">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Swiss Time Expert — Atelier Virtuel 3D d'Assemblage par Cycles (ETA 6498-1)</title>
+  <title>Swiss Time Expert — Virtuelle 3D-Montagewerkbank nach Zyklen (ETA 6498-1)</title>
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="shortcut icon" type="image/png" href="../favicon.png?v=2">
   <style>
@@ -23,6 +23,23 @@
       border-radius: 12px;
       padding: 16px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .test-shell:fullscreen,
+    .test-shell:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: none !important;
+      border-radius: 0;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .test-shell:fullscreen #canvas-stage,
+    .test-shell:-webkit-full-screen #canvas-stage {
+      flex: 1 1 auto;
+      min-height: 420px;
+      height: auto !important;
     }
     .test-header {
       display: flex;
@@ -60,15 +77,7 @@
     #canvas-stage.hover-piece { cursor: grab; }
     #canvas-stage.grabbing { cursor: grabbing; }
     #canvas-stage.orbit-mode { cursor: move; }
-    #canvas-stage:fullscreen,
-    #canvas-stage:-webkit-full-screen {
-      width: 100vw !important;
-      height: 100vh !important;
-      border-radius: 0;
-      border: none;
-    }
 
-    /* Barra di stato unificata in alto dentro il canvas (visibile anche a schermo pieno) */
     .stage-top-bar {
       position: absolute;
       top: 12px;
@@ -96,6 +105,12 @@
       border-color: #fca5a5;
       border-left-color: #dc2626;
       color: #991b1b;
+    }
+    .stage-top-bar.success-strip {
+      background: #f0fdf4;
+      border-color: #86efac;
+      border-left-color: #16a34a;
+      color: #14532d;
     }
     .cycle-badge {
       background: #b8860b;
@@ -178,7 +193,6 @@
     }
     #hover-pill.visible { display: block; }
 
-    /* Plancia comandi unificata e più grande in basso (sempre visibile anche in Plein Écran) */
     .hud-dock {
       position: absolute;
       bottom: 14px;
@@ -238,14 +252,8 @@
       margin: 0 2px;
     }
 
-    #canvas-stage:fullscreen .hud-dock,
-    #canvas-stage:-webkit-full-screen .hud-dock {
-      bottom: 20px;
-      padding: 12px 18px;
-      gap: 10px;
-    }
-    #canvas-stage:fullscreen .hud-btn,
-    #canvas-stage:-webkit-full-screen .hud-btn {
+    .test-shell:fullscreen .hud-btn,
+    .test-shell:-webkit-full-screen .hud-btn {
       padding: 11px 16px;
       font-size: 1rem;
     }
@@ -312,60 +320,60 @@
 </head>
 <body>
 
-  <div class="test-shell">
+  <div class="test-shell" id="test-shell">
     <div class="test-header">
       <div>
-        <h1 class="test-title">🛠️ Atelier Virtuel 3D — Assemblage par Cycles (Calibre ETA 6498-1)</h1>
-        <p class="test-sub">Les composants arrivent sur l'établi par lots logiques (4 à 5 pièces par cycle) sans chevauchement • Vis aimantées automatiquement.</p>
+        <h1 class="test-title">🛠️ Virtuelle 3D-Werkbank — Montage nach Zyklen (Kaliber ETA 6498-1)</h1>
+        <p class="test-sub">Die Bauteile erscheinen in logischen Gruppen (4 bis 5 Teile pro Zyklus) ohne Überlappung • Magnetschrauben setzen sich automatisch.</p>
       </div>
     </div>
 
     <div id="canvas-stage">
       <div class="stage-top-bar" id="status-strip">
         <div>
-          <span class="cycle-badge" id="cycle-badge">Cycle 1/3</span>
-          <span class="step-badge" id="step-badge">Étape 1</span>
-          <span id="step-instruction">Chargement des composants de l'atelier...</span>
+          <span class="cycle-badge" id="cycle-badge">Zyklus 1/3</span>
+          <span class="step-badge" id="step-badge">Schritt 1</span>
+          <span id="step-instruction">Werkbank-Bauteile werden geladen...</span>
         </div>
-        <div class="progress-pill" id="progress-pill">0 / 0 montés</div>
+        <div class="progress-pill" id="progress-pill">0 / 0 montiert</div>
       </div>
 
       <div id="loader-overlay">
         <div class="spinner"></div>
-        <div id="loader-text">Préparation du plateau d'assemblage ETA 6498-1...</div>
+        <div id="loader-text">Montagewerkbank ETA 6498-1 wird vorbereitet...</div>
       </div>
 
-      <div id="grab-tooltip">🤏 Pièce saisie : déposez-la sur la cible dorée</div>
-      <div id="hover-pill">Composant</div>
+      <div id="grab-tooltip">🤏 Bauteil gegriffen: auf das goldene Ziel legen</div>
+      <div id="hover-pill">Bauteil</div>
 
       <div class="hud-dock">
-        <button type="button" class="hud-btn active" id="btn-mode-guided" title="Montage pas à pas dans l'ordre horloger">🧭 Mode Guidé</button>
-        <button type="button" class="hud-btn" id="btn-mode-free" title="Montage libre des pièces du lot">🔓 Mode Libre</button>
-        <button type="button" class="hud-btn" id="btn-auto-place" title="Poser automatiquement la pièce suivante">⚡ Poser l'étape</button>
-        <button type="button" class="hud-btn gold-action" id="btn-reset-all" title="Tout remettre sur l'établi">↺ Recommencer</button>
+        <button type="button" class="hud-btn active" id="btn-mode-guided" title="Geführte Montage in uhrmacherischer Reihenfolge">🧭 Geführter Modus</button>
+        <button type="button" class="hud-btn" id="btn-mode-free" title="Freie Montage der sichtbaren Teile im aktuellen Zyklus">🔓 Freier Modus</button>
+        <button type="button" class="hud-btn" id="btn-auto-place" title="Nächstes Bauteil automatisch einsetzen">⚡ Schritt setzen</button>
+        <button type="button" class="hud-btn gold-action" id="btn-reset-all" title="Alle Teile zurück auf die Werkbank legen">↺ Neu starten</button>
         <span class="hud-sep"></span>
-        <button type="button" class="hud-btn active" id="hud-tool-grab" title="Saisir et déplacer les pièces (clic gauche / doigt)">🤏 Saisir</button>
-        <button type="button" class="hud-btn" id="hud-tool-orbit" title="Pivoter librement la caméra">⟳ Pivoter</button>
-        <button type="button" class="hud-btn" id="hud-zoom-in" title="Zoom avant">🔍 +</button>
-        <button type="button" class="hud-btn" id="hud-zoom-out" title="Zoom arrière">🔍 −</button>
-        <button type="button" class="hud-btn" id="hud-reset-cam" title="Recentrer la caméra">Centrer</button>
-        <button type="button" class="hud-btn" id="hud-fullscreen" title="Plein écran">⛶ Plein Écran</button>
+        <button type="button" class="hud-btn active" id="hud-tool-grab" title="Bauteile greifen und verschieben (Linksklick / Touch)">🤏 Greifen</button>
+        <button type="button" class="hud-btn" id="hud-tool-orbit" title="Kamera frei drehen">⟳ Drehen</button>
+        <button type="button" class="hud-btn" id="hud-zoom-in" title="Heranzoomen">🔍 +</button>
+        <button type="button" class="hud-btn" id="hud-zoom-out" title="Herauszoomen">🔍 −</button>
+        <button type="button" class="hud-btn" id="hud-reset-cam" title="Kamera zentrieren">Zentrieren</button>
+        <button type="button" class="hud-btn" id="hud-fullscreen" title="Vollbildmodus">⛶ Vollbild</button>
       </div>
     </div>
 
     <div class="info-card">
       <div>
-        <strong>Dernier composant assemblé (FR / EN / DE)</strong>
-        <div class="info-main-name" id="card-name">En attente du premier montage...</div>
+        <strong>Zuletzt montiertes Bauteil (DE / FR / EN)</strong>
+        <div class="info-main-name" id="card-name">Warten auf den ersten Montageschritt...</div>
         <div id="card-multilang" style="color:#475569; font-size:0.8rem; margin-top:2px;">—</div>
       </div>
       <div>
-        <strong>Fonction mécanique</strong>
-        <div id="card-role">Saisissez une pièce sur le plateau à gauche et approchez-la de la platine.</div>
+        <strong>Mechanische Funktion</strong>
+        <div id="card-role">Greifen Sie ein Bauteil links auf dem Ablagebrett und führen Sie es zur Werkplatte.</div>
       </div>
       <div>
-        <strong>Lubrification &amp; Visserie aimantée</strong>
-        <div id="card-lube">Les vis de fixation correspondantes s'installent automatiquement dès que le mobile ou le pont est en place.</div>
+        <strong>Schmierung &amp; Magnetschrauben</strong>
+        <div id="card-lube">Die zugehörigen Befestigungsschrauben setzen sich automatisch, sobald Rad oder Brücke platziert ist.</div>
       </div>
     </div>
   </div>
@@ -378,6 +386,7 @@
 
     const MODEL_URL = '../ETA6498-1_Web.glb';
     const stage = document.getElementById('canvas-stage');
+    const shellEl = document.getElementById('test-shell');
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xffffff);
@@ -483,9 +492,9 @@
     scene.add(targetMarker);
 
     const CYCLE_TITLES = {
-      1: 'Cycle 1/3 — Énergie & Rouage de finissage',
-      2: 'Cycle 2/3 — Ponts & Organes de remontage',
-      3: 'Cycle 3/3 — Échappement, Régulation & Commande'
+      1: 'Zyklus 1/3 — Energie & Gehwerk',
+      2: 'Zyklus 2/3 — Brücken & Aufzugsorgane',
+      3: 'Zyklus 3/3 — Hemmung, Regulation & Zeigerstellung'
     };
 
     const CATALOG = [
@@ -495,11 +504,11 @@
         order: 10,
         pattern: /barrel|tambour|barillet|federhaus/i,
         exclude: /bridge|pont|br[uü]cke/i,
-        fr: 'Barillet complet (Tambour, Arbre & Ressort)',
+        de: 'Federhaus vollständig (Trommel, Welle & Zugfeder)',
+        fr: 'Barillet complet',
         en: 'Movement barrel complete',
-        de: 'Federhaus vollständig',
-        role: 'Accumulateur d’énergie mécanique (autonomie théorique : 46 heures).',
-        lube: 'Huile épaisse Moebius HP-1300 aux pivots d’arbre ; graisse haute pression sur la paroi.'
+        role: 'Mechanischer Energiespeicher (theoretische Gangreserve: 46 Stunden).',
+        lube: 'Zähflüssiges Öl Moebius HP-1300 an den Wellenzapfen; Hochdruckfett an der Trommelwand.'
       },
       {
         cycle: 1,
@@ -507,11 +516,11 @@
         order: 20,
         pattern: /center|centre|minutenrad/i,
         exclude: /bridge|pont|cannon|chauss/i,
+        de: 'Minutenrad (Zentrumsrad)',
         fr: 'Roue de centre',
-        en: 'Centre wheel',
-        de: 'Minutenrad',
-        role: 'Premier mobile du rouage entraîné par le barillet (1 tour / heure).',
-        lube: 'Huile épaisse Moebius HP-1300 aux deux pivots.'
+        en: 'Center wheel',
+        role: 'Erstes Räderwerksrad, angetrieben vom Federhaus (1 Umdrehung / Stunde).',
+        lube: 'Zähflüssiges Öl Moebius HP-1300 an beiden Zapfen.'
       },
       {
         cycle: 1,
@@ -519,11 +528,11 @@
         order: 30,
         pattern: /third|moyenne|kleinbodenrad/i,
         exclude: /bridge|pont|fourth|second/i,
+        de: 'Kleinbodenrad (Drittes Rad)',
         fr: 'Roue moyenne',
         en: 'Third wheel',
-        de: 'Kleinbodenrad',
-        role: 'Mobile intermédiaire transmettant le couple vers la roue de seconde.',
-        lube: 'Huile fine Moebius 9010 aux pivots.'
+        role: 'Zwischenrad zur Drehmomentübertragung auf das Sekundenrad.',
+        lube: 'Feines Öl Moebius 9010 an den Zapfen.'
       },
       {
         cycle: 1,
@@ -531,11 +540,11 @@
         order: 40,
         pattern: /fourth|second\s*wheel|seconde|sekundenrad/i,
         exclude: /bridge|pont|third|moyenne/i,
-        fr: 'Roue de seconde',
-        en: 'Second wheel',
         de: 'Sekundenrad',
-        role: 'Effectue 1 tour par minute (60 s) et porte la petite seconde à 6 h.',
-        lube: 'Huile fine Moebius 9010 aux pivots.'
+        fr: 'Roue de seconde',
+        en: 'Fourth (seconds) wheel',
+        role: 'Vollführt 1 Umdrehung pro Minute (60 s) und trägt die kleine Sekunde bei 6 Uhr.',
+        lube: 'Feines Öl Moebius 9010 an den Zapfen.'
       },
       {
         cycle: 1,
@@ -543,55 +552,55 @@
         order: 50,
         pattern: /escape|echappement|hemmungsrad/i,
         exclude: /bridge|pont|fork|ancre/i,
+        de: 'Hemmungsrad (Steigrad)',
         fr: "Roue d'échappement",
         en: 'Escape wheel',
-        de: 'Hemmungsrad',
-        role: 'Dernier mobile du train ; distribue les impulsions aux levées de l’ancre.',
-        lube: 'Huile fine Moebius 9010 aux pivots ; épilame Fixodrop recommandé.'
+        role: 'Letztes Rad des Räderwerks; erteilt den Ankerhebesteinen die Impulse.',
+        lube: 'Feines Öl Moebius 9010 an den Zapfen; Fixodrop-Epilame empfohlen.'
       },
       {
         cycle: 2,
         key: 'train_bridge_unit',
         order: 60,
         pattern: /train.*bridge|gear.*bridge|pont.*rouage|r[aä]derwerkbr/i,
-        fr: 'Pont de rouage empierré (+ 2 vis aimantées)',
+        de: 'Räderwerkbrücke mit Steinen (+ 2 Magnetschrauben)',
+        fr: 'Pont de rouage empierré',
         en: 'Train wheel bridge, jewelled',
-        de: 'Räderwerkbrücke mit Steinen',
-        role: 'Maintient l’alignement axial du train de rouage. Ses 2 vis cylindriques s’aimantent automatiquement.',
-        lube: 'Huile épaisse HP-1300 sur centre ; huile fine 9010 sur moyenne et seconde.'
+        role: 'Sichert die axiale Ausrichtung des Räderwerks. Die 2 Zylinderschrauben setzen sich automatisch.',
+        lube: 'HP-1300 am Zentrum; 9010 am Kleinboden- und Sekundenrad.'
       },
       {
         cycle: 2,
         key: 'barrel_bridge_unit',
         order: 70,
         pattern: /barrel.*bridge|pont.*barillet|federhausbr/i,
-        fr: 'Pont de barillet empierré (+ 3 vis aimantées)',
+        de: 'Federhausbrücke mit Steinen (+ 3 Magnetschrauben)',
+        fr: 'Pont de barillet empierré',
         en: 'Barrel bridge, jewelled',
-        de: 'Federhausbrücke mit Steinen',
-        role: 'Ferme le barillet et supporte les organes d’armage. Ses 3 vis s’aimantent automatiquement.',
-        lube: 'Huile épaisse Moebius HP-1300 au palier supérieur d’arbre.'
+        role: 'Schließt das Federhaus und lagert die Aufzugteile. Die 3 Schrauben setzen sich automatisch.',
+        lube: 'Zähflüssiges Öl Moebius HP-1300 im oberen Lagerstein der Welle.'
       },
       {
         cycle: 2,
         key: 'crown_wheel_unit',
         order: 80,
         pattern: /crown|couronne|kronrad/i,
-        fr: 'Roue de couronne & Bague (+ vis gauche aimantée)',
+        de: 'Kronrad & Kronradring (+ Linksgewindeschraube)',
+        fr: 'Roue de couronne & Bague',
         en: 'Crown wheel & ring',
-        de: 'Kronrad & Kronradring',
-        role: 'Transmet la rotation du pignon de remontoir au rochet. Vis à pas gauche installée automatiquement.',
-        lube: 'Huile épaisse Moebius HP-1300 SC sur la bague et la portée.'
+        role: 'Überträgt die Drehbewegung des Aufzugtriebs auf das Sperrrad. Linksgewindeschraube setzt sich automatisch.',
+        lube: 'Moebius HP-1300 SC auf Ring und Auflagefläche.'
       },
       {
         cycle: 2,
         key: 'ratchet_wheel_unit',
         order: 90,
         pattern: /ratchet|rochet|sperrrad/i,
-        fr: 'Rochet (+ vis aimantée)',
+        de: 'Sperrrad (+ Magnetschraube)',
+        fr: 'Rochet',
         en: 'Ratchet wheel',
-        de: 'Sperrrad',
-        role: 'Solidaire du carré d’arbre de barillet pour l’armage du ressort.',
-        lube: 'Huile épaisse Moebius HP-1300 sous la portée.'
+        role: 'Auf dem Aufzugvierkant der Federhauswelle sitzend zum Spannen der Zugfeder.',
+        lube: 'Zähflüssiges Öl Moebius HP-1300 unter der Auflage.'
       },
       {
         cycle: 3,
@@ -599,48 +608,48 @@
         order: 100,
         pattern: /pallet|anchor|ancre|anker/i,
         exclude: /bridge|pont|br[uü]cke/i,
+        de: 'Schweizer Anker',
         fr: 'Ancre suisse',
-        en: 'Pallet fork',
-        de: 'Anker',
-        role: 'Verrouille la roue d’échappement et entretient les oscillations du balancier (levée : 44°).',
-        lube: 'Huile spéciale Moebius 9415 sur les levées en rubis (pivots à sec).'
+        en: 'Swiss lever pallet fork',
+        role: 'Sperrt das Hemmungsrad und unterhält die Unruhschwingungen (Hebewinkel: 44°).',
+        lube: 'Spezialöl Moebius 9415 auf den Rubin-Hebeflächen (Zapfen laufen trocken).'
       },
       {
         cycle: 3,
         key: 'pallet_bridge_unit',
         order: 110,
         pattern: /pallet.*bridge|escapement.*bridge|pont.*ancre|ankerbr/i,
-        fr: "Pont d'ancre empierré (+ 2 vis aimantées)",
+        de: 'Ankerkloben mit Steinen (+ 2 Magnetschrauben)',
+        fr: "Pont d'ancre empierré",
         en: 'Pallet bridge, jewelled',
-        de: 'Ankerbrücke mit Steinen',
-        role: 'Sécurise l’axe de l’ancre. Ses 2 vis cylindriques se fixent automatiquement.',
-        lube: 'À sec sur les pivots d’ancre.'
+        role: 'Sichert die Ankerwelle. Die 2 Schrauben setzen sich automatisch.',
+        lube: 'Trocken an den Ankerzapfen.'
       },
       {
         cycle: 3,
         key: 'balance_unit',
         order: 120,
         pattern: /balance|balancier|unruh|hairspring|spiral|incabloc|etachron|stud|regulator|raquette/i,
-        fr: 'Ensemble Balancier-Spiral & Pont ETACHRON (+ vis aimantée)',
-        en: 'Timed balance & bridge assembled',
-        de: 'Unruh & Unruhbrücke komplett',
-        role: 'Organe régulateur à 18’000 A/h (2,5 Hz) avec antichoc INCABLOC. Fixation automatique.',
-        lube: 'Huile fine Moebius 9010 dans les contre-pivots INCABLOC ; spiral à sec.'
+        de: 'Unruh-Spirale & ETACHRON-Kloben (+ Magnetschraube)',
+        fr: 'Ensemble Balancier-Spiral & Pont ETACHRON',
+        en: 'Balance-Hairspring & ETACHRON Bridge',
+        role: 'Schwingsystem bei 18’000 A/h (2,5 Hz) mit INCABLOC-Stoßsicherung.',
+        lube: 'Feines Öl Moebius 9010 in den INCABLOC-Decksteinen; Spirale trocken.'
       },
       {
         cycle: 3,
         key: 'stem_system_unit',
         order: 130,
         pattern: /winding|stem|tige|aufzug|setting|tirette|yoke|bascule|clutch|coulant|click|cliquet|minute\s*wheel|hour\s*wheel|cannon|chauss/i,
-        fr: 'Tige de remontoir & Organes de commande',
-        en: 'Winding stem & setting mechanism',
         de: 'Aufzugwelle & Zeigerstellmechanismus',
-        role: 'Assure le remontage (Pos. 1) et la mise à l’heure (Pos. 2).',
-        lube: 'Graisse horlogère Moebius 9504 et huile épaisse HP-1300.'
+        fr: 'Tige de remontoir & Organes de commande',
+        en: 'Winding stem & Setting mechanism',
+        role: 'Ermöglicht Aufziehen (Pos. 1) und Zeigerstellen (Pos. 2).',
+        lube: 'Uhrmacherfett Moebius 9504 und zähflüssiges Öl HP-1300.'
       }
     ];
 
-    const SCREW_RE = /screw|vis|schraube|boulon|pin|goupille|stift|jewel|ruby|rubis|washer|rondelle/i;
+    const SCREW_RE = /screw|\bvis\b|schraube|boulon|pin\b|goupille|stift|jewel|ruby|rubis|washer|rondelle/i;
     const BASE_RE = /main\s*plate|base\s*plate|platine|werkplatte/i;
 
     let guidedMode = true;
@@ -687,7 +696,8 @@
     function showTemporaryWrongPieceError(wrongName, expectedName) {
       clearTimeout(errorStripTimer);
 
-      const errMsg = `❌ Mauvaise pièce : « ${wrongName} ». Prenez d'abord : « ${expectedName} ».`;
+      const errMsg = `❌ Falsches Bauteil: « ${wrongName} ». Nehmen Sie zuerst: « ${expectedName} ».`;
+      statusStripEl.classList.remove('success-strip');
       statusStripEl.classList.add('error-strip');
       stepInstructionEl.textContent = errMsg;
       showBanner(errMsg, 'error', 3000);
@@ -743,23 +753,23 @@
 
       const mountedCount = mountableItems.filter((it) => it.mounted).length;
       const total = mountableItems.length;
-      progressPillEl.textContent = `${mountedCount} / ${total} montés`;
-      cycleBadgeEl.textContent = CYCLE_TITLES[currentCycle] || `Cycle ${currentCycle}/${maxCycle}`;
+      progressPillEl.textContent = `${mountedCount} / ${total} montiert`;
+      cycleBadgeEl.textContent = CYCLE_TITLES[currentCycle] || `Zyklus ${currentCycle}/${maxCycle}`;
 
       const next = getNextPendingItem();
       if (!next) {
-        cycleBadgeEl.textContent = 'Assemblage complet';
-        stepBadgeEl.textContent = 'Terminé';
-        stepInstructionEl.textContent = '🎉 Bravo ! Les 3 cycles sont terminés et toutes les vis sont aimantées.';
+        cycleBadgeEl.textContent = 'Montage abgeschlossen';
+        stepBadgeEl.textContent = 'Fertig';
+        stepInstructionEl.textContent = '🎉 Gratulation! Alle 3 Zyklen sind abgeschlossen und alle Schrauben sitzen.';
         targetMarker.visible = false;
         return;
       }
 
       const stepNum = mountedCount + 1;
-      stepBadgeEl.textContent = `Étape ${stepNum}/${total}`;
+      stepBadgeEl.textContent = `Schritt ${stepNum}/${total}`;
       stepInstructionEl.textContent = guidedMode
-        ? `Prenez sur le plateau : ${next.meta.fr}`
-        : `Mode libre (Lot ${currentCycle}) : prenez n'importe quelle pièce visible sur le plateau`;
+        ? `Nehmen Sie vom Ablagebrett: ${next.meta.de}`
+        : `Freier Modus (Gruppe ${currentCycle}): greifen Sie ein beliebiges sichtbares Bauteil`;
 
       getActiveCycleItems().forEach((it) => {
         if (it.mounted || it === draggedItem || it === hoveredItem) return;
@@ -878,7 +888,7 @@
       });
 
       if (announce) {
-        showBanner(`📦 ${CYCLE_TITLES[currentCycle]} prêt sur l'établi !`, 'success', 2600);
+        showBanner(`📦 ${CYCLE_TITLES[currentCycle]} bereit auf der Werkbank!`, 'success', 2600);
       }
       updateStatusUI();
     }
@@ -906,10 +916,14 @@
         }
       });
 
-      showBanner(`✅ Bien joué : « ${item.meta.fr} » installé !`, 'success', 2200);
+      statusStripEl.classList.remove('error-strip');
+      statusStripEl.classList.add('success-strip');
+      setTimeout(() => statusStripEl.classList.remove('success-strip'), 2000);
 
-      cardNameEl.textContent = item.meta.fr;
-      cardMultilangEl.textContent = `EN : ${item.meta.en}  •  DE : ${item.meta.de}`;
+      showBanner(`✅ Montiert: « ${item.meta.de} »`, 'success', 2200);
+
+      cardNameEl.textContent = item.meta.de;
+      cardMultilangEl.textContent = `FR: ${item.meta.fr}  •  EN: ${item.meta.en}`;
       cardRoleEl.textContent = item.meta.role;
       cardLubeEl.textContent = item.meta.lube;
 
@@ -1083,12 +1097,12 @@
       },
       (xhr) => {
         if (xhr.total > 0) {
-          loaderTextEl.textContent = `Chargement : ${Math.round((xhr.loaded / xhr.total) * 100)}%`;
+          loaderTextEl.textContent = `Ladevorgang: ${Math.round((xhr.loaded / xhr.total) * 100)}%`;
         }
       },
       (err) => {
         console.error(err);
-        loaderTextEl.textContent = 'Erreur de chargement de ../ETA6498-1_Web.glb';
+        loaderTextEl.textContent = 'Fehler beim Laden von ../ETA6498-1_Web.glb';
       }
     );
 
@@ -1178,7 +1192,7 @@
         if (hoveredItem) {
           setItemHighlight(hoveredItem, 0x38bdf8, 0.55);
           stage.classList.add('hover-piece');
-          hoverPillEl.textContent = `🔍 ${hoveredItem.meta.fr}`;
+          hoverPillEl.textContent = `🔍 ${hoveredItem.meta.de}`;
           hoverPillEl.classList.add('visible');
         } else {
           stage.classList.remove('hover-piece');
@@ -1200,7 +1214,7 @@
           if (!hitItem.mounted) setItemHighlight(hitItem, 0x000000, 0);
         }, 800);
 
-        showTemporaryWrongPieceError(hitItem.meta.fr, nextExpected.meta.fr);
+        showTemporaryWrongPieceError(hitItem.meta.de, nextExpected.meta.de);
         return;
       }
 
@@ -1217,7 +1231,7 @@
       targetMarker.visible = true;
 
       tweezersGroup.visible = true;
-      showBanner(`🤏 ${draggedItem.meta.fr} — Déposez sur la cible dorée`, 'normal');
+      showBanner(`🤏 ${draggedItem.meta.de} — Auf das goldene Ziel legen`, 'normal');
     });
 
     window.addEventListener('pointerup', () => {
@@ -1277,10 +1291,10 @@
 
     document.getElementById('btn-reset-all').addEventListener('click', () => {
       resetAllCycles();
-      cardNameEl.textContent = 'Plateau réinitialisé (Cycle 1/3)';
+      cardNameEl.textContent = 'Werkbank zurückgesetzt (Zyklus 1/3)';
       cardMultilangEl.textContent = '—';
-      cardRoleEl.textContent = 'Saisissez une pièce du Cycle 1 sur le plateau à gauche pour démarrer le montage.';
-      cardLubeEl.textContent = 'Les vis correspondantes s’aimanteront automatiquement.';
+      cardRoleEl.textContent = 'Greifen Sie ein Bauteil aus Zyklus 1 links auf dem Ablagebrett, um die Montage zu starten.';
+      cardLubeEl.textContent = 'Die zugehörigen Schrauben setzen sich automatisch.';
     });
 
     function zoomCam(factor) {
@@ -1302,7 +1316,7 @@
     const fsBtn = document.getElementById('hud-fullscreen');
     fsBtn.addEventListener('click', () => {
       if (!document.fullscreenElement) {
-        stage.requestFullscreen?.();
+        shellEl.requestFullscreen?.();
       } else {
         document.exitFullscreen?.();
       }
@@ -1314,7 +1328,7 @@
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
-      fsBtn.textContent = document.fullscreenElement === stage ? '✕ Quitter' : '⛶ Plein Écran';
+      fsBtn.textContent = document.fullscreenElement === shellEl ? '✕ Beenden' : '⛶ Vollbild';
     }
 
     document.addEventListener('fullscreenchange', onResize);
