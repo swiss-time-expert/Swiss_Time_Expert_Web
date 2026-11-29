@@ -5,25 +5,25 @@
   <!-- Home Principale & Indici Lingua -->
   <url>
     <loc>https://swiss-time-expert.ch/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://swiss-time-expert.ch/FR/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://swiss-time-expert.ch/EN/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://swiss-time-expert.ch/DE/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -31,56 +31,112 @@
   <!-- Modulo 01A: Mouvement à Remontage Manuel (Train du temps / Rouage) -->
   <url>
     <loc>https://swiss-time-expert.ch/FR/_001A-Mouvement_Manuel.html</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_001A-Mouvement_Manuel.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://swiss-time-expert.ch/EN/_001A-Mouvement_Manuel.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/_001A-Mouvement_Manuel.html"/>
   </url>
   <url>
     <loc>https://swiss-time-expert.ch/EN/_001A-Mouvement_Manuel.html</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_001A-Mouvement_Manuel.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://swiss-time-expert.ch/EN/_001A-Mouvement_Manuel.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/_001A-Mouvement_Manuel.html"/>
   </url>
   <url>
     <loc>https://swiss-time-expert.ch/DE/_001A-Mouvement_Manuel.html</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_001A-Mouvement_Manuel.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://swiss-time-expert.ch/EN/_001A-Mouvement_Manuel.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://swiss-time-expert.ch/EN/_006-Fhasses_Fabrication.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/_001A-Mouvement_Manuel.html"/>
+  </url>
+
+  <!-- Vues 3D Externes ETA 6498-1 (Explosé & Atelier par Cycles) -->
+  <url>
+    <loc>https://swiss-time-expert.ch/FR/explose-eta6498.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/explose-eta6498.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://swiss-time-expert.ch/EN/explose-eta6498.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/explose-eta6498.html"/>
+  </url>
+  <url>
+    <loc>https://swiss-time-expert.ch/EN/explose-eta6498.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/explose-eta6498.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://swiss-time-expert.ch/EN/explose-eta6498.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/explose-eta6498.html"/>
+  </url>
+  <url>
+    <loc>https://swiss-time-expert.ch/DE/explose-eta6498.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/explose-eta6498.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://swiss-time-expert.ch/EN/explose-eta6498.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/explose-eta6498.html"/>
+  </url>
+  <url>
+    <loc>https://swiss-time-expert.ch/FR/assemblage-eta6498.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/assemblage-eta6498.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://swiss-time-expert.ch/EN/assemblage-eta6498.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/assemblage-eta6498.html"/>
+  </url>
+  <url>
+    <loc>https://swiss-time-expert.ch/EN/assemblage-eta6498.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/assemblage-eta6498.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://swiss-time-expert.ch/EN/assemblage-eta6498.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/assemblage-eta6498.html"/>
+  </url>
+  <url>
+    <loc>https://swiss-time-expert.ch/DE/assemblage-eta6498.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/assemblage-eta6498.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://swiss-time-expert.ch/EN/assemblage-eta6498.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/assemblage-eta6498.html"/>
   </url>
 
   <!-- Modulo 02: La Montre Automatique (Mouvement ETA) -->
   <url>
     <loc>https://swiss-time-expert.ch/FR/_002-la-montre-automatique.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_002-la-montre-automatique.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://swiss-time-expert.ch/EN/_002-la-montre-automatique.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/_002-la-montre-automatique.html"/>
   </url>
   <url>
     <loc>https://swiss-time-expert.ch/EN/_002-la-montre-automatique.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_002-la-montre-automatique.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://swiss-time-expert.ch/EN/_002-la-montre-automatique.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/_002-la-montre-automatique.html"/>
   </url>
   <url>
     <loc>https://swiss-time-expert.ch/DE/_002-la-montre-automatique.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_002-la-montre-automatique.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://swiss-time-expert.ch/EN/_002-la-montre-automatique.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/_002-la-montre-automatique.html"/>
@@ -89,7 +145,7 @@
   <!-- Modulo 03: L'Horloge Électronique & Quartz -->
   <url>
     <loc>https://swiss-time-expert.ch/FR/_003-Horloge_Electronique.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_003-Horloge_Electronique.html"/>
@@ -98,7 +154,7 @@
   </url>
   <url>
     <loc>https://swiss-time-expert.ch/EN/_003-Horloge_Electronique.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_003-Horloge_Electronique.html"/>
@@ -107,7 +163,7 @@
   </url>
   <url>
     <loc>https://swiss-time-expert.ch/DE/_003-Horloge_Electronique.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_003-Horloge_Electronique.html"/>
@@ -118,7 +174,7 @@
   <!-- Modulo 04: Les Complications -->
   <url>
     <loc>https://swiss-time-expert.ch/FR/_004-Complications.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_004-Complications.html"/>
@@ -127,7 +183,7 @@
   </url>
   <url>
     <loc>https://swiss-time-expert.ch/EN/_004-Complications.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_004-Complications.html"/>
@@ -136,7 +192,7 @@
   </url>
   <url>
     <loc>https://swiss-time-expert.ch/DE/_004-Complications.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_004-Complications.html"/>
@@ -147,7 +203,7 @@
   <!-- Modulo 05: Les Familles de Matières -->
   <url>
     <loc>https://swiss-time-expert.ch/FR/_005-Familles_Matieres.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_005-Familles_Matieres.html"/>
@@ -156,7 +212,7 @@
   </url>
   <url>
     <loc>https://swiss-time-expert.ch/EN/_005-Familles_Matieres.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_005-Familles_Matieres.html"/>
@@ -165,7 +221,7 @@
   </url>
   <url>
     <loc>https://swiss-time-expert.ch/DE/_005-Familles_Matieres.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_005-Familles_Matieres.html"/>
@@ -173,30 +229,30 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/_005-Familles_Matieres.html"/>
   </url>
 
-  <!-- Modulo 06: Phases et Technologies de Fabrication -->
+  <!-- Modulo 06: Usinage Horloger Suisse, Finitions & Décorations -->
   <url>
     <loc>https://swiss-time-expert.ch/FR/_006-Fhasses_Fabrication.html</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_006-Fhasses_Fabrication.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://swiss-time-expert.ch/EN/_006-Fhasses_Fabrication.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/_006-Fhasses_Fabrication.html"/>
   </url>
   <url>
     <loc>https://swiss-time-expert.ch/EN/_006-Fhasses_Fabrication.html</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_006-Fhasses_Fabrication.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://swiss-time-expert.ch/EN/_006-Fhasses_Fabrication.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/_006-Fhasses_Fabrication.html"/>
   </url>
   <url>
     <loc>https://swiss-time-expert.ch/DE/_006-Fhasses_Fabrication.html</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_006-Fhasses_Fabrication.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://swiss-time-expert.ch/EN/_006-Fhasses_Fabrication.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/_006-Fhasses_Fabrication.html"/>
@@ -205,7 +261,7 @@
   <!-- Modulo 07: L'Habillage de la Montre -->
   <url>
     <loc>https://swiss-time-expert.ch/FR/_007-Habillage.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_007-Habillage.html"/>
@@ -214,7 +270,7 @@
   </url>
   <url>
     <loc>https://swiss-time-expert.ch/EN/_007-Habillage.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_007-Habillage.html"/>
@@ -223,7 +279,7 @@
   </url>
   <url>
     <loc>https://swiss-time-expert.ch/DE/_007-Habillage.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_007-Habillage.html"/>
@@ -234,7 +290,7 @@
   <!-- Modulo 08: Histoire de la Mesure du Temps & Tourbillon 3D Interactif -->
   <url>
     <loc>https://swiss-time-expert.ch/FR/_008-Histoire_Mesure_Temps.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_008-Histoire_Mesure_Temps.html"/>
@@ -243,7 +299,7 @@
   </url>
   <url>
     <loc>https://swiss-time-expert.ch/EN/_008-Histoire_Mesure_Temps.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_008-Histoire_Mesure_Temps.html"/>
@@ -252,7 +308,7 @@
   </url>
   <url>
     <loc>https://swiss-time-expert.ch/DE/_008-Histoire_Mesure_Temps.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_008-Histoire_Mesure_Temps.html"/>
