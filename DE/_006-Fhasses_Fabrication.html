@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert - 6. Fertigungsphasen und -technologien</title>
+  <title>Swiss Time Expert - 6. Schweizer Uhrenfertigung, Finishes &amp; Dekorationen</title>
+  <meta name="description" content="Schweizer Uhrenfertigung: Flanken, Anglage, Poli Noir, Trovalisation, Roulage der Zapfen, UV-LIGA, RECONIT &amp; Oberflächendekorationen.">
 
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
+  <link rel="shortcut icon" type="image/png" href="../favicon.png?v=2">
   <link rel="stylesheet" href="../_stile.css">
 
   <style>
-    /* Allineamento forzato */
     .header-card, .notebook-container {
       max-width: 1100px !important;
       margin: 0 auto !important;
@@ -17,7 +18,6 @@
       box-sizing: border-box;
     }
 
-    /* Stili Lingue e Menu */
     .lang-switcher { display: flex; gap: 8px; margin-right: 15px; }
     .lang-btn { background: rgba(255,255,255,0.15); color: #fff; text-decoration: none; padding: 5px 12px; border-radius: 6px; font-weight: 700; font-size: 9pt; border: 1px solid rgba(255,255,255,0.3); transition: all 0.2s; }
     .lang-btn:hover { background: rgba(255,255,255,0.3); }
@@ -31,29 +31,183 @@
     .dropdown-content a:last-child { border-bottom: none; }
     .dropdown-content a:hover { background-color: #e2e6ea; border-radius: 6px; color: #d9534f; }
     .dropdown:hover .dropdown-content { display: block; }
+
+    .fr-term {
+      color: #b45309;
+      font-weight: 600;
+      font-style: italic;
+    }
+    .blender-slot-card .fr-term {
+      color: #f3c64f;
+    }
+
+    .toc-box {
+      background: #f4f7fb;
+      border: 1px solid #d5dfec;
+      border-left: 5px solid #1a365d;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 18px 0 28px 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .toc-title {
+      margin: 0 0 10px 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #1a365d;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 8px 20px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.88rem;
+    }
+    .toc-grid a {
+      color: #1a365d;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .toc-grid a:hover {
+      color: #d9534f;
+      text-decoration: underline;
+    }
+
+    .tech-doc-box {
+      background: #f8f9fa;
+      border-left: 5px solid #27ae60;
+      padding: 18px 22px;
+      margin: 18px 0 24px 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 0.96em;
+      line-height: 1.65;
+      color: #2c3e50;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+    .tech-doc-box h3 {
+      color: #1a365d;
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.06em;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+    .tech-doc-box h4 {
+      color: #1a365d;
+      margin: 14px 0 6px 0;
+      font-size: 0.98em;
+    }
+    .tech-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 0.9rem;
+    }
+    .tech-table th, .tech-table td {
+      border: 1px solid #d5dfec;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .tech-table th {
+      background-color: #1a365d;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .tech-table tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .blender-slot-card {
+      width: 100%;
+      background: #0d131f;
+      border: 1px solid #24324a;
+      border-left: 5px solid #d4af37;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 18px 0 28px 0;
+      color: #f8fafc;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      box-sizing: border-box;
+      box-shadow: 0 10px 26px rgba(10, 18, 32, 0.2);
+    }
+    .blender-slot-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .blender-slot-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffd43b;
+    }
+    .blender-slot-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid #3b4c66;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .blender-slot-box {
+      width: 100%;
+      height: 360px;
+      border-radius: 8px;
+      border: 1px dashed #3b4c66;
+      background: radial-gradient(circle at center, #1b263b 0%, #090d16 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #94a3b8;
+      font-size: 0.88rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 16px;
+    }
   </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
 
-  <!-- ================= HEADER A DUE COLONNE ================= -->
   <div class="header-card">
-    
     <div class="header-left-block">
-      <div class="badge">Haute Horlogerie — Eidgenössisches Diplom</div>
-      <h1>6. Fertigungsphasen und -technologien</h1>
-      <p class="subtitle">Uhrmachergutachten-Kurs — Bearbeitung, LiGA, Rubine, Finissagen & Silizium</p>
-      
+      <div class="badge">Haute Horlogerie — Brevet Fédéral</div>
+      <h1>6. Schweizer Uhrenfertigung, Finishes &amp; Dekorationen</h1>
+      <p class="subtitle">Uhrmacher-Fachexpertise — Schweizer Uhrenfertigung, Werkbank-Finishes, Anglage, Poli Noir &amp; Dekorationen</p>
+
       <div class="header-controls">
         <div class="dropdown">
           <button class="dropbtn">☰ Hauptmenü</button>
           <div class="dropdown-content">
             <a href="_001A-Mouvement_Manuel.html">1. Das Handaufzugswerk</a>
             <a href="_002-la-montre-automatique.html">2. Die Automatikuhr</a>
-            <a href="_003-Horloge_Electronique.html">3. Die Elektronische Uhr & Quarz</a>
+            <a href="_003-Horloge_Electronique.html">3. Elektronische Uhr &amp; Quarz</a>
             <a href="_004-Complications.html">4. Komplikationen</a>
-            <a href="_005-Familles_Matieres.html">5. Die Werkstofffamilien</a>
-            <a href="_006-Fhasses_Fabrication.html">6. Fertigungsphasen und -technologien</a>
-            <a href="_007-Habillage.html">7. Das Äußere der Uhr</a>
+            <a href="_005-Familles_Matieres.html">5. Werkstoffgruppen</a>
+            <a href="_006-Fhasses_Fabrication.html">6. Schweizer Uhrenfertigung, Finishes &amp; Dekorationen</a>
+            <a href="_007-Habillage.html">7. Die Uhrgehäuse-Ausstattung</a>
             <a href="_008-Histoire_Mesure_Temps.html">8. Geschichte der Zeitmessung</a>
           </div>
         </div>
@@ -65,365 +219,469 @@
         </div>
       </div>
     </div>
-    
+
     <div class="header-right-block">
       <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
     </div>
-
   </div>
 
-  <!-- ================= NOTEBOOK ================= -->
   <div class="notebook-container" id="notebook-main">
-    
+
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Modul 06 : Bearbeitungsmethoden, Finissagen & Spitzentechnologie</h2>
+        <h2 class="handwritten-heading">Modul 06: Schweizer Uhrenfertigung, Finishes &amp; Dekorationen</h2>
       </div>
-      <div class="tag-chic">⚙️ Technologien, Dekoration & Silizium</div>
+      <div class="tag-chic">⚙️ Schweizer Uhrenfertigung, Finishes &amp; Mikrofertigung</div>
     </div>
 
     <div class="handwritten-body" id="course-content-area">
 
-      <!-- 1. LES 3 GRANDES ÉTAPES DE FABRICATION -->
-      <h2 id="f1">1. Die drei grossen Stufen des Fertigungszyklus</h2>
       <p>
-        Jedes Uhrenbauteil folgt chronologisch einer strengen Transformationssequenz, vom Rohmetall bis zur vollendeten Haute-Horlogerie-Ausführung:
+        In der <strong>Schweizer Uhrenfertigung</strong> lässt sich die Nachbearbeitung klar zwischen <strong>funktionalem Finish</strong> — Entfernen von Graten, Sichern von Funktionsspielen und Vorbereiten auf galvanische Schichten — und <strong>ästhetischem Finish / Dekorationen</strong> unterscheiden, welche das Lichtspiel auf den einzelnen Werkteilen gezielt gestalten.
       </p>
 
-      <ul>
-        <li><strong>1. Rohling (Primäre Formgebung):</strong>
-          <ul>
-            <li><strong>Walzen:</strong> Reduzierung der Metalldicke in kalibrierte Bänder.</li>
-            <li><strong>Tiefziehen / Prägen:</strong> Plastische Verformung unter der Presse.</li>
-            <li><strong>Stanzen / Schneiden:</strong> Ursprüngliches Ausschneiden der Rohformen.</li>
-          </ul>
-        </li>
-        <li><strong>2. Dimensionelle Fertigstellung (Präzisionsbearbeitung):</strong>
-          <ul>
-            <li><strong>Drehen & Fräsen:</strong> In konventioneller Methode oder auf mehrachsigen CNC-Bearbeitungszentren.</li>
-            <li><strong>Erodieren (Funkenerosion):</strong> Schneiden per elektrischem Draht für enge Profile und gehärtete Stähle.</li>
-            <li><strong>Sintern:</strong> Verdichten und Brennen von Metallpulvern für dichte Legierungen.</li>
-          </ul>
-        </li>
-        <li><strong>3. Funktionelle & Ästhetische Fertigstellung (Vollendung & Dekoration):</strong>
-          <ul>
-            <li><strong>Funktionelle / Schutzbehandlungen:</strong> Vakuumabscheidungen <i>PVD</i>, elektrolytische Abscheidungen <i>Galvano</i> (Vergolden, Rhodinieren).</li>
-            <li><strong>Dekorationen & Ästhetischer Mehrwert:</strong> Polieren (Spiegelglanz), linearer/kreisförmiger Schliff, Trowalisieren (Entgraten in der Gleitschliffwanne), Handangeln, Perlage (Flächenperlieren), thermisches Bläuen per Flamme, Sonnenschliff und Schneckenmuster (Colimaçonnage).</li>
-          </ul>
-        </li>
-      </ul>
-
-      <div class="formula-box">
-        🔬 <strong>Verfahren für feinstte Teile & komplexe Geometrien:</strong><br>
-        Für mikromechanische Geometrien, die mit herkömmlichen Schneidverfahren nicht zu erreichen sind, nutzt die moderne Uhrmacherei die technologische Triade: <b>LiGA</b> (für perfektes galvanisches Wachstum), <b>Silizium</b> (geätzt per DRIE-Plasma) und <b>Präzisionssintern</b> (zur Massenkonzentration).
+      <div class="toc-box">
+        <div class="toc-title">📑 Modulstruktur</div>
+        <ul class="toc-grid">
+          <li><a href="#sec1">1. Vorbereitung &amp; Finish der Brücken: Flanken, Anglage, Poli Noir &amp; Bohrungen</a></li>
+          <li><a href="#sec2">2. Laufwerksteile &amp; Kleinteile: Räder, Triebe, Schrauben, Stifte &amp; Zapfen</a></li>
+          <li><a href="#sec3">3. Oberflächendekorationen</a></li>
+          <li><a href="#sec4">4. Werkstatt-Zusammenfassung, Glossar &amp; Moderne Mikrofertigung</a></li>
+        </ul>
       </div>
 
-      <!-- POPOVER MANOSCRITTO 01-28 -->
-      <details class="image-popover">
-        <summary>📷 ORIGINALER HANDSCHRIFTLICHER ZETTEL (01-28) — Erinnerung an Fertigungsphasen & Finissagen</summary>
-        <div class="img-container">
-          <img src="../01-28 Fhasses de Fabrication.jpg" alt="Blatt 01-28">
-        </div>
-      </details>
-
-      <!-- 2. COMPARAISON FRAISAGE, ÉLECTROÉROSION ET LIGA -->
-      <h2 id="f2">2. Technologievergleich: Fräsen, Erodieren & LiGA</h2>
+      <!-- ===================================================================
+           1. VORBEREITUNG & FINISH DER BRÜCKEN
+           =================================================================== -->
+      <h2 id="sec1">1. Vorbereitung &amp; Finish der Brücken: Flanken, Anglage, Poli Noir &amp; Bohrungen</h2>
       <p>
-        Vergleichende Analyse der geometrischen Eignung und Kanteneinschränkungen je nach gewählten Schneidverfahren:
+        An Werkplatte, Brücken, Hebeln und Stahlfedern folgt die Nachbearbeitung einem klaren Ablauf: zuerst die Seitenwände richten, danach die Kanten anfasen, ebene Spiegelflächen ausarbeiten und schließlich jede Bohrung, Senkung sowie Ölsenkung fertigstellen.
       </p>
 
-      <table class="table-custom">
+      <h3>1.1 Seitenflanken <span class="fr-term">(les flancs)</span></h3>
+      <p>
+        Seitenflanken bilden die seitlichen Wände einer Brücke oder eines Hebels. Ihre Gleichmäßigkeit bestimmt unmittelbar die Güte der Phase: eine unruhige oder markierte Flanke beeinträchtigt die Kante.
+      </p>
+      <ul>
+        <li><strong>Geometrische und technische Anforderung:</strong> Vollständiges Entfernen von Angussresten, Graten sowie Fräs- oder Erodierriefen bei klaren Übergängen zu Ober- und Unterseite.</li>
+        <li><strong>Eckausführungen:</strong> Innenecken (von Hand mit speziell zugerichteter Feile nachgearbeitet, besonders anspruchsvoll bei komplexen Teilen wie einer Minutenrepetitions-Schnecke/Zahnstange), Außenecken und abgerundete Übergänge.</li>
+      </ul>
+      <div class="tech-doc-box">
+        <h3>Werkstattwerkzeuge, Feilen &amp; Gleitschleifen</h3>
+        <ul>
+          <li><strong>Serienfertigung (Stanzen / CNC):</strong> Ergibt gleichmäßige Flanken ohne Angussstege, verlangt für das Haute-Horlogerie-Niveau jedoch weiterhin Handarbeit.</li>
+          <li><strong>Feilen von Hand:</strong> Rundfeile (Rattenschwanz) für enge Hohlkehlen, Salbeiblattfeile für weitläufigere konkave Rundungen und Flachfeile für gerade oder leicht gewölbte Kanten.</li>
+          <li><strong>Schliff und Massenbearbeitung:</strong> Glätten von Bearbeitungsriefen mit Kunststein oder Schleifholz <span class="fr-term">(cabron)</span> (z. B. ca. 20–30 µm Körnung je nach Oberflächenzustand und Legierung wie Messing oder Neusilber) oder durch <em>Trovalisation</em> (Vibrationsschleifen mit Keramik- oder CuBe-Körpern und wässriger Lösung, abgestimmt auf Bauteilhärte und Laufzeit).</li>
+        </ul>
+      </div>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 1.1 Seitenflanken <span class="fr-term">(les flancs)</span></div>
+          <span class="blender-slot-badge">3D-Slot bereit</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Reserviertes 3D-Fenster für Seitenflanken</strong>
+          <span>Tragen Sie <code>data-glb="../ihr-modell-flanken.glb"</code> ein, um die interaktive Ansicht zu aktivieren</span>
+        </div>
+      </div>
+
+      <h3>1.2 Kantenanfasung <span class="fr-term">(l'anglage)</span></h3>
+      <p>
+        Als typisches Merkmal Schweizer Finish-Arbeit bezeichnet die Kantenanfasung das Brechen und Glänzen der scharfen Kante zwischen Oberseite und Seitenflanke zu einer gleichmäßigen Lichtkante.
+      </p>
+      <ul>
+        <li><strong>Ästhetische und technische Funktion:</strong> Zeichnet Brückenkonturen mit einem ruhigen Lichtsaum nach, beseitigt Mikrograte, die ins Räderwerk gelangen könnten, und verringert Korrosionsansätze.</li>
+        <li><strong>Handwerkliche Ausführung:</strong> Vorarbeiten mit der Anglierfeile, Glätten <span class="fr-term">(adoucissage)</span> mit Kunststein und Schleifholz sowie Auspolieren <span class="fr-term">(avivage)</span> mit Enzianholz oder Polierscheibe und Diamantpaste.</li>
+      </ul>
+      <div class="tech-doc-box">
+        <h3>Prüfstein der Handarbeit: Innen- und Außenecken</h3>
+        <ul>
+          <li><strong>Außenecken:</strong> Äußerer Schnittpunkt zweier Fasen in einer klaren, symmetrischen Kante.</li>
+          <li><strong>Innenecken <span class="fr-term">(coins rentrants)</span>:</strong> Nach innen weisender Treffpunkt zweier Fasen. Rotierende Fräser hinterlassen einen Werkzeug- bzw. Kantenradius; nur Handarbeit erzielt eine saubere innere Spitze.</li>
+          <li><strong>Gewölbte Fase:</strong> Leicht ballige Fase, die das Licht aus verschiedenen Blickwinkeln weich und gleichmäßig reflektiert.</li>
+        </ul>
+      </div>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 1.2 Kantenanfasung <span class="fr-term">(l'anglage)</span></div>
+          <span class="blender-slot-badge">3D-Slot bereit</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Reserviertes 3D-Fenster für Kantenanfasung</strong>
+          <span>Tragen Sie <code>data-glb="../ihr-modell-anglage.glb"</code> ein, um die interaktive Ansicht zu aktivieren</span>
+        </div>
+      </div>
+
+      <h3>1.3 Schwarzpolitur <span class="fr-term">(le poli noir)</span></h3>
+      <p>
+        Auch als Spiegelpolitur oder Blockieren bezeichnet, gehört die Schwarzpolitur zu den höchsten Anforderungen an ebenen Stahlteilen (z. B. Tourbillonkäfige, Rückerzeiger, Schlagwerkshämmer, Decksteinplättchen).
+      </p>
+      <ul>
+        <li><strong>Optisches Prinzip:</strong> Eine absolut plane, kratzerfreie Fläche wirft einfallendes Licht gebündelt in eine Vorzugsrichtung zurück: senkrecht zur Lichtquelle wirkt sie tiefschwarz, beim Kippen zeigt sich ein reiner Silberspiegel.</li>
+      </ul>
+      <div class="tech-doc-box">
+        <h3>Planheit &amp; Polierunterlage</h3>
+        <ul>
+          <li><strong>Mechanische Vorbereitung:</strong> Auf einem Drei-Punkt-Halter gefasst, wird das Teil auf Schleifmitteln bearbeitet und auf der Läppscheibe plan gerichtet, um Kantenverrundung <span class="fr-term">(berçage)</span> zu vermeiden.</li>
+          <li><strong>Fertigstellung auf Zinkplatte:</strong> Polieren von Hand mit feinster Diamantpaste auf einer geschliffenen, absolut sauberen Zinkplatte.</li>
+          <li><strong>Spezielle Legierungen:</strong> Legierungen wie Arcap oder Neusilber werden nicht auf der Zinkplatte bearbeitet, sondern auf geeigneten Aluminiumoxid-Trägern.</li>
+        </ul>
+      </div>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 1.3 Schwarzpolitur <span class="fr-term">(le poli noir)</span></div>
+          <span class="blender-slot-badge">3D-Slot bereit</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Reserviertes 3D-Fenster für Schwarzpolitur</strong>
+          <span>Tragen Sie <code>data-glb="../ihr-modell-poli-noir.glb"</code> ein, um die interaktive Ansicht zu aktivieren</span>
+        </div>
+      </div>
+
+      <h3>1.4 Finish der Bohrungen <span class="fr-term">(finition des perçages)</span></h3>
+      <p>
+        Jede Öffnung in Werkplatte oder Brücke erhält eine gezielte Nacharbeit, um Bohr- oder Fräsgrate zu entfernen und Lagersteine sowie Schrauben sauber einzufassen.
+      </p>
+      <ul>
+        <li><strong>Senkungen / Steinfassungen:</strong> Polierte kreisförmige Fasen rund um Stein- und Schraubenlager, in der Spitzenuhrmacherei mit Diamantfräser oder Polierstahl nachgearbeitet.</li>
+        <li><strong>Versenkungen <span class="fr-term">(noyures)</span>:</strong> Eingefräste Sitze für Räder, Federhäuser oder Schraubenköpfe mit dekoriertem Grund und entgrateten Rändern.</li>
+        <li><strong>Ölsenkungen:</strong> Kugelförmige Vertiefungen um die Steinbohrung, die den Schmierstoff durch Kapillarwirkung im Lager halten.</li>
+      </ul>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 1.4 Finish der Bohrungen <span class="fr-term">(finition des perçages)</span></div>
+          <span class="blender-slot-badge">3D-Slot bereit</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Reserviertes 3D-Fenster für Bohrungs-Finish</strong>
+          <span>Tragen Sie <code>data-glb="../ihr-modell-bohrungen.glb"</code> ein, um die interaktive Ansicht zu aktivieren</span>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           2. LAUFWERKSTEILE & KLEINTEILE
+           =================================================================== -->
+      <h2 id="sec2">2. Laufwerksteile &amp; Kleinteile: Räder, Triebe, Schrauben, Stifte &amp; Zapfen</h2>
+      <p>
+        Bewegliche Getriebeteile und Befestigungselemente verbinden tribologische Anforderungen — geringe Reibung, Ölhaltung, mechanische Festigkeit — mit sauberer Ausführung bis in kleinste Dimensionen.
+      </p>
+
+      <h3>2.1 Räder &amp; Triebe</h3>
+      <ul>
+        <li><strong>Radflächen, Arme und Kranz:</strong> Kreisschliff oder Sonnenschliff auf vergoldeten oder rhodinierten Messingrädern; bei gehobener Ausführung von Hand angefaste und polierte Speichen und Kranzinnenseiten.</li>
+        <li><strong>Verzahnung:</strong> Epizykloidisches Fräsen mit anschließendem Polieren der Zahnflanken für gleichmäßige Momentübertragung.</li>
+        <li><strong>Triebstöcke und Stirnflächen:</strong> Polieren der Triebstöcke mit feinen Schleifscheiben auf Holz- oder Legierungsträgern zur Verringerung der Gleitreibung sowie plan geschliffene Stirnflächen.</li>
+      </ul>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 2.1 Räder &amp; Triebe</div>
+          <span class="blender-slot-badge">3D-Slot bereit</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Reserviertes 3D-Fenster für Räder &amp; Triebe</strong>
+          <span>Tragen Sie <code>data-glb="../ihr-modell-raeder-triebe.glb"</code> ein, um die interaktive Ansicht zu aktivieren</span>
+        </div>
+      </div>
+
+      <h3>2.2 Schrauben &amp; Thermisches Bläuen</h3>
+      <ul>
+        <li><strong>Schraubenkopf und Schlitz:</strong> Planrichten und Schwarzpolitur des Kopfes, saubere Randfase sowie angefaste Schlitzkanten, um Grate beim Verschrauben zu vermeiden und Lichtkanten zu bilden.</li>
+        <li><strong>Schaft, Gewinde und Kuppe:</strong> Präzisionsdrehen, gerolltes oder geschnittenes Gewinde sowie polierte, sauber auslaufende Unterseite.</li>
+      </ul>
+      <div class="tech-doc-box">
+        <h3>Kontrolliertes Thermisches Bläuen (~290 °C)</h3>
+        <p>
+          Nach sorgfältiger Politur und Entfettung werden vergütete Stahlschrauben gleichmäßig auf etwa <strong>290 – 295 °C</strong> erwärmt; die dünne Oxidschicht erzeugt ein tiefes Blau und erhöht zugleich die Korrosionsbeständigkeit.
+        </p>
+      </div>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 2.2 Schrauben &amp; Thermisches Bläuen</div>
+          <span class="blender-slot-badge">3D-Slot bereit</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Reserviertes 3D-Fenster für Schrauben</strong>
+          <span>Tragen Sie <code>data-glb="../ihr-modell-schrauben.glb"</code> ein, um die interaktive Ansicht zu aktivieren</span>
+        </div>
+      </div>
+
+      <h3>2.3 Stifte</h3>
+      <ul>
+        <li><strong>Zylindrische und Kegelstifte:</strong> Zylindrische Stifte dienen der genauen Ausrichtung oder Positionierung, während Kegelstifte (genormte Kegelsteigung <strong>1:50</strong>) beim Eintreiben progressiv klemmen und sich ohne Beschädigung der Bohrung lösen lassen.</li>
+        <li><strong>Nachbearbeitung:</strong> Trommelpolitur <span class="fr-term">(tonnellation)</span> für gleichmäßige Serienoberflächen sowie manuelles Polieren sichtbarer Stiftenden an Brücken oder Rückerorganen.</li>
+      </ul>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 2.3 Stifte (Zylindrisch &amp; Kegel 1:50)</div>
+          <span class="blender-slot-badge">3D-Slot bereit</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Reserviertes 3D-Fenster für Stifte</strong>
+          <span>Tragen Sie <code>data-glb="../ihr-modell-stifte.glb"</code> ein, um die interaktive Ansicht zu aktivieren</span>
+        </div>
+      </div>
+
+      <h3>2.4 Zapfen</h3>
+      <ul>
+        <li><strong>Abgesetzter Zylinderzapfen:</strong> Läuft in der Steinbohrung, während der Absatz (häufig mit ca. 30° Schräge zur Ölhaltung) das Höhenspiel begrenzt; üblich vom Federhaus bis zum Sekundenrad.</li>
+        <li><strong>Absatzloser Zapfen:</strong> Über einen Übergang <span class="fr-term">(tigeron)</span> an den Schaft angeschlossen und axial auf einem Deckstein laufend; bei Hemmungsteilen in gehobenen Werken zur Reibungsreduktion eingesetzt.</li>
+        <li><strong>Kegelzapfen:</strong> Konisches Ende im Lager- oder Deckstein (standardmäßig an der Unruhwelle) für hohe mechanische Festigkeit.</li>
+      </ul>
+      <div class="tech-doc-box">
+        <h3>Drehen, Rollieren <span class="fr-term">(roulage)</span> &amp; Flash-Politur</h3>
+        <ul>
+          <li><strong>Spanen und Härten:</strong> Vorgedreht mit einem Aufmaß von ca. 0,5 – 0,8 µm vor Härten und Anlassen.</li>
+          <li><strong>Rollieren und Zapfenarbeit:</strong> Kaltverfestigen des gehärteten Zapfens (am Rollierstuhl oder Zapfenrollierstuhl mit Bogen/Spindel) gegen Hartmetallkerbe und Scheibe zur Gefügeverdichtung und Mikrometer-Maßhaltigkeit.</li>
+          <li><strong>Flash-Politur:</strong> Kurzer Nachgang zum Glätten feinster Rollierriefen und sauberem Ausarbeiten der Zapfenkuppe (leicht ballig und kratzerfrei) gegenüber dem synthetischen Rubin.</li>
+        </ul>
+      </div>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 2.4 Zapfen (Abgesetzt, Absatzlos, Konisch &amp; Rollierfinish)</div>
+          <span class="blender-slot-badge">3D-Slot bereit</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Reserviertes 3D-Fenster für Zapfen</strong>
+          <span>Tragen Sie <code>data-glb="../ihr-modell-zapfen.glb"</code> ein, um die interaktive Ansicht zu aktivieren</span>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           3. OBERFLÄCHENDEKORATIONEN
+           =================================================================== -->
+      <h2 id="sec3">3. Oberflächendekorationen</h2>
+      <p>
+        Sind Flächen gerichtet und Kanten angefast, bringen Oberflächendekorationen — ergänzt durch gezieltes Strahlen oder Schliff — Lichtbewegung auf Werkplatte, Brücken, Aufzugsräder und Schwungmasse.
+      </p>
+
+      <h3>3.1 Perlschliff <span class="fr-term">(perlage)</span></h3>
+      <p>
+        Gleichmäßige, sich teilweise überlappende Kreisbögen, erzeugt mit einem rotierenden Schleifstift auf Werkplatte und Versenkungsböden.
+      </p>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 3.1 Dekoration: Perlschliff <span class="fr-term">(perlage)</span></div>
+          <span class="blender-slot-badge">3D-Slot bereit</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Reserviertes 3D-Fenster für Perlschliff</strong>
+          <span>Tragen Sie <code>data-glb="../ihr-modell-perlage.glb"</code> ein, um die interaktive Ansicht zu aktivieren</span>
+        </div>
+      </div>
+
+      <h3>3.2 Genfer Streifen <span class="fr-term">(Côtes de Genève)</span></h3>
+      <p>
+        Parallele Streifen (gerade, bogenförmig oder fächerartig) auf Brücken, erzeugt mit einer rotierenden Schleifrolle oder einem Diamantwerkzeug aus kombinierter Linear- und Drehbewegung.
+      </p>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 3.2 Dekoration: Genfer Streifen <span class="fr-term">(Côtes de Genève)</span></div>
+          <span class="blender-slot-badge">3D-Slot bereit</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Reserviertes 3D-Fenster für Genfer Streifen</strong>
+          <span>Tragen Sie <code>data-glb="../ihr-modell-genfer-streifen.glb"</code> ein, um die interaktive Ansicht zu aktivieren</span>
+        </div>
+      </div>
+
+      <h3>3.3 Sonnenschliff <span class="fr-term">(soleillage)</span></h3>
+      <p>
+        Feine, strahlenförmig von der Mitte nach außen verlaufende Linien auf Rädern oder Rotoren, die im Licht einen klaren wandernden Schimmer erzeugen.
+      </p>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 3.3 Dekoration: Sonnenschliff <span class="fr-term">(soleillage)</span></div>
+          <span class="blender-slot-badge">3D-Slot bereit</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Reserviertes 3D-Fenster für Sonnenschliff</strong>
+          <span>Tragen Sie <code>data-glb="../ihr-modell-sonnenschliff.glb"</code> ein, um die interaktive Ansicht zu aktivieren</span>
+        </div>
+      </div>
+
+      <h3>3.4 Schneckenschliff <span class="fr-term">(colimaçonnage)</span></h3>
+      <p>
+        Fortlaufende konzentrische Spiralrillen auf Federhaustrommeln, Sperrrädern oder Aussparungen durch gleichmäßigen radialen Vorschub bei rotierendem Werkstück.
+      </p>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 3.4 Dekoration: Schneckenschliff <span class="fr-term">(colimaçonnage)</span></div>
+          <span class="blender-slot-badge">3D-Slot bereit</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Reserviertes 3D-Fenster für Schneckenschliff</strong>
+          <span>Tragen Sie <code>data-glb="../ihr-modell-schneckenschliff.glb"</code> ein, um die interaktive Ansicht zu aktivieren</span>
+        </div>
+      </div>
+
+      <h3>3.5 Guillochierung, Geradliniger Strichschliff <span class="fr-term">(trait tiré)</span> &amp; Sandstrahlen <span class="fr-term">(sablage)</span></h3>
+      <ul>
+        <li><strong>Guillochierung:</strong> Wiederkehrende geometrische Mustergravur (z. B. Gerstenkorn, Clous de Paris, Strahlenmuster) auf der Guillochiermaschine für Zifferblätter, Gehäuse oder Rotoren.</li>
+        <li><strong>Geradliniger Strichschliff und Sandstrahlen:</strong> Der geradlinige Strichschliff erzeugt ein einheitliches Längsbild auf ebenen Stahlteilen (Hebeln, Federn), während beim Sandstrahlen ein kalibriertes Strahlmittel für ein gleichmäßiges Matt sorgt.</li>
+      </ul>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 3.5 Dekoration: Guillochierung, Trait Tiré &amp; Sablage</div>
+          <span class="blender-slot-badge">3D-Slot bereit</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Reserviertes 3D-Fenster für Guillochierung</strong>
+          <span>Tragen Sie <code>data-glb="../ihr-modell-guillochierung.glb"</code> ein, um die interaktive Ansicht zu aktivieren</span>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           4. WERKSTATT-ZUSAMMENFASSUNG, GLOSSAR & MODERNE MIKROFERTIGUNG
+           =================================================================== -->
+      <h2 id="sec4">4. Werkstatt-Zusammenfassung, Glossar &amp; Moderne Mikrofertigung</h2>
+
+      <table class="tech-table">
         <thead>
           <tr>
-            <th>Merkmal</th>
-            <th>Fräsen (CNC / Konventionell)</th>
-            <th>Drahterodieren</th>
-            <th>LiGA-Technologie (Mimetal™)</th>
+            <th>Bereich / Bauteil</th>
+            <th>Vorbereitung</th>
+            <th>Finish &amp; Werkstatt-Kriterien</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Geometrie innerer Ecken</strong></td>
-            <td><strong>Abgerundete Ecken</strong> (vorgegeben durch Fräserdurchmesser, z. B. Radius ≥ 0.25 mm)</td>
-            <td><strong>Beinahe scharfe Ecken</strong> (begrenzt durch den Drahtradius, Ø<sub>min</sub> ≈ 0.05 mm)</td>
-            <td><strong>Perfekt scharfe Ecken</strong> (fotonische Definition ohne Einschränkung durch rotierende Werkzeuge)</td>
+            <td><strong>Flanken</strong></td>
+            <td>Entgraten, Flach-, Salbeiblatt- &amp; Rundfeilen</td>
+            <td>Schleifholz oder abgestimmte Trovalisation, Planlage und klare Kanten</td>
           </tr>
           <tr>
-            <td><strong>Bearbeitbare Materialstärke</strong></td>
-            <td>Bis zu 1.5 mm und mehr</td>
-            <td>Ca. 1.0 mm</td>
-            <td>0.5 mm pro Ebene (in F&E stapelbar)</td>
+            <td><strong>Anglage</strong></td>
+            <td>Anglierfeile, Kunststein</td>
+            <td>Vorglätten, Auspolieren mit Holz, saubere Innen- und Außenecken</td>
           </tr>
           <tr>
-            <td><strong>Bearbeitete Materialien</strong></td>
-            <td>Messing, Neusilber, ungehärtete Stähle</td>
-            <td>Gehärtete Stähle, sehr harte leitfähige Metalle</td>
-            <td>Reines Nickel, Nickel-Phosphor (NiP)</td>
+            <td><strong>Poli Noir</strong></td>
+            <td>Schleifträger, Planläppen</td>
+            <td>Diamantpolitur auf Zinkplatte (ohne Kantenverrundung)</td>
           </tr>
           <tr>
-            <td><strong>Hauptvorteile</strong></td>
-            <td>Schnelles, wirtschaftliches und bewährtes Verfahren</td>
-            <td>Schneiden extrem harter Metalle ohne Verformung</td>
-            <td>Volle 2D/3D-Designfreiheit, gratfrei</td>
+            <td><strong>Bohrungen</strong></td>
+            <td>Reiben, Senken, Ausfräsen der Ölsenkungen</td>
+            <td>Polierte Stein-/Schraubensenkungen, dekorierte Senkungsböden</td>
+          </tr>
+          <tr>
+            <td><strong>Räder &amp; Triebe</strong></td>
+            <td>Verzahnen, Ausfräsen der Speichen</td>
+            <td>Kreisschliff der Räder, angefaste Arme, polierte Triebstöcke</td>
+          </tr>
+          <tr>
+            <td><strong>Schrauben</strong></td>
+            <td>Drehen, Schlitzen, Gewindeschneiden, Planrichten</td>
+            <td>Schwarzpolierter Kopf, angefaster Schlitz, thermisches Bläuen bei ~290 °C</td>
+          </tr>
+          <tr>
+            <td><strong>Stifte</strong></td>
+            <td>Zylindrisches oder 1:50-Kegeldrehen</td>
+            <td>Trommelpolitur und polierte Sichtenden</td>
+          </tr>
+          <tr>
+            <td><strong>Zapfen</strong></td>
+            <td>Drehen mit Aufmaß (~0,5–0,8 µm), Härten &amp; Anlassen</td>
+            <td>Rollieren, Flash-Politur, ~30° Ölabsatz</td>
+          </tr>
+          <tr>
+            <td><strong>Dekorationen</strong></td>
+            <td>Planrichten und Oberflächenvorbereitung</td>
+            <td>Perlage, Côtes de Genève, soleillage, colimaçonnage, Guillochierung, trait tiré, sablage</td>
           </tr>
         </tbody>
       </table>
 
-      <!-- POPOVER MANOSCRITTO 01-30 -->
-      <details class="image-popover">
-        <summary>📷 ORIGINALER HANDSCHRIFTLICHER ZETTEL (01-30) — Vergleich Fräsen / Erodieren / LiGA & Spezialbearbeitungen</summary>
-        <div class="img-container">
-          <img src="../01-30 Fhasses de Fabrication-Fraisage-Electroerosion-Liga.jpg" alt="Blatt 01-30">
-        </div>
-      </details>
+      <div class="tech-doc-box">
+        <h3>Werkstatt-Glossar</h3>
+        <ul>
+          <li><strong>Vorglätten <span class="fr-term">(adoucissage)</span>:</strong> Feines Vorschleifen zum Glätten von Bearbeitungs- oder Feilspuren vor der Endpolitur.</li>
+          <li><strong>Auspolieren / Glänzen <span class="fr-term">(avivage)</span>:</strong> Abschließendes Glanzpolieren mit Holz (Enzian, Buchs) oder Polierscheibe und Schleifpaste.</li>
+          <li><strong>Kantenverrundung <span class="fr-term">(berçage)</span>:</strong> Ungewolltes Abrunden ebener Kanten beim Polieren; bei echter Schwarzpolitur unerwünscht.</li>
+          <li><strong>Schleifholz <span class="fr-term">(cabron)</span>:</strong> Profiliertes Holzstäbchen mit Schleifmittel oder Leder für Feinarbeiten.</li>
+          <li><strong>Epilamieren <span class="fr-term">(épilamage)</span>:</strong> Fluorhaltige Oberflächenbehandlung zur Begrenzung des Ölverlaufs außerhalb der Schmierstellen.</li>
+          <li><strong>Läppscheibe <span class="fr-term">(lapidaire)</span>:</strong> Planlaufende Scheibe zum Läppen und Richten von Metallflächen.</li>
+          <li><strong>Rollieren <span class="fr-term">(roulage)</span>:</strong> Kaltverfestigen und Kalibrieren gehärteter Zapfen nach der Wärmebehandlung.</li>
+          <li><strong>Trommelpolitur / Trovalisation <span class="fr-term">(tonnellation / trovalisation)</span>:</strong> Serienbearbeitung in Trommel oder Vibrator mit Schleif- bzw. Polierkörpern (wobei elektrolytisches / Maret-Polieren scharfe Kanten verrundet, wenn es unpassend eingesetzt wird).</li>
+        </ul>
 
-      <!-- 3. ÉLECTROÉROSION ET USINAGES SPÉCIFIQUES -->
-      <h2 id="f3">3. Drahterodieren (Wire EDM) & Spezifische Schnitte</h2>
-      
-      <h3>1. Prinzip und Funktionsweise der Funkenerosion</h3>
-      <p>
-        Die Funkenerosion ist ein mechanisch berührungsloses Schneidverfahren, das elektrische Hochfrequenz-Funken nutzt, um das Material abzutragen und zu sägen.
-      </p>
-
-      <!-- BLOC DOUBLE IMAGE EDM -->
-      <div style="display: flex; gap: 20px; margin-bottom: 25px; flex-wrap: wrap;">
-         <div style="flex: 1; min-width: 300px; text-align: center; background: #fff; padding: 15px; border: 1px solid #dcdcdc; border-radius: 8px;">
-            <img src="../electroerosion-1.png" alt="Schema Funkenerosion" style="width: 100%; max-width: 400px; height: auto;">
-            <p style="font-size: 13px; color: #555; margin: 10px 0 0 0;"><i>Prinzipschema: Generator, isolierendes Dielektrikum, Elektrode (Draht) und Erosionsfunke.</i></p>
-         </div>
-         <div style="flex: 1; min-width: 300px; text-align: center; background: #fff; padding: 15px; border: 1px solid #dcdcdc; border-radius: 8px;">
-            <img src="../electroerosion-2.jpg" alt="Drahterodiermaschine" style="width: 100%; max-width: 400px; height: auto; border-radius: 4px; object-fit: cover;">
-            <p style="font-size: 13px; color: #555; margin: 10px 0 0 0;"><i>Die Maschine in Aktion: Der stromführende Draht schneidet einen Hartmetallblock.</i></p>
-         </div>
+        <h4>Fertigungszyklus &amp; Moderne Mikrofertigung</h4>
+        <ul>
+          <li><strong>Drei Fertigungsstufen:</strong> (1) Rohteilherstellung (Walzen, Stanzen, Schneiden) • (2) Maßfertigung (Drehen, Fräsen, Draht- oder Senkerodieren) • (3) Oberflächenfinish und galvanische Veredelung (Rhodium, Vergoldung, Ruthenium, Vernickelung).</li>
+          <li><strong>Moderne Verfahren und Sonderwerkstoffe:</strong> Galvanisch aufgebaute <strong>UV-LIGA</strong>- / <strong>Mimetal</strong>-Bauteile (sinnvoll für feine Konturen, scharfe Ecken oder integrierte elastische Elemente bei Grenzen des Drahterodierens), hochdichte Legierungen wie <strong>RECONIT</strong> (ca. 16–18,1 g/cm³ für Schwungmassen oder Ausgleichsgewichte), plasma-geätzte <strong>Siliziumbauteile</strong> (DRIE, amagnetisch und schmierstofffrei) sowie Präzisionsbearbeitung von <strong>synthetischen Rubinen</strong> (Trennen, Bohren, Olivieren und Polieren).</li>
+        </ul>
       </div>
 
-      <ul>
-        <li><strong>Die Kinematik:</strong> Der unter Spannung stehende Fühlerdraht (meist aus Messing, Durchmesser 0.05 mm bis 0.40 mm) erzeugt einen kontinuierlichen Lichtbogen mit dem Werkstück. Das Ganze ist in ein dielektrisches Fluid eingetaucht, das den Funken kanalisiert und die mikroskopischen geschmolzenen Metallpartikel sofort abtransportiert.</li>
-        <li><strong>Schlüsselanwendung:</strong> Schneiden von Flachteilen mit komplexen Konturen in extrem harten Materialien, insbesondere <strong>gehärtetem Stahl</strong>. Dadurch kann das Werkstück <em>nach</em> dem Härten bearbeitet werden, wodurch alle thermischen Verformungen nach der Bearbeitung vermieden werden.</li>
-        <li><strong>Die geometrische Einschränkung (Der Drahtradius):</strong> Dies ist eine fundamentale technische Grenze. Der Schneiddraht hat, selbst wenn er nur wenige Mikrometer dick ist, immer einen runden (zylindrischen) Querschnitt. Folglich <strong>ist es physikalisch unmöglich, mit dieser Methode perfekt scharfe (spitze) Innenecken zu bearbeiten</strong>. Der Innenschnitt behält immer den mikroskopischen Radius des Drahtes bei.</li>
-      </ul>
-
-      <!-- POPOVER MANOSCRITTO 01-29 -->
-      <details class="image-popover">
-        <summary>📷 ORIGINALER HANDSCHRIFTLICHER ZETTEL (01-29) — Werkstattschema Drahterodieren & Sintern</summary>
-        <div class="img-container">
-          <img src="../01-29 Fhasses de Fabrication - Frittage.jpg" alt="Blatt 01-29">
-        </div>
-      </details>
-
-      <h3>2. Weitere spezifische Schnitte in der Uhrmacherei</h3>
-      <ul>
-        <li><strong>Wasserstrahlschneiden:</strong>
-          <ul>
-            <li>Verwendet Wasser unter sehr hohem Druck, versetzt mit Abrasivmitteln.</li>
-            <li><strong>(+) Hauptvorteil:</strong> Völlige Abwesenheit thermischer Erwärmung (verändert weder die Struktur des Metalls noch empfindliche Materialien wie Perlmutt, Holz, Kunststoff oder Emaille).</li>
-            <li><strong>(-) Einschränkungen:</strong> Das Werkstück muss fest eingespannt werden; die Restspannung beansprucht das Material.</li>
-          </ul>
-        </li>
-        <li><strong>Laserschneiden:</strong>
-          <ul>
-            <li>Wird zum Durchbrechen (Ajourieren) von Komponenten und für sehr feine Dekorschnitte verwendet.</li>
-            <li><strong>(+) Vorteil:</strong> Keine direkte mechanische Krafteinwirkung auf das Bauteil.</li>
-            <li><strong>(-) Nachteil:</strong> Lokale Wärmeentwicklung an den Schnittkanten, wodurch Mikrograte entstehen können.</li>
-          </ul>
-        </li>
-      </ul>
-
-      <!-- 4. TECHNOLOGIE LIGA & MIMOTEC -->
-      <h2 id="f4">4. Die Revolution der UV-LiGA-Technologie (Mimotec™ / Mimetal™)</h2>
-      <p>
-        Deutsches Akronym: <b>Li</b>thographie, <b>G</b>alvanoformung und <b>A</b>bformung. Diese Technologie bietet eine nahezu vollständige Designfreiheit in der horizontalen X-Y-Ebene und ermöglicht extreme Formfaktoren mit perfekt geraden und glatten Wänden.
-      </p>
-
-      <ul>
-        <li><strong>Das Mimetal™-Verfahren Schritt für Schritt:</strong>
-          <ol>
-            <li><strong>Lithographie:</strong> Ein fotoempfindlicher Lack wird auf ein leitfähiges Substrat aufgebracht und dann durch eine hochpräzise optische Maske mit UV-Licht belichtet.</li>
-            <li><strong>Entwicklung:</strong> Der Lack wird chemisch entwickelt, um den Negativabdruck des Teils zu erhalten.</li>
-            <li><strong>Galvanoformung:</strong> Der Hohlraum wird durch metallische Galvanoformung (galvanisches Wachstum von reinem Nickel oder Nickel-Phosphor NiP) ausgefüllt.</li>
-            <li><strong>Freisetzung:</strong> Das Teil wird von seinem Substrat abgelöst und auf seine präzise Enddicke geläppt.</li>
-          </ol>
-        </li>
-      </ul>
-
-      <h3>Praktische Anwendungen und neue Funktionen</h3>
-      <p>
-        Das Fehlen von Einschränkungen durch herkömmliche Schneidwerkzeuge ermöglicht es, neue mechanische Funktionen direkt in die Masse des Bauteils zu integrieren.
-      </p>
-      <ul>
-        <li><strong>Integrierter Spielausgleich:</strong> Die LiGA-Technologie ermöglicht die Herstellung von Zahnrädern mit geschlitzten Zähnen, die ihre eigene Blattfeder integrieren, um jedes Flankenspiel zu eliminieren (lebenswichtig in Anzeigemechanismen oder Chronographen).</li>
-        <li><strong>Extremes Skeletonisieren:</strong> Hemmungsräder können mit stark durchbrochenen Stegen entworfen werden, wodurch Masse und dynamische Trägheit des Bauteils drastisch reduziert werden, ohne seine Steifigkeit zu beeinträchtigen.</li>
-        <li><strong>Mikromarkierungen:</strong> Die fotografische Präzision der UV-Maske ermöglicht es, erhabene oder vertiefte Texte (wie die Wochentaginitialen auf einer Kalenderkurve) direkt beim Wachstum des Teils zu integrieren.</li>
-      </ul>
-
-      <!-- 5. MÉTALLURGIE DES POUDRES ET FRITTAGE -->
-      <h2 id="f5">5. Pulvermetallurgie & Sintern (Schwere Legierungen RECONIT®)</h2>
-      <p>
-        Das Sintern ermöglicht die Herstellung gebrauchsfertiger Teile mit komplexen Formen ohne Materialverlust:
-      </p>
-
-      <ul>
-        <li><strong>Sinterzyklus:</strong>
-          <ol>
-            <li><strong>Mischen:</strong> Auswahl legierter Metallpulver mit einem Schmiermittelbinder.</li>
-            <li><strong>Komppaktieren:</strong> Verdichten in einer Form unter sehr hohem Druck, um eine homogene Dichte zu verleihen.</li>
-            <li><strong>Thermisch Sintern:</strong> Erhitzen in einem Ofen unter Vakuum oder Schutzgas bei einer Temperatur unter dem Schmelzpunkt, was Mikro-Partikelverschweißungen durch Atomdiffusion auslöst.</li>
-          </ol>
-        </li>
-        <li><strong>Schlüsselanwendung — Schwermetall RECONIT® (Dichte 16.0 bis 18.1 g/cm³):</strong>
-          <ul>
-            <li>Dichte Legierung auf <strong>Wolfram</strong>-Basis, ideal für <strong>Schwungmassen</strong> von Automatikuhren, Gegengewichte und Gyroskope, um die Aufzugsleistung in einem begrenzten Volumen zu maximieren.</li>
-            <li><em>Wesentliche Werkstattunterscheidung:</em><br>
-              • <strong>Schweres Wolfram:</strong> Schwungmassen und Aufzugsrotoren.<br>
-              • <strong>Wolframkarbid (Hartmetall):</strong> Schneidwerkzeuge und Fräser.
-            </li>
-          </ul>
-        </li>
-      </ul>
-
-      <!-- 6. FABRICATION DU RUBIS D'HORLOGERIE -->
-      <h2 id="f6">6. Herstellung von Uhrenrubinen (Industrielles Verfahren La Pierrette)</h2>
-      <p>
-        Die Verwandlung von synthetischem Korundrohlings in Uhrensteine erfordert eine mikrometergenaue Bearbeitung, um perfekte Reibungskoeffizienten zu garantieren. Die klassische Produktionskette folgt vier Hauptschritten:
-      </p>
-
-      <ul>
-        <li><strong>1. Vorbereitung:</strong> 
-          <b>Sägen</b> (Schneiden der Korundkugel in Plättchen) ➔ <b>Bündeln</b> (Einfassen in regelmäßige Stäbe) ➔ <b>Drehen</b> (äußeres Zylinderschleifen der Rohlinge).
-        </li>
-        <li><strong>2. Bohren:</strong> 
-          Herstellung des zentralen Kanals per Präzisionslaser oder Diamantspindel.
-        </li>
-        <li><strong>3. Einfädeln & Kalibrieren:</strong> 
-          <b>Grobschleifen</b> (Kalibrieren des Lochs auf Diamantdraht) ➔ <b>Drehen</b> (Außendurchmesser schleifen) ➔ <b>Aushöhlen</b> (Bearbeitung der Ölenkehle / Ölreserve) ➔ <b>Olivieren</b> (Bombieren des Lochs zur Reduzierung der Zapfenreibung: Übergang von <i>geradem Loch</i> zu <i>oliviertem Loch</i>).
-        </li>
-        <li><strong>4. Finish:</strong> 
-          Spiegel<b>polieren</b> der Flächen und des Lochs ➔ <b>Visieren</b> (optische Einzelprüfung unter dem Mikroskop) ➔ <b>Verpacken</b> in versiegelten Kapseln.
-        </li>
-      </ul>
-
-      <!-- 7. FINITION FONCTIONNELLE ET ESTHÉTIQUE HAUTE HORLOGERIE -->
-      <h2 id="f7">7. Funktionelle & Ästhetische Finissagen in der Haute Horlogerie</h2>
-      <p>
-        Uhrmacherische Finissagen veredeln mechanische Teile durch Beseitigung von Graten, Schutz vor Oxidation und Erzeugung außergewöhnlicher Lichtspiele.
-      </p>
-
-      <h3>1. Grundlegende funktionelle Finissagen</h3>
-      <ul>
-        <li><strong>Trowalisieren®:</strong> Entgraten und Veredeln in einer Gleitschliffwanne mit Wasser, Reinigungslösung und Abrasivkörpern (Keramik-Chips oder BeCu). Beseitigt scharfe Kanten und Bearbeitungsspuren ohne Beeinträchtigung der Planarität.</li>
-        <li><strong>Sandstrahlen:</strong> Einheitliche matte Oberfläche durch Druckbeaufschlagung mit Mikro-Abrasivpulvern (weit verbreitet bei Industrie-Kalibern wie ETA 2824).</li>
-      </ul>
-
-      <h3>2. High-End-Finissagen auf Brücken, Platinen & Räderwerken</h3>
-      <ul>
-        <li><strong>Handangeln & Innenecken:</strong>
-          <ul>
-            <li>Unter <strong>45°</strong> geneigte Phase (flach oder leicht gewölbt/gerundet), spiegelblank poliert ohne restliche Kratzer.</li>
-            <li><em>Zeichen der Exzellenz:</em> <strong>Scharfe Innenecken</strong> können nicht maschinell hergestellt werden und sind das exklusive Privileg der Handarbeit mit Feile und Diamantine-bestrichenem Holzspieß.</li>
-          </ul>
-        </li>
-        <li><strong>Senkungen (Lichtschächte):</strong> Bearbeitung und Spiegelpolieren der Vertiefungen zur Aufnahme von Schraubenköpfen und Rubinsteinen mithilfe eines Kugelfräsers oder Buchsbaumspießes.</li>
-        <li><strong>Dekorative Oberflächenbearbeitungen der Oberseite:</strong>
-          <ul>
-            <li><strong>Gerade Schliff-Striche (Traits tirés):</strong> Perfekt parallele satinierte Linien, erzielt mit Schleifpapier oder Feinstaubstein.</li>
-            <li><strong>Perlage (Bouchonnage):</strong> Regelmäßige, sich zur Hälfte überlappende kreisrunde Muster, ausgeführt mit Schleifstäben in linearer oder konzentrischer Bewegung.</li>
-            <li><strong>Genfer Streifen (Côtes de Genève):</strong> Regelmäßige Streifen in satinierten Wellen, erstellt mit einer Steinscheibe auf der Drehbank oder CNC.</li>
-          </ul>
-        </li>
-        <li><strong>Gravuren & Oberflächenbehandlungen:</strong>
-          <ul>
-            <li><strong>Körnung (Grenage):</strong> Fein gehämmertes, glänzendes Aussehen durch Bearbeitung mit der Rundbürste und Drahtbürste (Oberflächenverfestigung).</li>
-            <li><strong>Gravur:</strong> Von Hand (Stichel), durch chemischen Angriff (Säure) oder per Laser ausgeführt, um das Manufakturogo oder Seriennummern anzubringen.</li>
-            <li><strong>Galvanischer Schutz:</strong> Elektrolytische Bäder zum Aufbringen von Gold-, Rhodium- oder Rutheniumschichten zum Schutz des Messings vor Oxidation und zur Verschönerung des Teils.</li>
-          </ul>
-        </li>
-      </ul>
-
-      <h3>3. Stahltile, Räder & Thermisches Bläuen von Schrauben</h3>
-      <ul>
-        <li><strong>Reifung der Räder (Cerclage):</strong> Glänzendes kreisförmiges Finish auf dem Kranz von Messing- oder Goldrädern zur Erzeugung eines dynamischen Lichtdreheffekts.</li>
-        <li><strong>Schwarzes Polieren (Spiegel- / Blockpolitur):</strong> Ausgeführt auf einer Zink-/Zinnplatte mit feinstem Diamantstaub. Die perfekt ebene Oberfläche wirft das Licht so zurück, dass sie je nach Blickwinkel entweder absolut schwarz oder hellweiß glänzt.</li>
-        <li><strong>Thermisches Bläuen von Stahl:</strong>
-          <p>Färbung durch progressive Oberflächenoxidation beim Erhitzen:</p>
-          <ul>
-            <li>Gelb (230°C) ➔ Beige (250°C) ➔ Braun (260°C) ➔ Violett (270°C) ➔ <strong>Werkstatt-Königsblau (280°C)</strong> ➔ Hellblau (300°C) ➔ Grau (320°C).</li>
-            <li><em>High-End-Schrauben:</em> Nach Spiegelpolieren und Anfasen des Schlitzes komplett im Ofen oder per Flamme gebläut.</li>
-            <li><em>Industrieschrauben:</em> Kopf gebläut, während der Schlitz weiß bleibt (Nickelschicht im Schlitz geschützt).</li>
-          </ul>
-        </li>
-      </ul>
-
-      <!-- 8. RÉALISATION DES PIÈCES EN SILICIUM -->
-      <h2 id="f8">8. Herstellung von Silizium-Uhrenteilen</h2>
-      <p>
-        Silizium (Symbol <b>Si</b>) ist ein Halbmetall, das etwa 25% der Masse der Erdkruste ausmacht (vorhanden als Kieselsäure SiO₂). In der Haute Horlogerie wird es in seiner <strong>monokristallinen</strong> Form wegen seiner antimagnetischen und hervorragenden tribologischen Eigenschaften eingesetzt.
-      </p>
-
-      <h3>1. Vom Silizium-Ingot zum Spiegel-Wafer</h3>
-      <ul>
-        <li><strong>Wachstum des Ingot:</strong> Schmelzen von Silizium bei <strong>1450°C</strong> in einem Tiegel (Czochralski-Verfahren), gefolgt von einem langsamen Ziehen aus einem monokristallinen Impfkristall, um einen homogenen zylindrischen Block zu bilden.</li>
-        <li><strong>Herstellung der Wafer:</strong>
-          <ol>
-            <li>Zuschneiden des Ingots auf den gewünschten Durchmesser, gefolgt vom Trennen in ultrasdünne Scheiben (Wafer) durch Mehrfachtraht-Sägen.</li>
-            <li>Umfangsschleifen mit Diamantwerkzeugen für eine strenge dimensionsmäßige Kalibrierung.</li>
-            <li>Doppelseitiges mechanisches und chemisches Polieren zur Beseitigung von Sägespuren.</li>
-            <li>Wärmebehandlung im Diffusionsofen zur Beseitigung interner Verunreinigungen.</li>
-            <li>Finales Spiegelpolieren: Die erzielte Oberflächenebenheit erreicht eine Toleranz von weniger als <strong>3 µm</strong> auf einem Wafer von 300 mm Durchmesser.</li>
-          </ol>
-        </li>
-      </ul>
-
-      <h3>2. Tiefen-Plasmaätzen (DRIE - Bosch-Verfahren)</h3>
-      <p>
-        Die Formgebung von Spiralen, Ankern und Hemmungsrädern erfolgt auf atomarer Ebene:
-      </p>
-      <ul>
-        <li><strong>1. Fotolithographie:</strong> Aufbringen eines fotoempfindlichen Lacks auf den Wafer, gefolgt von UV-Bestrahlung durch eine Fotomaske, die die Uhrenkomponenten abbildet.</li>
-        <li><strong>2. Entwicklung:</strong> Chemische Beseitigung des nicht belichteten Lacks zur Freilegung der zu ätzenden Bereiche.</li>
-        <li><strong>3. DRIE-Ätzen (Deep Reactive Ion Etching):</strong> Der Wafer wird in eine Vakuumkammer gegeben, in der ein ionisiertes Gas (<strong>Plasma</strong>, 4. Aggregatzustand) das Material per elektrischem Feld bombardiert und perfekte vertikale Wände mit nanometrischer Präzision ausfräst.</li>
-        <li><strong>4. Freigabe:</strong> Auflösung der Stoppschicht und des Schutzlacks zur Freigabe der fertigen, einbaufertigen Teile.</li>
-      </ul>
-
-      <h3>3. Oberflächenbehandlungen & Finissagen auf Silizium</h3>
-      <ul>
-        <li><strong>Oberflächenoxidation (SiO₂):</strong> Erzeugt eine Schutzschicht kalibrierter Dicke (0.5 µm violett, 1.55 µm blaugrau), die den thermoelastischen Koeffizienten (Isochronismus der Spirale) und die mechanische Festigkeit optimiert.</li>
-        <li><strong>Nanokristalline Diamantbeschichtung:</strong> Ultraharte Beschichtung zur Reduzierung der Reibung auf ein absolutes Minimum ohne Flüssigschmierung.</li>
-        <li><strong>Laterale Strukturierung & Holografische Ätzung:</strong> Optimierung der Kontaktflächen zwischen Anker und Rad sowie fälschungssichere dekorative Personalisierung.</li>
-      </ul>
-
     </div>
   </div>
 
-  <!-- ================= UNTERE NAVIGATION UND KONTAKT ================= -->
-  <div style="margin-top: 40px; padding-top: 24px; border-top: 2px dashed #b0c4de; text-align: center;">
-    
-    <p style="font-family: 'Kalam', cursive, sans-serif; font-size: 15pt; color: #900c3f; font-weight: 700; margin-bottom: 20px;">
-      🏁 Ende von Modul 06: Die Fertigungstechniken bergen keine Geheimnisse mehr für Sie, aber die uhrmacherische Perfektion ist eine endlose Suche.
-    </p>
-
-    <!-- EXPERTEN-SUPPORT-BOX -->
-    <div style="background-color: #f4f7fa; border: 1px solid #c8d7e6; border-radius: 8px; padding: 20px; max-width: 650px; margin: 0 auto 28px auto; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
-      <p style="font-family: 'Inter', sans-serif; font-size: 11pt; color: #1b365d; margin: 0 0 8px 0; font-weight: 700;">
-        Das uhrmacherische Universum ist unendlich... Setzen wir die Diskussion fort!
-      </p>
-      <p style="font-family: 'Inter', sans-serif; font-size: 9.5pt; color: #5a6b7c; margin: 0 0 16px 0; line-height: 1.5;">
-        Dieses Handbuch versammelt die Grundprinzipien der uhrmacherischen Verfahren und Finissagen, aber es wäre unmöglich, den gesamten Reichtum dieses Fachgebiets in einem einzigen Kapitel zusammenzufassen. Ich ermutige Sie, Ihre eigenen Recherchen fortzusetzen. Wenn Sie während Ihres Lernens Fragen oder Zweifel haben oder einfach eine Entdeckung teilen möchten, steht Ihnen meine Tür immer offen. Schreiben Sie mir an <strong>swisstime.expert@gmail.com</strong>.
-      </p>
-      <a href="mailto:swisstime.expert@gmail.com" style="display: inline-block; background-color: #d9534f; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 9.5pt; font-weight: 600; transition: background-color 0.2s;">
-        ✉️ Den Experten kontaktieren
-      </a>
-    </div>
-    
-    <!-- NAVIGATIONSTASTEN -->
-    <div class="btn-nav-row" style="justify-content: center; gap: 20px;">
-      <a href="index.html" class="btn-nav" style="background-color: #5a6b7c; color: white; padding: 12px 24px; font-size: 11pt;">📋 Zum Index zurückkehren</a>
-      <a href="_007-Habillage.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Weiter zu Modul 07 : Das Äußere der Uhr ➔</a>
-    </div>
-    
+  <div class="btn-nav-row" style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #b0c4de; justify-content: flex-end;">
+    <a href="_007-Habillage.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Weiter zu Modul 07: Gehäuse &amp; Ausstattung ➔</a>
   </div>
-  
+
   <footer>© 2026 Swiss Time Expert. Alle Rechte vorbehalten.</footer>
 
+  <!-- Lädt ein .glb nur, wenn das data-glb-Attribut eines Slots ausgefüllt ist -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const slots = [...document.querySelectorAll('.blender-slot-box')].filter(
+      (el) => el.dataset.glb && el.dataset.glb.trim() !== ''
+    );
+
+    if (slots.length > 0) {
+      const loader = new GLTFLoader();
+      const entries = [];
+
+      slots.forEach((container) => {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(35, container.clientWidth / container.clientHeight, 0.01, 100);
+        camera.position.set(0, 1.5, 2.6);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.45;
+        container.innerHTML = '';
+        container.appendChild(renderer.domElement);
+
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x64748b, 1.45));
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.autoRotate = true;
+
+        loader.load(container.dataset.glb.trim(), (gltf) => {
+          const root = gltf.scene;
+          const box = new THREE.Box3().setFromObject(root);
+          const maxDim = Math.max(...box.getSize(new THREE.Vector3()).toArray()) || 1;
+          root.scale.setScalar(1.9 / maxDim);
+          const cBox = new THREE.Box3().setFromObject(root);
+          root.position.sub(cBox.getCenter(new THREE.Vector3()));
+          scene.add(root);
+        });
+
+        entries.push({ scene, camera, renderer, controls });
+      });
+
+      function loop() {
+        requestAnimationFrame(loop);
+        entries.forEach(({ scene, camera, renderer, controls }) => {
+          controls.update();
+          renderer.render(scene, camera);
+        });
+      }
+      loop();
+    }
+  </script>
+
   <script src="../_ricerca.js"></script>
-<script src="../script.js"></script>n</body>
+  <script src="../script.js"></script>
+</body>
 </html>

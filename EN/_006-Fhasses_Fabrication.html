@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert - 6. Manufacturing Phases and Technologies</title>
+  <title>Swiss Time Expert - 6. Swiss Watchmaking Machining, Finishes &amp; Decorations</title>
+  <meta name="description" content="Swiss watchmaking machining guide: beveling (anglage), flanks, black polish (poli noir), tumbling (trovalisation), pivot burnishing (roulage), UV-LIGA, RECONIT &amp; decorations.">
 
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
+  <link rel="shortcut icon" type="image/png" href="../favicon.png?v=2">
   <link rel="stylesheet" href="../_stile.css">
 
   <style>
-    /* Forced alignment */
     .header-card, .notebook-container {
       max-width: 1100px !important;
       margin: 0 auto !important;
@@ -17,7 +18,6 @@
       box-sizing: border-box;
     }
 
-    /* Language and Menu Styles */
     .lang-switcher { display: flex; gap: 8px; margin-right: 15px; }
     .lang-btn { background: rgba(255,255,255,0.15); color: #fff; text-decoration: none; padding: 5px 12px; border-radius: 6px; font-weight: 700; font-size: 9pt; border: 1px solid rgba(255,255,255,0.3); transition: all 0.2s; }
     .lang-btn:hover { background: rgba(255,255,255,0.3); }
@@ -31,30 +31,184 @@
     .dropdown-content a:last-child { border-bottom: none; }
     .dropdown-content a:hover { background-color: #e2e6ea; border-radius: 6px; color: #d9534f; }
     .dropdown:hover .dropdown-content { display: block; }
+
+    .fr-term {
+      color: #b45309;
+      font-weight: 600;
+      font-style: italic;
+    }
+    .blender-slot-card .fr-term {
+      color: #f3c64f;
+    }
+
+    .toc-box {
+      background: #f4f7fb;
+      border: 1px solid #d5dfec;
+      border-left: 5px solid #1a365d;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 18px 0 28px 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .toc-title {
+      margin: 0 0 10px 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #1a365d;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 8px 20px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.88rem;
+    }
+    .toc-grid a {
+      color: #1a365d;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .toc-grid a:hover {
+      color: #d9534f;
+      text-decoration: underline;
+    }
+
+    .tech-doc-box {
+      background: #f8f9fa;
+      border-left: 5px solid #27ae60;
+      padding: 18px 22px;
+      margin: 18px 0 24px 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 0.96em;
+      line-height: 1.65;
+      color: #2c3e50;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+    .tech-doc-box h3 {
+      color: #1a365d;
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.06em;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+    .tech-doc-box h4 {
+      color: #1a365d;
+      margin: 14px 0 6px 0;
+      font-size: 0.98em;
+    }
+    .tech-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 0.9rem;
+    }
+    .tech-table th, .tech-table td {
+      border: 1px solid #d5dfec;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .tech-table th {
+      background-color: #1a365d;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .tech-table tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .blender-slot-card {
+      width: 100%;
+      background: #0d131f;
+      border: 1px solid #24324a;
+      border-left: 5px solid #d4af37;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 18px 0 28px 0;
+      color: #f8fafc;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      box-sizing: border-box;
+      box-shadow: 0 10px 26px rgba(10, 18, 32, 0.2);
+    }
+    .blender-slot-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .blender-slot-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffd43b;
+    }
+    .blender-slot-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid #3b4c66;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .blender-slot-box {
+      width: 100%;
+      height: 360px;
+      border-radius: 8px;
+      border: 1px dashed #3b4c66;
+      background: radial-gradient(circle at center, #1b263b 0%, #090d16 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #94a3b8;
+      font-size: 0.88rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 16px;
+    }
   </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
 
-  <!-- ================= TWO-COLUMN HEADER ================= -->
   <div class="header-card">
-    
     <div class="header-left-block">
       <div class="badge">Haute Horlogerie — Federal Diploma</div>
-      <h1>6. Manufacturing Phases and Technologies</h1>
-      <p class="subtitle">Watchmaking Expertise Course — Machining, LIGA, Rubies, Finishes & Silicon</p>
-      
+      <h1>6. Swiss Watchmaking Machining, Finishes &amp; Decorations</h1>
+      <p class="subtitle">Watchmaking Expertise Course — Swiss Watchmaking Machining, Artisanal Finishing, Beveling, Black Polish &amp; Decorations</p>
+
       <div class="header-controls">
         <div class="dropdown">
           <button class="dropbtn">☰ Main Menu</button>
           <div class="dropdown-content">
-            <a href="_001A-Mouvement_Manuel.html">1. The Manual Winding Movement</a>
+            <a href="_001A-Mouvement_Manuel.html">1. The Manual-Winding Movement</a>
             <a href="_002-la-montre-automatique.html">2. The Automatic Watch</a>
-            <a href="_003-Horloge_Electronique.html">3. The Electronic & Quartz Clock</a>
+            <a href="_003-Horloge_Electronique.html">3. Electronic Clock &amp; Quartz</a>
             <a href="_004-Complications.html">4. Complications</a>
             <a href="_005-Familles_Matieres.html">5. Material Families</a>
-            <a href="_006-Fhasses_Fabrication.html">6. Manufacturing Phases and Technologies</a>
-            <a href="_007-Habillage.html">7. The Habillage (Watch Exterior)</a>
-            <a href="#">8. History of Time Measurement</a>
+            <a href="_006-Fhasses_Fabrication.html">6. Swiss Watchmaking Machining, Finishes &amp; Decorations</a>
+            <a href="_007-Habillage.html">7. Watch Exterior (Casing)</a>
+            <a href="_008-Histoire_Mesure_Temps.html">8. History of Time Measurement</a>
           </div>
         </div>
 
@@ -65,93 +219,469 @@
         </div>
       </div>
     </div>
-    
+
     <div class="header-right-block">
       <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
     </div>
-
   </div>
 
-  <!-- ================= NOTEBOOK ================= -->
   <div class="notebook-container" id="notebook-main">
-    
+
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Module 06: Machining Methods, Finishes & High Technology</h2>
+        <h2 class="handwritten-heading">Module 06: Swiss Watchmaking Machining, Finishes &amp; Decorations</h2>
       </div>
-      <div class="tag-chic">⚙️ Technologies, Decoration & Silicon</div>
+      <div class="tag-chic">⚙️ Swiss Watchmaking Machining, Finishing &amp; Micro-Machining</div>
     </div>
 
     <div class="handwritten-body" id="course-content-area">
 
-      <!-- 1. THREE MAIN STAGES -->
-      <h2 id="f1">1. The Three Main Stages of the Manufacturing Cycle</h2>
       <p>
-        Every watch component chronologically follows a rigorous transformation sequence, from raw metal to high horology finishing:
+        In <strong>Swiss watchmaking machining</strong>, finishing a caliber draws a clear line between <strong>functional finishing</strong> — removing burrs, securing operating clearances, and preparing surfaces for galvanic plating — and <strong>aesthetic finishing / decoration</strong>, designed to shape light reflections across each movement component.
+      </p>
+
+      <div class="toc-box">
+        <div class="toc-title">📑 Module Structure</div>
+        <ul class="toc-grid">
+          <li><a href="#sec1">1. Bridge Preparation &amp; Finishing: Flanks, Beveling, Black Polish &amp; Bores</a></li>
+          <li><a href="#sec2">2. Moving Parts &amp; Supplies: Wheels, Pinions, Screws, Pins &amp; Pivots</a></li>
+          <li><a href="#sec3">3. Surface Decorations</a></li>
+          <li><a href="#sec4">4. Workshop Summary, Glossary &amp; Modern Micro-Fabrication</a></li>
+        </ul>
+      </div>
+
+      <!-- ===================================================================
+           1. BRIDGE PREPARATION & FINISHING
+           =================================================================== -->
+      <h2 id="sec1">1. Bridge Preparation &amp; Finishing: Flanks, Beveling, Black Polish &amp; Bores</h2>
+      <p>
+        On mainplates, bridges, levers, and steel springs, finishing follows a disciplined sequence: true the side walls first, chamfer the edges next, polish flat specular planes, and finish every bore, recess, and oil sink.
+      </p>
+
+      <h3>1.1 Flanks <span class="fr-term">(les flancs)</span></h3>
+      <p>
+        Flanks form the side walls of a bridge or lever. Their consistency directly governs bevel quality: a wavy or marked flank compromises edge uniformity.
       </p>
       <ul>
-        <li><strong>1° Blanking / Roughing (Primary shaping):</strong>
-          <ul>
-            <li><em>Rolling:</em> Reducing metal thickness into calibrated strips.</li>
-            <li><em>Stamping:</em> Plastic deformation under a press.</li>
-            <li><em>Punching / Cutting:</em> Initial blanking of rough shapes.</li>
-          </ul>
-        </li>
-        <li><strong>2° Dimensional Finishing (Precision machining):</strong>
-          <ul>
-            <li><em>Turning & Milling:</em> In conventional methods or on multi-axis CNC machining centers.</li>
-            <li><em>Electrical Discharge Machining (EDM):</em> Wire EDM for narrow profiles and hardened steels.</li>
-          </ul>
-        </li>
-        <li><strong>3° Aesthetic Finishes & Surface Treatments:</strong>
-          <ul>
-            <li><em>Traditional decoration:</em> Côtes de Genève, perlage, hand-bevelling (anglage), mirror polishing.</li>
-            <li><em>Galvanic treatments:</em> Gilding, rhodium plating, nickel plating for protection and aesthetics.</li>
-          </ul>
-        </li>
+        <li><strong>Geometric and functional role:</strong> Complete removal of sprue tabs, burrs, and milling or EDM marks while keeping crisp edges against top and bottom faces.</li>
+        <li><strong>Corner geometry:</strong> Inward corners (re-worked by hand with a custom-dressed file, especially critical on intricate parts such as a minute-repeater rack), outward corners, and rounded curves.</li>
       </ul>
+      <div class="tech-doc-box">
+        <h3>Workshop Tools, Files &amp; Mass Finishing</h3>
+        <ul>
+          <li><strong>Industrial production (stamping / CNC):</strong> Produces consistent batch flanks without sprue tabs, but still requires handwork for haute horlogerie standards.</li>
+          <li><strong>Hand filing:</strong> Round file (rat-tail) for tight hollow radii, sage-leaf file for broader concave curves, and flat file for straight or gently crowned edges.</li>
+          <li><strong>Satin &amp; mass finishing:</strong> Smoothing tool marks with synthetic stones or abrasive sticks <span class="fr-term">(cabrons)</span> (e.g., around 20–30 µm grit depending on surface state and alloy such as brass or nickel silver), or vibratory tumbling <span class="fr-term">(trovalisation)</span> with ceramic or CuBe media and aqueous solution tailored to part hardness and cycle time.</li>
+        </ul>
+      </div>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 1.1 Flanks <span class="fr-term">(les flancs)</span></div>
+          <span class="blender-slot-badge">3D Slot Ready</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Dedicated 3D Slot for Flanks</strong>
+          <span>Set <code>data-glb="../your-flanks-model.glb"</code> to enable interactive rendering</span>
+        </div>
+      </div>
 
-      <!-- 2. ADVANCED TECHNOLOGIES -->
-      <h2 id="f2">2. Advanced Technologies & Micro-Manufacturing</h2>
+      <h3>1.2 Beveling <span class="fr-term">(l'anglage)</span></h3>
+      <p>
+        A signature of Swiss finishing, beveling cuts and polishes the sharp edge between a component's top face and flank to form a continuous light-catching chamfer.
+      </p>
       <ul>
-        <li><strong>LIGA / UV-LIGA Technology:</strong> Galvanic growth through a photolithographic mold for complex and open-worked nickel-phosphorus parts.</li>
-        <li><strong>Silicon Components:</strong> Plasma beam etching (DRIE) for non-magnetic and lubrication-free hairsprings, pallet levers, and escape wheels.</li>
-        <li><strong>Synthetic Rubies and Sapphires:</strong> Ultrasonic and diamond machining for gear train bearings and protective crystals.</li>
+        <li><strong>Aesthetic and functional role:</strong> Outlines bridge contours with an even line of light, removes micro-burrs that could shed into the gear train, and limits corrosion initiation sites.</li>
+        <li><strong>Artisanal execution:</strong> Rough-shaping with a beveling file, pre-polishing <span class="fr-term">(adoucissage)</span> with synthetic stone and abrasive stick, and final brightening <span class="fr-term">(avivage)</span> with gentian wood or buff and diamond paste.</li>
       </ul>
+      <div class="tech-doc-box">
+        <h3>The Benchmark of Handwork: Interior &amp; Exterior Corners</h3>
+        <ul>
+          <li><strong>Exterior corners:</strong> Outer intersection of two chamfers meeting in a sharp, symmetrical edge.</li>
+          <li><strong>Interior corners <span class="fr-term">(coins rentrants)</span>:</strong> Inward meeting point of two chamfers. Rotary cutters leave a tool radius; only handwork produces a crisp, clean inward point.</li>
+          <li><strong>Domed bevel:</strong> Slightly convex chamfer giving a soft, continuous reflection across viewing angles.</li>
+        </ul>
+      </div>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 1.2 Beveling <span class="fr-term">(l'anglage)</span></div>
+          <span class="blender-slot-badge">3D Slot Ready</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Dedicated 3D Slot for Beveling</strong>
+          <span>Set <code>data-glb="../your-beveling-model.glb"</code> to enable interactive rendering</span>
+        </div>
+      </div>
+
+      <h3>1.3 Black Polish <span class="fr-term">(le poli noir)</span></h3>
+      <p>
+        Also called specular polishing or blocking, black polish is one of the highest standards on flat steel parts such as tourbillon cages, index parts, chime hammers, and endstone plates.
+      </p>
+      <ul>
+        <li><strong>Optical principle:</strong> A truly flat, scratch-free surface reflects incident light in a preferred direction: perpendicular to the beam it appears deep black, shifting to a bright silver reflection as the viewing angle changes.</li>
+      </ul>
+      <div class="tech-doc-box">
+        <h3>True Flatness &amp; Polishing Plate</h3>
+        <ul>
+          <li><strong>Mechanical preparation:</strong> Held on a three-point carrier, the part is worked on abrasive media and lapped on a flat lap to prevent edge rounding <span class="fr-term">(berçage)</span>.</li>
+          <li><strong>Zinc-plate finishing:</strong> Hand-polished with fine diamond paste on a ground, spotless zinc plate.</li>
+          <li><strong>Specific alloys:</strong> Alloys such as Arcap or nickel silver are not finished on a zinc plate and are worked on suitable aluminum-oxide supports instead.</li>
+        </ul>
+      </div>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 1.3 Black Polish <span class="fr-term">(le poli noir)</span></div>
+          <span class="blender-slot-badge">3D Slot Ready</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Dedicated 3D Slot for Black Polish</strong>
+          <span>Set <code>data-glb="../your-black-polish-model.glb"</code> to enable interactive rendering</span>
+        </div>
+      </div>
+
+      <h3>1.4 Bore Finishing <span class="fr-term">(finition des perçages)</span></h3>
+      <p>
+        Every opening in a mainplate or bridge receives dedicated finishing to remove boring or milling burrs and frame jewels and screws cleanly.
+      </p>
+      <ul>
+        <li><strong>Countersinks / jewel sinks:</strong> Polished circular chamfers framing jewel settings and screw heads, refined with a diamond cutter or burnisher in fine watchmaking.</li>
+        <li><strong>Recesses <span class="fr-term">(noyures)</span>:</strong> Machined pockets housing wheels, barrels, or screw heads, often decorated at the base and deburred along the rim.</li>
+        <li><strong>Oil sinks:</strong> Spherical hollows around jewel holes that retain lubricant by capillary action.</li>
+      </ul>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 1.4 Bore Finishing <span class="fr-term">(finition des perçages)</span></div>
+          <span class="blender-slot-badge">3D Slot Ready</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Dedicated 3D Slot for Bore Finishing</strong>
+          <span>Set <code>data-glb="../your-bores-model.glb"</code> to enable interactive rendering</span>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           2. MOVING PARTS & SUPPLIES
+           =================================================================== -->
+      <h2 id="sec2">2. Moving Parts &amp; Supplies: Wheels, Pinions, Screws, Pins &amp; Pivots</h2>
+      <p>
+        Moving gear-train components and fastening supplies balance tribological performance — low friction, lubricant retention, mechanical strength — with clean geometry down to the smallest scales.
+      </p>
+
+      <h3>2.1 Wheels &amp; Pinions</h3>
+      <ul>
+        <li><strong>Wheel faces, arms, and rim:</strong> Circular graining or sun-ray finishing on gilded or rhodium-plated brass wheels, with hand-beveled and polished spokes and inner rims on high-grade calibers.</li>
+        <li><strong>Wheel teeth:</strong> Epicycloidal hobbing followed by tooth-flank polishing to steady torque transfer.</li>
+        <li><strong>Pinion leaves and faces:</strong> Polishing pinion leaves with fine abrasive wheels on wood or alloy to reduce sliding friction against driving teeth, paired with true flat faces.</li>
+      </ul>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 2.1 Wheels &amp; Pinions</div>
+          <span class="blender-slot-badge">3D Slot Ready</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Dedicated 3D Slot for Wheels &amp; Pinions</strong>
+          <span>Set <code>data-glb="../your-wheels-pinions-model.glb"</code> to enable interactive rendering</span>
+        </div>
+      </div>
+
+      <h3>2.2 Screws &amp; Heat Bluing</h3>
+      <ul>
+        <li><strong>Screw head and slot:</strong> Flat truing and black polish on the head, clean rim chamfer, and beveled slot edges to reduce burring during assembly and catch light cleanly.</li>
+        <li><strong>Shank, threads, and tip:</strong> Precision turning, rolled or cut threads, and a polished, smoothly blended bottom tip.</li>
+      </ul>
+      <div class="tech-doc-box">
+        <h3>Controlled Thermal Bluing (~290 °C)</h3>
+        <p>
+          After careful polishing and degreasing, hardened steel screws are heated evenly toward <strong>290 – 295 °C</strong>, forming a thin oxide layer that yields a deep blue interference color while improving corrosion resistance.
+        </p>
+      </div>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 2.2 Screws &amp; Heat Bluing</div>
+          <span class="blender-slot-badge">3D Slot Ready</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Dedicated 3D Slot for Screws</strong>
+          <span>Set <code>data-glb="../your-screws-model.glb"</code> to enable interactive rendering</span>
+        </div>
+      </div>
+
+      <h3>2.3 Pins</h3>
+      <ul>
+        <li><strong>Cylindrical and tapered pins:</strong> Cylindrical pins provide exact alignment or positioning, while tapered pins (standard <strong>1:50</strong> taper) seat progressively when driven and release cleanly without marring bores.</li>
+        <li><strong>Finishing:</strong> Tumbling <span class="fr-term">(tonnellation)</span> for uniform batch surface quality, plus hand-polishing exposed tips on bridges or regulator parts.</li>
+      </ul>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 2.3 Pins (Cylindrical &amp; 1:50 Taper)</div>
+          <span class="blender-slot-badge">3D Slot Ready</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Dedicated 3D Slot for Pins</strong>
+          <span>Set <code>data-glb="../your-pins-model.glb"</code> to enable interactive rendering</span>
+        </div>
+      </div>
+
+      <h3>2.4 Pivots</h3>
+      <ul>
+        <li><strong>Shouldered cylindrical pivot:</strong> Runs inside the jewel bore while its shoulder (often beveled around ~30° to hold oil) controls endshake; typical from barrel to fourth/seconds wheel.</li>
+        <li><strong>Shoulderless pivot:</strong> Joins the shaft via a fillet <span class="fr-term">(tigeron)</span> and bears axially against an endstone; used on escapement parts in high-grade movements to lower friction.</li>
+        <li><strong>Conical pivot:</strong> Tapered end seated in a jewel or endstone (standard on balance staffs) for higher mechanical strength.</li>
+      </ul>
+      <div class="tech-doc-box">
+        <h3>Turning, Burnishing <span class="fr-term">(roulage)</span> &amp; Flash Polish</h3>
+        <ul>
+          <li><strong>Machining and hardening:</strong> Turned with an allowance around 0.5 – 0.8 µm before hardening and tempering.</li>
+          <li><strong>Burnishing &amp; pivot work:</strong> Cold-working the hardened pivot (on a burnishing tool or pivoting lathe with bow/spindle) against a hard-metal groove and wheel to tighten grain structure and hold micrometer diameter accuracy.</li>
+          <li><strong>Flash polish:</strong> Rapid final pass removing fine burnishing marks and finishing the pivot tip (slightly convex and smoothly blended without scratches) against synthetic ruby.</li>
+        </ul>
+      </div>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 2.4 Pivots (Shouldered, Shoulderless, Conical &amp; Burnished)</div>
+          <span class="blender-slot-badge">3D Slot Ready</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Dedicated 3D Slot for Pivots</strong>
+          <span>Set <code>data-glb="../your-pivots-model.glb"</code> to enable interactive rendering</span>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           3. SURFACE DECORATIONS
+           =================================================================== -->
+      <h2 id="sec3">3. Surface Decorations</h2>
+      <p>
+        Once surfaces are trued and edges beveled, surface decorations — alongside controlled blasting or satin treatments — bring light movement across mainplates, bridges, winding wheels, and oscillating weights.
+      </p>
+
+      <h3>3.1 Spotted Graining <span class="fr-term">(perlage)</span></h3>
+      <p>
+        Regular overlapping rows of small circular spots produced with a rotating abrasive peg on mainplates and recess bases.
+      </p>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 3.1 Decoration: Perlage</div>
+          <span class="blender-slot-badge">3D Slot Ready</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Dedicated 3D Slot for Perlage</strong>
+          <span>Set <code>data-glb="../your-perlage-model.glb"</code> to enable interactive rendering</span>
+        </div>
+      </div>
+
+      <h3>3.2 Geneva Stripes <span class="fr-term">(Côtes de Genève)</span></h3>
+      <p>
+        Parallel bands (straight, circular, or fan-shaped) across watch bridges, cut with a rotating abrasive cylinder or diamond tool moving in combined linear and rotary motion.
+      </p>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 3.2 Decoration: Côtes de Genève</div>
+          <span class="blender-slot-badge">3D Slot Ready</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Dedicated 3D Slot for Côtes de Genève</strong>
+          <span>Set <code>data-glb="../your-cotes-geneve-model.glb"</code> to enable interactive rendering</span>
+        </div>
+      </div>
+
+      <h3>3.3 Sunburst Graining <span class="fr-term">(soleillage)</span></h3>
+      <p>
+        Fine radial lines extending from the center toward the outer edge of wheels or rotors, creating a crisp rotating sheen.
+      </p>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 3.3 Decoration: Soleillage</div>
+          <span class="blender-slot-badge">3D Slot Ready</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Dedicated 3D Slot for Soleillage</strong>
+          <span>Set <code>data-glb="../your-soleillage-model.glb"</code> to enable interactive rendering</span>
+        </div>
+      </div>
+
+      <h3>3.4 Snailing <span class="fr-term">(colimaçonnage)</span></h3>
+      <p>
+        Continuous concentric spiral grooves on barrel drums, ratchet wheels, or recesses produced by steady radial feed on a rotating workpiece.
+      </p>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 3.4 Decoration: Colimaçonnage</div>
+          <span class="blender-slot-badge">3D Slot Ready</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Dedicated 3D Slot for Colimaçonnage</strong>
+          <span>Set <code>data-glb="../your-colimaconnage-model.glb"</code> to enable interactive rendering</span>
+        </div>
+      </div>
+
+      <h3>3.5 Guilloché, Linear Brushing <span class="fr-term">(trait tiré)</span> &amp; Sandblasting <span class="fr-term">(sablage)</span></h3>
+      <ul>
+        <li><strong>Guilloché:</strong> Repeating geometric engraving (barleycorn, hobnail, radial patterns) cut on an engine lathe on dials, cases, or oscillating weights.</li>
+        <li><strong>Linear brushing and sandblasting:</strong> Linear brushing creates a straight unidirectional grain on flat steel parts (levers, springs), while sandblasting propels calibrated abrasive media for an even matte finish.</li>
+      </ul>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 3.5 Decoration: Guilloché, Trait Tiré &amp; Sablage</div>
+          <span class="blender-slot-badge">3D Slot Ready</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Dedicated 3D Slot for Guilloché</strong>
+          <span>Set <code>data-glb="../your-guilloche-model.glb"</code> to enable interactive rendering</span>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           4. WORKSHOP SUMMARY, GLOSSARY & MODERN MICRO-FABRICATION
+           =================================================================== -->
+      <h2 id="sec4">4. Workshop Summary, Glossary &amp; Modern Micro-Fabrication</h2>
+
+      <table class="tech-table">
+        <thead>
+          <tr>
+            <th>Area / Component</th>
+            <th>Preparation Steps</th>
+            <th>Finishing &amp; Workshop Criteria</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Flanks</strong></td>
+            <td>Sprue removal, flat / sage-leaf / rat-tail files</td>
+            <td>Stick satin finish or tailored tumbling, true flatness, crisp edges</td>
+          </tr>
+          <tr>
+            <td><strong>Beveling</strong></td>
+            <td>Beveling file, synthetic stone</td>
+            <td>Pre-polish, wood brightening, sharp interior and exterior corners</td>
+          </tr>
+          <tr>
+            <td><strong>Black Polish</strong></td>
+            <td>Abrasive supports, flat lapping</td>
+            <td>Diamond-paste polishing on a zinc plate (without edge rounding)</td>
+          </tr>
+          <tr>
+            <td><strong>Bores</strong></td>
+            <td>Reaming, recess milling, oil-sink machining</td>
+            <td>Polished jewel/screw sinks, decorated recess bases</td>
+          </tr>
+          <tr>
+            <td><strong>Wheels &amp; Pinions</strong></td>
+            <td>Epicycloidal gear cutting, spoke slotting</td>
+            <td>Wheel circular graining, beveled spokes, polished pinion leaves</td>
+          </tr>
+          <tr>
+            <td><strong>Screws</strong></td>
+            <td>Turning, slotting, threading, flat truing</td>
+            <td>Black-polished head, beveled slot edges, thermal bluing near ~290 °C</td>
+          </tr>
+          <tr>
+            <td><strong>Pins</strong></td>
+            <td>Cylindrical or 1:50 tapered turning</td>
+            <td>Tumbling and polished exposed tips</td>
+          </tr>
+          <tr>
+            <td><strong>Pivots</strong></td>
+            <td>Turning with allowance (~0.5–0.8 µm), hardening &amp; tempering</td>
+            <td>Burnishing, flash polish, ~30° oil-retaining shoulder</td>
+          </tr>
+          <tr>
+            <td><strong>Decorations</strong></td>
+            <td>Flat truing and surface preparation</td>
+            <td>Perlage, Côtes de Genève, soleillage, colimaçonnage, guilloché, trait tiré, sablage</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tech-doc-box">
+        <h3>Workshop Glossary</h3>
+        <ul>
+          <li><strong>Pre-polishing <span class="fr-term">(adoucissage)</span>:</strong> Intermediate fine abrasion smoothing tool or file marks before final polishing.</li>
+          <li><strong>Brightening <span class="fr-term">(avivage)</span>:</strong> Final luster pass with wood (gentian, boxwood) or buff and abrasive paste.</li>
+          <li><strong>Edge rounding <span class="fr-term">(berçage)</span>:</strong> Unintended rounding of flat edges during polishing, avoided in true black polish.</li>
+          <li><strong>Abrasive stick <span class="fr-term">(cabron)</span>:</strong> Shaped wooden stick fitted with abrasive media or leather for detail work.</li>
+          <li><strong>Epilame treatment <span class="fr-term">(épilamage)</span>:</strong> Fluorinated surface treatment limiting oil spread outside lubrication zones.</li>
+          <li><strong>Flat lap <span class="fr-term">(lapidaire)</span>:</strong> Flat rotating plate used for lapping and truing surfaces.</li>
+          <li><strong>Burnishing <span class="fr-term">(roulage)</span>:</strong> Cold-working and sizing hardened pivots after heat treatment.</li>
+          <li><strong>Tumbling / Mass finishing <span class="fr-term">(tonnellation / trovalisation)</span>:</strong> Batch finishing in a barrel or vibrator with abrasive or polishing media (mindful that electrolytic/Maret polishing rounds sharp edges if used indiscriminately).</li>
+        </ul>
+
+        <h4>Industrial Cycle &amp; Modern Micro-Fabrication</h4>
+        <ul>
+          <li><strong>Three manufacturing stages:</strong> (1) Rough blanking (rolling, stamping, blanking) • (2) Dimensional finishing (turning, milling, wire or sinker EDM) • (3) Aesthetic finishing and galvanic treatments (rhodium, gold, ruthenium, nickel plating).</li>
+          <li><strong>Advanced processes &amp; special materials:</strong> Electroformed <strong>UV-LIGA</strong> / <strong>Mimetal</strong> parts (valuable for fine geometries, sharp corners, or integrated elastic features where wire EDM has limits), high-density alloys such as <strong>RECONIT</strong> (approx. 16–18.1 g/cm³ for oscillating weights or inertia masses), plasma-etched <strong>silicon</strong> components (DRIE, antimagnetic and lubrication-free), and precision machining of <strong>synthetic rubies</strong> (cutting, drilling, oliving, and polishing).</li>
+        </ul>
+      </div>
 
     </div>
   </div>
 
-  <!-- ================= BOTTOM NAVIGATION AND CONTACT ================= -->
-  <div style="margin-top: 40px; padding-top: 24px; border-top: 2px dashed #b0c4de; text-align: center;">
-    
-    <p style="font-family: 'Kalam', cursive, sans-serif; font-size: 15pt; color: #900c3f; font-weight: 700; margin-bottom: 20px;">
-      🏁 End of Module 06: Manufacturing and machining methods hold no more secrets for you.
-    </p>
-
-    <!-- EXPERT SUPPORT BOX -->
-    <div style="background-color: #f4f7fa; border: 1px solid #c8d7e6; border-radius: 8px; padding: 20px; max-width: 650px; margin: 0 auto 28px auto; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
-      <p style="font-family: 'Inter', sans-serif; font-size: 11pt; color: #1b365d; margin: 0 0 8px 0; font-weight: 700;">
-        The horological universe is infinite... Let's continue the discussion!
-      </p>
-      <p style="font-family: 'Inter', sans-serif; font-size: 9.5pt; color: #5a6b7c; margin: 0 0 16px 0; line-height: 1.5;">
-        This manual gathers the fundamental principles of watchmaking manufacturing, but it would be impossible to summarize all the richness of this field in a single chapter. I encourage you to pursue your own research. If during your learning you have questions, doubts, or if you simply wish to share a discovery, my door remains wide open. Write to me at <strong>swisstime.expert@gmail.com</strong>.
-      </p>
-      <a href="mailto:swisstime.expert@gmail.com" style="display: inline-block; background-color: #d9534f; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 9.5pt; font-weight: 600; transition: background-color 0.2s;">
-        ✉️ Contact the Expert
-      </a>
-    </div>
-    
-    <!-- NAVIGATION BUTTONS -->
-    <div class="btn-nav-row" style="justify-content: center; gap: 20px;">
-      <a href="index.html" class="btn-nav" style="background-color: #5a6b7c; color: white; padding: 12px 24px; font-size: 11pt;">📋 Return to Index</a>
-      <a href="_007-Habillage.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Proceed to Module 07: The Habillage ➔</a>
-    </div>
-    
+  <div class="btn-nav-row" style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #b0c4de; justify-content: flex-end;">
+    <a href="_007-Habillage.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Proceed to Module 07: Watch Exterior ➔</a>
   </div>
-  
+
   <footer>© 2026 Swiss Time Expert. All rights reserved.</footer>
-  
+
+  <!-- Loads a .glb only when a slot's data-glb attribute is populated -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const slots = [...document.querySelectorAll('.blender-slot-box')].filter(
+      (el) => el.dataset.glb && el.dataset.glb.trim() !== ''
+    );
+
+    if (slots.length > 0) {
+      const loader = new GLTFLoader();
+      const entries = [];
+
+      slots.forEach((container) => {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(35, container.clientWidth / container.clientHeight, 0.01, 100);
+        camera.position.set(0, 1.5, 2.6);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.45;
+        container.innerHTML = '';
+        container.appendChild(renderer.domElement);
+
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x64748b, 1.45));
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.autoRotate = true;
+
+        loader.load(container.dataset.glb.trim(), (gltf) => {
+          const root = gltf.scene;
+          const box = new THREE.Box3().setFromObject(root);
+          const maxDim = Math.max(...box.getSize(new THREE.Vector3()).toArray()) || 1;
+          root.scale.setScalar(1.9 / maxDim);
+          const cBox = new THREE.Box3().setFromObject(root);
+          root.position.sub(cBox.getCenter(new THREE.Vector3()));
+          scene.add(root);
+        });
+
+        entries.push({ scene, camera, renderer, controls });
+      });
+
+      function loop() {
+        requestAnimationFrame(loop);
+        entries.forEach(({ scene, camera, renderer, controls }) => {
+          controls.update();
+          renderer.render(scene, camera);
+        });
+      }
+      loop();
+    }
+  </script>
+
   <script src="../_ricerca.js"></script>
-<script src="../script.js"></script>n</body>
+  <script src="../script.js"></script>
+</body>
 </html>
