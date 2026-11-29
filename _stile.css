@@ -207,6 +207,55 @@ mark.search-highlight {
 }
 
 /* =========================================
+   RIQUADRI DI APPROFONDIMENTO & TABELLE (UNIFORMI: BLU NOTTE + ORO)
+   ========================================= */
+.tech-doc-box {
+  background: #ffffff;
+  border: 1px solid #dfd7c5;
+  border-left: 4px solid #b8860b;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 18px 0 24px 0;
+  color: #1e293b;
+}
+
+.tech-doc-box h3,
+.tech-doc-box h4 {
+  color: #132238;
+  margin-top: 0;
+}
+
+.tech-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tech-table th {
+  background-color: #131c2e;
+  color: #ffd43b;
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 8.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tech-table td {
+  border: 1px solid #e2e8f0;
+  padding: 9px 12px;
+  color: #1e293b;
+  vertical-align: top;
+}
+
+.tech-table tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+/* =========================================
    SCHEMI A BLOCCHI & CARD INTERATTIVE
    ========================================= */
 .schema-bloc-container {
