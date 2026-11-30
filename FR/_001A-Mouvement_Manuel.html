@@ -10,12 +10,20 @@
   <link rel="stylesheet" href="../_stile.css">
   
   <style>
-    /* Allineamento forzato per sincronizzare Header e Notebook durante lo zoom */
-    .header-card, .notebook-container {
+    /* Allineamento forzato per sincronizzare Header, Notebook, Navigazione e Footer durante lo zoom */
+    .header-card, .notebook-container, .btn-nav-row, footer {
       max-width: 1100px !important;
-      margin: 0 auto !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
       width: 100%;
       box-sizing: border-box;
+    }
+    .header-card {
+      margin-bottom: 24px !important;
+    }
+    footer {
+      padding-left: 12px;
+      padding-right: 12px;
     }
 
     /* Stili per le Lingue */
@@ -642,7 +650,7 @@
     
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Partie 1 sur 4 : Énergie, Barillet &amp; Chaîne Cinématique</h2>
+        <h2 class="handwritten-heading">Le Mouvement Mécanique : Énergie, Barillet &amp; Chaîne Cinématique</h2>
       </div>
       <div class="tag-chic">✍️ Notes de Cours &amp; Schémas</div>
     </div>
@@ -928,7 +936,7 @@
     </div> 
   </div> 
 
-  <div class="btn-nav-row" style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #b0c4de; justify-content: flex-end;">
+  <div class="btn-nav-row" style="margin-top: 32px; padding-top: 20px; border-top: 1px solid #263652; justify-content: flex-end;">
     <a href="_001B-Mouvement_Manuel.html" class="btn-nav" style="padding: 12px 24px; font-size: 10.5pt;">Suite du chapitre : Transmission et Rouages ➔</a>
   </div>
   
