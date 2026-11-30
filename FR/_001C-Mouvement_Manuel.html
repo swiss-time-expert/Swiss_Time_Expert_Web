@@ -213,95 +213,111 @@
       color: #1e293b !important;
     }
 
-    /* Visualizzatore 3D Échappement — Dark Atelier */
+    /* Visualizzatore 3D Échappement — Dark Atelier (allineato al Train 3D) */
     .esc-studio-card {
-      background: #0d131f;
-      border: 1px solid #263652;
-      border-top: 3px solid #d4af37;
-      border-radius: 10px;
-      padding: 16px;
-      margin: 24px 0;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-      color: #f1f5f9;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0d131f !important;
+      border: 1px solid #24324a !important;
+      border-radius: 10px !important;
+      padding: 16px !important;
+      margin: 24px 0 !important;
+      box-shadow: 0 10px 28px rgba(10, 18, 32, 0.35) !important;
+      color: #f1f5f9 !important;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
     }
     .esc-studio-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 10px !important;
+      margin-bottom: 12px !important;
     }
     .esc-studio-title {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #ffd43b;
+      margin: 0 !important;
+      font-size: 1.05rem !important;
+      font-weight: 700 !important;
+      color: #f3c64f !important;
+      border: none !important;
+      padding: 0 !important;
     }
     .esc-studio-hint {
-      margin: 3px 0 0 0;
-      font-size: 0.8rem;
-      color: #cbd5e1;
+      margin: 3px 0 0 0 !important;
+      font-size: 0.8rem !important;
+      color: #cbd5e1 !important;
     }
     #canvas-container-escapement {
-      width: 100%;
-      height: 480px;
-      background: radial-gradient(circle at center, #1b263b 0%, #090d16 100%);
-      border-radius: 8px;
-      border: 1px solid #263652;
-      position: relative;
-      overflow: hidden;
+      width: 100% !important;
+      height: 500px !important;
+      background: radial-gradient(circle at center, #1b263b 0%, #090d16 100%) !important;
+      border-radius: 8px !important;
+      border: 1px solid #1e293b !important;
+      position: relative !important;
+      overflow: hidden !important;
     }
-    #canvas-container-escapement.mode-pan { cursor: grab; }
-    #canvas-container-escapement.mode-pan:active { cursor: grabbing; }
+    #canvas-container-escapement.mode-pan { cursor: grab !important; }
+    #canvas-container-escapement.mode-pan:active { cursor: grabbing !important; }
     #canvas-container-escapement:fullscreen,
     #canvas-container-escapement:-webkit-full-screen {
       width: 100vw !important;
       height: 100vh !important;
-      border-radius: 0;
-      border: none;
+      border-radius: 0 !important;
+      border: none !important;
     }
-    .esc-hud-dock {
-      position: absolute;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 6px;
-      background: rgba(13, 19, 31, 0.9);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      border-radius: 10px;
-      padding: 7px 10px;
-      z-index: 25;
-      max-width: calc(100% - 24px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    #canvas-container-escapement .esc-hud-dock {
+      position: absolute !important;
+      bottom: 14px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 6px !important;
+      width: auto !important;
+      background: rgba(13, 19, 31, 0.88) !important;
+      backdrop-filter: blur(8px) !important;
+      border: 1px solid rgba(212, 175, 55, 0.45) !important;
+      border-radius: 10px !important;
+      padding: 7px 10px !important;
+      z-index: 25 !important;
+      max-width: calc(100% - 24px) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
     }
-    .esc-hud-sep {
-      width: 1px;
-      height: 20px;
-      background: rgba(148, 163, 184, 0.25);
-      margin: 0 2px;
+    #canvas-container-escapement .esc-hud-sep {
+      width: 1px !important;
+      height: 20px !important;
+      background: rgba(148, 163, 184, 0.25) !important;
+      margin: 0 2px !important;
     }
-    .esc-btn {
-      background: rgba(30, 41, 59, 0.92);
-      color: #f8fafc;
-      border: 1px solid #3b4c66;
-      padding: 6px 11px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      user-select: none;
-      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    #canvas-container-escapement .esc-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: auto !important;
+      background: rgba(30, 41, 59, 0.92) !important;
+      color: #f8fafc !important;
+      border: 1px solid #3b4c66 !important;
+      padding: 6px 11px !important;
+      border-radius: 6px !important;
+      font-size: 0.8rem !important;
+      font-weight: 600 !important;
+      line-height: 1.2 !important;
+      cursor: pointer !important;
+      user-select: none !important;
+      white-space: nowrap !important;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s !important;
     }
-    .esc-btn:hover { background: #2c3e55; border-color: #d4af37; }
-    .esc-btn:active { transform: scale(0.96); }
-    .esc-btn.active { background: #b8860b; border-color: #ffd43b; color: #ffffff; }
+    #canvas-container-escapement .esc-btn:hover {
+      background: #2c3e55 !important;
+      border-color: #d4af37 !important;
+    }
+    #canvas-container-escapement .esc-btn:active { transform: scale(0.96) !important; }
+    #canvas-container-escapement .esc-btn.active {
+      background: #b8860b !important;
+      border-color: #f3c64f !important;
+      color: #ffffff !important;
+    }
     .esc-studio-caption {
       text-align: center;
       font-size: 0.84rem;
@@ -654,9 +670,9 @@
     if (escContainer) {
       const scene = new THREE.Scene();
 
-      // Inquadratura iniziale dall'alto inclinata (come la seconda immagine)
-      const defaultCamPos = new THREE.Vector3(0.0, 3.6, 2.45);
-      const defaultTarget = new THREE.Vector3(0.0, 0.0, 0.0);
+      // Inquadratura iniziale dall'alto inclinata (ben vicina e centrata, come la seconda foto)
+      const defaultCamPos = new THREE.Vector3(0.0, 1.55, 1.15);
+      const defaultTarget = new THREE.Vector3(0.0, -0.05, 0.0);
 
       const camera = new THREE.PerspectiveCamera(
         38,
@@ -678,18 +694,22 @@
       scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
       scene.environmentIntensity = 1.35;
 
-      // Illuminazione rinforzata per far risaltare ottone, acciaio e rubini su sfondo scuro
-      scene.add(new THREE.AmbientLight(0xffffff, 1.35));
-      const keyLight = new THREE.DirectionalLight(0xfff6e0, 2.6);
-      keyLight.position.set(4, 9, 5);
+      // Illuminazione da studio rinforzata per ottone caldo, acciaio lucido, spirale e rubini
+      scene.add(new THREE.AmbientLight(0xffffff, 1.85));
+      const keyLight = new THREE.DirectionalLight(0xfff7e6, 3.1);
+      keyLight.position.set(3.5, 8, 4.5);
       scene.add(keyLight);
 
-      const rimLight = new THREE.DirectionalLight(0xa8ccff, 1.5);
-      rimLight.position.set(-5, 6, -4);
+      const rimLight = new THREE.DirectionalLight(0xbcd6ff, 1.9);
+      rimLight.position.set(-4.5, 6, -4);
       scene.add(rimLight);
 
-      const frontFill = new THREE.PointLight(0xffe7b3, 1.4, 18);
-      frontFill.position.set(0, 3.2, 3.5);
+      const topDownLight = new THREE.DirectionalLight(0xffffff, 1.8);
+      topDownLight.position.set(0, 10, 0.5);
+      scene.add(topDownLight);
+
+      const frontFill = new THREE.PointLight(0xffe9bd, 1.7, 16);
+      frontFill.position.set(0, 2.2, 2.5);
       scene.add(frontFill);
 
       const controls = new OrbitControls(camera, renderer.domElement);
@@ -746,7 +766,7 @@
           const size = box.getSize(new THREE.Vector3());
           const maxDim = Math.max(size.x, size.y, size.z) || 1;
 
-          escRoot.scale.setScalar(2.65 / maxDim);
+          escRoot.scale.setScalar(4.15 / maxDim);
           box.setFromObject(escRoot);
           box.getCenter(center);
           escRoot.position.sub(center);
@@ -822,7 +842,7 @@
 
       function zoomStep(factor) {
         const offset = camera.position.clone().sub(controls.target);
-        const nextLen = THREE.MathUtils.clamp(offset.length() * factor, 0.8, 12.0);
+        const nextLen = THREE.MathUtils.clamp(offset.length() * factor, 0.45, 7.5);
         offset.setLength(nextLen);
         camera.position.copy(controls.target).add(offset);
         controls.update();
