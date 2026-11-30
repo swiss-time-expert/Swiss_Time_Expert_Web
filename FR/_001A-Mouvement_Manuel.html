@@ -850,6 +850,108 @@
       margin-top: 6px;
     }
 
+
+    /* =========================================================================
+       BANNER EQUILIBRATO (TITOLI A SX, LOGO + COMANDI A DX) E RESPONSIVE MOBILE
+       ========================================================================= */
+    .header-card {
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 24px !important;
+      padding: 20px 26px !important;
+    }
+    .header-left-block {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      text-align: left !important;
+    }
+    .header-left-block h1 {
+      font-size: 1.55rem !important;
+      line-height: 1.25 !important;
+      margin: 8px 0 6px 0 !important;
+    }
+    .header-left-block .subtitle {
+      margin: 0 !important;
+      font-size: 0.95rem !important;
+    }
+    .header-right-block {
+      flex: 0 0 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-end !important;
+      justify-content: center !important;
+      gap: 10px !important;
+    }
+    .header-right-block .header-logo-link img {
+      max-height: 54px !important;
+      width: auto !important;
+      display: block !important;
+    }
+    .header-controls {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      gap: 8px !important;
+      margin-top: 0 !important;
+    }
+    .header-controls .dropdown {
+      margin-right: 0 !important;
+    }
+    .header-controls .dropdown-content {
+      left: auto !important;
+      right: 0 !important;
+    }
+    .header-controls .lang-switcher {
+      margin-right: 0 !important;
+      gap: 5px !important;
+    }
+    .header-controls .lang-btn {
+      padding: 5px 9px !important;
+      font-size: 0.8rem !important;
+    }
+    .header-controls .dropbtn,
+    .header-controls .theme-toggle-btn {
+      padding: 5px 11px !important;
+      font-size: 0.84rem !important;
+    }
+
+    @media (max-width: 768px) {
+      .header-card {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 16px !important;
+        gap: 14px !important;
+      }
+      .header-right-block {
+        order: -1;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100% !important;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      }
+      .header-right-block .header-logo-link img {
+        max-height: 40px !important;
+      }
+      .header-controls {
+        justify-content: flex-end !important;
+        gap: 6px !important;
+      }
+      .header-controls .dropdown-content {
+        left: 0 !important;
+        right: auto !important;
+        min-width: 260px !important;
+      }
+      .header-left-block h1 {
+        font-size: 1.25rem !important;
+      }
+    }
+
   </style>
 
   <!-- Import Map unico per Three.js r160 -->
@@ -873,16 +975,28 @@
   </div>
 
   <div class="header-card">
-    
-    <!-- COLONNA SINISTRA: Testi e Navigazione -->
     <div class="header-left-block">
       <div class="badge">Haute Horlogerie — Brevet Fédéral</div>
-      <h1>Le Mouvement à Remontage Manuel : Énergie, Barillet &amp; Régulation de Couple</h1>
-      <p class="subtitle">Cours d'expertise horlogère — Énergie, Barillet &amp; Train</p>
-      
+      <h1>Le Mouvement à Remontage Manuel</h1>
+      <p class="subtitle">Cours d'expertise horlogère — Énergie, Barillet &amp; Train de Rouage</p>
+    </div>
+
+    <div class="header-right-block">
+      <a href="index.html" class="header-logo-link" title="Accueil Swiss Time Expert">
+        <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
+      </a>
+
       <div class="header-controls">
+        <div class="lang-switcher">
+          <a href="#" class="lang-btn active">FR</a>
+          <a href="../EN/_001A-Mouvement_Manuel.html" class="lang-btn">EN</a>
+          <a href="../DE/_001A-Mouvement_Manuel.html" class="lang-btn">DE</a>
+        </div>
+
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Basculer entre thème sombre et clair">Light</button>
+
         <div class="dropdown">
-          <button class="dropbtn">☰ Menu Principal</button>
+          <button class="dropbtn">☰ Menu</button>
           <div class="dropdown-content">
             <a href="_001A-Mouvement_Manuel.html">1. Le Mouvement à Remontage Manuel</a>
             <a href="_002-la-montre-automatique.html">2. La Montre Automatique</a>
@@ -894,24 +1008,8 @@
             <a href="_008-Histoire_Mesure_Temps.html">8. Histoire de la Mesure du Temps</a>
           </div>
         </div>
-
-        <div class="lang-switcher">
-          <a href="#" class="lang-btn active">FR</a>
-          <a href="../EN/_001A-Mouvement_Manuel.html" class="lang-btn">EN</a>
-          <a href="../DE/_001A-Mouvement_Manuel.html" class="lang-btn">DE</a>
-        </div>
-
-        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Basculer entre thème sombre et clair">Light</button>
       </div>
     </div>
-    
-    <!-- COLONNA DESTRA: Logo collegato alla Home -->
-    <div class="header-right-block">
-      <a href="index.html" class="header-logo-link" title="Accueil Swiss Time Expert">
-        <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
-      </a>
-    </div>
-
   </div>
 
   <div class="notebook-container" id="notebook-main">
@@ -1090,30 +1188,34 @@
         <li><strong>Le Couvercle :</strong> Élément de fermeture qui assure le guidage axial de l'arbre et protège le mécanisme des poussières.</li>
       </ul>
 
-      <!-- 3. MODELLO 3D INTERATTIVO DEL BARILLET (OUVERTURE LATÉRALE EN COUCHE + RESSORT EN HAUT + PIVOT FIXE) -->
+      <!-- 3. MODULE 3D BARILLET — TRAVAUX EN COURS (STAND-BY) -->
       <div class="img-always-visible">
-        <div class="interactive-wrapper" style="position: relative; background: #ffffff; border: 1px solid #dcdcdc; border-radius: 8px; padding: 15px;">
-          
-          <div id="canvas-container-barillet" style="width: 100%; height: 470px; background-color: #ffffff; border-radius: 8px; position: relative; overflow: hidden; border: 1px solid #e4e8ee;">
-            <div id="label-tambour" style="position: absolute; display: none; background: #1a365d; color: #fff; padding: 4px 9px; font-size: 11px; font-weight: bold; border-radius: 4px; pointer-events: none; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.25); white-space: nowrap;">1. Tambour &amp; Roue</div>
-            <div id="label-molla" style="position: absolute; display: none; background: #b8860b; color: #fff; padding: 4px 9px; font-size: 11px; font-weight: bold; border-radius: 4px; pointer-events: none; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.25); white-space: nowrap;">2. Ressort-moteur</div>
-            <div id="label-arbre" style="position: absolute; display: none; background: #1a365d; color: #fff; padding: 4px 9px; font-size: 11px; font-weight: bold; border-radius: 4px; pointer-events: none; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.25); white-space: nowrap;">3. Arbre de barillet</div>
-            <div id="label-coperchio" style="position: absolute; display: none; background: #1a365d; color: #fff; padding: 4px 9px; font-size: 11px; font-weight: bold; border-radius: 4px; pointer-events: none; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.25); white-space: nowrap;">4. Couvercle</div>
+        <div class="interactive-wrapper" style="position: relative; background: #0d131f; border: 1px solid #d4af37; border-radius: 10px; padding: 18px; box-shadow: 0 10px 26px rgba(0,0,0,0.45);">
+          <div style="width: 100%; min-height: 310px; background: radial-gradient(circle at center, #19253c 0%, #090d16 100%); border-radius: 8px; border: 1px dashed rgba(212, 175, 55, 0.55); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px 20px; box-sizing: border-box;">
+            <svg width="86" height="86" viewBox="0 0 86 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="margin-bottom: 14px;">
+              <circle cx="43" cy="43" r="36" stroke="#d4af37" stroke-width="2" stroke-dasharray="5 4"/>
+              <circle cx="43" cy="43" r="24" stroke="#ffd43b" stroke-width="2.2"/>
+              <path d="M43 24C52.5 24 60 31.5 60 41C60 49.5 53.5 56 45 56C37.5 56 32 50.5 32 43C32 37 36.5 32 42.5 32C47.5 32 51 35.5 51 40.5C51 44.5 48 47.5 44 47.5" stroke="#ffd43b" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="43" cy="43" r="3.5" fill="#d4af37"/>
+              <path d="M43 3V10M43 76V83M3 43H10M76 43H83M14.7 14.7L19.6 19.6M66.4 66.4L71.3 71.3M71.3 14.7L66.4 19.6M19.6 66.4L14.7 71.3" stroke="#d4af37" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <span style="display: inline-block; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: #0d131f; background: #ffd43b; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;">
+              🛠️ Travaux en cours — Modélisation 3D
+            </span>
+            <h4 style="margin: 0 0 8px 0; color: #ffd43b; font-size: 1.12rem; font-weight: 800;">
+              Vue Éclatée Interactive du Barillet en Préparation
+            </h4>
+            <p style="margin: 0; max-width: 520px; color: #cbd5e1; font-size: 0.9rem; line-height: 1.55;">
+              L'animation interactive d'ouverture du tambour, du ressort-moteur, de l'arbre et du couvercle est en cours de calibration d'atelier.
+            </p>
           </div>
-
-          <div style="margin-top: 15px; padding: 10px 14px; background: #f8f9fa; border-radius: 6px; display: flex; align-items: center; gap: 15px; border: 1px solid #e2e8f0;">
-            <label for="exploder-barillet" style="font-size: 14px; font-weight: bold; color: #1a365d; white-space: nowrap;">⚙️ Contrôle de l'Exploso :</label>
-            <input type="range" id="exploder-barillet" min="0" max="100" value="0" style="flex-grow: 1; cursor: pointer; accent-color: #b8860b;">
-            <span id="val-scale-barillet" style="font-size: 13px; font-weight: bold; color: #1a365d; min-width: 42px; text-align: right;">0%</span>
-          </div>
-
-          <div class="img-caption" style="margin-top: 10px;">📷 VUE TECHNIQUE 3D — Barillet ETA 6498-1 (Faites glisser pour pivoter librement ; ouvrez avec le curseur pour dégager le couvercle et le tambour latéralement avec le ressort en haut).</div>
+          <div class="img-caption" style="margin-top: 12px; color: #cbd5e1;">📷 MODÈLE 3D D'ATELIER — Barillet ETA 6498-1 (Mise à jour interactive en cours).</div>
         </div>
       </div>
 
       <!-- BLOCCO DI APPROFONDIMENTO TECNICO CON LA BARRA ORO A SINISTRA -->
       <div class="tech-doc-box">
-        <h3>4.1 Généralités et Rôle de l'Accumulateur d'Énergie</h3>
+        <h3>2.1 Généralités et Rôle de l'Accumulateur d'Énergie</h3>
         <p>Dans l'architecture d'un mouvement mécanique, l'énergie initiale est apportée par l'utilisateur lorsqu'il manipule la couronne de remontoir pour armer le ressort de barillet. Le système fonctionne ainsi comme un accumulateur d'énergie cinétique convertie en énergie potentielle élastique.</p>
         <p>La chaîne fonctionnelle classique de l'horlogerie se décompose en cinq grands sous-ensembles :</p>
         <ul>
@@ -1124,8 +1226,8 @@
           <li><strong>Régulation &amp; Affichage :</strong> Organe réglant et affichage de l'heure.</li>
         </ul>
 
-        <h3>4.2 Le Barillet et son Ressort</h3>
-        <h4>4.2.1 Descriptif technique de l'assemblage</h4>
+        <h3>2.2 Le Barillet et son Ressort</h3>
+        <h4>2.2.1 Descriptif technique de l'assemblage</h4>
         <p>L'ensemble du barillet est généralement composé de quatre éléments fondamentaux :</p>
         <ul>
           <li><strong>Tambour de barillet :</strong> Boîte cylindrique abritant le ressort et servant de pivotement à l'arbre. Une encoche ou un dégagement sur le diamètre intérieur permet d'accrocher l'extrémité du ressort pour assurer l'entraînement du tambour.</li>
@@ -1134,11 +1236,11 @@
           <li><strong>Couvercle de barillet :</strong> Élément de fermeture de la boîte qui participe également au guidage et au pivotement de l'arbre.</li>
         </ul>
 
-        <h4>4.2.2 Principe physique et évolution géométrique</h4>
+        <h4>2.2.2 Principe physique et évolution géométrique</h4>
         <p>Le ressort se présente sous la forme d'une lame à section rectangulaire. En cherchant à reprendre sa forme initiale après avoir été enroulé serré autour de la bonde de l'arbre, il produit le couple nécessaire au fonctionnement du mouvement.</p>
         <p>Historiquement, la géométrie du ressort a évolué d'un enroulement spiralé classique vers la forme en S inversé (ou bride à retour), optimisée en fonction de la limite d'élasticité du matériau pour garantir une restitution d'énergie plus linéaire. La denture périphérique du tambour transmet directement ce couple au rouage de minuterie et de moyenne.</p>
 
-        <h3>4.3 Analyse Cinématique : Nombre de Tours et États du Ressort</h3>
+        <h3>2.3 Analyse Cinématique : Nombre de Tours et États du Ressort</h3>
         <p>Pour modéliser le comportement du ressort, on distingue trois états fondamentaux de développement :</p>
         <ul>
           <li><strong>N'' :</strong> Nombre de tours du ressort entièrement armé (enroulé serré autour de la bonde).</li>
@@ -1152,13 +1254,13 @@
           <li>Nombre de tours utiles dans le barillet (ΔN_u) : <div class="formula-math">ΔN_u = N'' - N'</div></li>
         </ul>
 
-        <h3>4.4 Paramètres de Conception et Formules d'Ingénierie</h3>
-        <h4>4.4.1 Longueur théorique du ressort</h4>
+        <h3>2.4 Paramètres de Conception et Formules d'Ingénierie</h3>
+        <h4>2.4.1 Longueur théorique du ressort</h4>
         <p>La longueur active <em>L</em> du ressort dépend de la géométrie du tambour et de la bonde :</p>
         <div class="formula-math">L ≈ (R² - r²) / (2 · e)</div>
         <p><em>(Note empirique d'atelier : pour optimiser l'énergie réelle, cette longueur théorique est généralement majorée de 10 % à 33 % selon les dimensions du mouvement).</em></p>
 
-        <h4>4.4.2 Moment de force maximal (M_opmax)</h4>
+        <h4>2.4.2 Moment de force maximal (M_opmax)</h4>
         <p>Lorsque le ressort est complètement armé autour de la bonde, le moment de force maximal se calcule via l'expression :</p>
         <div class="formula-math">M_opmax = (E · h · e³) / (12 · L) · 2π · ΔN_t</div>
         <p><strong>Où :</strong></p>
@@ -1170,7 +1272,7 @@
           <li><strong>Δ N_t</strong> = Nombre de tours de développement total.</li>
         </ul>
 
-        <h4>4.4.3 Propriétés de la Matière</h4>
+        <h4>2.4.3 Propriétés de la Matière</h4>
         <p>Les ressorts modernes de haute horlogerie utilisent des alliages à durcissement structural à base de cobalt, nickel et chrome (ex. Nivaflex). Ces matériaux amagnétiques offrent une ductilité élevée, une résistance à la corrosion et supportent de fortes contraintes élastiques sans déformation plastique permanente.</p>
         <p><strong>Tension limite admissible (σ_max) :</strong> Comprise entre 2840 MPa et 3340 MPa selon les grades.</p>
       </div>
@@ -1974,8 +2076,8 @@
       const PARTS = [
         {
           file: '_001B-Mouvement_Manuel.html',
-          kicker: 'Suite du Chapitre',
-          fallbackTitle: 'De l’Énergie à la Transmission : Rouages & Rapports'
+          kicker: 'Chaîne Cinématique — Suite',
+          fallbackTitle: 'Alliages de Ressort &amp; Train de Rouage'
         },
         {
           file: '_001C-Mouvement_Manuel.html',

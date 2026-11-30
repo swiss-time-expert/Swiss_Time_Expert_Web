@@ -514,33 +514,126 @@
       }
     }
 
+
+    /* =========================================================================
+       BANNER EQUILIBRATO (TITOLI A SX, LOGO + COMANDI A DX) E RESPONSIVE MOBILE
+       ========================================================================= */
+    .header-card {
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 24px !important;
+      padding: 20px 26px !important;
+    }
+    .header-left-block {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      text-align: left !important;
+    }
+    .header-left-block h1 {
+      font-size: 1.55rem !important;
+      line-height: 1.25 !important;
+      margin: 8px 0 6px 0 !important;
+    }
+    .header-left-block .subtitle {
+      margin: 0 !important;
+      font-size: 0.95rem !important;
+    }
+    .header-right-block {
+      flex: 0 0 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-end !important;
+      justify-content: center !important;
+      gap: 10px !important;
+    }
+    .header-right-block .header-logo-link img {
+      max-height: 54px !important;
+      width: auto !important;
+      display: block !important;
+    }
+    .header-controls {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      gap: 8px !important;
+      margin-top: 0 !important;
+    }
+    .header-controls .dropdown {
+      margin-right: 0 !important;
+    }
+    .header-controls .dropdown-content {
+      left: auto !important;
+      right: 0 !important;
+    }
+    .header-controls .lang-switcher {
+      margin-right: 0 !important;
+      gap: 5px !important;
+    }
+    .header-controls .lang-btn {
+      padding: 5px 9px !important;
+      font-size: 0.8rem !important;
+    }
+    .header-controls .dropbtn,
+    .header-controls .theme-toggle-btn {
+      padding: 5px 11px !important;
+      font-size: 0.84rem !important;
+    }
+
+    @media (max-width: 768px) {
+      .header-card {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 16px !important;
+        gap: 14px !important;
+      }
+      .header-right-block {
+        order: -1;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100% !important;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      }
+      .header-right-block .header-logo-link img {
+        max-height: 40px !important;
+      }
+      .header-controls {
+        justify-content: flex-end !important;
+        gap: 6px !important;
+      }
+      .header-controls .dropdown-content {
+        left: 0 !important;
+        right: auto !important;
+        min-width: 260px !important;
+      }
+      .header-left-block h1 {
+        font-size: 1.25rem !important;
+      }
+    }
+
   </style>
 </head>
 <body>
 
   <!-- ================= HEADER A DUE COLONNE ================= -->
   <div class="header-card">
-    
     <div class="header-left-block">
       <div class="badge">Haute Horlogerie — Brevet Fédéral</div>
-      <h1>Transmission et Rouages : Calcul du Train de Rouage en Horlogerie</h1>
-      <p class="subtitle">Cours d'expertise horlogère — Caractéristiques Techniques</p>
-      
-      <div class="header-controls">
-        <div class="dropdown">
-          <button class="dropbtn">☰ Menu Principal</button>
-          <div class="dropdown-content">
-            <a href="_001A-Mouvement_Manuel.html">1. Le Mouvement à Remontage Manuel</a>
-            <a href="_002-la-montre-automatique.html">2. La Montre Automatique</a>
-            <a href="_003-Horloge_Electronique.html">3. L'Horloge Électronique & Quartz</a>
-            <a href="_004-Complications.html">4. Les Complications</a>
-            <a href="_005-Familles_Matieres.html">5. Les Familles de Matières</a>
-            <a href="_006-Fhasses_Fabrication.html">6. Phases et Technologies de Fabrication</a>
-            <a href="_007-Habillage.html">7. L'Habillage de la Montre</a>
-            <a href="#">8. Histoire de la Mesure du Temps</a>
-          </div>
-        </div>
+      <h1>Le Mouvement à Remontage Manuel</h1>
+      <p class="subtitle">Cours d'expertise horlogère — Alliages Nivaflex® &amp; Train de Rouage</p>
+    </div>
 
+    <div class="header-right-block">
+      <a href="index.html" class="header-logo-link" title="Accueil Swiss Time Expert">
+        <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
+      </a>
+
+      <div class="header-controls">
         <div class="lang-switcher">
           <a href="#" class="lang-btn active">FR</a>
           <a href="../EN/_001B-Mouvement_Manuel.html" class="lang-btn">EN</a>
@@ -548,15 +641,22 @@
         </div>
 
         <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Basculer entre thème sombre et clair">Light</button>
+
+        <div class="dropdown">
+          <button class="dropbtn">☰ Menu</button>
+          <div class="dropdown-content">
+            <a href="_001A-Mouvement_Manuel.html">1. Le Mouvement à Remontage Manuel</a>
+            <a href="_002-la-montre-automatique.html">2. La Montre Automatique</a>
+            <a href="_003-Horloge_Electronique.html">3. L'Horloge Électronique &amp; Quartz</a>
+            <a href="_004-Complications.html">4. Les Complications</a>
+            <a href="_005-Familles_Matieres.html">5. Les Familles de Matières</a>
+            <a href="_006-Fhasses_Fabrication.html">6. Phases et Technologies de Fabrication</a>
+            <a href="_007-Habillage.html">7. L'Habillage de la Montre</a>
+            <a href="_008-Histoire_Mesure_Temps.html">8. Histoire de la Mesure du Temps</a>
+          </div>
+        </div>
       </div>
     </div>
-    
-    <div class="header-right-block">
-      <a href="index.html" class="header-logo-link" title="Accueil Swiss Time Expert">
-        <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
-      </a>
-    </div>
-
   </div>
 
   <!-- ================= NOTEBOOK ================= -->
@@ -564,7 +664,7 @@
     
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">De l'Énergie à la Transmission : Rouages &amp; Rapports</h2>
+        <h2 class="handwritten-heading">Alliages de Ressort, Transmission &amp; Calcul des Rouages</h2>
       </div>
       <div class="tag-chic">✍️ Notes de Cours & Schémas</div>
     </div>
