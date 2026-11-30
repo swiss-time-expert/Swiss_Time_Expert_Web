@@ -671,7 +671,7 @@
       const scene = new THREE.Scene();
 
       // Inquadratura iniziale dall'alto inclinata (ben vicina e centrata, come la seconda foto)
-      const defaultCamPos = new THREE.Vector3(0.0, 1.55, 1.15);
+      const defaultCamPos = new THREE.Vector3(0.0, 2.25, 1.65);
       const defaultTarget = new THREE.Vector3(0.0, -0.05, 0.0);
 
       const camera = new THREE.PerspectiveCamera(
@@ -766,7 +766,7 @@
           const size = box.getSize(new THREE.Vector3());
           const maxDim = Math.max(size.x, size.y, size.z) || 1;
 
-          escRoot.scale.setScalar(4.15 / maxDim);
+          escRoot.scale.setScalar(3.35 / maxDim);
           box.setFromObject(escRoot);
           box.getCenter(center);
           escRoot.position.sub(center);
@@ -781,6 +781,7 @@
             });
           }
 
+          onResize();
           camera.position.copy(defaultCamPos);
           controls.target.copy(defaultTarget);
           controls.update();
