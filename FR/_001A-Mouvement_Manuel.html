@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert - 1. Le Mouvement à Remontage Manuel</title>
+  <title>Swiss Time Expert — Le Mouvement à Remontage Manuel : Énergie & Barillet</title>
   
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="shortcut icon" type="image/png" href="../favicon.png?v=2">
@@ -480,6 +480,100 @@
       display: block;
       background: #0b1933;
     }
+
+    .quick-section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      margin: 0 0 22px 0;
+      background: #0d131f;
+      border: 1px solid #263652;
+      border-left: 4px solid #d4af37;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+    .quick-section-label {
+      color: #ffd43b;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .quick-section-link {
+      color: #e2e8f0;
+      text-decoration: none;
+      background: #131c2e;
+      border: 1px solid #263652;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .quick-section-link:hover {
+      background: #19253c;
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    html[data-theme="light"] .quick-section-bar {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      border-left-color: #b8860b;
+    }
+    html[data-theme="light"] .quick-section-label { color: #132238; }
+    html[data-theme="light"] .quick-section-link {
+      background: #f8fafc;
+      color: #132238;
+      border-color: #cbd5e1;
+    }
+
+    .floating-mini-nav {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(13, 19, 31, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .floating-mini-nav.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .mini-nav-btn {
+      background: #131c2e;
+      color: #f8fafc;
+      border: 1px solid #263652;
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .mini-nav-btn:hover {
+      background: #19253c;
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    .mini-nav-btn.gold {
+      color: #ffd43b;
+      border-color: rgba(212, 175, 55, 0.55);
+    }
+
   </style>
 
   <!-- Import Map unico per Three.js r160 -->
@@ -507,7 +601,7 @@
     <!-- COLONNA SINISTRA: Testi e Navigazione -->
     <div class="header-left-block">
       <div class="badge">Haute Horlogerie — Brevet Fédéral</div>
-      <h1>1. Le Mouvement à Remontage Manuel : Comment Fonctionne une Montre Mécanique ?</h1>
+      <h1>Le Mouvement à Remontage Manuel : Énergie, Barillet &amp; Régulation de Couple</h1>
       <p class="subtitle">Cours d'expertise horlogère — Énergie, Barillet &amp; Train</p>
       
       <div class="header-controls">
@@ -548,12 +642,21 @@
     
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Module 01 : Énergie, Barillet &amp; Chaîne Cinématique</h2>
+        <h2 class="handwritten-heading">Partie 1 sur 4 : Énergie, Barillet &amp; Chaîne Cinématique</h2>
       </div>
       <div class="tag-chic">✍️ Notes de Cours &amp; Schémas</div>
     </div>
 
     <div class="handwritten-body" id="course-content-area">
+
+      <nav class="quick-section-bar" aria-label="Navigation rapide de la section">
+        <span class="quick-section-label">Repères :</span>
+        <a href="#p1" class="quick-section-link">Schéma Bloc</a>
+        <a href="#eta-6498-section" class="quick-section-link">ETA 6498-1 (3D)</a>
+        <a href="#barillet" class="quick-section-link">Barillet</a>
+        <a href="#croix-de-malte" class="quick-section-link">Croix de Malte &amp; Fusée</a>
+        <a href="_001B-Mouvement_Manuel.html" class="quick-section-link">Suite : Transmission ➔</a>
+      </nav>
 
       <h2 id="p1">1. Schéma Bloc du Mouvement Mécanique</h2>
       <p>Le schéma bloc définit l'architecture fonctionnelle fondamentale de la montre mécanique à remontage manuel. L'énergie accumulée est transmise, distribuée et régulée de façon continue :</p>
@@ -826,7 +929,7 @@
   </div> 
 
   <div class="btn-nav-row" style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #b0c4de; justify-content: flex-end;">
-    <a href="_001B-Mouvement_Manuel.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Continuer la lecture ➔</a>
+    <a href="_001B-Mouvement_Manuel.html" class="btn-nav" style="padding: 12px 24px; font-size: 10.5pt;">Suite du chapitre : Transmission et Rouages ➔</a>
   </div>
   
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
@@ -1558,6 +1661,35 @@
     }
   </script>
   
+
+  <div class="floating-mini-nav" id="floating-mini-nav" aria-label="Accès rapide">
+    <button type="button" class="mini-nav-btn gold" id="scroll-top-btn" title="Retour en haut">↑ Haut</button>
+    <a href="#eta-6498-section" class="mini-nav-btn" title="Vue 3D ETA 6498-1">3D ETA</a>
+    <a href="#barillet" class="mini-nav-btn" title="Barillet">Barillet</a>
+    <a href="_001B-Mouvement_Manuel.html" class="mini-nav-btn" title="Partie suivante">Suiv. →</a>
+  </div>
+
+  <script>
+    (function () {
+      const miniNav = document.getElementById('floating-mini-nav');
+      const headerEl = document.querySelector('.header-card');
+      const topBtn = document.getElementById('scroll-top-btn');
+      function updateMiniNav() {
+        if (!miniNav) return;
+        const threshold = headerEl ? headerEl.offsetHeight : 180;
+        miniNav.classList.toggle('visible', window.scrollY > threshold);
+      }
+      if (topBtn) {
+        topBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+      window.addEventListener('scroll', updateMiniNav, { passive: true });
+      window.addEventListener('resize', updateMiniNav);
+      updateMiniNav();
+    })();
+  </script>
+
   <script src="../_ricerca.js"></script>
   <script src="../script.js"></script>
 </body>

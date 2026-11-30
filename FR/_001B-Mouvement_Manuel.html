@@ -390,34 +390,96 @@
       margin-top: 6px;
     }
 
+    /* Box interni dentro .tech-doc-box (es. 1° e 2° calcolo che avevano style="background: #fff") */
+    .tech-doc-box div[style*="background: #fff"],
+    .tech-doc-box div[style*="background:#fff"] {
+      background: #131c2e !important;
+      border: 1px solid #263652 !important;
+      border-left: 4px solid #d4af37 !important;
+      border-radius: 8px !important;
+      color: #e2e8f0 !important;
+    }
+    .tech-doc-box div[style*="background: #fff"] p,
+    .tech-doc-box div[style*="background: #fff"] li {
+      color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] .tech-doc-box div[style*="background: #fff"],
+    html[data-theme="light"] .tech-doc-box div[style*="background:#fff"] {
+      background: #ffffff !important;
+      border-color: #dcdcdc !important;
+      border-left-color: #b8860b !important;
+      color: #1e293b !important;
+    }
+
     /* Tabella dedicata ai rapporti di trasmissione (stile Dark Atelier blu notte + oro) */
     .transmission-ratio-table {
       width: 100%;
-      border-collapse: collapse;
+      border-collapse: separate;
+      border-spacing: 0;
       margin: 14px 0 18px 0;
       background: #0d131f;
       border: 1px solid #d4af37;
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: hidden;
       font-size: 0.92rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
     }
     .transmission-ratio-table th {
       background: #19253c;
       color: #ffd43b;
-      border: 1px solid #263652;
-      padding: 9px 12px;
+      border-bottom: 2px solid #d4af37;
+      border-right: 1px solid #263652;
+      padding: 11px 14px;
       text-align: left;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
+    }
+    .transmission-ratio-table th:last-child,
+    .transmission-ratio-table td:last-child {
+      border-right: none;
     }
     .transmission-ratio-table td {
-      border: 1px solid #263652;
-      padding: 8px 12px;
+      border-bottom: 1px solid #263652;
+      border-right: 1px solid #263652;
+      padding: 10px 14px;
       color: #e2e8f0;
+    }
+    .transmission-ratio-table tr:last-child td {
+      border-bottom: none;
     }
     .transmission-ratio-table tr:nth-child(even) td {
       background: #131c2e;
+    }
+    .transmission-ratio-table td:nth-child(3),
+    .transmission-ratio-table td:nth-child(4),
+    .transmission-ratio-table th:nth-child(3),
+    .transmission-ratio-table th:nth-child(4) {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .transmission-ratio-table td:nth-child(4) {
+      color: #ffd43b;
+      font-weight: 800;
+    }
+    html[data-theme="light"] .transmission-ratio-table {
+      background: #ffffff;
+      border-color: #b8860b;
+    }
+    html[data-theme="light"] .transmission-ratio-table th {
+      background: #132238;
+      color: #ffd43b;
+    }
+    html[data-theme="light"] .transmission-ratio-table td {
+      color: #1e293b;
+      border-color: #cbd5e1;
+    }
+    html[data-theme="light"] .transmission-ratio-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    html[data-theme="light"] .transmission-ratio-table td:nth-child(4) {
+      color: #9a6b00;
     }
     .table-scroll-wrap {
       width: 100%;
@@ -468,11 +530,15 @@
           <a href="../EN/_001B-Mouvement_Manuel.html" class="lang-btn">EN</a>
           <a href="../DE/_001B-Mouvement_Manuel.html" class="lang-btn">DE</a>
         </div>
+
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Basculer entre thème sombre et clair">Light</button>
       </div>
     </div>
     
     <div class="header-right-block">
-     <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
+      <a href="index.html" class="header-logo-link" title="Accueil Swiss Time Expert">
+        <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
+      </a>
     </div>
 
   </div>
@@ -482,7 +548,7 @@
     
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">De l'Énergie à la Transmission : Rouages &amp; Rapports</h2>
+        <h2 class="handwritten-heading">Partie 2 sur 4 : Transmission, Rouages &amp; Rapports</h2>
       </div>
       <div class="tag-chic">✍️ Notes de Cours & Schémas</div>
     </div>
@@ -776,6 +842,32 @@
     <a href="_001A-Mouvement_Manuel.html" class="mini-nav-btn" title="Partie précédente">← Préc.</a>
     <a href="_001C-Mouvement_Manuel.html" class="mini-nav-btn" title="Partie suivante">Suiv. →</a>
   </div>
+
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ste_theme_mode';
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      function applyTheme(mode) {
+        if (mode === 'light') {
+          root.setAttribute('data-theme', 'light');
+          if (btn) btn.textContent = 'Dark';
+        } else {
+          root.removeAttribute('data-theme');
+          if (btn) btn.textContent = 'Light';
+        }
+      }
+      applyTheme(localStorage.getItem(STORAGE_KEY) || 'dark');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const nextMode = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          localStorage.setItem(STORAGE_KEY, nextMode);
+          applyTheme(nextMode);
+        });
+      }
+    })();
+  </script>
 
   <script src="../script.js"></script>
 
