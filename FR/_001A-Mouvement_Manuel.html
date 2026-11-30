@@ -582,6 +582,274 @@
       border-color: rgba(212, 175, 55, 0.55);
     }
 
+
+    /* =========================================================================
+       STILI DELLE SEZIONI ACCODATE IN LETTURA CONTINUA (_001B, _001C, _001D)
+       ========================================================================= */
+    .continuous-chapter-divider {
+      margin: 42px 0 26px 0;
+      padding-top: 22px;
+      border-top: 2px solid #d4af37;
+    }
+    .continuous-chapter-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ffd43b;
+      background: #0d131f;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 999px;
+      padding: 3px 11px;
+      margin-bottom: 8px;
+    }
+    .continuous-chapter-title {
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      font-size: 16pt;
+      font-weight: 800;
+      color: #ffd43b;
+      margin: 0;
+    }
+    html[data-theme="light"] .continuous-chapter-title {
+      color: #132238;
+    }
+
+    /* Box interni dentro .tech-doc-box */
+    .tech-doc-box div[style*="background: #fff"],
+    .tech-doc-box div[style*="background:#fff"] {
+      background: #131c2e !important;
+      border: 1px solid #263652 !important;
+      border-left: 4px solid #d4af37 !important;
+      border-radius: 8px !important;
+      color: #e2e8f0 !important;
+    }
+    .tech-doc-box div[style*="background: #fff"] p,
+    .tech-doc-box div[style*="background: #fff"] li {
+      color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] .tech-doc-box div[style*="background: #fff"],
+    html[data-theme="light"] .tech-doc-box div[style*="background:#fff"] {
+      background: #ffffff !important;
+      border-color: #dcdcdc !important;
+      border-left-color: #b8860b !important;
+      color: #1e293b !important;
+    }
+
+    /* Tabella dedicata ai rapporti di trasmissione */
+    .transmission-ratio-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 14px 0 18px 0;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .transmission-ratio-table th {
+      background: #19253c;
+      color: #ffd43b;
+      border-bottom: 2px solid #d4af37;
+      border-right: 1px solid #263652;
+      padding: 11px 14px;
+      text-align: left;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .transmission-ratio-table th:last-child,
+    .transmission-ratio-table td:last-child {
+      border-right: none;
+    }
+    .transmission-ratio-table td {
+      border-bottom: 1px solid #263652;
+      border-right: 1px solid #263652;
+      padding: 10px 14px;
+      color: #e2e8f0;
+    }
+    .transmission-ratio-table tr:last-child td {
+      border-bottom: none;
+    }
+    .transmission-ratio-table tr:nth-child(even) td {
+      background: #131c2e;
+    }
+    .transmission-ratio-table td:nth-child(3),
+    .transmission-ratio-table td:nth-child(4),
+    .transmission-ratio-table th:nth-child(3),
+    .transmission-ratio-table th:nth-child(4) {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .transmission-ratio-table td:nth-child(4) {
+      color: #ffd43b;
+      font-weight: 800;
+    }
+    html[data-theme="light"] .transmission-ratio-table {
+      background: #ffffff;
+      border-color: #b8860b;
+    }
+    html[data-theme="light"] .transmission-ratio-table th {
+      background: #132238;
+      color: #ffd43b;
+    }
+    html[data-theme="light"] .transmission-ratio-table td {
+      color: #1e293b;
+      border-color: #cbd5e1;
+    }
+    html[data-theme="light"] .transmission-ratio-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    html[data-theme="light"] .transmission-ratio-table td:nth-child(4) {
+      color: #9a6b00;
+    }
+    .table-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0 18px 0;
+    }
+
+    /* Banc d'Essai & Calibres Historiques */
+    .lab-interactive-box {
+      background: #131c2e !important;
+      border: 1px solid #263652 !important;
+      border-left: 4px solid #d4af37 !important;
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-top: 26px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      color: #e2e8f0;
+    }
+    .lab-interactive-box h3 {
+      color: #ffd43b !important;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45) !important;
+    }
+    .lab-interactive-box .intro {
+      color: #cbd5e1 !important;
+    }
+    .gear-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #0d131f !important;
+      padding: 11px 15px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #263652 !important;
+    }
+    .gear-row[style*="background: #eef2f7"],
+    .gear-row[style*="background: #e8f4fd"] {
+      background: #19253c !important;
+      border-color: rgba(212, 175, 55, 0.45) !important;
+    }
+    .gear-label {
+      font-weight: 700;
+      color: #f8fafc !important;
+      font-size: 0.9rem;
+    }
+    .gear-select, .gear-input {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #3b4c66 !important;
+      font-weight: 700;
+      color: #ffd43b !important;
+      background: #131c2e !important;
+      font-size: 0.92rem;
+    }
+    .lab-interactive-box .results-box {
+      background: #0d131f !important;
+      border: 1px solid #d4af37 !important;
+      border-radius: 8px;
+    }
+    .lab-interactive-box .results-box h4,
+    .lab-interactive-box .gauge-title {
+      color: #ffd43b !important;
+    }
+    .lab-interactive-box .result-value {
+      background: #131c2e !important;
+      color: #ffd43b !important;
+      border: 1px solid #263652 !important;
+    }
+    .gauge-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #131c2e !important;
+      border: 1px solid #263652 !important;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 20px;
+    }
+    .clock-dial {
+      position: relative;
+      width: 180px;
+      height: 90px;
+      border-top-left-radius: 90px;
+      border-top-right-radius: 90px;
+      background: linear-gradient(90deg, rgba(59,130,246,0.22) 0%, rgba(212,175,55,0.22) 50%, rgba(239,68,68,0.22) 100%);
+      border: 2px solid #d4af37;
+      border-bottom: none;
+      overflow: hidden;
+    }
+    .dial-mark-center {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      height: 15px;
+      background: #ffd43b;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+    .dial-mark {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      height: 8px;
+      background: #94a3b8;
+      transform-origin: bottom center;
+    }
+    .needle {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      height: 75px;
+      background: #ffd43b;
+      transform-origin: bottom center;
+      transform: translateX(-50%) rotate(0deg);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 4px 4px 0 0;
+      z-index: 3;
+    }
+    .needle::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      background: #ffd43b;
+      border-radius: 50%;
+      border: 2px solid #0d131f;
+    }
+    .dial-labels {
+      display: flex;
+      justify-content: space-between;
+      width: 200px;
+      font-size: 0.8em;
+      color: #cbd5e1;
+      font-weight: bold;
+      margin-top: 6px;
+    }
+
   </style>
 
   <!-- Import Map unico per Three.js r160 -->
@@ -657,13 +925,15 @@
 
     <div class="handwritten-body" id="course-content-area">
 
-      <nav class="quick-section-bar" aria-label="Navigation rapide de la section">
+      <nav class="quick-section-bar" aria-label="Navigation rapide du chapitre">
         <span class="quick-section-label">Repères :</span>
         <a href="#p1" class="quick-section-link">Schéma Bloc</a>
         <a href="#eta-6498-section" class="quick-section-link">ETA 6498-1 (3D)</a>
         <a href="#barillet" class="quick-section-link">Barillet</a>
         <a href="#croix-de-malte" class="quick-section-link">Croix de Malte &amp; Fusée</a>
-        <a href="_001B-Mouvement_Manuel.html" class="quick-section-link">Suite : Transmission ➔</a>
+        <a href="#p4" class="quick-section-link" data-jump-part="0">Nivaflex®</a>
+        <a href="#p5" class="quick-section-link" data-jump-part="0">Transmission &amp; Rouages</a>
+        <a href="#p8" class="quick-section-link" data-jump-part="0">Banc d'Essai</a>
       </nav>
 
       <h2 id="p1">1. Schéma Bloc du Mouvement Mécanique</h2>
@@ -936,9 +1206,7 @@
     </div> 
   </div> 
 
-  <div class="btn-nav-row" style="margin-top: 32px; padding-top: 20px; border-top: 1px solid #263652; justify-content: flex-end;">
-    <a href="_001B-Mouvement_Manuel.html" class="btn-nav" style="padding: 12px 24px; font-size: 10.5pt;">Suite du chapitre : Transmission et Rouages ➔</a>
-  </div>
+  <div id="continuous-stream-sentinel" aria-hidden="true" style="height: 1px; width: 100%;"></div>
   
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
 
@@ -1674,7 +1942,8 @@
     <button type="button" class="mini-nav-btn gold" id="scroll-top-btn" title="Retour en haut">↑ Haut</button>
     <a href="#eta-6498-section" class="mini-nav-btn" title="Vue 3D ETA 6498-1">3D ETA</a>
     <a href="#barillet" class="mini-nav-btn" title="Barillet">Barillet</a>
-    <a href="_001B-Mouvement_Manuel.html" class="mini-nav-btn" title="Partie suivante">Suiv. →</a>
+    <a href="#p5" class="mini-nav-btn" data-jump-part="0" title="Transmission et Rouages">Rouages</a>
+    <a href="#p8" class="mini-nav-btn" data-jump-part="0" title="Banc d'Essai">Banc</a>
   </div>
 
   <script>
@@ -1695,6 +1964,176 @@
       window.addEventListener('scroll', updateMiniNav, { passive: true });
       window.addEventListener('resize', updateMiniNav);
       updateMiniNav();
+    })();
+  </script>
+
+
+  <!-- Motore di lettura continua: carica e accoda automaticamente _001B, _001C, _001D senza bottoni di salto -->
+  <script>
+    (function () {
+      const PARTS = [
+        {
+          file: '_001B-Mouvement_Manuel.html',
+          kicker: 'Suite du Chapitre',
+          fallbackTitle: 'De l’Énergie à la Transmission : Rouages & Rapports'
+        },
+        {
+          file: '_001C-Mouvement_Manuel.html',
+          kicker: 'Suite du Chapitre',
+          fallbackTitle: 'Distribution & Échappement'
+        },
+        {
+          file: '_001D-Mouvement_Manuel.html',
+          kicker: 'Suite du Chapitre',
+          fallbackTitle: 'Organe Régulateur & Oscillateur'
+        }
+      ];
+
+      const contentArea = document.getElementById('course-content-area');
+      const sentinel = document.getElementById('continuous-stream-sentinel');
+      let nextIndex = 0;
+      let isLoading = false;
+
+      function executeEmbeddedScripts(container) {
+        const scripts = Array.from(container.querySelectorAll('script'));
+        scripts.forEach(function (oldScript) {
+          const srcAttr = oldScript.getAttribute('src') || '';
+          if (srcAttr.includes('script.js') || srcAttr.includes('_ricerca.js')) {
+            oldScript.remove();
+            return;
+          }
+          const newScript = document.createElement('script');
+          if (oldScript.type) newScript.type = oldScript.type;
+          if (srcAttr) {
+            newScript.src = srcAttr;
+          } else {
+            newScript.textContent = oldScript.textContent;
+          }
+          oldScript.replaceWith(newScript);
+        });
+
+        // Attiva subito eventuali calcolatori o funzioni iniziali del blocco accodato (es. Banc d'Essai)
+        if (typeof window.calculateRouage === 'function') {
+          window.calculateRouage();
+        }
+      }
+
+      async function loadNextPart() {
+        if (isLoading || nextIndex >= PARTS.length || !contentArea) return false;
+        isLoading = true;
+        const part = PARTS[nextIndex];
+
+        try {
+          const response = await fetch(part.file, { cache: 'no-cache' });
+          if (!response.ok) {
+            // Se il file successivo non esiste ancora (es. _001C o _001D), ferma silenziosamente la catena
+            nextIndex = PARTS.length;
+            isLoading = false;
+            return false;
+          }
+
+          const htmlText = await response.text();
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(htmlText, 'text/html');
+
+          const incomingHeading = doc.querySelector('.handwritten-heading');
+          const incomingBody = doc.querySelector('#course-content-area') || doc.querySelector('.handwritten-body');
+
+          if (!incomingBody) {
+            nextIndex++;
+            isLoading = false;
+            return false;
+          }
+
+          // Rimuove eventuale barra repères duplicata all'interno del blocco accodato
+          const dupQuickBar = incomingBody.querySelector('.quick-section-bar');
+          if (dupQuickBar) dupQuickBar.remove();
+
+          const sectionWrap = document.createElement('section');
+          sectionWrap.className = 'continuous-chapter-part';
+          sectionWrap.setAttribute('data-source-file', part.file);
+
+          const divider = document.createElement('div');
+          divider.className = 'continuous-chapter-divider';
+          divider.innerHTML =
+            '<div class="continuous-chapter-kicker">' + part.kicker + '</div>' +
+            '<h2 class="continuous-chapter-title">' +
+              (incomingHeading ? incomingHeading.innerHTML : part.fallbackTitle) +
+            '</h2>';
+
+          sectionWrap.appendChild(divider);
+
+          while (incomingBody.firstChild) {
+            sectionWrap.appendChild(incomingBody.firstChild);
+          }
+
+          // Porta anche eventuali <script> inline di calcolo posti in fondo al body del file accodato
+          const trailingScripts = Array.from(doc.body.querySelectorAll('script')).filter(function (s) {
+            const src = s.getAttribute('src') || '';
+            return !src && !s.textContent.includes('floating-mini-nav') && !s.textContent.includes('ste_theme_mode');
+          });
+          trailingScripts.forEach(function (s) {
+            sectionWrap.appendChild(s.cloneNode(true));
+          });
+
+          contentArea.appendChild(sectionWrap);
+          executeEmbeddedScripts(sectionWrap);
+
+          nextIndex++;
+          isLoading = false;
+          return true;
+        } catch (err) {
+          // Su apertura diretta file:/// locale il browser può bloccare fetch: nessuna rottura visiva
+          console.info('Chargement continu en attente de serveur HTTP/GitHub Pages :', err);
+          isLoading = false;
+          return false;
+        }
+      }
+
+      // Carica automaticamente la parte successiva appena ci si avvicina al fondo (o già al primo caricamento)
+      if ('IntersectionObserver' in window && sentinel) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              loadNextPart();
+            }
+          });
+        }, { rootMargin: '600px 0px' });
+        observer.observe(sentinel);
+      }
+
+      // Precarica discretamente la parte B subito dopo l'avvio così anche i link interni (Rouages / Banc) funzionano all'istante
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          loadNextPart();
+        }, 400);
+      });
+
+      // Gestisce i clic sui repères verso sezioni accodate (es. #p4, #p5, #p8)
+      document.addEventListener('click', async function (ev) {
+        const link = ev.target.closest('a[data-jump-part]');
+        if (!link) return;
+        const hash = link.getAttribute('href');
+        if (!hash || !hash.startsWith('#')) return;
+
+        let targetEl = document.querySelector(hash);
+        if (!targetEl) {
+          ev.preventDefault();
+          const neededIndex = Number(link.getAttribute('data-jump-part') || 0);
+          while (nextIndex <= neededIndex) {
+            const ok = await loadNextPart();
+            if (!ok) break;
+          }
+          targetEl = document.querySelector(hash);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth' });
+          } else {
+            // Fallback se aperto da file:/// locale senza server
+            const fallbackFile = PARTS[neededIndex] ? PARTS[neededIndex].file : '_001B-Mouvement_Manuel.html';
+            window.location.href = fallbackFile + hash;
+          }
+        }
+      });
     })();
   </script>
 

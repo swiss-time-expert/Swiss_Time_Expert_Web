@@ -843,10 +843,7 @@
     </div>  
   </div>  
 
-  <div class="btn-nav-row" style="margin-top: 32px; padding-top: 20px; border-top: 1px solid #263652; justify-content: space-between;">
-    <a href="_001A-Mouvement_Manuel.html" class="btn-nav" style="padding: 12px 22px; font-size: 10.5pt;">← Revenir : Énergie &amp; Barillet</a>
-    <a href="_001C-Mouvement_Manuel.html" class="btn-nav" style="padding: 12px 24px; font-size: 10.5pt;">Suite du chapitre : Distribution &amp; Échappement ➔</a>
-  </div>
+
   
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
   
@@ -1023,7 +1020,11 @@
       }
     }
 
-    window.onload = calculateRouage;
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', calculateRouage);
+    } else {
+      calculateRouage();
+    }
   </script>
 </body>
 </html>
