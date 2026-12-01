@@ -637,6 +637,11 @@
       }
     }
 
+
+    [id] {
+      scroll-margin-top: 24px;
+    }
+
   </style>
 </head>
 <body>
@@ -860,7 +865,7 @@
         </div>
 
         <div style="margin-top: 20px; text-align: center;">
-          <a href="_001B-Mouvement_Manuel.html#p8" class="atelier-btn">🔬 Consulter le Tableau des Fréquences</a>
+          <a href="#banc-essai" data-ch-target="#banc-essai" data-part-idx="0" class="atelier-btn">🔬 Consulter le Tableau des Fréquences</a>
         </div>
       </div>
 
@@ -1200,110 +1205,6 @@
       updateMiniNav();
     })();
   </script>
-
-
-  <!-- Sottomenu Pop-up Capitoli 1 à 12 (sans Chapitre 13 test) -->
-  <div class="chapters-popup-menu" id="chapters-popup-menu" role="dialog" aria-label="Chapitres 1 à 12">
-    <div class="chapters-popup-header">
-      <span>Chapitres (1 – 12)</span>
-      <button type="button" class="chapters-popup-close" id="chapters-popup-close" aria-label="Fermer">✕</button>
-    </div>
-    <div class="chapters-popup-list">
-      <a href="#p1" data-ch-target="#p1" data-part-idx="0">1. Schéma Bloc du Mouvement</a>
-      <a href="#barillet" data-ch-target="#barillet" data-part-idx="0">2. Organe Moteur : Le Barillet</a>
-      <a href="#croix-de-malte" data-ch-target="#croix-de-malte" data-part-idx="0">3. Fixation, Croix de Malte &amp; Fusée</a>
-      <a href="#p4" data-ch-target="#p4" data-part-idx="0">4. Caractéristiques du Nivaflex®</a>
-      <a href="#p5" data-ch-target="#p5" data-part-idx="0">5. Transmission &amp; Chaîne Cinématique</a>
-      <a href="#p5-2" data-ch-target="#p5-2" data-part-idx="0">6. Rapports &amp; Réserve de Marche</a>
-      <a href="#p7" data-ch-target="#p7" data-part-idx="1">7. Échappement à Ancre Suisse</a>
-      <a href="#p8" data-ch-target="#p8" data-part-idx="1">8. Régulation &amp; Fréquences</a>
-      <a href="#p9" data-ch-target="#p9" data-part-idx="1">9. Système Antichocs</a>
-      <a href="#p10" data-ch-target="#p10" data-part-idx="2">10. Ressort-Spiral &amp; Réglage</a>
-      <a href="#p11" data-ch-target="#p11" data-part-idx="2">11. Affichage &amp; Minuterie</a>
-      <a href="#p12" data-ch-target="#p12" data-part-idx="2">12. Couronne &amp; Bascule</a>
-    </div>
-  </div>
-
-  <!-- Menu flottant : Accueil (maison) + Menu (☰) + 3 raccourcis 3D -->
-  <div class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation rapide">
-    <a href="index.html" class="mini-nav-btn home-btn" title="Accueil Swiss Time Expert">🏠 Home</a>
-    <button type="button" class="mini-nav-btn" id="mini-chapters-toggle" title="Chapitres 1 à 12" aria-expanded="false">☰ Menu</button>
-    <div class="mini-nav-sep"></div>
-    <a href="#canvas-container-train" data-ch-target="#canvas-container-train" data-part-idx="0" class="mini-nav-btn" title="3D Chaîne Cinématique">3D Cinématique</a>
-    <a href="#eta-6498-section" data-ch-target="#eta-6498-section" data-part-idx="0" class="mini-nav-btn" title="3D Mouvement ETA 6498-1">3D ETA</a>
-    <a href="#escapement-studio-card" data-ch-target="#escapement-studio-card" data-part-idx="1" class="mini-nav-btn" title="3D Échappement &amp; Balancier-Spiral">3D Balancier</a>
-  </div>
-
-  <script>
-    (function () {
-      const miniNav = document.getElementById('floating-mini-nav');
-      const headerEl = document.querySelector('.header-card');
-      const toggleBtn = document.getElementById('mini-chapters-toggle');
-      const popupMenu = document.getElementById('chapters-popup-menu');
-      const closePopupBtn = document.getElementById('chapters-popup-close');
-
-      function updateMiniNav() {
-        if (!miniNav) return;
-        const threshold = headerEl ? headerEl.offsetHeight : 160;
-        const pastHeader = window.scrollY > threshold;
-        miniNav.classList.toggle('visible', pastHeader);
-        if (!pastHeader && popupMenu) {
-          popupMenu.classList.remove('open');
-          if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
-        }
-      }
-
-      if (toggleBtn && popupMenu) {
-        toggleBtn.addEventListener('click', function (ev) {
-          ev.stopPropagation();
-          const isOpen = popupMenu.classList.toggle('open');
-          toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-          toggleBtn.classList.toggle('active', isOpen);
-        });
-      }
-
-      if (closePopupBtn && popupMenu) {
-        closePopupBtn.addEventListener('click', function () {
-          popupMenu.classList.remove('open');
-          if (toggleBtn) {
-            toggleBtn.setAttribute('aria-expanded', 'false');
-            toggleBtn.classList.remove('active');
-          }
-        });
-      }
-
-      document.addEventListener('click', function (ev) {
-        if (popupMenu && popupMenu.classList.contains('open')) {
-          if (!popupMenu.contains(ev.target) && ev.target !== toggleBtn) {
-            popupMenu.classList.remove('open');
-            if (toggleBtn) {
-              toggleBtn.setAttribute('aria-expanded', 'false');
-              toggleBtn.classList.remove('active');
-            }
-          }
-        }
-      });
-
-      document.addEventListener('click', function (ev) {
-        const link = ev.target.closest('a[data-ch-target]');
-        if (!link) return;
-        const sel = link.getAttribute('data-ch-target');
-        if (!sel) return;
-        const el = document.querySelector(sel);
-        if (el) {
-          ev.preventDefault();
-          el.scrollIntoView({ behavior: 'smooth' });
-          if (popupMenu) popupMenu.classList.remove('open');
-          if (toggleBtn) toggleBtn.classList.remove('active');
-        }
-      });
-
-      window.addEventListener('scroll', updateMiniNav, { passive: true });
-      window.addEventListener('resize', updateMiniNav);
-      updateMiniNav();
-    })();
-  </script>
-
-  <script src="../script.js"></script>
+<script src="../script.js"></script>
 </body>
 </html>
