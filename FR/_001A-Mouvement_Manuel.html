@@ -1124,6 +1124,252 @@
       background: #131c2e !important;
     }
 
+
+    /* =========================================================================
+       TESTATA BILANCIATA (TITOLI A SX, LOGO + COMANDI A DX) & RESPONSIVE
+       ========================================================================= */
+    .header-card {
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 24px !important;
+      padding: 20px 26px !important;
+      margin-bottom: 24px !important;
+    }
+    .header-left-block {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      text-align: left !important;
+    }
+    .header-left-block h1 {
+      font-size: 1.55rem !important;
+      line-height: 1.25 !important;
+      margin: 8px 0 6px 0 !important;
+    }
+    .header-left-block .subtitle {
+      margin: 0 !important;
+      font-size: 0.95rem !important;
+    }
+    .header-right-block {
+      flex: 0 0 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-end !important;
+      justify-content: center !important;
+      gap: 10px !important;
+    }
+    .header-right-block .header-logo-link img {
+      max-height: 54px !important;
+      width: auto !important;
+      display: block !important;
+    }
+    .header-controls {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      gap: 8px !important;
+      margin-top: 0 !important;
+    }
+    .header-controls .dropdown { margin-right: 0 !important; }
+    .header-controls .dropdown-content { left: auto !important; right: 0 !important; }
+    .header-controls .lang-switcher { margin-right: 0 !important; gap: 5px !important; }
+    .header-controls .lang-btn { padding: 5px 9px !important; font-size: 0.8rem !important; }
+    .header-controls .dropbtn,
+    .header-controls .theme-toggle-btn { padding: 5px 11px !important; font-size: 0.84rem !important; }
+
+    @media (max-width: 768px) {
+      .header-card {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 16px !important;
+        gap: 14px !important;
+      }
+      .header-right-block {
+        order: -1;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100% !important;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      }
+      .header-right-block .header-logo-link img { max-height: 40px !important; }
+      .header-controls { justify-content: flex-end !important; gap: 6px !important; }
+      .header-controls .dropdown-content { left: 0 !important; right: auto !important; min-width: 260px !important; }
+      .header-left-block h1 { font-size: 1.25rem !important; }
+    }
+
+    /* =========================================================================
+       CONTRASTO DARK ATELIER SU SCHEDE, TABELLE E FORMULE (INCLUSO CAP. 10)
+       ========================================================================= */
+    .formula-math {
+      display: block !important;
+      margin: 8px 0 !important;
+      padding: 7px 12px !important;
+      line-height: 1.4 !important;
+      background: #0d131f !important;
+      color: #ffd43b !important;
+      border: 1px solid rgba(212, 175, 55, 0.35) !important;
+      border-radius: 6px !important;
+    }
+
+    .spiral-profile-card {
+      display: flex !important;
+      align-items: center !important;
+      gap: 24px !important;
+      flex-wrap: wrap !important;
+      background: #131c2e !important;
+      border: 1px solid #263652 !important;
+      border-left: 4px solid #d4af37 !important;
+      border-radius: 8px !important;
+      padding: 20px !important;
+      margin: 18px 0 24px 0 !important;
+      color: #e2e8f0 !important;
+    }
+    .spiral-profile-card li {
+      color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] .spiral-profile-card {
+      background: #ffffff !important;
+      border-color: #dcdcdc !important;
+      border-left-color: #b8860b !important;
+      color: #1e293b !important;
+    }
+    html[data-theme="light"] .spiral-profile-card li {
+      color: #1e293b !important;
+    }
+
+    /* =========================================================================
+       MENU FLOTTANTE IN BASSO A DESTRA: HOME + MENU (1..12) + 3 TASTI 3D
+       ========================================================================= */
+    .floating-mini-nav {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 950;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .floating-mini-nav.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .mini-nav-btn {
+      background: #131c2e;
+      color: #f8fafc;
+      border: 1px solid #263652;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .mini-nav-btn:hover,
+    .mini-nav-btn.active {
+      background: #19253c;
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    .mini-nav-btn.home-btn {
+      color: #ffd43b;
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+    .mini-nav-sep {
+      height: 1px;
+      background: rgba(148, 163, 184, 0.22);
+      margin: 2px 0;
+    }
+
+    /* Pop-up sottomenu Capitoli 1..12 */
+    .chapters-popup-menu {
+      position: fixed;
+      right: 118px;
+      bottom: 18px;
+      width: 310px;
+      max-width: calc(100vw - 136px);
+      max-height: 75vh;
+      overflow-y: auto;
+      z-index: 960;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
+      display: none;
+      color: #f8fafc;
+    }
+    .chapters-popup-menu.open {
+      display: block;
+    }
+    .chapters-popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #ffd43b;
+    }
+    .chapters-popup-close {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .chapters-popup-close:hover {
+      color: #ffd43b;
+    }
+    .chapters-popup-list a {
+      display: block;
+      padding: 6px 8px;
+      margin-bottom: 3px;
+      border-radius: 6px;
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .chapters-popup-list a:hover {
+      background: #19253c;
+      border-color: rgba(212, 175, 55, 0.45);
+      color: #ffd43b;
+    }
+    @media (max-width: 640px) {
+      .floating-mini-nav {
+        right: 10px;
+        bottom: 10px;
+        padding: 6px;
+      }
+      .chapters-popup-menu {
+        right: 10px;
+        bottom: 225px;
+        width: 270px;
+      }
+    }
+
   </style>
 
   <!-- Import Map unico per Three.js r160 -->
@@ -2210,17 +2456,7 @@
       });
     }
   </script>
-  
-
-  <div class="floating-mini-nav" id="floating-mini-nav" aria-label="Accès rapide">
-    <button type="button" class="mini-nav-btn gold" id="scroll-top-btn" title="Retour en haut">↑ Haut</button>
-    <a href="#eta-6498-section" class="mini-nav-btn" title="Vue 3D ETA 6498-1">3D ETA</a>
-    <a href="#barillet" class="mini-nav-btn" title="Barillet">Barillet</a>
-    <a href="#p5" class="mini-nav-btn" data-jump-part="0" title="Transmission et Rouages">Rouages</a>
-    <a href="#p8" class="mini-nav-btn" data-jump-part="0" title="Banc d'Essai">Banc</a>
-  </div>
-
-  <script>
+<script>
     (function () {
       const miniNav = document.getElementById('floating-mini-nav');
       const headerEl = document.querySelector('.header-card');
@@ -2258,8 +2494,9 @@
         },
         {
           file: '_001D-Mouvement_Manuel.html',
-          kicker: 'Suite du Chapitre',
-          fallbackTitle: 'Organe Régulateur & Oscillateur'
+          kicker: '',
+          fallbackTitle: '',
+          skipHeaderBlock: true
         }
       ];
 
@@ -2322,6 +2559,8 @@
           // Rimuove eventuale barra repères duplicata all'interno del blocco accodato
           const dupQuickBar = incomingBody.querySelector('.quick-section-bar');
           if (dupQuickBar) dupQuickBar.remove();
+          const dupHead = incomingBody.querySelector('.handwritten-heading');
+          if (dupHead && dupHead.parentElement) dupHead.parentElement.remove();
 
           const sectionWrap = document.createElement('section');
           sectionWrap.className = 'continuous-chapter-part';
@@ -2408,6 +2647,109 @@
           }
         }
       });
+    })();
+  </script>
+
+
+  <!-- Sottomenu Pop-up Capitoli 1 à 12 (sans Chapitre 13 test) -->
+  <div class="chapters-popup-menu" id="chapters-popup-menu" role="dialog" aria-label="Chapitres 1 à 12">
+    <div class="chapters-popup-header">
+      <span>Chapitres (1 – 12)</span>
+      <button type="button" class="chapters-popup-close" id="chapters-popup-close" aria-label="Fermer">✕</button>
+    </div>
+    <div class="chapters-popup-list">
+      <a href="#p1" data-ch-target="#p1" data-part-idx="0">1. Schéma Bloc du Mouvement</a>
+      <a href="#barillet" data-ch-target="#barillet" data-part-idx="0">2. Organe Moteur : Le Barillet</a>
+      <a href="#croix-de-malte" data-ch-target="#croix-de-malte" data-part-idx="0">3. Fixation, Croix de Malte &amp; Fusée</a>
+      <a href="#p4" data-ch-target="#p4" data-part-idx="0">4. Caractéristiques du Nivaflex®</a>
+      <a href="#p5" data-ch-target="#p5" data-part-idx="0">5. Transmission &amp; Chaîne Cinématique</a>
+      <a href="#p5-2" data-ch-target="#p5-2" data-part-idx="0">6. Rapports &amp; Réserve de Marche</a>
+      <a href="#p7" data-ch-target="#p7" data-part-idx="1">7. Échappement à Ancre Suisse</a>
+      <a href="#p8" data-ch-target="#p8" data-part-idx="1">8. Régulation &amp; Fréquences</a>
+      <a href="#p9" data-ch-target="#p9" data-part-idx="1">9. Système Antichocs</a>
+      <a href="#p10" data-ch-target="#p10" data-part-idx="2">10. Ressort-Spiral &amp; Réglage</a>
+      <a href="#p11" data-ch-target="#p11" data-part-idx="2">11. Affichage &amp; Minuterie</a>
+      <a href="#p12" data-ch-target="#p12" data-part-idx="2">12. Couronne &amp; Bascule</a>
+    </div>
+  </div>
+
+  <!-- Menu flottant : Accueil (maison) + Menu (☰) + 3 raccourcis 3D -->
+  <div class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation rapide">
+    <a href="index.html" class="mini-nav-btn home-btn" title="Accueil Swiss Time Expert">🏠 Home</a>
+    <button type="button" class="mini-nav-btn" id="mini-chapters-toggle" title="Chapitres 1 à 12" aria-expanded="false">☰ Menu</button>
+    <div class="mini-nav-sep"></div>
+    <a href="#canvas-container-train" data-ch-target="#canvas-container-train" data-part-idx="0" class="mini-nav-btn" title="3D Chaîne Cinématique">3D Cinématique</a>
+    <a href="#eta-6498-section" data-ch-target="#eta-6498-section" data-part-idx="0" class="mini-nav-btn" title="3D Mouvement ETA 6498-1">3D ETA</a>
+    <a href="#escapement-studio-card" data-ch-target="#escapement-studio-card" data-part-idx="1" class="mini-nav-btn" title="3D Échappement &amp; Balancier-Spiral">3D Balancier</a>
+  </div>
+
+  <script>
+    (function () {
+      const miniNav = document.getElementById('floating-mini-nav');
+      const headerEl = document.querySelector('.header-card');
+      const toggleBtn = document.getElementById('mini-chapters-toggle');
+      const popupMenu = document.getElementById('chapters-popup-menu');
+      const closePopupBtn = document.getElementById('chapters-popup-close');
+
+      function updateMiniNav() {
+        if (!miniNav) return;
+        const threshold = headerEl ? headerEl.offsetHeight : 160;
+        const pastHeader = window.scrollY > threshold;
+        miniNav.classList.toggle('visible', pastHeader);
+        if (!pastHeader && popupMenu) {
+          popupMenu.classList.remove('open');
+          if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      if (toggleBtn && popupMenu) {
+        toggleBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const isOpen = popupMenu.classList.toggle('open');
+          toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          toggleBtn.classList.toggle('active', isOpen);
+        });
+      }
+
+      if (closePopupBtn && popupMenu) {
+        closePopupBtn.addEventListener('click', function () {
+          popupMenu.classList.remove('open');
+          if (toggleBtn) {
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            toggleBtn.classList.remove('active');
+          }
+        });
+      }
+
+      document.addEventListener('click', function (ev) {
+        if (popupMenu && popupMenu.classList.contains('open')) {
+          if (!popupMenu.contains(ev.target) && ev.target !== toggleBtn) {
+            popupMenu.classList.remove('open');
+            if (toggleBtn) {
+              toggleBtn.setAttribute('aria-expanded', 'false');
+              toggleBtn.classList.remove('active');
+            }
+          }
+        }
+      });
+
+      document.addEventListener('click', function (ev) {
+        const link = ev.target.closest('a[data-ch-target]');
+        if (!link) return;
+        const sel = link.getAttribute('data-ch-target');
+        if (!sel) return;
+        const el = document.querySelector(sel);
+        if (el) {
+          ev.preventDefault();
+          el.scrollIntoView({ behavior: 'smooth' });
+          if (popupMenu) popupMenu.classList.remove('open');
+          if (toggleBtn) toggleBtn.classList.remove('active');
+        }
+      });
+
+      window.addEventListener('scroll', updateMiniNav, { passive: true });
+      window.addEventListener('resize', updateMiniNav);
+      updateMiniNav();
     })();
   </script>
 
