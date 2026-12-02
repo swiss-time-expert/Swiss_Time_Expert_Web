@@ -33,7 +33,7 @@
     .dropdown-content a:hover { background-color: #e2e6ea; border-radius: 6px; color: #d9534f; }
     .dropdown:hover .dropdown-content { display: block; }
 
-    /* Box di approfondimento con barra verde a sinistra */
+    /* Box di approfondimento con barra oro a sinistra */
     .tech-doc-box { 
       background: #f8f9fa; 
       border-left: 5px solid #b8860b; 
@@ -51,24 +51,24 @@
     .tech-doc-box h4 { color: #2980b9; margin-top: 15px; font-size: 1.05em; }
     .formula-math { font-family: monospace; background: #eef2f7; padding: 4px 8px; border-radius: 4px; display: inline-block; font-weight: bold; color: #1a365d; }
 
-/* Ottimizzazione Tabella Mobile (Aggiornata) */
-.table-responsive {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  margin: 20px 0;
-  border: 1px solid #dcdcdc;
-  border-radius: 6px;
-  background: #fff;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
-}
+    /* Ottimizzazione Tabella Mobile */
+    .table-responsive {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 20px 0;
+      border: 1px solid #dcdcdc;
+      border-radius: 6px;
+      background: #fff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+    }
 
-.table-custom, .timeline-table {
-  width: 100%;
-  min-width: 580px; /* Leggermente ampliato per dare respiro alle colonne */
-  margin: 0 !important;
-}
+    .table-custom, .timeline-table {
+      width: 100%;
+      min-width: 580px;
+      margin: 0 !important;
+    }
 
     /* Stile Pulsante Atelier / Test */
     .atelier-btn {
@@ -96,79 +96,6 @@
       margin-right: auto !important;
       width: 100%;
       box-sizing: border-box;
-    }
-    .header-card {
-      display: flex !important;
-      flex-direction: row !important;
-      justify-content: space-between !important;
-      align-items: center !important;
-      gap: 24px !important;
-      padding: 20px 26px !important;
-      margin-bottom: 24px !important;
-    }
-    .header-left-block {
-      flex: 1 1 auto !important;
-      min-width: 0 !important;
-      text-align: left !important;
-    }
-    .header-left-block h1 {
-      font-size: 1.55rem !important;
-      line-height: 1.25 !important;
-      margin: 8px 0 6px 0 !important;
-    }
-    .header-left-block .subtitle {
-      margin: 0 !important;
-      font-size: 0.95rem !important;
-    }
-    .header-right-block {
-      flex: 0 0 auto !important;
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: flex-end !important;
-      justify-content: center !important;
-      gap: 10px !important;
-    }
-    .header-right-block .header-logo-link img {
-      max-height: 54px !important;
-      width: auto !important;
-      display: block !important;
-    }
-    .header-controls {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      align-items: center !important;
-      justify-content: flex-end !important;
-      gap: 8px !important;
-      margin-top: 0 !important;
-    }
-    .header-controls .dropdown { margin-right: 0 !important; }
-    .header-controls .dropdown-content { left: auto !important; right: 0 !important; }
-    .header-controls .lang-switcher { margin-right: 0 !important; gap: 5px !important; }
-    .header-controls .lang-btn { padding: 5px 9px !important; font-size: 0.8rem !important; }
-    .header-controls .dropbtn,
-    .header-controls .theme-toggle-btn { padding: 5px 11px !important; font-size: 0.84rem !important; }
-
-    @media (max-width: 768px) {
-      .header-card {
-        flex-direction: column !important;
-        align-items: stretch !important;
-        padding: 16px !important;
-        gap: 14px !important;
-      }
-      .header-right-block {
-        order: -1;
-        flex-direction: row !important;
-        flex-wrap: wrap !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        width: 100% !important;
-        padding-bottom: 10px;
-        border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-      }
-      .header-right-block .header-logo-link img { max-height: 40px !important; }
-      .header-controls { justify-content: flex-end !important; gap: 6px !important; }
-      .header-controls .dropdown-content { left: 0 !important; right: auto !important; min-width: 260px !important; }
-      .header-left-block h1 { font-size: 1.25rem !important; }
     }
 
     /* Dark Atelier per tabelle e box interni chiari in _001C */
@@ -213,7 +140,7 @@
       color: #1e293b !important;
     }
 
-    /* Visualizzatore 3D Échappement — Dark Atelier (allineato al Train 3D) */
+    /* Visualizzatore 3D Échappement — Dark Atelier */
     .esc-studio-card {
       background: #0d131f !important;
       border: 1px solid #24324a !important;
@@ -350,48 +277,6 @@
     }
     @keyframes escSpin { to { transform: rotate(360deg); } }
 
-    /* Mini-barra flottante */
-    .floating-mini-nav {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 900;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      background: rgba(13, 19, 31, 0.92);
-      backdrop-filter: blur(8px);
-      border: 1px solid #d4af37;
-      border-radius: 10px;
-      padding: 8px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    .floating-mini-nav.visible {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-    .mini-nav-btn {
-      background: #131c2e;
-      color: #f8fafc;
-      border: 1px solid #263652;
-      border-radius: 6px;
-      padding: 5px 9px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-decoration: none;
-      text-align: center;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .mini-nav-btn:hover { background: #19253c; border-color: #d4af37; color: #ffd43b; }
-    .mini-nav-btn.gold { color: #ffd43b; border-color: rgba(212, 175, 55, 0.55); }
-
-
     /* =========================================================================
        TESTATA BILANCIATA (TITOLI A SX, LOGO + COMANDI A DX) & RESPONSIVE
        ========================================================================= */
@@ -510,21 +395,16 @@
     }
 
     /* =========================================================================
-       MENU FLOTTANTE IN BASSO A DESTRA: HOME + MENU (1..12) + 3 TASTI 3D
+       MENU FLOTTANTE A SCOMPARSA IN BASSO A DESTRA: FRECCETTA + HOME + 1..12 + 3D
        ========================================================================= */
     .floating-mini-nav {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
+      right: 16px;
+      bottom: 16px;
       z-index: 950;
       display: flex;
-      flex-direction: column;
+      align-items: flex-end;
       gap: 6px;
-      background: #0d131f;
-      border: 1px solid #d4af37;
-      border-radius: 10px;
-      padding: 8px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
@@ -534,6 +414,39 @@
       opacity: 1;
       transform: translateY(0);
       pointer-events: auto;
+    }
+    .mini-nav-toggle {
+      background: #0d131f;
+      color: #ffd43b;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      width: 36px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      transition: background 0.15s, color 0.15s, transform 0.12s;
+      flex-shrink: 0;
+    }
+    .mini-nav-toggle:hover {
+      background: #19253c;
+    }
+    .mini-nav-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+    .floating-mini-nav.collapsed .mini-nav-panel {
+      display: none;
     }
     .mini-nav-btn {
       background: #131c2e;
@@ -568,10 +481,10 @@
     /* Pop-up sottomenu Capitoli 1..12 */
     .chapters-popup-menu {
       position: fixed;
-      right: 118px;
-      bottom: 18px;
+      right: 175px;
+      bottom: 16px;
       width: 310px;
-      max-width: calc(100vw - 136px);
+      max-width: calc(100vw - 190px);
       max-height: 75vh;
       overflow-y: auto;
       z-index: 960;
@@ -628,20 +541,18 @@
       .floating-mini-nav {
         right: 10px;
         bottom: 10px;
-        padding: 6px;
       }
       .chapters-popup-menu {
         right: 10px;
-        bottom: 225px;
+        bottom: 245px;
         width: 270px;
+        max-width: calc(100vw - 20px);
       }
     }
-
 
     [id] {
       scroll-margin-top: 24px;
     }
-
   </style>
 </head>
 <body>
@@ -692,13 +603,13 @@
       <div class="notebook-title-cell">
         <h2 class="handwritten-heading">Distribution &amp; Régulation : Échappement et Balancier-Spiral</h2>
       </div>
-      <div class="tag-chic">✍️ Notes de Cours & Schémas</div>
+      <div class="tag-chic">✍️ Notes de Cours &amp; Schémas</div>
     </div>
 
     <div class="handwritten-body" id="course-content-area">
 
       <!-- CHAPITRE 7 -->
-      <h2 id="p7">7. Distribution : Comment Fonctionne l'Échappement à Ancre Suisse ?</h2>
+      <h2 id="p7">7. Distribution : Fonctionnement de l'Échappement à Ancre Suisse</h2>
       <ul>
         <li><strong>Composants Clés :</strong> Roue d'échappement, Ancre suisse avec rubis, Double plateau avec ellipse.</li>
         <li><strong>Fonction :</strong> Transformer la rotation en oscillations et distribuer l'énergie.</li>
@@ -865,7 +776,7 @@
         </div>
 
         <div style="margin-top: 20px; text-align: center;">
-          <a href="#banc-essai" data-ch-target="#banc-essai" data-part-idx="0" class="atelier-btn">🔬 Consulter le Tableau des Fréquences</a>
+          <a href="_001B-Mouvement_Manuel.html#banc-essai" class="atelier-btn">🔬 Consulter le Banc d'Essai &amp; Fréquences</a>
         </div>
       </div>
 
@@ -896,7 +807,45 @@
 
     </div>
   </div>
-<footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
+
+  <!-- Menu flottant à scomparsa en bas à droite : Freccetta + Accueil + Chapitres 1..12 + Liens 3D -->
+  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation flottante">
+    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Réduire / Afficher le menu">▶</button>
+    <div class="mini-nav-panel" id="mini-nav-panel">
+      <a href="index.html" class="mini-nav-btn home-btn">🏠 Accueil</a>
+      <button type="button" class="mini-nav-btn" id="chapters-menu-btn" aria-expanded="false" aria-controls="chapters-popup-menu">📖 Chapitres 1–12</button>
+      <div class="mini-nav-sep"></div>
+      <a href="_001A-Mouvement_Manuel.html#train-3d-section" class="mini-nav-btn">⚙️ Train 3D</a>
+      <a href="_001A-Mouvement_Manuel.html#eta-6498-section" class="mini-nav-btn">🔧 Éclaté 3D</a>
+      <a href="_001A-Mouvement_Manuel.html#atelier-assemblage-section" class="mini-nav-btn">🛠️ Atelier 3D</a>
+      <div class="mini-nav-sep"></div>
+      <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Haut</button>
+    </div>
+  </nav>
+
+  <!-- Pop-up sottomenu Chapitres 1..12 -->
+  <div class="chapters-popup-menu" id="chapters-popup-menu" role="region" aria-label="Liste des chapitres 1 à 12">
+    <div class="chapters-popup-header">
+      <span>Module 01 — Chapitres 1 à 12</span>
+      <button type="button" class="chapters-popup-close" id="chapters-popup-close" aria-label="Fermer le menu des chapitres">✕</button>
+    </div>
+    <div class="chapters-popup-list" id="chapters-popup-list">
+      <a href="_001A-Mouvement_Manuel.html#p1">1. Schéma Bloc du Mouvement Mécanique</a>
+      <a href="_001A-Mouvement_Manuel.html#barillet">2. Le Barillet &amp; Systèmes de Remontage</a>
+      <a href="_001A-Mouvement_Manuel.html#croix-de-malte">3. Fixation du Ressort, Croix de Malte &amp; Fusée</a>
+      <a href="_001B-Mouvement_Manuel.html#p4">4. Alliages de Ressort (Nivaflex®)</a>
+      <a href="_001B-Mouvement_Manuel.html#p5">5. Transmission &amp; Train de Rouage</a>
+      <a href="_001B-Mouvement_Manuel.html#p5-2">6. Rapports de Transmission &amp; Calculs</a>
+      <a href="#p7">7. Échappement à Ancre Suisse</a>
+      <a href="#p8">8. Organe Réglant (Balancier &amp; Spiral)</a>
+      <a href="#p9">9. Isochronisme &amp; Réglage</a>
+      <a href="#p10">10. Courbe du Spiral &amp; Raquetterie</a>
+      <a href="_001D-Mouvement_Manuel.html#p11">11. Remontage &amp; Mise à l'Heure</a>
+      <a href="_001D-Mouvement_Manuel.html#p12">12. Couronne de Charge &amp; Finitions</a>
+    </div>
+  </div>
+
+  <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
 
   <script type="importmap">
     {
@@ -921,7 +870,6 @@
     if (escContainer) {
       const scene = new THREE.Scene();
 
-      // Inquadratura iniziale dall'alto inclinata (ben vicina e centrata, come la seconda foto)
       const defaultCamPos = new THREE.Vector3(0.0, 2.25, 1.65);
       const defaultTarget = new THREE.Vector3(0.0, -0.05, 0.0);
 
@@ -945,7 +893,6 @@
       scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
       scene.environmentIntensity = 1.35;
 
-      // Illuminazione da studio rinforzata per ottone caldo, acciaio lucido, spirale e rubini
       scene.add(new THREE.AmbientLight(0xffffff, 1.85));
       const keyLight = new THREE.DirectionalLight(0xfff7e6, 3.1);
       keyLight.position.set(3.5, 8, 4.5);
@@ -982,18 +929,15 @@
             const nameLower = ((child.name || '') + ' ' + (m.name || '')).toLowerCase();
             if (m.color) {
               const { r, g, b } = m.color;
-              // Rubini / levées rosso intenso
               if (r > 0.45 && g < 0.25 && b < 0.25 || /ruby|rubis|pallet|jewel|impulse/i.test(nameLower)) {
                 m.color.setHex(0xd61c2e);
                 if ('metalness' in m) m.metalness = 0.1;
                 if ('roughness' in m) m.roughness = 0.16;
               } else if (r > 0.55 && g > 0.35 && b < 0.35 || /balance|brass|laiton|gold|serge/i.test(nameLower)) {
-                // Bilanciere / ottone caldo dorato
                 m.color.setHex(0xd99b43);
                 if ('metalness' in m) m.metalness = 0.85;
                 if ('roughness' in m) m.roughness = 0.24;
               } else {
-                // Acciaio / ruota d'échappement / ancora / spirale luminosi
                 m.color.offsetHSL(0, 0, 0.08);
                 if ('metalness' in m) m.metalness = 0.78;
                 if ('roughness' in m) m.roughness = 0.26;
@@ -1055,7 +999,6 @@
         }
       );
 
-      // Comandi HUD
       const playBtn = document.getElementById('esc-play-btn');
       const orbitBtn = document.getElementById('esc-tool-orbit');
       const panBtn = document.getElementById('esc-tool-pan');
@@ -1185,26 +1128,90 @@
       }
     })();
   </script>
-<script>
+
+  <!-- Script menu flottante à scomparsa + sottomenu capitoli 1..12 -->
+  <script>
     (function () {
+      const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
       const miniNav = document.getElementById('floating-mini-nav');
+      const navToggleBtn = document.getElementById('mini-nav-toggle');
       const headerEl = document.querySelector('.header-card');
       const topBtn = document.getElementById('scroll-top-btn');
+      const chaptersBtn = document.getElementById('chapters-menu-btn');
+      const chaptersPopup = document.getElementById('chapters-popup-menu');
+      const chaptersCloseBtn = document.getElementById('chapters-popup-close');
+
+      function closeChaptersMenu() {
+        if (chaptersPopup) chaptersPopup.classList.remove('open');
+        if (chaptersBtn) chaptersBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      function setCollapsedState(collapsed) {
+        if (!miniNav || !navToggleBtn) return;
+        miniNav.classList.toggle('collapsed', collapsed);
+        navToggleBtn.textContent = collapsed ? '◀' : '▶';
+        navToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        navToggleBtn.setAttribute('aria-label', collapsed ? 'Afficher le menu flottant' : 'Réduire le menu flottant');
+        if (collapsed) closeChaptersMenu();
+      }
+
+      setCollapsedState(localStorage.getItem(NAV_STATE_KEY) === '1');
+
+      if (navToggleBtn) {
+        navToggleBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const nextCollapsed = !miniNav.classList.contains('collapsed');
+          localStorage.setItem(NAV_STATE_KEY, nextCollapsed ? '1' : '0');
+          setCollapsedState(nextCollapsed);
+        });
+      }
+
       function updateMiniNav() {
         if (!miniNav) return;
         const threshold = headerEl ? headerEl.offsetHeight : 180;
         miniNav.classList.toggle('visible', window.scrollY > threshold);
       }
+
       if (topBtn) {
         topBtn.addEventListener('click', function () {
+          closeChaptersMenu();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
+
+      if (chaptersBtn && chaptersPopup) {
+        chaptersBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const willOpen = !chaptersPopup.classList.contains('open');
+          chaptersPopup.classList.toggle('open', willOpen);
+          chaptersBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+      }
+
+      if (chaptersCloseBtn) {
+        chaptersCloseBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          closeChaptersMenu();
+        });
+      }
+
+      document.addEventListener('click', function (ev) {
+        const anchor = ev.target.closest('#chapters-popup-list a');
+        if (anchor) {
+          closeChaptersMenu();
+          return;
+        }
+        if (!chaptersPopup || !chaptersPopup.classList.contains('open')) return;
+        if (!chaptersPopup.contains(ev.target) && ev.target !== chaptersBtn) {
+          closeChaptersMenu();
+        }
+      });
+
       window.addEventListener('scroll', updateMiniNav, { passive: true });
       window.addEventListener('resize', updateMiniNav);
       updateMiniNav();
     })();
   </script>
-<script src="../script.js"></script>
+  <script src="../script.js"></script>
 </body>
 </html>

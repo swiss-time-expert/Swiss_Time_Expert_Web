@@ -3,12 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert - 1. Das Handaufzugswerk</title>
+  <title>Swiss Time Expert — Übertragung, Räderwerke &amp; Berechnung des Räderwerks</title>
   
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="stylesheet" href="../_stile.css">
   
   <style>
+    /* Synchronisierte Ausrichtung mit Teil A */
+    .header-card, .notebook-container, .btn-nav-row, footer {
+      max-width: 1100px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .header-card {
+      margin-bottom: 24px !important;
+    }
+    footer {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+
     /* Sprachumschalter und Dropdown-Stile */
     .lang-switcher { display: flex; gap: 8px; margin-right: 15px; }
     .lang-btn { background: rgba(255,255,255,0.15); color: #fff; text-decoration: none; padding: 5px 12px; border-radius: 6px; font-weight: 700; font-size: 9pt; border: 1px solid rgba(255,255,255,0.3); transition: all 0.2s; }
@@ -24,7 +40,7 @@
     .dropdown-content a:hover { background-color: #e2e6ea; border-radius: 6px; color: #d9534f; }
     .dropdown:hover .dropdown-content { display: block; }
 
-    /* Vertiefungsbox mit grünem Balken links */
+    /* Vertiefungsbox mit Goldbalken links */
     .tech-doc-box { 
       background: #f8f9fa; 
       border-left: 5px solid #b8860b; 
@@ -40,48 +56,122 @@
     .tech-doc-box h3 { color: #1a365d; margin-top: 20px; font-size: 1.15em; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
     .tech-doc-box h3:first-child { margin-top: 0; }
     .tech-doc-box h4 { color: #2980b9; margin-top: 15px; font-size: 1.05em; }
-    .formula-math { font-family: monospace; background: #eef2f7; padding: 8px 12px; border-radius: 4px; display: inline-block; font-weight: bold; color: #1a365d; margin: 8px 0; }
 
-    /* Stile für das interaktive Räderwerk-Labor */
-    .lab-interactive-box {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
+    /* Schnellnavigation */
+    .quick-section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      margin: 0 0 22px 0;
+      background: #0d131f;
+      border: 1px solid #263652;
+      border-left: 4px solid #d4af37;
       border-radius: 8px;
-      padding: 25px;
-      margin-top: 30px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-      border-left: 5px solid #b8860b;
+      font-size: 0.85rem;
+    }
+    .quick-section-label {
+      color: #ffd43b;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .quick-section-link {
+      color: #e2e8f0;
+      text-decoration: none;
+      background: #131c2e;
+      border: 1px solid #263652;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .quick-section-link:hover {
+      background: #19253c;
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    html[data-theme="light"] .quick-section-bar {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      border-left-color: #b8860b;
+    }
+    html[data-theme="light"] .quick-section-label { color: #132238; }
+    html[data-theme="light"] .quick-section-link {
+      background: #f8fafc;
+      color: #132238;
+      border-color: #cbd5e1;
+    }
+
+    /* Dark Atelier Räderwerk-Labor & Übersetzungstabelle */
+    .lab-interactive-box {
+      background: #131c2e !important;
+      border: 1px solid #263652 !important;
+      border-left: 4px solid #d4af37 !important;
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-top: 26px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      color: #e2e8f0;
+    }
+    .lab-interactive-box h3 {
+      color: #ffd43b !important;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45) !important;
+    }
+    .lab-interactive-box .intro {
+      color: #cbd5e1 !important;
     }
     .gear-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #f8f9fa;
-      padding: 10px 15px;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #0d131f !important;
+      padding: 11px 15px;
       margin: 8px 0;
-      border-radius: 6px;
-      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      border: 1px solid #263652 !important;
+    }
+    .gear-row[style*="background: #eef2f7"],
+    .gear-row[style*="background: #e8f4fd"] {
+      background: #19253c !important;
+      border-color: rgba(212, 175, 55, 0.45) !important;
     }
     .gear-label {
-      font-weight: bold;
-      color: #2c3e50;
-      font-size: 0.9em;
+      font-weight: 700;
+      color: #f8fafc !important;
+      font-size: 0.9rem;
     }
     .gear-select, .gear-input {
-      padding: 5px 10px;
-      border-radius: 4px;
-      border: 1px solid #cbd5e1;
-      font-weight: bold;
-      color: #1a365d;
-      background: #fff;
-      font-size: 0.95em;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #3b4c66 !important;
+      font-weight: 700;
+      color: #ffd43b !important;
+      background: #131c2e !important;
+      font-size: 0.92rem;
+    }
+    .lab-interactive-box .results-box {
+      background: #0d131f !important;
+      border: 1px solid #d4af37 !important;
+      border-radius: 8px;
+    }
+    .lab-interactive-box .results-box h4,
+    .lab-interactive-box .gauge-title {
+      color: #ffd43b !important;
+    }
+    .lab-interactive-box .result-value {
+      background: #131c2e !important;
+      color: #ffd43b !important;
+      border: 1px solid #263652 !important;
     }
     .gauge-container {
       display: flex;
       flex-direction: column;
       align-items: center;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
+      background: #131c2e !important;
+      border: 1px solid #263652 !important;
       border-radius: 8px;
       padding: 15px;
       margin-top: 20px;
@@ -92,8 +182,8 @@
       height: 90px;
       border-top-left-radius: 90px;
       border-top-right-radius: 90px;
-      background: linear-gradient(90deg, rgba(59,130,246,0.15) 0%, rgba(34,197,94,0.2) 50%, rgba(239,68,68,0.15) 100%);
-      border: 2px solid #cbd5e1;
+      background: linear-gradient(90deg, rgba(59,130,246,0.22) 0%, rgba(212,175,55,0.22) 50%, rgba(239,68,68,0.22) 100%);
+      border: 2px solid #d4af37;
       border-bottom: none;
       overflow: hidden;
     }
@@ -103,7 +193,7 @@
       left: 50%;
       width: 3px;
       height: 15px;
-      background: #b8860b;
+      background: #ffd43b;
       transform: translateX(-50%);
       z-index: 2;
     }
@@ -122,7 +212,7 @@
       left: 50%;
       width: 4px;
       height: 75px;
-      background: #1a365d;
+      background: #ffd43b;
       transform-origin: bottom center;
       transform: translateX(-50%) rotate(0deg);
       transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -137,58 +227,404 @@
       transform: translateX(-50%);
       width: 12px;
       height: 12px;
-      background: #1a365d;
+      background: #ffd43b;
       border-radius: 50%;
-      border: 2px solid #fff;
+      border: 2px solid #0d131f;
     }
     .dial-labels {
       display: flex;
       justify-content: space-between;
       width: 200px;
       font-size: 0.8em;
-      color: #64748b;
+      color: #cbd5e1;
       font-weight: bold;
       margin-top: 6px;
-    }  
+    }
+
+    .tech-doc-box div[style*="background: #fff"],
+    .tech-doc-box div[style*="background:#fff"] {
+      background: #131c2e !important;
+      border: 1px solid #263652 !important;
+      border-left: 4px solid #d4af37 !important;
+      border-radius: 8px !important;
+      color: #e2e8f0 !important;
+    }
+    .tech-doc-box div[style*="background: #fff"] p,
+    .tech-doc-box div[style*="background: #fff"] li {
+      color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] .tech-doc-box div[style*="background: #fff"],
+    html[data-theme="light"] .tech-doc-box div[style*="background:#fff"] {
+      background: #ffffff !important;
+      border-color: #dcdcdc !important;
+      border-left-color: #b8860b !important;
+      color: #1e293b !important;
+    }
+
+    .transmission-ratio-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 14px 0 18px 0;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .transmission-ratio-table th {
+      background: #19253c;
+      color: #ffd43b;
+      border-bottom: 2px solid #d4af37;
+      border-right: 1px solid #263652;
+      padding: 11px 14px;
+      text-align: left;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .transmission-ratio-table th:last-child,
+    .transmission-ratio-table td:last-child {
+      border-right: none;
+    }
+    .transmission-ratio-table td {
+      border-bottom: 1px solid #263652;
+      border-right: 1px solid #263652;
+      padding: 10px 14px;
+      color: #e2e8f0;
+    }
+    .transmission-ratio-table tr:last-child td {
+      border-bottom: none;
+    }
+    .transmission-ratio-table tr:nth-child(even) td {
+      background: #131c2e;
+    }
+    .transmission-ratio-table td:nth-child(3),
+    .transmission-ratio-table td:nth-child(4),
+    .transmission-ratio-table th:nth-child(3),
+    .transmission-ratio-table th:nth-child(4) {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .transmission-ratio-table td:nth-child(4) {
+      color: #ffd43b;
+      font-weight: 800;
+    }
+    html[data-theme="light"] .transmission-ratio-table {
+      background: #ffffff;
+      border-color: #b8860b;
+    }
+    html[data-theme="light"] .transmission-ratio-table th {
+      background: #132238;
+      color: #ffd43b;
+    }
+    html[data-theme="light"] .transmission-ratio-table td {
+      color: #1e293b;
+      border-color: #cbd5e1;
+    }
+    html[data-theme="light"] .transmission-ratio-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    html[data-theme="light"] .transmission-ratio-table td:nth-child(4) {
+      color: #9a6b00;
+    }
+    .table-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0 18px 0;
+    }
+
+    .formula-math {
+      display: block !important;
+      margin: 8px 0 !important;
+      padding: 7px 12px !important;
+      line-height: 1.4 !important;
+      background: #0d131f !important;
+      color: #ffd43b !important;
+      border: 1px solid rgba(212, 175, 55, 0.35) !important;
+      border-radius: 6px !important;
+    }
+
+    /* Ausgewogene Kopfzeile */
+    .header-card {
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 24px !important;
+      padding: 20px 26px !important;
+      margin-bottom: 24px !important;
+    }
+    .header-left-block {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      text-align: left !important;
+    }
+    .header-left-block h1 {
+      font-size: 1.55rem !important;
+      line-height: 1.25 !important;
+      margin: 8px 0 6px 0 !important;
+    }
+    .header-left-block .subtitle {
+      margin: 0 !important;
+      font-size: 0.95rem !important;
+    }
+    .header-right-block {
+      flex: 0 0 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-end !important;
+      justify-content: center !important;
+      gap: 10px !important;
+    }
+    .header-right-block .header-logo-link img {
+      max-height: 54px !important;
+      width: auto !important;
+      display: block !important;
+    }
+    .header-controls {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      gap: 8px !important;
+      margin-top: 0 !important;
+    }
+    .header-controls .dropdown { margin-right: 0 !important; }
+    .header-controls .dropdown-content { left: auto !important; right: 0 !important; }
+    .header-controls .lang-switcher { margin-right: 0 !important; gap: 5px !important; }
+    .header-controls .lang-btn { padding: 5px 9px !important; font-size: 0.8rem !important; }
+    .header-controls .dropbtn,
+    .header-controls .theme-toggle-btn { padding: 5px 11px !important; font-size: 0.84rem !important; }
+
+    @media (max-width: 768px) {
+      .header-card {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 16px !important;
+        gap: 14px !important;
+      }
+      .header-right-block {
+        order: -1;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100% !important;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      }
+      .header-right-block .header-logo-link img { max-height: 40px !important; }
+      .header-controls { justify-content: flex-end !important; gap: 6px !important; }
+      .header-controls .dropdown-content { left: 0 !important; right: auto !important; min-width: 260px !important; }
+      .header-left-block h1 { font-size: 1.25rem !important; }
+    }
+
+    /* =========================================================================
+       EINKLAPPBARES SCHWEBENDES MENÜ (UNTEN RECHTS): PFEIL + STARTSEITE + 1..12 + 3D
+       ========================================================================= */
+    .floating-mini-nav {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 950;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .floating-mini-nav.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .mini-nav-toggle {
+      background: #0d131f;
+      color: #ffd43b;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      width: 36px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      transition: background 0.15s, color 0.15s, transform 0.12s;
+      flex-shrink: 0;
+    }
+    .mini-nav-toggle:hover {
+      background: #19253c;
+    }
+    .mini-nav-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+    .floating-mini-nav.collapsed .mini-nav-panel {
+      display: none;
+    }
+    .mini-nav-btn {
+      background: #131c2e;
+      color: #f8fafc;
+      border: 1px solid #263652;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .mini-nav-btn:hover,
+    .mini-nav-btn.active {
+      background: #19253c;
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    .mini-nav-btn.home-btn {
+      color: #ffd43b;
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+    .mini-nav-sep {
+      height: 1px;
+      background: rgba(148, 163, 184, 0.22);
+      margin: 2px 0;
+    }
+
+    /* Kapitel 1..12 Popup-Untermenü */
+    .chapters-popup-menu {
+      position: fixed;
+      right: 175px;
+      bottom: 16px;
+      width: 310px;
+      max-width: calc(100vw - 190px);
+      max-height: 75vh;
+      overflow-y: auto;
+      z-index: 960;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
+      display: none;
+      color: #f8fafc;
+    }
+    .chapters-popup-menu.open {
+      display: block;
+    }
+    .chapters-popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #ffd43b;
+    }
+    .chapters-popup-close {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .chapters-popup-close:hover {
+      color: #ffd43b;
+    }
+    .chapters-popup-list a {
+      display: block;
+      padding: 6px 8px;
+      margin-bottom: 3px;
+      border-radius: 6px;
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .chapters-popup-list a:hover {
+      background: #19253c;
+      border-color: rgba(212, 175, 55, 0.45);
+      color: #ffd43b;
+    }
+    @media (max-width: 640px) {
+      .gear-label {
+        width: 100%;
+      }
+      .floating-mini-nav {
+        right: 10px;
+        bottom: 10px;
+      }
+      .chapters-popup-menu {
+        right: 10px;
+        bottom: 245px;
+        width: 270px;
+        max-width: calc(100vw - 20px);
+      }
+    }
+
+    [id] {
+      scroll-margin-top: 24px;
+    }
   </style>
 </head>
 <body>
 
   <!-- ================= ZWEI-SPALTIGES HEADER ================= -->
   <div class="header-card">
-    
     <div class="header-left-block">
-      <div class="badge">Haute Horlogerie — Eidgenössisches Fähigkeitszeugnis</div>
+      <div class="badge">Haute Horlogerie — Eidgenössischer Fachausweis</div>
       <h1>1B. Übertragung und Räderwerke : Berechnung des Räderwerks in der Uhrmacherei</h1>
       <p class="subtitle">Uhrmacher-Fachexpertise — Technische Merkmale</p>
-      
-      <div class="header-controls">
-        <div class="dropdown">
-          <button class="dropbtn">☰ Hauptmenü</button>
-          <div class="dropdown-content">
-            <a href="_001A-Mouvement_Manuel.html">1. Das Handaufzugswerk</a>
-            <a href="_002-la-montre-automatique.html">2. Die Automatikuhr</a>
-            <a href="_003-Horloge_Electronique.html">3. Elektronische Uhr & Quarz</a>
-            <a href="_004-Complications.html">4. Komplikationen</a>
-            <a href="_005-Familles_Matieres.html">5. Werkstoffgruppen</a>
-            <a href="_006-Fhasses_Fabrication.html">6. Fertigungsphasen & Technologien</a>
-            <a href="_007-Habillage.html">7. Die Uhrgehäuse-Ausstattung</a>
-            <a href="#">8. Geschichte der Zeitmessung</a>
-          </div>
-        </div>
+    </div>
 
+    <div class="header-right-block">
+      <a href="index.html" class="header-logo-link" title="Swiss Time Expert Startseite">
+        <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
+      </a>
+
+      <div class="header-controls">
         <div class="lang-switcher">
           <a href="../FR/_001B-Mouvement_Manuel.html" class="lang-btn">FR</a>
           <a href="../EN/_001B-Mouvement_Manuel.html" class="lang-btn">EN</a>
           <a href="#" class="lang-btn active">DE</a>
         </div>
+
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Zwischen dunklem und hellem Thema wechseln">Light</button>
+
+        <div class="dropdown">
+          <button class="dropbtn">☰ Menü</button>
+          <div class="dropdown-content">
+            <a href="_001A-Mouvement_Manuel.html">1. Das Handaufzugswerk</a>
+            <a href="_002-la-montre-automatique.html">2. Die Automatikuhr</a>
+            <a href="_003-Horloge_Electronique.html">3. Elektronische Uhr &amp; Quarz</a>
+            <a href="_004-Complications.html">4. Komplikationen</a>
+            <a href="_005-Familles_Matieres.html">5. Werkstoffgruppen</a>
+            <a href="_006-Fhasses_Fabrication.html">6. Fertigungsphasen &amp; Technologien</a>
+            <a href="_007-Habillage.html">7. Äussere Bestandteile (Gehäuse)</a>
+            <a href="_008-Histoire_Mesure_Temps.html">8. Geschichte der Zeitmessung</a>
+          </div>
+        </div>
       </div>
     </div>
-    
-    <div class="header-right-block">
-     <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
-    </div>
-
   </div>
 
   <!-- ================= NOTEBOOK ================= -->
@@ -196,12 +632,21 @@
     
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Modul 01 : Die Zugfeder (Fortsetzung)</h2>
+        <h2 class="handwritten-heading">Modul 01 : Zugfederlegierungen, Übertragung &amp; Räderberechnung</h2>
       </div>
-      <div class="tag-chic">✍️ Vorlesungsnotizen & Schemata</div>
+      <div class="tag-chic">✍️ Vorlesungsnotizen &amp; Schemata</div>
     </div>
 
     <div class="handwritten-body" id="course-content-area">
+
+      <nav class="quick-section-bar" aria-label="Schnellnavigation des Abschnitts">
+        <span class="quick-section-label">Direkt zu :</span>
+        <a href="#p4" class="quick-section-link">Nivaflex®</a>
+        <a href="#p5" class="quick-section-link">Kinematische Kette</a>
+        <a href="#p5-1" class="quick-section-link">Zykloidenprofil</a>
+        <a href="#p5-2" class="quick-section-link">Übersetzungen &amp; Formeln</a>
+        <a href="#banc-essai" class="quick-section-link">Prüfstand</a>
+      </nav>
 
       <!-- KAPITEL 4 -->
       <h2 id="p4">4. Technische Eigenschaften des Nivaflex®-Werkstoffs</h2>
@@ -219,7 +664,7 @@
       </ul>
 
       <!-- KAPITEL 5 -->
-      <h2 id="p5">5. Übertragung : Kinematische Kette & Struktur der Räder</h2>
+      <h2 id="p5">5. Übertragung : Kinematische Kette &amp; Struktur der Räder</h2>
       <ul>
         <li><strong>Kinematische Reihenfolge :</strong><br><b>Federhaus ➔ Zentrumrad ➔ Zwischenrad ➔ Sekundenzahnrad ➔ Hemmung</b></li>
       </ul>
@@ -236,3 +681,488 @@
           <div class="legend-item"><span class="badge-mini">1</span> B — Federhaus</div>
           <div class="legend-item"><span class="badge-mini">2</span> C — Zentrumrad</div>
           <div class="legend-item"><span class="badge-mini">3</span> M — Zwischenrad</div>
+          <div class="legend-item"><span class="badge-mini">4</span> S — Sekundenzahnrad</div>
+          <div class="legend-item"><span class="badge-mini">5</span> E — Hemmungstrieb</div>
+        </div>
+      </div>
+      <ul>
+        <li><strong>Struktur eines Räderwerks :</strong> Radkranz (Messing), Trieb (Stahl). Montage durch Einpressen (Aufnieten/Aufpressen).</li>
+        <li><strong>Verzahnung :</strong> Formfräsen (Zykloidenprofil).</li>
+        <li><strong>Nachbehandlung :</strong> Zapfenpolieren zur Oberflächenverdichtung.</li>
+      </ul>
+      <details class="image-popover">
+        <summary>📷 ORIGINAL-MANUSKRIPTBLATT (01-05) — Übertragung &amp; Räderwerke</summary>
+        <div class="img-container"><img src="../01-05 Trasmission-Chaine Cinematique Fabrication (P59).jpg" alt="Blatt 01-05"></div>
+      </details>
+
+      <!-- VERTIEFUNG: ÜBERTRAGUNGSORGANE & ÜBERSETZUNGSVERHÄLTNISSE -->
+      <div class="tech-doc-box">
+        <h3>5.1 Vertiefte Betrachtung der Räder und Zahnprofile</h3>
+        <p>Die genaue Analyse der Übertragungsorgane zeigt strenge geometrische und tribologische Anforderungen, um einen hohen Wirkungsgrad (meist über 90 % pro Räderstufe) zu erzielen.</p>
+
+        <h3 id="p5-1">5.1.1 Das Zahnprofil (Zykloidenprofil)</h3>
+        <p>Im Gegensatz zum allgemeinen Maschinenbau, der die Evolventenverzahnung bevorzugt, verwendet die Schweizer Uhrmacherei traditionell das <strong>Zykloidenprofil</strong> (konkret Epizykloide für die Radzähne und Hypozykloide für die Triebflanken). Dies erfüllt spezifische Anforderungen :</p>
+        
+        <div class="img-always-visible" style="text-align: center; margin: 25px 0;">
+          <div style="position: relative; display: inline-block; max-width: 580px; width: 100%; background: #fff; padding: 10px; border: 1px solid #dcdcdc; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.04);">
+            <img src="../profil-cycloide.png" alt="3D-Modellierung des Zykloidenprofils" style="width: 100%; height: auto; display: block; border-radius: 4px;">
+          </div>
+          <div class="img-caption" style="font-size: 13px; color: #555; margin-top: 8px; font-style: italic;">📷 3D-WERKSTATTMODELL — Nahaufnahme des Eingriffs: geometrisches Zusammenwirken zwischen Radzähnen und Triebstöcken.</div>
+        </div>
+
+        <ul>
+          <li><strong>Minimale Reibung :</strong> Der zykloidale Eingriff verringert das Gleiten beim Ein- und Austritt der Zähne. Es findet kein Kontakt auf der Zentrallinie statt.</li>
+          <li><strong>Toleranz bei Achsabstandsänderungen :</strong> Zwischenräder laufen ohne zähe Schmierung; das Profil gleicht geringe Achsabstandstoleranzen aus, ohne das Räderwerk zu blockieren.</li>
+        </ul>
+
+        <h3 id="p5-2">5.1.2 Exakte Berechnung der Übersetzungsverhältnisse</h3>
+        <p>Für eine präzise Kinematik stützt sich die Übersetzungsberechnung auf die exakte Zähnezahl Z der Räder und Triebstockzahl N der Triebe :</p>
+        <div class="table-scroll-wrap">
+          <table class="transmission-ratio-table">
+            <thead>
+              <tr>
+                <th>Übertragungsstufe</th>
+                <th>Rad / Trieb</th>
+                <th>Zähne / Triebstöcke</th>
+                <th>Übersetzung (i)</th>
+                <th>Kinematische Rolle</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Federhaus ➔ Zentrum</strong></td>
+                <td>Trommel / Zentrumtrieb</td>
+                <td>84 / 12</td>
+                <td><strong>7.00</strong></td>
+                <td>Gangreserve : 7 × 6.5 = <strong>45.5 h</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Zentrum ➔ 3. Rad</strong></td>
+                <td>Zentrumrad / 3. Trieb</td>
+                <td>80 / 10</td>
+                <td><strong>8.00</strong></td>
+                <td>Erste Übersetzungsstufe</td>
+              </tr>
+              <tr>
+                <td><strong>3. Rad ➔ 4. Rad</strong></td>
+                <td>3. Rad / 4. Trieb</td>
+                <td>75 / 10</td>
+                <td><strong>7.50</strong></td>
+                <td>Zwischenübersetzung</td>
+              </tr>
+              <tr>
+                <td><strong>4. Rad ➔ Hemmung</strong></td>
+                <td>4. Rad / Hemmungstrieb</td>
+                <td>70 / 7</td>
+                <td><strong>10.00</strong></td>
+                <td>Zwischen-Gesamtübersetzung : <strong>600.0</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="background: #fff; border: 1px solid #dcdcdc; padding: 15px; border-radius: 6px; margin: 15px 0;">
+          <h4 style="margin-top: 0; color: #1a365d; font-size: 15px;">Berechnung der theoretischen Gangreserve</h4>
+          <p style="font-size: 14px; margin-bottom: 5px;"><strong>Parameter :</strong> Federhaus = 84 Zähne | Zentrumtrieb = 12 Triebstöcke | Nutzbare Umgänge = 6.5</p>
+          <div class="formula-math">Übersetzung (i) = 84 / 12 = 7</div>
+          <div class="formula-math" style="display: block; margin-top: 5px;">Gesamte Gangreserve = 7 × 6.5 = 45.5 Stunden</div>
+        </div>
+
+        <div style="background: #fff; border: 1px solid #dcdcdc; padding: 15px; border-radius: 6px; margin: 15px 0;">
+          <h4 style="margin-top: 0; color: #b8860b; font-size: 15px;">Gesamtübersetzung : Vom Zentrumrad zur Hemmung</h4>
+          <ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.5;">
+            <li>Zentrumrad → 3. Trieb : 80 / 10 = 8</li>
+            <li>3. Rad → 4. Trieb : 75 / 10 = 7.5</li>
+            <li>4. Rad → Hemmungstrieb : 70 / 7 = 10</li>
+          </ul>
+          <div class="formula-math" style="margin-top: 8px;">Zwischen-Gesamtübersetzung = 8 × 7.5 × 10 = 600</div>
+        </div>
+
+        <!-- VIRTUELLES ATELIER : INTERAKTIVER SIMULATOR -->
+        <div class="lab-interactive-box" id="banc-essai">
+          <h3 style="margin-top:0; color:#1a365d; border-bottom: 2px solid #b8860b; padding-bottom: 8px;">⚙️ Virtuelles Atelier : Prüfstand &amp; Historische Kaliber</h3>
+          <p class="intro" style="font-size: 0.9em; color: #4a5568;">Wählen Sie ein Referenzkaliber oder stellen Sie die Räderwerke frei zusammen. Der Zeiger zeigt sofort die gangtechnische Übereinstimmung an.</p>
+
+          <div class="gear-row" style="background: #eef2f7; border-color: #cbd5e1;">
+            <span class="gear-label" style="color: #1a365d;">🏛️ Auswahl Referenzkaliber :</span>
+            <select id="presetCalibre" class="gear-select" onchange="applyPreset()" style="background: #fff; color: #1a365d; border-color: #94a3b8;">
+              <option value="custom">-- Freier Modus (Benutzerdefiniert) --</option>
+              <option value="unitas">Standardkaliber 3 Hz (z. B. ETA / Unitas 6498)</option>
+              <option value="eta2824">Automatikkaliber 4 Hz (z. B. ETA 2824-2)</option>
+              <option value="elprimero">Hochfrequenzkaliber 5 Hz (z. B. Zenith El Primero)</option>
+              <option value="patek">Haute-Horlogerie-Kaliber (Manufaktur-Referenz)</option>
+            </select>
+          </div>
+
+          <div class="gear-row" style="background: #e8f4fd; border-color: #bbe1fa;">
+            <span class="gear-label" style="color: #1d4ed8;">⚡ Frequenz von Unruh / Hemmung :</span>
+            <select id="frequence" class="gear-select" onchange="onManualChange()">
+              <option value="18000">18.000 A/h (2.5 Hz)</option>
+              <option value="19800">19.800 A/h (2.75 Hz)</option>
+              <option value="21600" selected>21.600 A/h (3.0 Hz)</option>
+              <option value="28800">28.800 A/h (4.0 Hz)</option>
+              <option value="36000">36.000 A/h (5.0 Hz - El Primero)</option>
+            </select>
+          </div>
+
+          <div class="gear-row">
+            <span class="gear-label">1. Federhaus (Zähne Z1) :</span>
+            <select id="z_barillet" class="gear-select" onchange="onManualChange()">
+              <option value="72">72 Zähne</option>
+              <option value="78">78 Zähne</option>
+              <option value="80">80 Zähne</option>
+              <option value="84" selected>84 Zähne</option>
+              <option value="90">90 Zähne</option>
+            </select>
+          </div>
+
+          <div class="gear-row">
+            <span class="gear-label">2. Zentrumtrieb (Triebstöcke N1) :</span>
+            <select id="n_centre" class="gear-select" onchange="onManualChange()">
+              <option value="10">10 Triebstöcke</option>
+              <option value="12" selected>12 Triebstöcke</option>
+              <option value="14">14 Triebstöcke</option>
+            </select>
+          </div>
+
+          <div class="gear-row">
+            <span class="gear-label">3. Zentrumrad / 3. Trieb (Z2 / N2) :</span>
+            <div>
+              Rad: <input type="number" id="z_centre" value="80" class="gear-input" style="width: 70px;" oninput="onManualChange()"> 
+              Trieb: <input type="number" id="n_troisieme" value="10" class="gear-input" style="width: 70px;" oninput="onManualChange()">
+            </div>
+          </div>
+
+          <div class="gear-row">
+            <span class="gear-label">4. 3. Rad / 4. Trieb (Z3 / N3) :</span>
+            <div>
+              Rad: <input type="number" id="z_troisieme" value="75" class="gear-input" style="width: 70px;" oninput="onManualChange()"> 
+              Trieb: <input type="number" id="n_quatrieme" value="10" class="gear-input" style="width: 70px;" oninput="onManualChange()">
+            </div>
+          </div>
+
+          <div class="gear-row">
+            <span class="gear-label">5. 4. Rad / Hemmungstrieb (Z4 / N4) :</span>
+            <div>
+              Rad: <input type="number" id="z_quatrieme" value="70" class="gear-input" style="width: 70px;" oninput="onManualChange()"> 
+              Trieb: <input type="number" id="n_echappement" value="7" class="gear-input" style="width: 70px;" oninput="onManualChange()">
+            </div>
+          </div>
+
+          <div class="results-box" id="resultsBox" style="background: #eef2f7; border: 1px solid #cbd5e1; padding: 15px; border-radius: 6px; margin-top: 20px;">
+            <h4 style="margin-top: 0; color: #1a365d; font-size: 1.05em; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px;">📊 Ergebnisse &amp; Kontrollzeiger</h4>
+            
+            <div class="result-line" style="display: flex; justify-content: space-between; margin: 6px 0; font-size: 0.95em;">
+              <span>Übersetzung Federhaus ➔ Zentrum :</span>
+              <span id="res_barillet" class="result-value" style="font-family: monospace; font-weight: bold; padding: 2px 8px; border-radius: 4px; background: #fff; color: #1a365d; border: 1px solid #cbd5e1;">7.00</span>
+            </div>
+            <div class="result-line" style="display: flex; justify-content: space-between; margin: 6px 0; font-size: 0.95em;">
+              <span>Theoretische Gangreserve :</span>
+              <span id="res_autonomie" class="result-value" style="font-family: monospace; font-weight: bold; padding: 2px 8px; border-radius: 4px; background: #fff; color: #1a365d; border: 1px solid #cbd5e1;">45.5 h</span>
+            </div>
+            <div class="result-line" style="display: flex; justify-content: space-between; margin: 6px 0; font-size: 0.95em;">
+              <span>Zwischen-Gesamtübersetzung :</span>
+              <span id="res_global" class="result-value" style="font-family: monospace; font-weight: bold; padding: 2px 8px; border-radius: 4px; background: #fff; color: #1a365d; border: 1px solid #cbd5e1;">600.0</span>
+            </div>
+            
+            <div class="result-line" style="display: flex; justify-content: space-between; margin-top: 10px; border-top: 1px dashed #cbd5e1; padding-top: 10px; font-size: 0.95em;">
+              <span><strong>Reale Umlaufzeit des Sekundenrads :</strong></span>
+              <span id="res_temps_tour" class="result-value" style="font-family: monospace; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 1.05em; border: 1px solid #cbd5e1;">60.00 s</span>
+            </div>
+            
+            <div class="result-line" style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 0.95em;">
+              <span>Gangstatus :</span>
+              <span id="res_status" class="status-badge" style="font-size: 0.85em; padding: 4px 10px; border-radius: 4px; font-weight: bold;">Konform (exakt 60s)</span>
+            </div>
+
+            <div class="gauge-container">
+              <div class="gauge-title" style="font-weight: bold; color: #1a365d; font-size: 0.9em; margin-bottom: 8px;">⚖️ Gangabweichungs-Waage</div>
+              <div class="clock-dial" id="dialBox">
+                <div class="dial-mark" style="transform: translateX(-50%) rotate(-60deg);"></div>
+                <div class="dial-mark" style="transform: translateX(-50%) rotate(-30deg);"></div>
+                <div class="dial-mark-center"></div>
+                <div class="dial-mark" style="transform: translateX(-50%) rotate(30deg);"></div>
+                <div class="dial-mark" style="transform: translateX(-50%) rotate(60deg);"></div>
+                <div class="needle" id="gaugeNeedle"></div>
+              </div>
+              <div class="dial-labels" style="display: flex; justify-content: space-between; width: 180px; font-size: 0.75em; font-weight: bold; margin-top: 5px;">
+                <span style="color: #3b82f6;">▼ Nachgang</span>
+                <span style="color: #b8860b;">■ Null</span>
+                <span style="color: #ef4444;">▲ Vorgang</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>  
+  </div>  
+
+  <!-- Einklappbares schwebendes Menü unten rechts : Pfeil + Startseite + Kapitel 1..12 + 3D -->
+  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Schwebende Navigation">
+    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Schwebendes Menü ein- oder ausblenden" title="Menü ein- / ausblenden">▶</button>
+    <div class="mini-nav-panel" id="mini-nav-panel">
+      <a href="index.html" class="mini-nav-btn home-btn">🏠 Startseite</a>
+      <button type="button" class="mini-nav-btn" id="chapters-menu-btn" aria-expanded="false" aria-controls="chapters-popup-menu">📖 Kapitel 1–12</button>
+      <div class="mini-nav-sep"></div>
+      <a href="_001A-Mouvement_Manuel.html#train-3d-section" class="mini-nav-btn">⚙️ Räderwerk 3D</a>
+      <a href="_001A-Mouvement_Manuel.html#eta-6498-section" class="mini-nav-btn">🔧 Explosions 3D</a>
+      <a href="_001A-Mouvement_Manuel.html#atelier-assemblage-section" class="mini-nav-btn">🛠️ Werkbank 3D</a>
+      <div class="mini-nav-sep"></div>
+      <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Oben</button>
+    </div>
+  </nav>
+
+  <!-- Kapitel 1..12 Popup-Untermenü -->
+  <div class="chapters-popup-menu" id="chapters-popup-menu" role="region" aria-label="Liste der Kapitel 1 bis 12">
+    <div class="chapters-popup-header">
+      <span>Modul 01 — Kapitel 1 bis 12</span>
+      <button type="button" class="chapters-popup-close" id="chapters-popup-close" aria-label="Kapitelmenü schliessen">✕</button>
+    </div>
+    <div class="chapters-popup-list" id="chapters-popup-list">
+      <a href="_001A-Mouvement_Manuel.html#p1">1. Blockschaltbild des mechanischen Uhrwerks</a>
+      <a href="_001A-Mouvement_Manuel.html#barillet">2. Das Federhaus &amp; Aufzugssysteme</a>
+      <a href="_001A-Mouvement_Manuel.html#croix-de-malte">3. Federbefestigung, Malteserkreuz &amp; Schnecke</a>
+      <a href="#p4">4. Zugfederlegierungen (Nivaflex®)</a>
+      <a href="#p5">5. Übertragung &amp; Räderwerk</a>
+      <a href="#p5-2">6. Übersetzungsverhältnisse &amp; Berechnungen</a>
+      <a href="_001C-Mouvement_Manuel.html#p7">7. Schweizer Ankerhemmung</a>
+      <a href="_001C-Mouvement_Manuel.html#p8">8. Gangregler (Unruh &amp; Spirale)</a>
+      <a href="_001C-Mouvement_Manuel.html#p9">9. Isochronismus &amp; Stosssicherung</a>
+      <a href="_001D-Mouvement_Manuel.html#p10">10. Spirale &amp; Reguliervorrichtungen</a>
+      <a href="_001D-Mouvement_Manuel.html#p11">11. Zeigerwerk &amp; Anzeige</a>
+      <a href="_001D-Mouvement_Manuel.html#p12">12. Aufzugskrone &amp; Zeigerstellmechanismus</a>
+    </div>
+  </div>
+  
+  <footer>© 2026 Swiss Time Expert. Alle Rechte vorbehalten.</footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ste_theme_mode';
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      function applyTheme(mode) {
+        if (mode === 'light') {
+          root.setAttribute('data-theme', 'light');
+          if (btn) btn.textContent = 'Dark';
+        } else {
+          root.removeAttribute('data-theme');
+          if (btn) btn.textContent = 'Light';
+        }
+      }
+      applyTheme(localStorage.getItem(STORAGE_KEY) || 'dark');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const nextMode = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          localStorage.setItem(STORAGE_KEY, nextMode);
+          applyTheme(nextMode);
+        });
+      }
+    })();
+  </script>
+  <script src="../script.js"></script>
+
+  <!-- Script schwebendes Menü + Kapitel 1..12 Untermenü -->
+  <script>
+    (function () {
+      const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
+      const miniNav = document.getElementById('floating-mini-nav');
+      const navToggleBtn = document.getElementById('mini-nav-toggle');
+      const headerEl = document.querySelector('.header-card');
+      const topBtn = document.getElementById('scroll-top-btn');
+      const chaptersBtn = document.getElementById('chapters-menu-btn');
+      const chaptersPopup = document.getElementById('chapters-popup-menu');
+      const chaptersCloseBtn = document.getElementById('chapters-popup-close');
+
+      function closeChaptersMenu() {
+        if (chaptersPopup) chaptersPopup.classList.remove('open');
+        if (chaptersBtn) chaptersBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      function setCollapsedState(collapsed) {
+        if (!miniNav || !navToggleBtn) return;
+        miniNav.classList.toggle('collapsed', collapsed);
+        navToggleBtn.textContent = collapsed ? '◀' : '▶';
+        navToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        navToggleBtn.setAttribute('aria-label', collapsed ? 'Schwebendes Menü einblenden' : 'Schwebendes Menü ausblenden');
+        if (collapsed) closeChaptersMenu();
+      }
+
+      setCollapsedState(localStorage.getItem(NAV_STATE_KEY) === '1');
+
+      if (navToggleBtn) {
+        navToggleBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const nextCollapsed = !miniNav.classList.contains('collapsed');
+          localStorage.setItem(NAV_STATE_KEY, nextCollapsed ? '1' : '0');
+          setCollapsedState(nextCollapsed);
+        });
+      }
+
+      function updateMiniNav() {
+        if (!miniNav) return;
+        const threshold = headerEl ? headerEl.offsetHeight : 180;
+        miniNav.classList.toggle('visible', window.scrollY > threshold);
+      }
+
+      if (topBtn) {
+        topBtn.addEventListener('click', function () {
+          closeChaptersMenu();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      if (chaptersBtn && chaptersPopup) {
+        chaptersBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const willOpen = !chaptersPopup.classList.contains('open');
+          chaptersPopup.classList.toggle('open', willOpen);
+          chaptersBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+      }
+
+      if (chaptersCloseBtn) {
+        chaptersCloseBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          closeChaptersMenu();
+        });
+      }
+
+      document.addEventListener('click', function (ev) {
+        const anchor = ev.target.closest('#chapters-popup-list a');
+        if (anchor) {
+          closeChaptersMenu();
+          return;
+        }
+        if (!chaptersPopup || !chaptersPopup.classList.contains('open')) return;
+        if (!chaptersPopup.contains(ev.target) && ev.target !== chaptersBtn) {
+          closeChaptersMenu();
+        }
+      });
+
+      window.addEventListener('scroll', updateMiniNav, { passive: true });
+      window.addEventListener('resize', updateMiniNav);
+      updateMiniNav();
+    })();
+  </script>
+
+  <script>
+    const calibresPresets = {
+      unitas: { freq: "21600", zB: "84", nC: "12", zC: "80", n3: "10", z3: "75", n4: "10", z4: "70", nE: "7", ref: 600 },
+      eta2824: { freq: "28800", zB: "78", nC: "12", zC: "75", n3: "10", z3: "70", n4: "10", z4: "80", nE: "8", ref: 800 },
+      elprimero: { freq: "36000", zB: "80", nC: "10", zC: "80", n3: "10", z3: "75", n4: "10", z4: "100", nE: "10", ref: 1000 },
+      patek: { freq: "21600", zB: "88", nC: "12", zC: "80", n3: "10", z3: "72", n4: "10", z4: "75", nE: "7.5", ref: 600 }
+    };
+
+    function applyPreset() {
+      let val = document.getElementById('presetCalibre').value;
+      if (val === 'custom') return;
+
+      let p = calibresPresets[val];
+      if (p) {
+        document.getElementById('frequence').value = p.freq;
+        document.getElementById('z_barillet').value = p.zB;
+        document.getElementById('n_centre').value = p.nC;
+        document.getElementById('z_centre').value = p.zC;
+        document.getElementById('n_troisieme').value = p.n3;
+        document.getElementById('z_troisieme').value = p.z3;
+        document.getElementById('n_quatrieme').value = p.n4;
+        document.getElementById('z_quatrieme').value = p.z4;
+        document.getElementById('n_echappement').value = p.nE;
+        
+        calculateRouage();
+      }
+    }
+
+    function onManualChange() {
+      document.getElementById('presetCalibre').value = 'custom';
+      calculateRouage();
+    }
+
+    function calculateRouage() {
+      let freq = parseFloat(document.getElementById('frequence').value);
+      let zB = parseFloat(document.getElementById('z_barillet').value);
+      let nC = parseFloat(document.getElementById('n_centre').value);
+      
+      let zC = parseFloat(document.getElementById('z_centre').value);
+      let n3 = parseFloat(document.getElementById('n_troisieme').value);
+      
+      let z3 = parseFloat(document.getElementById('z_troisieme').value);
+      let n4 = parseFloat(document.getElementById('n_quatrieme').value);
+      
+      let z4 = parseFloat(document.getElementById('z_quatrieme').value);
+      let nE = parseFloat(document.getElementById('n_echappement').value);
+
+      let ratioBarillet = zB / nC;
+      let autonomy = ratioBarillet * 6.5;
+      
+      let stage1 = zC / n3;
+      let stage2 = z3 / n4;
+      let stage3 = z4 / nE;
+      let globalRatio = stage1 * stage2 * stage3;
+
+      let rapportIdealRef = 600; 
+      if (freq === 18000) rapportIdealRef = 500;
+      if (freq === 19800) rapportIdealRef = 550;
+      if (freq === 21600) rapportIdealRef = 600;
+      if (freq === 28800) rapportIdealRef = 800;
+      if (freq === 36000) rapportIdealRef = 1000;
+
+      let tempsTour = 60 * (globalRatio / rapportIdealRef);
+
+      document.getElementById('res_barillet').innerText = ratioBarillet.toFixed(2);
+      document.getElementById('res_autonomie').innerText = autonomy.toFixed(1) + " h";
+      document.getElementById('res_global').innerText = globalRatio.toFixed(1);
+      
+      let timeValEl = document.getElementById('res_temps_tour');
+      timeValEl.innerText = tempsTour.toFixed(2) + " s";
+
+      let statusEl = document.getElementById('res_status');
+      let needleEl = document.getElementById('gaugeNeedle');
+      let resultsBoxEl = document.getElementById('resultsBox');
+
+      let diff = tempsTour - 60.0;
+      let angleDeg = - (diff * 3.5); 
+      if (angleDeg < -75) angleDeg = -75;
+      if (angleDeg > 75) angleDeg = 75;
+
+      needleEl.style.transform = `translateX(-50%) rotate(${angleDeg}deg)`;
+
+      if (Math.abs(tempsTour - 60.0) < 0.1) {
+        statusEl.innerText = "Konform (exakt 60s)";
+        statusEl.style.background = "#d1fae5";
+        statusEl.style.color = "#065f46";
+        timeValEl.style.background = "#d1fae5";
+        timeValEl.style.color = "#065f46";
+        resultsBoxEl.style.borderColor = "#b8860b";
+        resultsBoxEl.style.background = "#f0fdf4";
+      } else if (tempsTour < 60.0) {
+        statusEl.innerText = "Vorgang (Zu schnell)";
+        statusEl.style.background = "#fee2e2";
+        statusEl.style.color = "#991b1b";
+        timeValEl.style.background = "#fee2e2";
+        timeValEl.style.color = "#991b1b";
+        resultsBoxEl.style.borderColor = "#ef4444";
+        resultsBoxEl.style.background = "#fef2f2";
+      } else {
+        statusEl.innerText = "Nachgang (Zu langsam)";
+        statusEl.style.background = "#dbeafe";
+        statusEl.style.color = "#1e40af";
+        timeValEl.style.background = "#dbeafe";
+        timeValEl.style.color = "#1e40af";
+        resultsBoxEl.style.borderColor = "#3b82f6";
+        resultsBoxEl.style.background = "#eff6ff";
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', calculateRouage);
+    } else {
+      calculateRouage();
+    }
+  </script>
+</body>
+</html>

@@ -3,18 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert - 1. Das Handaufzugswerk</title>
+  <title>Swiss Time Expert — Kraftverteilung, Ankerhemmung &amp; Gangregler</title>
   
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="stylesheet" href="../_stile.css">
   
   <style>
-    /* Erzwungene Ausrichtung zur Synchronisierung von Header und Notebook beim Zoomen */
-    .header-card, .notebook-container {
+    /* Erzwungene Ausrichtung zur Synchronisierung von Header, Notebook und Footer beim Zoomen */
+    .header-card, .notebook-container, .btn-nav-row, footer {
       max-width: 1100px !important;
-      margin: 0 auto !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
       width: 100%;
       box-sizing: border-box;
+    }
+    .header-card {
+      margin-bottom: 24px !important;
+    }
+    footer {
+      padding-left: 12px;
+      padding-right: 12px;
     }
 
     /* Sprachumschalter */
@@ -33,7 +41,7 @@
     .dropdown-content a:hover { background-color: #e2e6ea; border-radius: 6px; color: #d9534f; }
     .dropdown:hover .dropdown-content { display: block; }
 
-    /* Vertiefungsbox mit grünem Balken links */
+    /* Vertiefungsbox mit Goldbalken links */
     .tech-doc-box { 
       background: #f8f9fa; 
       border-left: 5px solid #b8860b; 
@@ -49,18 +57,71 @@
     .tech-doc-box h3 { color: #1a365d; margin-top: 20px; font-size: 1.15em; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
     .tech-doc-box h3:first-child { margin-top: 0; }
     .tech-doc-box h4 { color: #2980b9; margin-top: 15px; font-size: 1.05em; }
-    .formula-math { font-family: monospace; background: #eef2f7; padding: 4px 8px; border-radius: 4px; display: inline-block; font-weight: bold; color: #1a365d; }
 
-    /* Responsive Tabellenoptimierung */
+    /* Responsive Tabellenoptimierung & Dark Atelier */
     .table-responsive {
       width: 100%;
+      max-width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       margin: 20px 0;
+      background: #0d131f !important;
+      border: 1px solid #d4af37 !important;
+      border-radius: 10px !important;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35) !important;
     }
     .table-custom {
       width: 100%;
-      min-width: 550px;
+      min-width: 580px;
+      margin: 0 !important;
+    }
+    .table-responsive .table-custom th {
+      background: #19253c !important;
+      color: #ffd43b !important;
+      border-color: #263652 !important;
+    }
+    .table-responsive .table-custom td {
+      background: #0d131f !important;
+      color: #e2e8f0 !important;
+      border-color: #263652 !important;
+    }
+    .table-responsive .table-custom tr:nth-child(even) td {
+      background: #131c2e !important;
+    }
+    html[data-theme="light"] .table-responsive {
+      background: #ffffff !important;
+      border-color: #b8860b !important;
+    }
+
+    /* Dark Atelier Kontrast für innere Karten und Formeln */
+    .tech-doc-box div[style*="background: #fff"],
+    .tech-doc-box div[style*="background:#fff"] {
+      background: #131c2e !important;
+      border: 1px solid #263652 !important;
+      border-left: 4px solid #d4af37 !important;
+      border-radius: 8px !important;
+      color: #e2e8f0 !important;
+    }
+    .tech-doc-box div[style*="background: #fff"] div[style*="color: #555"],
+    .tech-doc-box div[style*="background: #fff"] span[style*="font-size: 13px"] {
+      color: #cbd5e1 !important;
+    }
+    html[data-theme="light"] .tech-doc-box div[style*="background: #fff"],
+    html[data-theme="light"] .tech-doc-box div[style*="background:#fff"] {
+      background: #ffffff !important;
+      color: #1e293b !important;
+    }
+    .formula-math {
+      font-family: monospace;
+      font-weight: bold;
+      display: inline-block;
+      margin: 6px 0;
+      padding: 6px 12px;
+      line-height: 1.4;
+      background: #0d131f !important;
+      color: #ffd43b !important;
+      border: 1px solid rgba(212, 175, 55, 0.35) !important;
+      border-radius: 6px !important;
     }
 
     /* Atelier- / Test-Schaltflächenstil */
@@ -74,12 +135,393 @@
       font-weight: bold;
       font-size: 0.95em;
       margin-top: 15px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
       transition: background 0.2s, transform 0.1s;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
     }
     .atelier-btn:hover {
       background: #b8860b;
       transform: translateY(-1px);
+    }
+
+    /* Visualisierer 3D Hemmung (Dark Atelier) */
+    .esc-studio-card {
+      background: #0d131f !important;
+      border: 1px solid #263652 !important;
+      border-top: 3px solid #d4af37 !important;
+      border-radius: 10px !important;
+      padding: 18px !important;
+      margin: 24px 0 !important;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+      color: #f1f5f9 !important;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    }
+    .esc-studio-header {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 10px !important;
+      margin-bottom: 12px !important;
+    }
+    .esc-studio-title {
+      margin: 0 !important;
+      font-size: 1.05rem !important;
+      font-weight: 700 !important;
+      color: #ffd43b !important;
+      border: none !important;
+      padding: 0 !important;
+    }
+    .esc-studio-hint {
+      margin: 3px 0 0 0 !important;
+      font-size: 0.8rem !important;
+      color: #cbd5e1 !important;
+    }
+    #canvas-container-escapement {
+      width: 100% !important;
+      height: 480px !important;
+      min-height: 480px !important;
+      background: radial-gradient(circle at center, #1b263b 0%, #090d16 100%) !important;
+      border-radius: 8px !important;
+      border: 1px solid #263652 !important;
+      position: relative !important;
+      overflow: hidden !important;
+      display: block !important;
+    }
+    #canvas-container-escapement canvas {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
+    #canvas-container-escapement.mode-pan { cursor: grab !important; }
+    #canvas-container-escapement.mode-pan:active { cursor: grabbing !important; }
+    #canvas-container-escapement:fullscreen,
+    #canvas-container-escapement:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      border-radius: 0 !important;
+      border: none !important;
+    }
+    #canvas-container-escapement .esc-hud-dock {
+      position: absolute !important;
+      bottom: 14px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 6px !important;
+      width: auto !important;
+      background: rgba(13, 19, 31, 0.9) !important;
+      backdrop-filter: blur(8px) !important;
+      border: 1px solid rgba(212, 175, 55, 0.5) !important;
+      border-radius: 10px !important;
+      padding: 7px 10px !important;
+      z-index: 25 !important;
+      max-width: calc(100% - 24px) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
+    }
+    #canvas-container-escapement .esc-hud-sep {
+      width: 1px !important;
+      height: 20px !important;
+      background: rgba(148, 163, 184, 0.25) !important;
+      margin: 0 2px !important;
+    }
+    #canvas-container-escapement .esc-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: auto !important;
+      background: rgba(30, 41, 59, 0.92) !important;
+      color: #f8fafc !important;
+      border: 1px solid #3b4c66 !important;
+      padding: 6px 11px !important;
+      border-radius: 6px !important;
+      font-size: 0.8rem !important;
+      font-weight: 600 !important;
+      line-height: 1.2 !important;
+      cursor: pointer !important;
+      user-select: none !important;
+      white-space: nowrap !important;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s !important;
+    }
+    #canvas-container-escapement .esc-btn:hover {
+      background: #2c3e55 !important;
+      border-color: #d4af37 !important;
+    }
+    #canvas-container-escapement .esc-btn:active { transform: scale(0.96) !important; }
+    #canvas-container-escapement .esc-btn.active {
+      background: #b8860b !important;
+      border-color: #f3c64f !important;
+      color: #ffffff !important;
+    }
+    .esc-studio-caption {
+      text-align: center !important;
+      font-size: 0.84rem !important;
+      color: #cbd5e1 !important;
+      margin: 10px 0 0 0 !important;
+      font-style: italic !important;
+    }
+    #esc-loader {
+      position: absolute !important;
+      inset: 0 !important;
+      background: rgba(9, 13, 22, 0.92) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      z-index: 30 !important;
+      color: #e2e8f0 !important;
+      font-size: 0.9rem !important;
+      font-weight: 600 !important;
+      transition: opacity 0.35s ease !important;
+    }
+    .esc-spinner {
+      width: 34px !important;
+      height: 34px !important;
+      border: 3px solid rgba(255,255,255,0.15) !important;
+      border-top-color: #ffd43b !important;
+      border-radius: 50% !important;
+      animation: escSpin 0.85s linear infinite !important;
+      margin-bottom: 10px !important;
+    }
+    @keyframes escSpin { to { transform: rotate(360deg); } }
+
+    /* Ausgewogene Kopfzeile */
+    .header-card {
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 24px !important;
+      padding: 20px 26px !important;
+      margin-bottom: 24px !important;
+    }
+    .header-left-block {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      text-align: left !important;
+    }
+    .header-left-block h1 {
+      font-size: 1.55rem !important;
+      line-height: 1.25 !important;
+      margin: 8px 0 6px 0 !important;
+    }
+    .header-left-block .subtitle {
+      margin: 0 !important;
+      font-size: 0.95rem !important;
+    }
+    .header-right-block {
+      flex: 0 0 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-end !important;
+      justify-content: center !important;
+      gap: 10px !important;
+    }
+    .header-right-block .header-logo-link img {
+      max-height: 54px !important;
+      width: auto !important;
+      display: block !important;
+    }
+    .header-controls {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      gap: 8px !important;
+      margin-top: 0 !important;
+    }
+    .header-controls .dropdown { margin-right: 0 !important; }
+    .header-controls .dropdown-content { left: auto !important; right: 0 !important; }
+    .header-controls .lang-switcher { margin-right: 0 !important; gap: 5px !important; }
+    .header-controls .lang-btn { padding: 5px 9px !important; font-size: 0.8rem !important; }
+    .header-controls .dropbtn,
+    .header-controls .theme-toggle-btn { padding: 5px 11px !important; font-size: 0.84rem !important; }
+
+    @media (max-width: 768px) {
+      .header-card {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 16px !important;
+        gap: 14px !important;
+      }
+      .header-right-block {
+        order: -1;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100% !important;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      }
+      .header-right-block .header-logo-link img { max-height: 40px !important; }
+      .header-controls { justify-content: flex-end !important; gap: 6px !important; }
+      .header-controls .dropdown-content { left: 0 !important; right: auto !important; min-width: 260px !important; }
+      .header-left-block h1 { font-size: 1.25rem !important; }
+    }
+
+    /* =========================================================================
+       EINKLAPPBARES SCHWEBENDES MENÜ (UNTEN RECHTS): PFEIL + STARTSEITE + 1..12 + 3D
+       ========================================================================= */
+    .floating-mini-nav {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 950;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .floating-mini-nav.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .mini-nav-toggle {
+      background: #0d131f;
+      color: #ffd43b;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      width: 36px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      transition: background 0.15s, color 0.15s, transform 0.12s;
+      flex-shrink: 0;
+    }
+    .mini-nav-toggle:hover {
+      background: #19253c;
+    }
+    .mini-nav-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+    .floating-mini-nav.collapsed .mini-nav-panel {
+      display: none;
+    }
+    .mini-nav-btn {
+      background: #131c2e;
+      color: #f8fafc;
+      border: 1px solid #263652;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .mini-nav-btn:hover,
+    .mini-nav-btn.active {
+      background: #19253c;
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    .mini-nav-btn.home-btn {
+      color: #ffd43b;
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+    .mini-nav-sep {
+      height: 1px;
+      background: rgba(148, 163, 184, 0.22);
+      margin: 2px 0;
+    }
+
+    /* Kapitel 1..12 Popup-Untermenü */
+    .chapters-popup-menu {
+      position: fixed;
+      right: 175px;
+      bottom: 16px;
+      width: 310px;
+      max-width: calc(100vw - 190px);
+      max-height: 75vh;
+      overflow-y: auto;
+      z-index: 960;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
+      display: none;
+      color: #f8fafc;
+    }
+    .chapters-popup-menu.open {
+      display: block;
+    }
+    .chapters-popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #ffd43b;
+    }
+    .chapters-popup-close {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .chapters-popup-close:hover {
+      color: #ffd43b;
+    }
+    .chapters-popup-list a {
+      display: block;
+      padding: 6px 8px;
+      margin-bottom: 3px;
+      border-radius: 6px;
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .chapters-popup-list a:hover {
+      background: #19253c;
+      border-color: rgba(212, 175, 55, 0.45);
+      color: #ffd43b;
+    }
+    @media (max-width: 640px) {
+      .floating-mini-nav {
+        right: 10px;
+        bottom: 10px;
+      }
+      .chapters-popup-menu {
+        right: 10px;
+        bottom: 245px;
+        width: 270px;
+        max-width: calc(100vw - 20px);
+      }
+    }
+
+    [id] {
+      scroll-margin-top: 24px;
     }
   </style>
 </head>
@@ -87,39 +529,41 @@
 
   <!-- ================= ZWEI-SPALTIGES HEADER ================= -->
   <div class="header-card">
-    
     <div class="header-left-block">
-      <div class="badge">Haute Horlogerie — Eidgenössisches Fähigkeitszeugnis</div>
-      <h1>1C. Kraftverteilung und Regulation : Funktionsweise der Schweizer Ankerhemmung</h1>
-      <p class="subtitle">Uhrmacher-Fachexpertise — Verteilung & Regulation</p>
-      
-      <div class="header-controls">
-        <div class="dropdown">
-          <button class="dropbtn">☰ Hauptmenü</button>
-          <div class="dropdown-content">
-            <a href="_001A-Mouvement_Manuel.html">1. Das Handaufzugswerk</a>
-            <a href="_002-la-montre-automatique.html">2. Die Automatikuhr</a>
-            <a href="_003-Horloge_Electronique.html">3. Elektronische Uhr & Quarz</a>
-            <a href="_004-Complications.html">4. Komplikationen</a>
-            <a href="_005-Familles_Matieres.html">5. Werkstoffgruppen</a>
-            <a href="_006-Fhasses_Fabrication.html">6. Fertigungsphasen & Technologien</a>
-            <a href="_007-Habillage.html">7. Die Uhrgehäuse-Ausstattung</a>
-            <a href="#">8. Geschichte der Zeitmessung</a>
-          </div>
-        </div>
+      <div class="badge">Haute Horlogerie — Eidgenössischer Fachausweis</div>
+      <h1>Das Handaufzugswerk</h1>
+      <p class="subtitle">Uhrmacher-Fachexpertise — Verteilung, Hemmung &amp; Regulierung</p>
+    </div>
 
+    <div class="header-right-block">
+      <a href="index.html" class="header-logo-link" title="Swiss Time Expert Startseite">
+        <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
+      </a>
+
+      <div class="header-controls">
         <div class="lang-switcher">
           <a href="../FR/_001C-Mouvement_Manuel.html" class="lang-btn">FR</a>
           <a href="../EN/_001C-Mouvement_Manuel.html" class="lang-btn">EN</a>
           <a href="#" class="lang-btn active">DE</a>
         </div>
+
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Zwischen dunklem und hellem Thema wechseln">Light</button>
+
+        <div class="dropdown">
+          <button class="dropbtn">☰ Menü</button>
+          <div class="dropdown-content">
+            <a href="_001A-Mouvement_Manuel.html">1. Das Handaufzugswerk</a>
+            <a href="_002-la-montre-automatique.html">2. Die Automatikuhr</a>
+            <a href="_003-Horloge_Electronique.html">3. Elektronische Uhr &amp; Quarz</a>
+            <a href="_004-Complications.html">4. Komplikationen</a>
+            <a href="_005-Familles_Matieres.html">5. Werkstoffgruppen</a>
+            <a href="_006-Fhasses_Fabrication.html">6. Fertigungsphasen &amp; Technologien</a>
+            <a href="_007-Habillage.html">7. Äussere Bestandteile (Gehäuse)</a>
+            <a href="_008-Histoire_Mesure_Temps.html">8. Geschichte der Zeitmessung</a>
+          </div>
+        </div>
       </div>
     </div>
-    
-    <div class="header-right-block">
-      <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
-    </div>
-
   </div>
 
   <!-- ================= NOTEBOOK ================= -->
@@ -127,63 +571,52 @@
     
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Modul 01 : Hemmung & Gangregler</h2>
+        <h2 class="handwritten-heading">Modul 01 : Hemmung &amp; Gangregler</h2>
       </div>
-      <div class="tag-chic">✍️ Vorlesungsnotizen & Schemata</div>
+      <div class="tag-chic">✍️ Vorlesungsnotizen &amp; Schemata</div>
     </div>
 
     <div class="handwritten-body" id="course-content-area">
 
       <!-- KAPITEL 7 -->
-      <h2 id="p7">7. Verteilung : Wie funktioniert die Schweizer Ankerhemmung?</h2>
+      <h2 id="p7">7. Verteilung : Funktionsweise der Schweizer Ankerhemmung</h2>
       <ul>
         <li><strong>Schlüsselkomponenten :</strong> Steigrad, Schweizer Anker mit Rubinen (Hebungssteine), Doppelrolle mit Ellipse (Hebungsstein).</li>
         <li><strong>Funktion :</strong> Drehbewegung in Schwingungen umwandeln und Energie verteilen.</li>
       </ul>
 
-      <!-- Interaktives 3D-Modell - Hemmung AN ERSTER STELLE -->
-      <div style="margin: 25px 0; background: #ffffff; padding: 15px; border-radius: 8px; border: 1px solid #dcdcdc; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-        <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
-        <model-viewer 
-          id="escapement-model"
-          src="../swiss_lever_escapement_mechanism.glb" 
-          alt="Schweizer Ankerhemmung - Swiss Time Expert" 
-          camera-controls 
-          autoplay
-          interaction-prompt="none"
-          shadow-intensity="0"
-          exposure="0.8"
-          environment-image="neutral"
-          style="width: 100%; height: 420px; background-color: #ffffff;">
-        </model-viewer>
-        <div style="text-align: center; margin-top: 10px;">
-          <button id="play-pause-btn" style="background: #1b365d; color: white; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.9em;">⏸️ Pause</button>
+      <!-- Interaktives 3D-Modell - Hemmung (Three.js Dark Atelier, Start aus geneigter Draufsicht) -->
+      <div class="esc-studio-card" id="escapement-studio-card">
+        <div class="esc-studio-header">
+          <div>
+            <h3 class="esc-studio-title">⚙️ Schweizer Ankerhemmung &amp; Unruh-Spirale (Interaktive 3D-Ansicht)</h3>
+            <p class="esc-studio-hint" id="esc-mode-hint">Ziehen : drehen • Tasten 🔍 + / − : Zoom • Zentrieren : Rückkehr zur Draufsicht</p>
+          </div>
         </div>
-        <p style="text-align: center; font-family: inherit; font-size: 0.85em; color: #555; margin-top: 8px; font-style: italic;">
-          Interaktives 3D-Modell: zum Drehen gedrückt halten und ziehen. | 3D-Modell : C. Yamahata (Sketchfab)
+
+        <div id="canvas-container-escapement">
+          <div id="esc-loader">
+            <div class="esc-spinner"></div>
+            <div id="esc-loader-text">Lade 3D-Hemmung...</div>
+          </div>
+
+          <div class="esc-hud-dock">
+            <button type="button" class="esc-btn active" id="esc-play-btn" title="Abspielen / Pause">⏸ Pause</button>
+            <span class="esc-hud-sep"></span>
+            <button type="button" class="esc-btn active" id="esc-tool-orbit" title="Modell drehen">⟳ Drehen</button>
+            <button type="button" class="esc-btn" id="esc-tool-pan" title="Ansicht verschieben">✋ Verschieben</button>
+            <span class="esc-hud-sep"></span>
+            <button type="button" class="esc-btn" id="esc-zoom-in" title="Hineinzoomen">🔍 +</button>
+            <button type="button" class="esc-btn" id="esc-zoom-out" title="Herauszoomen">🔍 −</button>
+            <span class="esc-hud-sep"></span>
+            <button type="button" class="esc-btn" id="esc-reset-btn" title="Ansicht zentrieren">Zentrieren</button>
+            <button type="button" class="esc-btn" id="esc-fullscreen-btn" title="Vollbild">⛶ Vollbild</button>
+          </div>
+        </div>
+
+        <p class="esc-studio-caption">
+          Interaktives 3D-Modell : zum Drehen gedrückt halten und ziehen. | 3D-Modell : C. Yamahata (Sketchfab)
         </p>
-        <script>
-          const modelViewer = document.querySelector('#escapement-model');
-          const btn = document.querySelector('#play-pause-btn');
-          modelViewer.addEventListener('load', () => {
-            modelViewer.model.materials.forEach(material => {
-              if (material.pbrMetallicRoughness) {
-                material.pbrMetallicRoughness.setRoughnessFactor(0.65);
-                material.pbrMetallicRoughness.setMetallicFactor(0.2);
-              }
-            });
-            modelViewer.play();
-          });
-          btn.addEventListener('click', () => {
-            if (modelViewer.paused) {
-              modelViewer.play();
-              btn.textContent = '⏸️ Pause';
-            } else {
-              modelViewer.pause();
-              btn.textContent = '▶️ Play';
-            }
-          });
-        </script>
       </div>
 
       <details class="image-popover">
@@ -191,8 +624,8 @@
         <div class="img-container"><img src="../01-07 Regulation-l echappement.jpg" alt="Blatt 01-07"></div>
       </details>
       
-      <!-- 7B. VERTIEFUNG -->
-      <h2 id="f7b">7B. Technische Vertiefung : Funktionale Anatomie des Gangreglers</h2>
+      <!-- 7.1 VERTIEFUNG -->
+      <h2 id="f7b">7.1 Funktionale Anatomie des Gangreglers</h2>
       <p>
         Der Gangregler ist das isochrone Herz der mechanischen Uhr. Er sichert durch seine regelmässigen Schwingungen die präzise Unterteilung der Zeit. Die Beherrschung seiner Baugruppen (Verbindungen, Führungen und Impuls) ist unerlässlich, um die Chronometrie zu verstehen.
       </p>
@@ -204,26 +637,26 @@
 
       <p><strong>Detaillierte Beschreibung der Schlüsselkomponenten des Unruh-Spirale-Systems :</strong></p>
       <ul>
-        <li><strong>1° Der Spiralklötzchen (Piton) :</strong> Der feste Ankerstift, der das äußere Ende der Spirale auf dem Unruhkolben fixiert.</li>
+        <li><strong>1° Das Spiralklötzchen (Piton) :</strong> Der feste Ankerstift, der das äussere Ende der Spirale auf dem Unruhkolben fixiert.</li>
         <li><strong>2° Die Rolle (Virole) :</strong> Kleiner metallischer Ring, der auf die Unruhachse aufgepresst ist und das innere Ende der Spirale hält.</li>
         <li><strong>3° Der Zapfen (Pivot) :</strong> Das extrem feine und polierte Ende der Unruhachse, das in Lagersteinen (Rubinen) läuft.</li>
         <li><strong>4° Die Spirale :</strong> Die elastische Feder, die das permanente Rückstellmoment liefert.</li>
-        <li><strong>5° Der Unruhreif (Serge) :</strong> Der äußere kreisförmige Ring, dessen Masse das Trägheitsmoment bestimmt.</li>
+        <li><strong>5° Der Unruhreif (Serge) :</strong> Der äussere kreisförmige Ring, dessen Masse das Trägheitsmoment bestimmt.</li>
         <li><strong>6° Die Unruharme :</strong> Steife Speichen, die die Nabe mit dem Unruhreif verbinden.</li>
         <li><strong>7° Der Rücker (Raquette) :</strong> Bewegliches Regulierorgan zur Änderung der aktiven Länge der Spirale.</li>
         <li><strong>8° Die Doppelrolle :</strong> Trägt die Sicherheitskerbe und die Ellipse.</li>
         <li><strong>9° Die Ellipse :</strong> Der Rubin-Zylinder, der den Impuls zwischen Anker und Unruh aufnimmt und überträgt.</li>
       </ul>
 
-      <!-- KAPITEL 7C: TRÄGHEIT UND DAS TICK-TACK -->
+      <!-- 7.2 TRÄGHEIT UND DAS TICK-TACK -->
       <div class="tech-doc-box">
-        <h3>7C. Die Unruhträgheit und das Geheimnis des "Tick-Tacks"</h3>
+        <h3>7.2 Unruhträgheit und Ursprung des « Tick-Tacks »</h3>
         
         <h4 style="margin-top: 0; color: #1a365d; font-size: 15px;">1. Das Verständnis der Trägheit am Werkstatt-Prüfstand</h4>
         <p style="font-size: 14px;">
           Beim Hantieren mit einer Unruh spürt man sofort ihren Widerstand gegen Geschwindigkeitsänderungen: das ist <strong>die Trägheit</strong>. 
-          Für den Uhrmacher bedeutet Trägheit (<span class="formula-math">I = m · R²</span>), dass die Masse der Unruh nicht nur schwer sein darf, sondern vor allem möglichst weit außen (am Unruhreif) verteilt sein muss. 
-          Eine Unruh mit guter Trägheit verhält sich wie ein stabilisierendes Schwungrad: Sie ist weniger anfällig für Mikrostöße am Handgelenk oder Erschütterungen des Räderwerks.
+          Für den Uhrmacher bedeutet Trägheit (<span class="formula-math">I = m · R²</span>), dass die Masse der Unruh nicht nur schwer sein darf, sondern vor allem möglichst weit aussen (am Unruhreif) verteilt sein muss. 
+          Eine Unruh mit guter Trägheit verhält sich wie ein stabilisierendes Schwungrad: Sie ist weniger anfällig für Mikrostösse am Handgelenk oder Erschütterungen des Räderwerks.
         </p>
 
         <h4 style="margin-top: 15px; color: #2980b9; font-size: 15px;">2. Anatomie eines Schlags : Woher kommt das "Tick-Tack"?</h4>
@@ -248,7 +681,7 @@
         <p style="font-size: 14px; margin-top: 10px;">
           * <strong>Das "Tick" (Erster Aufschlag) :</strong> Entsteht, wenn der Zahn des Steigrads auf den Eingangshebungsstein des Ankers prallt und dort verriegelt wird.<br>
           * <strong>Das "Tack" (Zweiter Aufschlag) :</strong> Entspricht der symmetrischen Verriegelung auf dem Ausgangshebungsstein auf der anderen Seite des Zyklus.<br>
-          Zwischen diesen beiden Geräuschen durchquert die Ellipse die Ankergabel in absolutem Schweigen. Das Tick-Tack zu hören bedeutet, der "Atmung" der Uhr zu lauschen: Ein gleichmäßiger Rhythmus bestätigt eine saubere Abfall- und Einsteckregulierung auf der Bank!
+          Zwischen diesen beiden Geräuschen durchquert die Ellipse die Ankergabel in absolutem Schweigen. Das Tick-Tack zu hören bedeutet, der "Atmung" der Uhr zu lauschen: Ein gleichmässiger Rhythmus bestätigt eine saubere Abfall- und Einsteckregulierung auf der Bank!
         </p>
 
         <h4 style="margin-top: 15px; color: #b8860b; font-size: 15px;">3. Die Harmonie der Schwingung : Die entmystifizierte Formel</h4>
@@ -275,9 +708,9 @@
         </table>
       </div>
 
-      <!-- VERTIEFUNG 8A: HERTZ UND FREQUENZEN -->
+      <!-- VERTIEFUNG 8.1: HERTZ UND FREQUENZEN -->
       <div class="tech-doc-box">
-        <h3>8A. Frequenz und Chronometrie : Hertz, Schwingungen und ihre Bedeutung verstehen</h3>
+        <h3>8.1 Frequenz und Chronometrie : Hertz, Schwingungen und ihre Bedeutung verstehen</h3>
         
         <p style="font-size: 14px;">
           In der Uhrmachersprache jongliert man ständig zwischen <strong>Schwingungen bzw. Alternanzen pro Stunde (A/h)</strong>, <strong>Hertz (Hz)</strong> und der Anzahl hörbarer Schläge. Bringen wir Licht ins Dunkel :
@@ -291,29 +724,29 @@
 
         <h4 style="margin-top: 15px; color: #1a365d; font-size: 15px;">Vor- und Nachteile : Die Wahl der Frequenz</h4>
         <p style="font-size: 14px;">
-          Die Wahl der Frequenz eines Kalibers ist niemals dem Zufall überlassen; sie ist das Resultat eines präzisen technischen Kompromisses zwischen chronometrischer Stabilität, Gangreserve und mechanischem Verschleiß :
+          Die Wahl der Frequenz eines Kalibers ist niemals dem Zufall überlassen; sie ist das Resultat eines präzisen technischen Kompromisses zwischen chronometrischer Stabilität, Gangreserve und mechanischem Verschleiss :
         </p>
 
         <div style="display: flex; gap: 15px; margin-top: 10px; flex-wrap: wrap;">
           <div style="flex: 1; min-width: 250px; background: #fff; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px;">
             <strong style="color: #2980b9;">📉 Niedrige Frequenzen (z.B. 18'000 A/h / 2.5 Hz)</strong><br>
             <span style="font-size: 13px;">
-              <em>Vorteile :</em> Geringere Reibung, reduzierter Verschleiß der Räder und ausgezeichnete Gangreserve (das Räderwerk verbraucht weniger Energie). Optisch ist die langsame Schwingung der großen Unruh ein großartiges Schauspiel der traditionellen Haute Horlogerie.<br>
-              <em>Nachteile :</em> Empfindlicher gegenüber Stößen und Handgelenksbewegungen; ein Mikrostoff stört den Gang der Uhr stärker.
+              <em>Vorteile :</em> Geringere Reibung, reduzierter Verschleiss der Räder und ausgezeichnete Gangreserve (das Räderwerk verbraucht weniger Energie). Optisch ist die langsame Schwingung der grossen Unruh ein grossartiges Schauspiel der traditionellen Haute Horlogerie.<br>
+              <em>Nachteile :</em> Empfindlicher gegenüber Stössen und Handgelenksbewegungen; ein Mikrostoss stört den Gang der Uhr stärker.
             </span>
           </div>
           
           <div style="flex: 1; min-width: 250px; background: #fff; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px;">
             <strong style="color: #b8860b;">📈 Hohe Frequenzen (z.B. 36'000 A/h / 5 Hz)</strong><br>
             <span style="font-size: 13px;">
-              <em>Vorteile :</em> Außergewöhnliche chronometrische Stabilität. Dank der hohen Geschwindigkeit und Trägheit kehrt die Unruh nach einer Störung rasch in ihre Gleichgewichtslage zurück. Unverzichtbar für die Messung kurzer Zeiteinheiten (Hochpräzisions-Chronographen).<br>
-              <em>Nachteile :</em> Erhöhter Energiebedarf (erfordert kräftige Zugfedern), stärkere Belastung der Schmierung und beschleunigter mechanischer Verschleiß ohne moderne Werkstoffe (Silizium, Oberflächenbehandlungen).
+              <em>Vorteile :</em> Aussergewöhnliche chronometrische Stabilität. Dank der hohen Geschwindigkeit und Trägheit kehrt die Unruh nach einer Störung rasch in ihre Gleichgewichtslage zurück. Unverzichtbar für die Messung kurzer Zeiteinheiten (Hochpräzisions-Chronographen).<br>
+              <em>Nachteile :</em> Erhöhter Energiebedarf (erfordert kräftige Zugfedern), stärkere Belastung der Schmierung und beschleunigter mechanischer Verschleiss ohne moderne Werkstoffe (Silizium, Oberflächenbehandlungen).
             </span>
           </div>
         </div>
 
         <div style="margin-top: 20px; text-align: center;">
-          <a href="_001B-Mouvement_Manuel.html#p8" class="atelier-btn">🔬 Frequenztabelle aufrufen</a>
+          <a href="_001B-Mouvement_Manuel.html#banc-essai" class="atelier-btn">🔬 Prüfstand &amp; Frequenztabelle aufrufen</a>
         </div>
       </div>
 
@@ -324,4 +757,431 @@
       
       <!-- GRÖSSENVERGLEICH BILD UNRUH / ZÜNDHOLZ -->
       <div class="img-always-visible">
-        <img src="../Balance_wheels.
+        <img src="../Balance_wheels.jfif" alt="Grössenvergleich einer Unruh-Spirale neben einem Zündholzkopf">
+        <div class="img-caption">📷 GRÖSSENVERGLEICH — Das Gangreglerorgan (Kloben, Unruh und Spirale) neben einem Zündholzkopf zur Veranschaulichung der extremen Miniaturisierung der uhrmacherischen Mikromechanik.</div>
+      </div>
+     
+      <!-- KAPITEL 9 -->
+      <h2 id="p9">9. Stosssicherungssysteme für Zapfen</h2>
+      <p>Die wesentliche Entwicklung liegt im Schutz der feinen Zapfen (0,07 mm) gegen mechanische Stösse.</p>
+      <div class="img-always-visible"><img src="../Incabloc_01.jpg" alt="Incabloc Aufbau"></div>
+      <div class="img-always-visible"><img src="../Incabloc_02.jpg" alt="Incabloc Montage"></div>
+      <div class="img-always-visible"><img src="../Incabloc_03.jpg" alt="Incabloc Dynamik"></div>
+      <ul>
+        <li><strong>Verbindungselemente :</strong> Rolle, Spiralklötzchen, Rücker.</li>
+      </ul>
+      <details class="image-popover">
+        <summary>📷 ORIGINALES MANUSKRIPTBLATT (01-09) — Stosssicherung &amp; Komponenten</summary>
+        <div class="img-container"><img src="../01-09 Regulation-Le balancier Spiral.jpg" alt="Blatt 01-09"></div>
+      </details>
+
+    </div>
+  </div>
+
+  <!-- Einklappbares schwebendes Menü unten rechts : Pfeil + Startseite + Kapitel 1..12 + 3D -->
+  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Schwebende Navigation">
+    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Schwebendes Menü ein- oder ausblenden" title="Menü ein- / ausblenden">▶</button>
+    <div class="mini-nav-panel" id="mini-nav-panel">
+      <a href="index.html" class="mini-nav-btn home-btn">🏠 Startseite</a>
+      <button type="button" class="mini-nav-btn" id="chapters-menu-btn" aria-expanded="false" aria-controls="chapters-popup-menu">📖 Kapitel 1–12</button>
+      <div class="mini-nav-sep"></div>
+      <a href="_001A-Mouvement_Manuel.html#train-3d-section" class="mini-nav-btn">⚙️ Räderwerk 3D</a>
+      <a href="_001A-Mouvement_Manuel.html#eta-6498-section" class="mini-nav-btn">🔧 Explosions 3D</a>
+      <a href="_001A-Mouvement_Manuel.html#atelier-assemblage-section" class="mini-nav-btn">🛠️ Werkbank 3D</a>
+      <div class="mini-nav-sep"></div>
+      <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Oben</button>
+    </div>
+  </nav>
+
+  <!-- Kapitel 1..12 Popup-Untermenü -->
+  <div class="chapters-popup-menu" id="chapters-popup-menu" role="region" aria-label="Liste der Kapitel 1 bis 12">
+    <div class="chapters-popup-header">
+      <span>Modul 01 — Kapitel 1 bis 12</span>
+      <button type="button" class="chapters-popup-close" id="chapters-popup-close" aria-label="Kapitelmenü schliessen">✕</button>
+    </div>
+    <div class="chapters-popup-list" id="chapters-popup-list">
+      <a href="_001A-Mouvement_Manuel.html#p1">1. Blockschaltbild des mechanischen Uhrwerks</a>
+      <a href="_001A-Mouvement_Manuel.html#barillet">2. Das Federhaus &amp; Aufzugssysteme</a>
+      <a href="_001A-Mouvement_Manuel.html#croix-de-malte">3. Federbefestigung, Malteserkreuz &amp; Schnecke</a>
+      <a href="_001B-Mouvement_Manuel.html#p4">4. Zugfederlegierungen (Nivaflex®)</a>
+      <a href="_001B-Mouvement_Manuel.html#p5">5. Übertragung &amp; Räderwerk</a>
+      <a href="_001B-Mouvement_Manuel.html#p5-2">6. Übersetzungsverhältnisse &amp; Berechnungen</a>
+      <a href="#p7">7. Schweizer Ankerhemmung</a>
+      <a href="#p8">8. Gangregler (Unruh &amp; Spirale)</a>
+      <a href="#p9">9. Isochronismus &amp; Stosssicherung</a>
+      <a href="_001D-Mouvement_Manuel.html#p10">10. Spirale &amp; Reguliervorrichtungen</a>
+      <a href="_001D-Mouvement_Manuel.html#p11">11. Zeigerwerk &amp; Anzeige</a>
+      <a href="_001D-Mouvement_Manuel.html#p12">12. Aufzugskrone &amp; Zeigerstellmechanismus</a>
+    </div>
+  </div>
+
+  <footer>© 2026 Swiss Time Expert. Alle Rechte vorbehalten.</footer>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const ESC_MODEL_URL = '../swiss_lever_escapement_mechanism.glb';
+    const escContainer = document.getElementById('canvas-container-escapement');
+    const escLoaderEl = document.getElementById('esc-loader');
+    const escLoaderText = document.getElementById('esc-loader-text');
+
+    if (escContainer) {
+      const scene = new THREE.Scene();
+
+      const defaultCamPos = new THREE.Vector3(0.0, 2.25, 1.65);
+      const defaultTarget = new THREE.Vector3(0.0, -0.05, 0.0);
+
+      const camera = new THREE.PerspectiveCamera(
+        38,
+        escContainer.clientWidth / escContainer.clientHeight,
+        0.01,
+        1000
+      );
+      camera.position.copy(defaultCamPos);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(escContainer.clientWidth, escContainer.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.45;
+      escContainer.appendChild(renderer.domElement);
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environmentIntensity = 1.35;
+
+      scene.add(new THREE.AmbientLight(0xffffff, 1.85));
+      const keyLight = new THREE.DirectionalLight(0xfff7e6, 3.1);
+      keyLight.position.set(3.5, 8, 4.5);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0xbcd6ff, 1.9);
+      rimLight.position.set(-4.5, 6, -4);
+      scene.add(rimLight);
+
+      const topDownLight = new THREE.DirectionalLight(0xffffff, 1.8);
+      topDownLight.position.set(0, 10, 0.5);
+      scene.add(topDownLight);
+
+      const frontFill = new THREE.PointLight(0xffe9bd, 1.7, 16);
+      frontFill.position.set(0, 2.2, 2.5);
+      scene.add(frontFill);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.target.copy(defaultTarget);
+      controls.update();
+
+      let isPaused = false;
+      let mixer = null;
+      let escRoot = null;
+
+      function tuneWatchmakingMaterials(root) {
+        root.traverse((child) => {
+          if (!child.isMesh || !child.material) return;
+          const mats = Array.isArray(child.material) ? child.material : [child.material];
+          mats.forEach((m) => {
+            if (!m) return;
+            const nameLower = ((child.name || '') + ' ' + (m.name || '')).toLowerCase();
+            if (m.color) {
+              const { r, g, b } = m.color;
+              if (r > 0.45 && g < 0.25 && b < 0.25 || /ruby|rubis|pallet|jewel|impulse/i.test(nameLower)) {
+                m.color.setHex(0xd61c2e);
+                if ('metalness' in m) m.metalness = 0.1;
+                if ('roughness' in m) m.roughness = 0.16;
+              } else if (r > 0.55 && g > 0.35 && b < 0.35 || /balance|brass|laiton|gold|serge/i.test(nameLower)) {
+                m.color.setHex(0xd99b43);
+                if ('metalness' in m) m.metalness = 0.85;
+                if ('roughness' in m) m.roughness = 0.24;
+              } else {
+                m.color.offsetHSL(0, 0, 0.08);
+                if ('metalness' in m) m.metalness = 0.78;
+                if ('roughness' in m) m.roughness = 0.26;
+              }
+            }
+            if ('envMapIntensity' in m) m.envMapIntensity = 1.4;
+            m.needsUpdate = true;
+          });
+        });
+      }
+
+      const loader = new GLTFLoader();
+      loader.load(
+        ESC_MODEL_URL,
+        (gltf) => {
+          escRoot = gltf.scene;
+          tuneWatchmakingMaterials(escRoot);
+
+          const box = new THREE.Box3().setFromObject(escRoot);
+          const center = box.getCenter(new THREE.Vector3());
+          const size = box.getSize(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+
+          escRoot.scale.setScalar(3.35 / maxDim);
+          box.setFromObject(escRoot);
+          box.getCenter(center);
+          escRoot.position.sub(center);
+
+          scene.add(escRoot);
+
+          if (gltf.animations && gltf.animations.length > 0) {
+            mixer = new THREE.AnimationMixer(escRoot);
+            gltf.animations.forEach((clip) => {
+              const action = mixer.clipAction(clip);
+              action.play();
+            });
+          }
+
+          onResize();
+          camera.position.copy(defaultCamPos);
+          controls.target.copy(defaultTarget);
+          controls.update();
+
+          if (escLoaderEl) {
+            escLoaderEl.style.opacity = '0';
+            setTimeout(() => escLoaderEl.remove(), 350);
+          }
+        },
+        (xhr) => {
+          if (xhr.total > 0 && escLoaderText) {
+            escLoaderText.textContent = `Lade : ${Math.round((xhr.loaded / xhr.total) * 100)}%`;
+          }
+        },
+        (err) => {
+          console.error('Fehler beim Laden der 3D-Hemmung GLB:', err);
+          if (escLoaderText) {
+            escLoaderText.textContent = '3D-Modell wartet auf Laden.';
+          }
+        }
+      );
+
+      const playBtn = document.getElementById('esc-play-btn');
+      const orbitBtn = document.getElementById('esc-tool-orbit');
+      const panBtn = document.getElementById('esc-tool-pan');
+      const zoomInBtn = document.getElementById('esc-zoom-in');
+      const zoomOutBtn = document.getElementById('esc-zoom-out');
+      const resetBtn = document.getElementById('esc-reset-btn');
+      const fsBtn = document.getElementById('esc-fullscreen-btn');
+      const hintEl = document.getElementById('esc-mode-hint');
+
+      if (playBtn) {
+        playBtn.addEventListener('click', () => {
+          isPaused = !isPaused;
+          playBtn.textContent = isPaused ? '▶ Play' : '⏸ Pause';
+          playBtn.classList.toggle('active', !isPaused);
+        });
+      }
+
+      function setMode(mode) {
+        orbitBtn.classList.toggle('active', mode === 'orbit');
+        panBtn.classList.toggle('active', mode === 'pan');
+        escContainer.classList.toggle('mode-pan', mode === 'pan');
+        if (mode === 'orbit') {
+          controls.enableRotate = true;
+          controls.enablePan = true;
+          controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
+          if (hintEl) hintEl.textContent = 'Ziehen : drehen • Tasten 🔍 + / − : Zoom • Zentrieren : Rückkehr zur Draufsicht';
+        } else {
+          controls.enableRotate = false;
+          controls.enablePan = true;
+          controls.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
+          if (hintEl) hintEl.textContent = 'Verschieben aktiv : ziehen, um die Ansicht seitlich zu verschieben';
+        }
+      }
+      orbitBtn?.addEventListener('click', () => setMode('orbit'));
+      panBtn?.addEventListener('click', () => setMode('pan'));
+
+      function zoomStep(factor) {
+        const offset = camera.position.clone().sub(controls.target);
+        const nextLen = THREE.MathUtils.clamp(offset.length() * factor, 0.45, 7.5);
+        offset.setLength(nextLen);
+        camera.position.copy(controls.target).add(offset);
+        controls.update();
+      }
+      let zoomTimer = null;
+      function bindHoldZoom(btn, factor) {
+        if (!btn) return;
+        const start = (e) => {
+          e.preventDefault();
+          zoomStep(factor);
+          clearInterval(zoomTimer);
+          zoomTimer = setInterval(() => zoomStep(factor), 65);
+        };
+        const stop = () => { clearInterval(zoomTimer); zoomTimer = null; };
+        btn.addEventListener('pointerdown', start);
+        btn.addEventListener('pointerup', stop);
+        btn.addEventListener('pointerleave', stop);
+        btn.addEventListener('pointercancel', stop);
+      }
+      bindHoldZoom(zoomInBtn, 0.88);
+      bindHoldZoom(zoomOutBtn, 1.14);
+
+      resetBtn?.addEventListener('click', () => {
+        camera.position.copy(defaultCamPos);
+        controls.target.copy(defaultTarget);
+        setMode('orbit');
+        controls.update();
+      });
+
+      fsBtn?.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          escContainer.requestFullscreen?.().catch((e) => console.warn(e));
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      function onResize() {
+        const isFs = Boolean(document.fullscreenElement);
+        if (fsBtn) {
+          fsBtn.textContent = isFs ? '✕ Beenden' : '⛶ Vollbild';
+          fsBtn.classList.toggle('active', isFs);
+        }
+        const w = escContainer.clientWidth || window.innerWidth;
+        const h = escContainer.clientHeight || window.innerHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+      document.addEventListener('fullscreenchange', onResize);
+      window.addEventListener('resize', onResize);
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const delta = clock.getDelta();
+        if (!isPaused && mixer) {
+          mixer.update(delta);
+        }
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+  </script>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ste_theme_mode';
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      function applyTheme(mode) {
+        if (mode === 'light') {
+          root.setAttribute('data-theme', 'light');
+          if (btn) btn.textContent = 'Dark';
+        } else {
+          root.removeAttribute('data-theme');
+          if (btn) btn.textContent = 'Light';
+        }
+      }
+      applyTheme(localStorage.getItem(STORAGE_KEY) || 'dark');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const nextMode = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          localStorage.setItem(STORAGE_KEY, nextMode);
+          applyTheme(nextMode);
+        });
+      }
+    })();
+  </script>
+
+  <!-- Script schwebendes Menü + Kapitel 1..12 Untermenü -->
+  <script>
+    (function () {
+      const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
+      const miniNav = document.getElementById('floating-mini-nav');
+      const navToggleBtn = document.getElementById('mini-nav-toggle');
+      const headerEl = document.querySelector('.header-card');
+      const topBtn = document.getElementById('scroll-top-btn');
+      const chaptersBtn = document.getElementById('chapters-menu-btn');
+      const chaptersPopup = document.getElementById('chapters-popup-menu');
+      const chaptersCloseBtn = document.getElementById('chapters-popup-close');
+
+      function closeChaptersMenu() {
+        if (chaptersPopup) chaptersPopup.classList.remove('open');
+        if (chaptersBtn) chaptersBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      function setCollapsedState(collapsed) {
+        if (!miniNav || !navToggleBtn) return;
+        miniNav.classList.toggle('collapsed', collapsed);
+        navToggleBtn.textContent = collapsed ? '◀' : '▶';
+        navToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        navToggleBtn.setAttribute('aria-label', collapsed ? 'Schwebendes Menü einblenden' : 'Schwebendes Menü ausblenden');
+        if (collapsed) closeChaptersMenu();
+      }
+
+      setCollapsedState(localStorage.getItem(NAV_STATE_KEY) === '1');
+
+      if (navToggleBtn) {
+        navToggleBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const nextCollapsed = !miniNav.classList.contains('collapsed');
+          localStorage.setItem(NAV_STATE_KEY, nextCollapsed ? '1' : '0');
+          setCollapsedState(nextCollapsed);
+        });
+      }
+
+      function updateMiniNav() {
+        if (!miniNav) return;
+        const threshold = headerEl ? headerEl.offsetHeight : 180;
+        miniNav.classList.toggle('visible', window.scrollY > threshold);
+      }
+
+      if (topBtn) {
+        topBtn.addEventListener('click', function () {
+          closeChaptersMenu();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      if (chaptersBtn && chaptersPopup) {
+        chaptersBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const willOpen = !chaptersPopup.classList.contains('open');
+          chaptersPopup.classList.toggle('open', willOpen);
+          chaptersBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+      }
+
+      if (chaptersCloseBtn) {
+        chaptersCloseBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          closeChaptersMenu();
+        });
+      }
+
+      document.addEventListener('click', function (ev) {
+        const anchor = ev.target.closest('#chapters-popup-list a');
+        if (anchor) {
+          closeChaptersMenu();
+          return;
+        }
+        if (!chaptersPopup || !chaptersPopup.classList.contains('open')) return;
+        if (!chaptersPopup.contains(ev.target) && ev.target !== chaptersBtn) {
+          closeChaptersMenu();
+        }
+      });
+
+      window.addEventListener('scroll', updateMiniNav, { passive: true });
+      window.addEventListener('resize', updateMiniNav);
+      updateMiniNav();
+    })();
+  </script>
+  <script src="../script.js"></script>
+</body>
+</html>

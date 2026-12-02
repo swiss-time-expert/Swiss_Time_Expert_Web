@@ -534,55 +534,6 @@
       border-color: #cbd5e1;
     }
 
-    .floating-mini-nav {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 900;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      background: rgba(13, 19, 31, 0.92);
-      backdrop-filter: blur(8px);
-      border: 1px solid #d4af37;
-      border-radius: 10px;
-      padding: 8px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    .floating-mini-nav.visible {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-    .mini-nav-btn {
-      background: #131c2e;
-      color: #f8fafc;
-      border: 1px solid #263652;
-      border-radius: 6px;
-      padding: 5px 9px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-decoration: none;
-      text-align: center;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
-    }
-    .mini-nav-btn:hover {
-      background: #19253c;
-      border-color: #d4af37;
-      color: #ffd43b;
-    }
-    .mini-nav-btn.gold {
-      color: #ffd43b;
-      border-color: rgba(212, 175, 55, 0.55);
-    }
-
-
     /* =========================================================================
        STILI DELLE SEZIONI ACCODATE IN LETTURA CONTINUA (_001B, _001C, _001D)
        ========================================================================= */
@@ -590,29 +541,6 @@
       margin: 42px 0 26px 0;
       padding-top: 22px;
       border-top: 2px solid #d4af37;
-    }
-    .continuous-chapter-kicker {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #ffd43b;
-      background: #0d131f;
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      border-radius: 999px;
-      padding: 3px 11px;
-      margin-bottom: 8px;
-    }
-    .continuous-chapter-title {
-      font-family: 'Inter', 'Segoe UI', sans-serif;
-      font-size: 16pt;
-      font-weight: 800;
-      color: #ffd43b;
-      margin: 0;
-    }
-    html[data-theme="light"] .continuous-chapter-title {
-      color: #132238;
     }
 
     /* Box interni dentro .tech-doc-box */
@@ -850,111 +778,8 @@
       margin-top: 6px;
     }
 
-
     /* =========================================================================
-       BANNER EQUILIBRATO (TITOLI A SX, LOGO + COMANDI A DX) E RESPONSIVE MOBILE
-       ========================================================================= */
-    .header-card {
-      display: flex !important;
-      flex-direction: row !important;
-      justify-content: space-between !important;
-      align-items: center !important;
-      gap: 24px !important;
-      padding: 20px 26px !important;
-    }
-    .header-left-block {
-      flex: 1 1 auto !important;
-      min-width: 0 !important;
-      text-align: left !important;
-    }
-    .header-left-block h1 {
-      font-size: 1.55rem !important;
-      line-height: 1.25 !important;
-      margin: 8px 0 6px 0 !important;
-    }
-    .header-left-block .subtitle {
-      margin: 0 !important;
-      font-size: 0.95rem !important;
-    }
-    .header-right-block {
-      flex: 0 0 auto !important;
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: flex-end !important;
-      justify-content: center !important;
-      gap: 10px !important;
-    }
-    .header-right-block .header-logo-link img {
-      max-height: 54px !important;
-      width: auto !important;
-      display: block !important;
-    }
-    .header-controls {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      align-items: center !important;
-      justify-content: flex-end !important;
-      gap: 8px !important;
-      margin-top: 0 !important;
-    }
-    .header-controls .dropdown {
-      margin-right: 0 !important;
-    }
-    .header-controls .dropdown-content {
-      left: auto !important;
-      right: 0 !important;
-    }
-    .header-controls .lang-switcher {
-      margin-right: 0 !important;
-      gap: 5px !important;
-    }
-    .header-controls .lang-btn {
-      padding: 5px 9px !important;
-      font-size: 0.8rem !important;
-    }
-    .header-controls .dropbtn,
-    .header-controls .theme-toggle-btn {
-      padding: 5px 11px !important;
-      font-size: 0.84rem !important;
-    }
-
-    @media (max-width: 768px) {
-      .header-card {
-        flex-direction: column !important;
-        align-items: stretch !important;
-        padding: 16px !important;
-        gap: 14px !important;
-      }
-      .header-right-block {
-        order: -1;
-        flex-direction: row !important;
-        flex-wrap: wrap !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        width: 100% !important;
-        padding-bottom: 10px;
-        border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-      }
-      .header-right-block .header-logo-link img {
-        max-height: 40px !important;
-      }
-      .header-controls {
-        justify-content: flex-end !important;
-        gap: 6px !important;
-      }
-      .header-controls .dropdown-content {
-        left: 0 !important;
-        right: auto !important;
-        min-width: 260px !important;
-      }
-      .header-left-block h1 {
-        font-size: 1.25rem !important;
-      }
-    }
-
-
-    /* =========================================================================
-       VISUALIZZATORE 3D ÉCHAPPEMENT (Dark Atelier - sia in _001C che accodato in _001A)
+       VISUALIZZATORE 3D ÉCHAPPEMENT (Dark Atelier)
        ========================================================================= */
     .esc-studio-card {
       background: #0d131f !important;
@@ -1100,7 +925,6 @@
     }
     @keyframes escSpin { to { transform: rotate(360deg); } }
 
-    /* Table responsive dark atelier in _001A when _001C is appended */
     .table-responsive {
       width: 100%;
       overflow-x: auto;
@@ -1123,7 +947,6 @@
     .table-responsive .table-custom tr:nth-child(even) td {
       background: #131c2e !important;
     }
-
 
     /* =========================================================================
        TESTATA BILANCIATA (TITOLI A SX, LOGO + COMANDI A DX) & RESPONSIVE
@@ -1243,21 +1066,16 @@
     }
 
     /* =========================================================================
-       MENU FLOTTANTE IN BASSO A DESTRA: HOME + MENU (1..12) + 3 TASTI 3D
+       MENU FLOTTANTE A SCOMPARSA IN BASSO A DESTRA: FRECCETTA + HOME + 1..12 + 3D
        ========================================================================= */
     .floating-mini-nav {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
+      right: 16px;
+      bottom: 16px;
       z-index: 950;
       display: flex;
-      flex-direction: column;
+      align-items: flex-end;
       gap: 6px;
-      background: #0d131f;
-      border: 1px solid #d4af37;
-      border-radius: 10px;
-      padding: 8px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
@@ -1267,6 +1085,39 @@
       opacity: 1;
       transform: translateY(0);
       pointer-events: auto;
+    }
+    .mini-nav-toggle {
+      background: #0d131f;
+      color: #ffd43b;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      width: 36px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      transition: background 0.15s, color 0.15s, transform 0.12s;
+      flex-shrink: 0;
+    }
+    .mini-nav-toggle:hover {
+      background: #19253c;
+    }
+    .mini-nav-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+    .floating-mini-nav.collapsed .mini-nav-panel {
+      display: none;
     }
     .mini-nav-btn {
       background: #131c2e;
@@ -1301,10 +1152,10 @@
     /* Pop-up sottomenu Capitoli 1..12 */
     .chapters-popup-menu {
       position: fixed;
-      right: 118px;
-      bottom: 18px;
+      right: 175px;
+      bottom: 16px;
       width: 310px;
-      max-width: calc(100vw - 136px);
+      max-width: calc(100vw - 190px);
       max-height: 75vh;
       overflow-y: auto;
       z-index: 960;
@@ -1361,20 +1212,18 @@
       .floating-mini-nav {
         right: 10px;
         bottom: 10px;
-        padding: 6px;
       }
       .chapters-popup-menu {
         right: 10px;
-        bottom: 225px;
+        bottom: 245px;
         width: 270px;
+        max-width: calc(100vw - 20px);
       }
     }
-
 
     [id] {
       scroll-margin-top: 24px;
     }
-
   </style>
 
   <!-- Import Map unico per Three.js r160 -->
@@ -1472,7 +1321,7 @@
 
       <!-- 1. MODELLO 3D INTERATTIVO DEL TRENO IN ALTO -->
       <div class="ste-container">
-        <div class="train-studio-card">
+        <div class="train-studio-card" id="train-3d-section">
           <div class="train-studio-header">
             <div>
               <h3 class="train-studio-title">⚙️ Chaîne Cinématique Interactive 3D — Finition Haute Horlogerie</h3>
@@ -1649,21 +1498,12 @@
           <li><strong>Régulation &amp; Affichage :</strong> Organe réglant et affichage de l'heure.</li>
         </ul>
 
-        <h3>2.2 Le Barillet et son Ressort</h3>
-        <h4>2.2.1 Descriptif technique de l'assemblage</h4>
-        <p>L'ensemble du barillet est généralement composé de quatre éléments fondamentaux :</p>
-        <ul>
-          <li><strong>Tambour de barillet :</strong> Boîte cylindrique abritant le ressort et servant de pivotement à l'arbre. Une encoche ou un dégagement sur le diamètre intérieur permet d'accrocher l'extrémité du ressort pour assurer l'entraînement du tambour.</li>
-          <li><strong>Ressort de barillet :</strong> Lame élastique enroulée à l'intérieur du tambour.</li>
-          <li><strong>Arbre de barillet :</strong> Axe pivotant entre le pont et la platine, comportant une bonde munie d'un crochet pour fixer l'attache intérieure du ressort.</li>
-          <li><strong>Couvercle de barillet :</strong> Élément de fermeture de la boîte qui participe également au guidage et au pivotement de l'arbre.</li>
-        </ul>
-
-        <h4>2.2.2 Principe physique et évolution géométrique</h4>
+        <h3>2.2 Principe Physique, Géométrie et Cinématique du Ressort</h3>
+        <h4>2.2.1 Évolution géométrique et restitution d'énergie</h4>
         <p>Le ressort se présente sous la forme d'une lame à section rectangulaire. En cherchant à reprendre sa forme initiale après avoir été enroulé serré autour de la bonde de l'arbre, il produit le couple nécessaire au fonctionnement du mouvement.</p>
         <p>Historiquement, la géométrie du ressort a évolué d'un enroulement spiralé classique vers la forme en S inversé (ou bride à retour), optimisée en fonction de la limite d'élasticité du matériau pour garantir une restitution d'énergie plus linéaire. La denture périphérique du tambour transmet directement ce couple au rouage de minuterie et de moyenne.</p>
 
-        <h3>2.3 Analyse Cinématique : Nombre de Tours et États du Ressort</h3>
+        <h4>2.2.2 Nombre de tours et états de développement</h4>
         <p>Pour modéliser le comportement du ressort, on distingue trois états fondamentaux de développement :</p>
         <ul>
           <li><strong>N'' :</strong> Nombre de tours du ressort entièrement armé (enroulé serré autour de la bonde).</li>
@@ -1677,13 +1517,13 @@
           <li>Nombre de tours utiles dans le barillet (ΔN_u) : <div class="formula-math">ΔN_u = N'' - N'</div></li>
         </ul>
 
-        <h3>2.4 Paramètres de Conception et Formules d'Ingénierie</h3>
-        <h4>2.4.1 Longueur théorique du ressort</h4>
+        <h3>2.3 Paramètres de Conception et Formules d'Ingénierie</h3>
+        <h4>2.3.1 Longueur théorique du ressort</h4>
         <p>La longueur active <em>L</em> du ressort dépend de la géométrie du tambour et de la bonde :</p>
         <div class="formula-math">L ≈ (R² - r²) / (2 · e)</div>
         <p><em>(Note empirique d'atelier : pour optimiser l'énergie réelle, cette longueur théorique est généralement majorée de 10 % à 33 % selon les dimensions du mouvement).</em></p>
 
-        <h4>2.4.2 Moment de force maximal (M_opmax)</h4>
+        <h4>2.3.2 Moment de force maximal (M_opmax)</h4>
         <p>Lorsque le ressort est complètement armé autour de la bonde, le moment de force maximal se calcule via l'expression :</p>
         <div class="formula-math">M_opmax = (E · h · e³) / (12 · L) · 2π · ΔN_t</div>
         <p><strong>Où :</strong></p>
@@ -1695,7 +1535,7 @@
           <li><strong>Δ N_t</strong> = Nombre de tours de développement total.</li>
         </ul>
 
-        <h4>2.4.3 Propriétés de la Matière</h4>
+        <h4>2.3.3 Propriétés de la Matière</h4>
         <p>Les ressorts modernes de haute horlogerie utilisent des alliages à durcissement structural à base de cobalt, nickel et chrome (ex. Nivaflex). Ces matériaux amagnétiques offrent une ductilité élevée, une résistance à la corrosion et supportent de fortes contraintes élastiques sans déformation plastique permanente.</p>
         <p><strong>Tension limite admissible (σ_max) :</strong> Comprise entre 2840 MPa et 3340 MPa selon les grades.</p>
       </div>
@@ -1732,6 +1572,43 @@
   </div> 
 
   <div id="continuous-stream-sentinel" aria-hidden="true" style="height: 1px; width: 100%;"></div>
+
+  <!-- Menu flottant à scomparsa en bas à droite : Freccetta + Accueil + Chapitres 1..12 + Liens 3D -->
+  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation flottante">
+    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Réduire / Afficher le menu">▶</button>
+    <div class="mini-nav-panel" id="mini-nav-panel">
+      <a href="index.html" class="mini-nav-btn home-btn">🏠 Accueil</a>
+      <button type="button" class="mini-nav-btn" id="chapters-menu-btn" aria-expanded="false" aria-controls="chapters-popup-menu">📖 Chapitres 1–12</button>
+      <div class="mini-nav-sep"></div>
+      <a href="#train-3d-section" class="mini-nav-btn">⚙️ Train 3D</a>
+      <a href="#eta-6498-section" class="mini-nav-btn">🔧 Éclaté 3D</a>
+      <a href="#atelier-assemblage-section" class="mini-nav-btn">🛠️ Atelier 3D</a>
+      <div class="mini-nav-sep"></div>
+      <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Haut</button>
+    </div>
+  </nav>
+
+  <!-- Pop-up sottomenu Chapitres 1..12 -->
+  <div class="chapters-popup-menu" id="chapters-popup-menu" role="region" aria-label="Liste des chapitres 1 à 12">
+    <div class="chapters-popup-header">
+      <span>Module 01 — Chapitres 1 à 12</span>
+      <button type="button" class="chapters-popup-close" id="chapters-popup-close" aria-label="Fermer le menu des chapitres">✕</button>
+    </div>
+    <div class="chapters-popup-list" id="chapters-popup-list">
+      <a href="#p1" data-jump-part="0">1. Schéma Bloc du Mouvement Mécanique</a>
+      <a href="#barillet" data-jump-part="0">2. Le Barillet &amp; Systèmes de Remontage</a>
+      <a href="#croix-de-malte" data-jump-part="0">3. Fixation du Ressort, Croix de Malte &amp; Fusée</a>
+      <a href="#p4" data-jump-part="0">4. Alliages de Ressort (Nivaflex®)</a>
+      <a href="#p5" data-jump-part="0">5. Transmission &amp; Train de Rouage</a>
+      <a href="#p5-2" data-jump-part="0">6. Rapports de Transmission &amp; Calculs</a>
+      <a href="#p7" data-jump-part="1">7. Échappement à Ancre Suisse</a>
+      <a href="#p8" data-jump-part="1">8. Organe Réglant (Balancier &amp; Spiral)</a>
+      <a href="#p9" data-jump-part="1">9. Isochronisme &amp; Réglage</a>
+      <a href="#p10" data-jump-part="2">10. Courbe du Spiral &amp; Raquetterie</a>
+      <a href="#p11" data-jump-part="2">11. Remontage &amp; Mise à l'Heure</a>
+      <a href="#p12" data-jump-part="2">12. Couronne de Charge &amp; Finitions</a>
+    </div>
+  </div>
   
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
 
@@ -1778,9 +1655,6 @@
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-    // =========================================================================
-    // 0. VISUALIZZATORE 3D DARK STUDIO — CHAÎNE CINÉMATIQUE (TRENO DEL TEMPO)
-    // =========================================================================
     const TRAIN_MODEL_URL = '../Train_fix.main_design.glb';
     const trainContainer = document.getElementById('canvas-container-train');
     let sharedEnvMap = null;
@@ -2172,275 +2046,6 @@
       animateTrain();
     }
 
-    // =========================================================================
-    // 2. VISUALIZZATORE 3D BARILLET (OUVERTURE LATÉRALE + RESSORT EN HAUT + PIVOT FIXE)
-    // =========================================================================
-    const containerBarillet = document.getElementById('canvas-container-barillet');
-    if (containerBarillet) {
-      const sceneBarillet = new THREE.Scene();
-      sceneBarillet.background = new THREE.Color(0xffffff);
-      sceneBarillet.environment = sharedEnvMap;
-      sceneBarillet.environmentIntensity = 1.4;
-
-      const cameraBarillet = new THREE.PerspectiveCamera(
-        36,
-        containerBarillet.clientWidth / containerBarillet.clientHeight,
-        0.01,
-        1000
-      );
-      cameraBarillet.position.set(0, 2.35, 3.15);
-
-      const rendererBarillet = new THREE.WebGLRenderer({ antialias: true });
-      rendererBarillet.setSize(containerBarillet.clientWidth, containerBarillet.clientHeight);
-      rendererBarillet.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      rendererBarillet.outputColorSpace = THREE.SRGBColorSpace;
-      rendererBarillet.toneMapping = THREE.ACESFilmicToneMapping;
-      rendererBarillet.toneMappingExposure = 1.85;
-      containerBarillet.appendChild(rendererBarillet.domElement);
-
-      const controlsBarillet = new OrbitControls(cameraBarillet, rendererBarillet.domElement);
-      controlsBarillet.enableDamping = true;
-      controlsBarillet.dampingFactor = 0.06;
-      controlsBarillet.enableRotate = true;
-      controlsBarillet.enablePan = true;
-      controlsBarillet.enableZoom = true;
-
-      sceneBarillet.add(new THREE.AmbientLight(0xffffff, 1.8));
-      const bLight1 = new THREE.DirectionalLight(0xffffff, 2.6);
-      bLight1.position.set(5, 10, 7);
-      sceneBarillet.add(bLight1);
-
-      const bLight2 = new THREE.DirectionalLight(0xe6f0ff, 1.6);
-      bLight2.position.set(-5, -4, 5);
-      sceneBarillet.add(bLight2);
-
-      const partsBarillet = [];
-      const barilletGroup = new THREE.Group();
-      sceneBarillet.add(barilletGroup);
-
-      function createMainspringMesh(radius, height) {
-        const turns = 7.5;
-        const points = [];
-        const steps = 260;
-        const rMin = radius * 0.24;
-        const rMax = radius * 0.84;
-        for (let i = 0; i <= steps; i++) {
-          const u = i / steps;
-          const angle = u * turns * Math.PI * 2;
-          const r = rMin + (rMax - rMin) * u;
-          points.push(new THREE.Vector3(Math.cos(angle) * r, 0, Math.sin(angle) * r));
-        }
-        const curve = new THREE.CatmullRomCurve3(points);
-        const springGeo = new THREE.TubeGeometry(curve, 260, Math.max(0.012, radius * 0.024), 8, false);
-        springGeo.scale(1, (height * 0.65) / Math.max(0.024, radius * 0.048), 1);
-        const springMat = new THREE.MeshStandardMaterial({
-          color: 0x3b4859,
-          metalness: 0.9,
-          roughness: 0.22
-        });
-        return new THREE.Mesh(springGeo, springMat);
-      }
-
-      const etaBarrelLoader = new GLTFLoader();
-      etaBarrelLoader.load(
-        '../ETA6498-1_Web.glb',
-        (gltf) => {
-          const rawScene = gltf.scene;
-          const barrelMeshes = [];
-
-          rawScene.traverse((child) => {
-            if (!child.isMesh) return;
-            let fullName = '';
-            let cur = child;
-            while (cur) {
-              if (cur.name) fullName += ' ' + cur.name;
-              cur = cur.parent;
-            }
-            if (/barrel|tambour|barillet|federhaus|mainspring|spring/i.test(fullName) && !/bridge|pont|br[uü]cke/i.test(fullName)) {
-              barrelMeshes.push({ mesh: child, fullName });
-            }
-          });
-
-          if (barrelMeshes.length === 0) return;
-
-          const tempContainer = new THREE.Group();
-          barrelMeshes.forEach(({ mesh, fullName }) => {
-            mesh.updateMatrixWorld(true);
-            const cloned = mesh.clone();
-            cloned.applyMatrix4(mesh.matrixWorld);
-            cloned.userData.fullName = fullName;
-            tempContainer.add(cloned);
-          });
-
-          const box = new THREE.Box3().setFromObject(tempContainer);
-          const size = box.getSize(new THREE.Vector3());
-          const maxDim = Math.max(size.x, size.y, size.z) || 1;
-          tempContainer.scale.setScalar(1.75 / maxDim);
-
-          const sBox = new THREE.Box3().setFromObject(tempContainer);
-          const sSize = sBox.getSize(new THREE.Vector3());
-          if (sSize.z < sSize.y && sSize.z < sSize.x) {
-            tempContainer.rotation.x = -Math.PI / 2;
-          }
-
-          const cBox = new THREE.Box3().setFromObject(tempContainer);
-          const center = cBox.getCenter(new THREE.Vector3());
-          tempContainer.position.sub(center);
-
-          barilletGroup.add(tempContainer);
-          barilletGroup.updateMatrixWorld(true);
-
-          const finalBox = new THREE.Box3().setFromObject(barilletGroup);
-          const finalSize = finalBox.getSize(new THREE.Vector3());
-          const barrelRadius = Math.max(finalSize.x, finalSize.z) * 0.5;
-          const barrelHeight = finalSize.y;
-
-          let hasDedicatedSpring = false;
-          const childrenList = [...tempContainer.children];
-
-          childrenList.forEach((child) => {
-            if (child.material) {
-              const mats = Array.isArray(child.material) ? child.material : [child.material];
-              mats.forEach((m) => {
-                if (m && 'envMapIntensity' in m) {
-                  m.envMapIntensity = 1.85;
-                  m.needsUpdate = true;
-                }
-              });
-            }
-
-            const name = (child.userData.fullName || '').toLowerCase();
-            const initialPos = child.position.clone();
-            let offset = new THREE.Vector3(-1.05, -0.06, 0);
-            let labelType = 'tambour';
-
-            if (/spring|molla|ressort|zugfeder/i.test(name)) {
-              offset = new THREE.Vector3(0, 0.42, 0);
-              labelType = 'molla';
-              hasDedicatedSpring = true;
-            } else if (/arbor|albero|arbre|federkern/i.test(name)) {
-              offset = new THREE.Vector3(0, 0, 0);
-              labelType = 'arbre';
-            } else if (/cover|coperchio|couvercle|deckel/i.test(name)) {
-              offset = new THREE.Vector3(1.05, -0.06, 0);
-              labelType = 'coperchio';
-            } else {
-              offset = new THREE.Vector3(-1.05, -0.06, 0);
-              labelType = 'tambour';
-            }
-
-            partsBarillet.push({
-              mesh: child,
-              initialPos,
-              targetOffset: offset,
-              labelId: 'label-' + labelType
-            });
-          });
-
-          if (!hasDedicatedSpring) {
-            const springMesh = createMainspringMesh(barrelRadius, barrelHeight);
-            springMesh.visible = false;
-            barilletGroup.add(springMesh);
-
-            partsBarillet.push({
-              mesh: springMesh,
-              initialPos: springMesh.position.clone(),
-              targetOffset: new THREE.Vector3(0, 0.42, 0),
-              labelId: 'label-molla',
-              revealOnExplode: true
-            });
-
-            const arborGeo = new THREE.CylinderGeometry(barrelRadius * 0.14, barrelRadius * 0.14, barrelHeight * 1.25, 24);
-            const arborMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.9, roughness: 0.2 });
-            const arborMesh = new THREE.Mesh(arborGeo, arborMat);
-            barilletGroup.add(arborMesh);
-
-            partsBarillet.push({
-              mesh: arborMesh,
-              initialPos: arborMesh.position.clone(),
-              targetOffset: new THREE.Vector3(0, 0, 0),
-              labelId: 'label-arbre',
-              fixedPin: true
-            });
-          }
-        },
-        undefined,
-        (error) => {
-          console.error('Erreur chargement barillet depuis ETA 6498-1:', error);
-        }
-      );
-
-      function updateBarilletLabelsPosition() {
-        const tempV = new THREE.Vector3();
-        partsBarillet.forEach((p) => {
-          const lbl = document.getElementById(p.labelId);
-          if (!lbl || lbl.style.display === 'none') return;
-
-          const box = new THREE.Box3().setFromObject(p.mesh);
-          box.getCenter(tempV);
-          tempV.project(cameraBarillet);
-
-          const x = (tempV.x * 0.5 + 0.5) * containerBarillet.clientWidth;
-          const y = (tempV.y * -0.5 + 0.5) * containerBarillet.clientHeight;
-
-          lbl.style.left = Math.min(containerBarillet.clientWidth - 135, Math.max(10, x - 35)) + 'px';
-          lbl.style.top = Math.min(containerBarillet.clientHeight - 32, Math.max(10, y - 16)) + 'px';
-        });
-      }
-
-      function updateBarilletExplosion(t) {
-        partsBarillet.forEach((p) => {
-          if (p.revealOnExplode) {
-            p.mesh.visible = t > 0.04;
-          }
-          if (p.fixedPin) {
-            p.mesh.position.copy(p.initialPos);
-            return;
-          }
-          p.mesh.position.x = p.initialPos.x + (p.targetOffset.x * t);
-          p.mesh.position.y = p.initialPos.y + (p.targetOffset.y * t);
-          p.mesh.position.z = p.initialPos.z + (p.targetOffset.z * t);
-        });
-
-        const showLabels = t > 0.06;
-        ['label-arbre', 'label-tambour', 'label-molla', 'label-coperchio'].forEach((id) => {
-          const lbl = document.getElementById(id);
-          if (lbl) lbl.style.display = showLabels ? 'block' : 'none';
-        });
-
-        if (showLabels) {
-          updateBarilletLabelsPosition();
-        }
-      }
-
-      const sliderBarillet = document.getElementById('exploder-barillet');
-      const valScaleBarillet = document.getElementById('val-scale-barillet');
-      if (sliderBarillet) {
-        sliderBarillet.addEventListener('input', (event) => {
-          const t = Number(event.target.value) / 100;
-          updateBarilletExplosion(t);
-          if (valScaleBarillet) valScaleBarillet.innerText = event.target.value + '%';
-        });
-      }
-
-      window.addEventListener('resize', () => {
-        cameraBarillet.aspect = containerBarillet.clientWidth / containerBarillet.clientHeight;
-        cameraBarillet.updateProjectionMatrix();
-        rendererBarillet.setSize(containerBarillet.clientWidth, containerBarillet.clientHeight);
-      });
-
-      function animateBarillet() {
-        requestAnimationFrame(animateBarillet);
-        controlsBarillet.update();
-        rendererBarillet.render(sceneBarillet, cameraBarillet);
-
-        if (sliderBarillet && Number(sliderBarillet.value) > 6) {
-          updateBarilletLabelsPosition();
-        }
-      }
-      animateBarillet();
-    }
-
     // Fullscreen sulla stessa pagina per la finestra Vue Éclatée ETA 6498-1
     const etaCard = document.getElementById('eta-6498-section');
     const etaFsBtn = document.getElementById('eta-fullscreen-btn');
@@ -2461,48 +2066,93 @@
       });
     }
   </script>
-<script>
+
+  <!-- Script menu flottante a scomparsa + sottomenu capitoli 1..12 -->
+  <script>
     (function () {
+      const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
       const miniNav = document.getElementById('floating-mini-nav');
+      const navToggleBtn = document.getElementById('mini-nav-toggle');
       const headerEl = document.querySelector('.header-card');
       const topBtn = document.getElementById('scroll-top-btn');
+      const chaptersBtn = document.getElementById('chapters-menu-btn');
+      const chaptersPopup = document.getElementById('chapters-popup-menu');
+      const chaptersCloseBtn = document.getElementById('chapters-popup-close');
+
+      function closeChaptersMenu() {
+        if (chaptersPopup) chaptersPopup.classList.remove('open');
+        if (chaptersBtn) chaptersBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      function setCollapsedState(collapsed) {
+        if (!miniNav || !navToggleBtn) return;
+        miniNav.classList.toggle('collapsed', collapsed);
+        navToggleBtn.textContent = collapsed ? '◀' : '▶';
+        navToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        navToggleBtn.setAttribute('aria-label', collapsed ? 'Afficher le menu flottant' : 'Réduire le menu flottant');
+        if (collapsed) closeChaptersMenu();
+      }
+
+      setCollapsedState(localStorage.getItem(NAV_STATE_KEY) === '1');
+
+      if (navToggleBtn) {
+        navToggleBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const nextCollapsed = !miniNav.classList.contains('collapsed');
+          localStorage.setItem(NAV_STATE_KEY, nextCollapsed ? '1' : '0');
+          setCollapsedState(nextCollapsed);
+        });
+      }
+
       function updateMiniNav() {
         if (!miniNav) return;
         const threshold = headerEl ? headerEl.offsetHeight : 180;
         miniNav.classList.toggle('visible', window.scrollY > threshold);
       }
+
       if (topBtn) {
         topBtn.addEventListener('click', function () {
+          closeChaptersMenu();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
+
+      if (chaptersBtn && chaptersPopup) {
+        chaptersBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const willOpen = !chaptersPopup.classList.contains('open');
+          chaptersPopup.classList.toggle('open', willOpen);
+          chaptersBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+      }
+
+      if (chaptersCloseBtn) {
+        chaptersCloseBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          closeChaptersMenu();
+        });
+      }
+
+      document.addEventListener('click', function (ev) {
+        if (!chaptersPopup || !chaptersPopup.classList.contains('open')) return;
+        if (!chaptersPopup.contains(ev.target) && ev.target !== chaptersBtn) {
+          closeChaptersMenu();
+        }
+      });
+
       window.addEventListener('scroll', updateMiniNav, { passive: true });
       window.addEventListener('resize', updateMiniNav);
       updateMiniNav();
     })();
   </script>
 
-
-  <!-- Motore di lettura continua: carica e accoda automaticamente _001B, _001C, _001D senza bottoni di salto -->
+  <!-- Motore di lettura continua: carica e accoda automaticamente _001B, _001C, _001D senza biscotti -->
   <script>
     (function () {
       const PARTS = [
-        {
-          file: '_001B-Mouvement_Manuel.html',
-          kicker: 'Chaîne Cinématique — Suite',
-          fallbackTitle: 'Alliages de Ressort &amp; Train de Rouage'
-        },
-        {
-          file: '_001C-Mouvement_Manuel.html',
-          kicker: 'Distribution & Régulation',
-          fallbackTitle: 'Échappement à Ancre Suisse & Organe Réglant'
-        },
-        {
-          file: '_001D-Mouvement_Manuel.html',
-          kicker: '',
-          fallbackTitle: '',
-          skipHeaderBlock: true
-        }
+        { file: '_001B-Mouvement_Manuel.html' },
+        { file: '_001C-Mouvement_Manuel.html' },
+        { file: '_001D-Mouvement_Manuel.html' }
       ];
 
       const contentArea = document.getElementById('course-content-area');
@@ -2528,7 +2178,6 @@
           oldScript.replaceWith(newScript);
         });
 
-        // Attiva subito eventuali calcolatori o funzioni iniziali del blocco accodato (es. Banc d'Essai)
         if (typeof window.calculateRouage === 'function') {
           window.calculateRouage();
         }
@@ -2542,7 +2191,6 @@
         try {
           const response = await fetch(part.file, { cache: 'no-cache' });
           if (!response.ok) {
-            // Se il file successivo non esiste ancora (es. _001C o _001D), ferma silenziosamente la catena
             nextIndex = PARTS.length;
             isLoading = false;
             return false;
@@ -2552,7 +2200,6 @@
           const parser = new DOMParser();
           const doc = parser.parseFromString(htmlText, 'text/html');
 
-          const incomingHeading = doc.querySelector('.handwritten-heading');
           const incomingBody = doc.querySelector('#course-content-area') || doc.querySelector('.handwritten-body');
 
           if (!incomingBody) {
@@ -2561,7 +2208,6 @@
             return false;
           }
 
-          // Rimuove eventuale barra repères duplicata all'interno del blocco accodato
           const dupQuickBar = incomingBody.querySelector('.quick-section-bar');
           if (dupQuickBar) dupQuickBar.remove();
           const dupHead = incomingBody.querySelector('.handwritten-heading');
@@ -2571,21 +2217,16 @@
           sectionWrap.className = 'continuous-chapter-part';
           sectionWrap.setAttribute('data-source-file', part.file);
 
-          const divider = document.createElement('div');
-          divider.className = 'continuous-chapter-divider';
-          divider.innerHTML =
-            '<div class="continuous-chapter-kicker">' + part.kicker + '</div>' +
-            '<h2 class="continuous-chapter-title">' +
-              (incomingHeading ? incomingHeading.innerHTML : part.fallbackTitle) +
-            '</h2>';
-
-          sectionWrap.appendChild(divider);
+          if (nextIndex > 0) {
+            const divider = document.createElement('div');
+            divider.className = 'continuous-chapter-divider';
+            sectionWrap.appendChild(divider);
+          }
 
           while (incomingBody.firstChild) {
             sectionWrap.appendChild(incomingBody.firstChild);
           }
 
-          // Porta anche eventuali <script> inline di calcolo posti in fondo al body del file accodato
           const trailingScripts = Array.from(doc.body.querySelectorAll('script')).filter(function (s) {
             const src = s.getAttribute('src') || '';
             return !src && !s.textContent.includes('floating-mini-nav') && !s.textContent.includes('ste_theme_mode');
@@ -2601,14 +2242,12 @@
           isLoading = false;
           return true;
         } catch (err) {
-          // Su apertura diretta file:/// locale il browser può bloccare fetch: nessuna rottura visiva
           console.info('Chargement continu en attente de serveur HTTP/GitHub Pages :', err);
           isLoading = false;
           return false;
         }
       }
 
-      // Carica automaticamente la parte successiva appena ci si avvicina al fondo (o già al primo caricamento)
       if ('IntersectionObserver' in window && sentinel) {
         const observer = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
@@ -2627,19 +2266,22 @@
         }
       };
 
-      // Precarica in sequenza discreta B, C e D così tutti i capitoli 1..12 sono pronti nel DOM
       window.addEventListener('load', function () {
         setTimeout(async function () {
           await window.__steLoadUpToPart(2);
         }, 450);
       });
 
-      // Gestisce i clic sui repères verso sezioni accodate (es. #p4, #p5, #banc-essai)
       document.addEventListener('click', async function (ev) {
         const link = ev.target.closest('a[data-jump-part]');
         if (!link) return;
         const hash = link.getAttribute('href');
         if (!hash || !hash.startsWith('#')) return;
+
+        const popupEl = document.getElementById('chapters-popup-menu');
+        const chapBtn = document.getElementById('chapters-menu-btn');
+        if (popupEl) popupEl.classList.remove('open');
+        if (chapBtn) chapBtn.setAttribute('aria-expanded', 'false');
 
         let targetEl = document.querySelector(hash);
         if (!targetEl) {
@@ -2657,7 +2299,7 @@
       });
     })();
   </script>
-<script src="../_ricerca.js"></script>
+  <script src="../_ricerca.js"></script>
   <script src="../script.js"></script>
 </body>
 </html>

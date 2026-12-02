@@ -40,7 +40,7 @@
     .dropdown-content a:hover { background-color: #e2e6ea; border-radius: 6px; color: #d9534f; }
     .dropdown:hover .dropdown-content { display: block; }
 
-    /* Box di approfondimento con barra verde a sinistra */
+    /* Box di approfondimento con barra oro a sinistra */
     .tech-doc-box { 
       background: #f8f9fa; 
       border-left: 5px solid #b8860b; 
@@ -58,117 +58,8 @@
     .tech-doc-box h4 { color: #2980b9; margin-top: 15px; font-size: 1.05em; }
     .formula-math { font-family: monospace; background: #eef2f7; padding: 8px 12px; border-radius: 4px; display: inline-block; font-weight: bold; color: #1a365d; margin: 8px 0; }
 
-    /* Stili per il Laboratorio Interattivo dei Rouages */
-    .lab-interactive-box {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 25px;
-      margin-top: 30px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-      border-left: 5px solid #b8860b;
-    }
-    .gear-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #f8f9fa;
-      padding: 10px 15px;
-      margin: 8px 0;
-      border-radius: 6px;
-      border: 1px solid #e2e8f0;
-    }
-    .gear-label {
-      font-weight: bold;
-      color: #2c3e50;
-      font-size: 0.9em;
-    }
-    .gear-select, .gear-input {
-      padding: 5px 10px;
-      border-radius: 4px;
-      border: 1px solid #cbd5e1;
-      font-weight: bold;
-      color: #1a365d;
-      background: #fff;
-      font-size: 0.95em;
-    }
-    .gauge-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 15px;
-      margin-top: 20px;
-    }
-    .clock-dial {
-      position: relative;
-      width: 180px;
-      height: 90px;
-      border-top-left-radius: 90px;
-      border-top-right-radius: 90px;
-      background: linear-gradient(90deg, rgba(59,130,246,0.15) 0%, rgba(34,197,94,0.2) 50%, rgba(239,68,68,0.15) 100%);
-      border: 2px solid #cbd5e1;
-      border-bottom: none;
-      overflow: hidden;
-    }
-    .dial-mark-center {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      width: 3px;
-      height: 15px;
-      background: #b8860b;
-      transform: translateX(-50%);
-      z-index: 2;
-    }
-    .dial-mark {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      width: 2px;
-      height: 8px;
-      background: #94a3b8;
-      transform-origin: bottom center;
-    }
-    .needle {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      width: 4px;
-      height: 75px;
-      background: #1a365d;
-      transform-origin: bottom center;
-      transform: translateX(-50%) rotate(0deg);
-      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      border-radius: 4px 4px 0 0;
-      z-index: 3;
-    }
-    .needle::after {
-      content: '';
-      position: absolute;
-      bottom: -6px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 12px;
-      height: 12px;
-      background: #1a365d;
-      border-radius: 50%;
-      border: 2px solid #fff;
-    }
-    .dial-labels {
-      display: flex;
-      justify-content: space-between;
-      width: 200px;
-      font-size: 0.8em;
-      color: #64748b;
-      font-weight: bold;
-      margin-top: 6px;
-    }  
-
     /* =========================================================================
-       BARRA RAPIDA DI SEZIONE & MINI-PULSANTI FLOTTANTI (DOPO L'INTESTAZIONE)
+       BARRA RAPIDA DI SEZIONE
        ========================================================================= */
     .quick-section-bar {
       display: flex;
@@ -202,54 +93,6 @@
       background: #19253c;
       border-color: #d4af37;
       color: #ffd43b;
-    }
-
-    .floating-mini-nav {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 900;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      background: rgba(13, 19, 31, 0.92);
-      backdrop-filter: blur(8px);
-      border: 1px solid #d4af37;
-      border-radius: 10px;
-      padding: 8px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    .floating-mini-nav.visible {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-    .mini-nav-btn {
-      background: #131c2e;
-      color: #f8fafc;
-      border: 1px solid #263652;
-      border-radius: 6px;
-      padding: 5px 9px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-decoration: none;
-      text-align: center;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
-    }
-    .mini-nav-btn:hover {
-      background: #19253c;
-      border-color: #d4af37;
-      color: #ffd43b;
-    }
-    .mini-nav-btn.gold {
-      color: #ffd43b;
-      border-color: rgba(212, 175, 55, 0.55);
     }
 
     html[data-theme="light"] .quick-section-bar {
@@ -406,7 +249,7 @@
       margin-top: 6px;
     }
 
-    /* Box interni dentro .tech-doc-box (es. 1° e 2° calcolo che avevano style="background: #fff") */
+    /* Box interni dentro .tech-doc-box */
     .tech-doc-box div[style*="background: #fff"],
     .tech-doc-box div[style*="background:#fff"] {
       background: #131c2e !important;
@@ -427,7 +270,7 @@
       color: #1e293b !important;
     }
 
-    /* Tabella dedicata ai rapporti di trasmissione (stile Dark Atelier blu notte + oro) */
+    /* Tabella dedicata ai rapporti di trasmissione */
     .transmission-ratio-table {
       width: 100%;
       border-collapse: separate;
@@ -502,120 +345,6 @@
       overflow-x: auto;
       margin: 12px 0 18px 0;
     }
-
-    @media (max-width: 640px) {
-      .gear-label {
-        width: 100%;
-      }
-      .floating-mini-nav {
-        right: 10px;
-        bottom: 10px;
-        padding: 6px;
-      }
-    }
-
-
-    /* =========================================================================
-       BANNER EQUILIBRATO (TITOLI A SX, LOGO + COMANDI A DX) E RESPONSIVE MOBILE
-       ========================================================================= */
-    .header-card {
-      display: flex !important;
-      flex-direction: row !important;
-      justify-content: space-between !important;
-      align-items: center !important;
-      gap: 24px !important;
-      padding: 20px 26px !important;
-    }
-    .header-left-block {
-      flex: 1 1 auto !important;
-      min-width: 0 !important;
-      text-align: left !important;
-    }
-    .header-left-block h1 {
-      font-size: 1.55rem !important;
-      line-height: 1.25 !important;
-      margin: 8px 0 6px 0 !important;
-    }
-    .header-left-block .subtitle {
-      margin: 0 !important;
-      font-size: 0.95rem !important;
-    }
-    .header-right-block {
-      flex: 0 0 auto !important;
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: flex-end !important;
-      justify-content: center !important;
-      gap: 10px !important;
-    }
-    .header-right-block .header-logo-link img {
-      max-height: 54px !important;
-      width: auto !important;
-      display: block !important;
-    }
-    .header-controls {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      align-items: center !important;
-      justify-content: flex-end !important;
-      gap: 8px !important;
-      margin-top: 0 !important;
-    }
-    .header-controls .dropdown {
-      margin-right: 0 !important;
-    }
-    .header-controls .dropdown-content {
-      left: auto !important;
-      right: 0 !important;
-    }
-    .header-controls .lang-switcher {
-      margin-right: 0 !important;
-      gap: 5px !important;
-    }
-    .header-controls .lang-btn {
-      padding: 5px 9px !important;
-      font-size: 0.8rem !important;
-    }
-    .header-controls .dropbtn,
-    .header-controls .theme-toggle-btn {
-      padding: 5px 11px !important;
-      font-size: 0.84rem !important;
-    }
-
-    @media (max-width: 768px) {
-      .header-card {
-        flex-direction: column !important;
-        align-items: stretch !important;
-        padding: 16px !important;
-        gap: 14px !important;
-      }
-      .header-right-block {
-        order: -1;
-        flex-direction: row !important;
-        flex-wrap: wrap !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        width: 100% !important;
-        padding-bottom: 10px;
-        border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-      }
-      .header-right-block .header-logo-link img {
-        max-height: 40px !important;
-      }
-      .header-controls {
-        justify-content: flex-end !important;
-        gap: 6px !important;
-      }
-      .header-controls .dropdown-content {
-        left: 0 !important;
-        right: auto !important;
-        min-width: 260px !important;
-      }
-      .header-left-block h1 {
-        font-size: 1.25rem !important;
-      }
-    }
-
 
     /* =========================================================================
        TESTATA BILANCIATA (TITOLI A SX, LOGO + COMANDI A DX) & RESPONSIVE
@@ -695,7 +424,7 @@
     }
 
     /* =========================================================================
-       CONTRASTO DARK ATELIER SU SCHEDE, TABELLE E FORMULE (INCLUSO CAP. 10)
+       CONTRASTO DARK ATELIER SU SCHEDE, TABELLE E FORMULE
        ========================================================================= */
     .formula-math {
       display: block !important;
@@ -708,48 +437,17 @@
       border-radius: 6px !important;
     }
 
-    .spiral-profile-card {
-      display: flex !important;
-      align-items: center !important;
-      gap: 24px !important;
-      flex-wrap: wrap !important;
-      background: #131c2e !important;
-      border: 1px solid #263652 !important;
-      border-left: 4px solid #d4af37 !important;
-      border-radius: 8px !important;
-      padding: 20px !important;
-      margin: 18px 0 24px 0 !important;
-      color: #e2e8f0 !important;
-    }
-    .spiral-profile-card li {
-      color: #e2e8f0 !important;
-    }
-    html[data-theme="light"] .spiral-profile-card {
-      background: #ffffff !important;
-      border-color: #dcdcdc !important;
-      border-left-color: #b8860b !important;
-      color: #1e293b !important;
-    }
-    html[data-theme="light"] .spiral-profile-card li {
-      color: #1e293b !important;
-    }
-
     /* =========================================================================
-       MENU FLOTTANTE IN BASSO A DESTRA: HOME + MENU (1..12) + 3 TASTI 3D
+       MENU FLOTTANTE A SCOMPARSA IN BASSO A DESTRA: FRECCETTA + HOME + 1..12 + 3D
        ========================================================================= */
     .floating-mini-nav {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
+      right: 16px;
+      bottom: 16px;
       z-index: 950;
       display: flex;
-      flex-direction: column;
+      align-items: flex-end;
       gap: 6px;
-      background: #0d131f;
-      border: 1px solid #d4af37;
-      border-radius: 10px;
-      padding: 8px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
@@ -759,6 +457,39 @@
       opacity: 1;
       transform: translateY(0);
       pointer-events: auto;
+    }
+    .mini-nav-toggle {
+      background: #0d131f;
+      color: #ffd43b;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      width: 36px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      transition: background 0.15s, color 0.15s, transform 0.12s;
+      flex-shrink: 0;
+    }
+    .mini-nav-toggle:hover {
+      background: #19253c;
+    }
+    .mini-nav-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+    .floating-mini-nav.collapsed .mini-nav-panel {
+      display: none;
     }
     .mini-nav-btn {
       background: #131c2e;
@@ -793,10 +524,10 @@
     /* Pop-up sottomenu Capitoli 1..12 */
     .chapters-popup-menu {
       position: fixed;
-      right: 118px;
-      bottom: 18px;
+      right: 175px;
+      bottom: 16px;
       width: 310px;
-      max-width: calc(100vw - 136px);
+      max-width: calc(100vw - 190px);
       max-height: 75vh;
       overflow-y: auto;
       z-index: 960;
@@ -850,23 +581,24 @@
       color: #ffd43b;
     }
     @media (max-width: 640px) {
+      .gear-label {
+        width: 100%;
+      }
       .floating-mini-nav {
         right: 10px;
         bottom: 10px;
-        padding: 6px;
       }
       .chapters-popup-menu {
         right: 10px;
-        bottom: 225px;
+        bottom: 245px;
         width: 270px;
+        max-width: calc(100vw - 20px);
       }
     }
-
 
     [id] {
       scroll-margin-top: 24px;
     }
-
   </style>
 </head>
 <body>
@@ -917,7 +649,7 @@
       <div class="notebook-title-cell">
         <h2 class="handwritten-heading">Alliages de Ressort, Transmission &amp; Calcul des Rouages</h2>
       </div>
-      <div class="tag-chic">✍️ Notes de Cours & Schémas</div>
+      <div class="tag-chic">✍️ Notes de Cours &amp; Schémas</div>
     </div>
 
     <div class="handwritten-body" id="course-content-area">
@@ -986,7 +718,6 @@
         <h3 id="p5-1">5.1.1 Le Profil de Denture (Profil Cycloïdal)</h3>
         <p>Contrairement à la mécanique industrielle qui privilégie le profil de denture développante de cercle, l'horlogerie suisse utilise traditionnellement le <strong>profil cycloïdal</strong> (et particulièrement l'épicycloïde pour les dents de la roue et l'hypocycloïde pour les flancs du pignon). Ce choix répond à des contraintes spécifiques :</p>
         
-        <!-- IMMAGINE 3D D'ATELIER (PROFILO CICLOIDALE) - PUNTATA ALLA RADICE -->
         <div class="img-always-visible" style="text-align: center; margin: 25px 0;">
           <div style="position: relative; display: inline-block; max-width: 580px; width: 100%; background: #fff; padding: 10px; border: 1px solid #dcdcdc; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.04);">
             <img src="../profil-cycloide.png" alt="Modélisation 3D du Profil Cycloïdal" style="width: 100%; height: auto; display: block; border-radius: 4px;">
@@ -1045,16 +776,15 @@
           </table>
         </div>
 
-        
         <div style="background: #fff; border: 1px solid #dcdcdc; padding: 15px; border-radius: 6px; margin: 15px 0;">
-          <h4 style="margin-top: 0; color: #1a365d; font-size: 15px;">1° Calcul de la Réserve de Marche Théorique</h4>
+          <h4 style="margin-top: 0; color: #1a365d; font-size: 15px;">Calcul de la Réserve de Marche Théorique</h4>
           <p style="font-size: 14px; margin-bottom: 5px;"><strong>Paramètres :</strong> Barillet = 84 dents | Pignon de centre = 12 dents | Tours utiles = 6.5</p>
           <div class="formula-math">Rapport (i) = 84 / 12 = 7</div>
           <div class="formula-math" style="display: block; margin-top: 5px;">Autonomie totale = 7 × 6.5 = 45.5 heures</div>
         </div>
 
         <div style="background: #fff; border: 1px solid #dcdcdc; padding: 15px; border-radius: 6px; margin: 15px 0;">
-          <h4 style="margin-top: 0; color: #b8860b; font-size: 15px;">2° Rapport Global : De la Roue de Centre à l'Échappement</h4>
+          <h4 style="margin-top: 0; color: #b8860b; font-size: 15px;">Rapport Global : De la Roue de Centre à l'Échappement</h4>
           <ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.5;">
             <li>Roue de centre → Pignon de troisième : 80 / 10 = 8</li>
             <li>Roue de troisième → Pignon de quatrième : 75 / 10 = 7.5</li>
@@ -1064,11 +794,10 @@
         </div>
 
         <!-- ATELIER VIRTUEL : SIMULATEUR INTERACTIF -->
-      <div class="lab-interactive-box" id="banc-essai">
+        <div class="lab-interactive-box" id="banc-essai">
           <h3 style="margin-top:0; color:#1a365d; border-bottom: 2px solid #b8860b; padding-bottom: 8px;">⚙️ Atelier Virtuel : Banc d'Essai &amp; Calibres Historiques</h3>
           <p class="intro" style="font-size: 0.9em; color: #4a5568;">Sélectionnez un calibre de référence ou composez librement les rouages. L'aiguille de contrôle indique instantanément la conformité chronométrique.</p>
 
-          <!-- SELETTORE CALIBRI STORICI / STANDARD -->
           <div class="gear-row" style="background: #eef2f7; border-color: #cbd5e1;">
             <span class="gear-label" style="color: #1a365d;">🏛️ Sélection du Calibre de Référence :</span>
             <select id="presetCalibre" class="gear-select" onchange="applyPreset()" style="background: #fff; color: #1a365d; border-color: #94a3b8;">
@@ -1080,7 +809,6 @@
             </select>
           </div>
 
-          <!-- Fréquence de l'échappement -->
           <div class="gear-row" style="background: #e8f4fd; border-color: #bbe1fa;">
             <span class="gear-label" style="color: #1d4ed8;">⚡ Fréquence du Balancier / Échappement :</span>
             <select id="frequence" class="gear-select" onchange="onManualChange()">
@@ -1092,7 +820,6 @@
             </select>
           </div>
 
-          <!-- Barillet -->
           <div class="gear-row">
             <span class="gear-label">1. Barillet (Dents Z1) :</span>
             <select id="z_barillet" class="gear-select" onchange="onManualChange()">
@@ -1104,7 +831,6 @@
             </select>
           </div>
 
-          <!-- Pignon de Centre -->
           <div class="gear-row">
             <span class="gear-label">2. Pignon de Centre (Ailes N1) :</span>
             <select id="n_centre" class="gear-select" onchange="onManualChange()">
@@ -1114,7 +840,6 @@
             </select>
           </div>
 
-          <!-- Roue de Centre -> Pignon de Troisième -->
           <div class="gear-row">
             <span class="gear-label">3. Roue de Centre / Pignon 3e (Z2 / N2) :</span>
             <div>
@@ -1123,7 +848,6 @@
             </div>
           </div>
 
-          <!-- Roue de Troisième -> Pignon de Quatrième -->
           <div class="gear-row">
             <span class="gear-label">4. Roue 3e / Pignon 4e (Z3 / N3) :</span>
             <div>
@@ -1132,7 +856,6 @@
             </div>
           </div>
 
-          <!-- Roue de Quatrième -> Pignon d'Échappement -->
           <div class="gear-row">
             <span class="gear-label">5. Roue 4e / Pignon Échappement (Z4 / N4) :</span>
             <div>
@@ -1141,7 +864,6 @@
             </div>
           </div>
 
-          <!-- Box dei Risultati in Tempo Reale -->
           <div class="results-box" id="resultsBox" style="background: #eef2f7; border: 1px solid #cbd5e1; padding: 15px; border-radius: 6px; margin-top: 20px;">
             <h4 style="margin-top: 0; color: #1a365d; font-size: 1.05em; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px;">📊 Résultats &amp; Aiguille de Contrôle</h4>
             
@@ -1168,7 +890,6 @@
               <span id="res_status" class="status-badge" style="font-size: 0.85em; padding: 4px 10px; border-radius: 4px; font-weight: bold;">Conforme (60s exactes)</span>
             </div>
 
-            <!-- AGUILLE DE LA BALANCE -->
             <div class="gauge-container">
               <div class="gauge-title" style="font-weight: bold; color: #1a365d; font-size: 0.9em; margin-bottom: 8px;">⚖️ Équilibre de Marche Chronométrique</div>
               <div class="clock-dial" id="dialBox">
@@ -1194,13 +915,46 @@
     </div>  
   </div>  
 
+  <!-- Menu flottant à scomparsa en bas à droite : Freccetta + Accueil + Chapitres 1..12 + Liens 3D -->
+  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation flottante">
+    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Réduire / Afficher le menu">▶</button>
+    <div class="mini-nav-panel" id="mini-nav-panel">
+      <a href="index.html" class="mini-nav-btn home-btn">🏠 Accueil</a>
+      <button type="button" class="mini-nav-btn" id="chapters-menu-btn" aria-expanded="false" aria-controls="chapters-popup-menu">📖 Chapitres 1–12</button>
+      <div class="mini-nav-sep"></div>
+      <a href="_001A-Mouvement_Manuel.html#train-3d-section" class="mini-nav-btn">⚙️ Train 3D</a>
+      <a href="_001A-Mouvement_Manuel.html#eta-6498-section" class="mini-nav-btn">🔧 Éclaté 3D</a>
+      <a href="_001A-Mouvement_Manuel.html#atelier-assemblage-section" class="mini-nav-btn">🛠️ Atelier 3D</a>
+      <div class="mini-nav-sep"></div>
+      <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Haut</button>
+    </div>
+  </nav>
 
+  <!-- Pop-up sottomenu Chapitres 1..12 -->
+  <div class="chapters-popup-menu" id="chapters-popup-menu" role="region" aria-label="Liste des chapitres 1 à 12">
+    <div class="chapters-popup-header">
+      <span>Module 01 — Chapitres 1 à 12</span>
+      <button type="button" class="chapters-popup-close" id="chapters-popup-close" aria-label="Fermer le menu des chapitres">✕</button>
+    </div>
+    <div class="chapters-popup-list" id="chapters-popup-list">
+      <a href="_001A-Mouvement_Manuel.html#p1">1. Schéma Bloc du Mouvement Mécanique</a>
+      <a href="_001A-Mouvement_Manuel.html#barillet">2. Le Barillet &amp; Systèmes de Remontage</a>
+      <a href="_001A-Mouvement_Manuel.html#croix-de-malte">3. Fixation du Ressort, Croix de Malte &amp; Fusée</a>
+      <a href="#p4">4. Alliages de Ressort (Nivaflex®)</a>
+      <a href="#p5">5. Transmission &amp; Train de Rouage</a>
+      <a href="#p5-2">6. Rapports de Transmission &amp; Calculs</a>
+      <a href="_001C-Mouvement_Manuel.html#p7">7. Échappement à Ancre Suisse</a>
+      <a href="_001C-Mouvement_Manuel.html#p8">8. Organe Réglant (Balancier &amp; Spiral)</a>
+      <a href="_001C-Mouvement_Manuel.html#p9">9. Isochronisme &amp; Réglage</a>
+      <a href="_001D-Mouvement_Manuel.html#p10">10. Courbe du Spiral &amp; Raquetterie</a>
+      <a href="_001D-Mouvement_Manuel.html#p11">11. Remontage &amp; Mise à l'Heure</a>
+      <a href="_001D-Mouvement_Manuel.html#p12">12. Couronne de Charge &amp; Finitions</a>
+    </div>
+  </div>
   
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
-  
 
-  <!-- Mini-barre flottante discrète dès qu'on quitte la testata -->
-<script>
+  <script>
     (function () {
       const STORAGE_KEY = 'ste_theme_mode';
       const root = document.documentElement;
@@ -1224,33 +978,91 @@
       }
     })();
   </script>
-<script src="../script.js"></script>
+  <script src="../script.js"></script>
 
+  <!-- Script menu flottante à scomparsa + sottomenu capitoli 1..12 -->
   <script>
     (function () {
+      const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
       const miniNav = document.getElementById('floating-mini-nav');
+      const navToggleBtn = document.getElementById('mini-nav-toggle');
       const headerEl = document.querySelector('.header-card');
       const topBtn = document.getElementById('scroll-top-btn');
+      const chaptersBtn = document.getElementById('chapters-menu-btn');
+      const chaptersPopup = document.getElementById('chapters-popup-menu');
+      const chaptersCloseBtn = document.getElementById('chapters-popup-close');
+
+      function closeChaptersMenu() {
+        if (chaptersPopup) chaptersPopup.classList.remove('open');
+        if (chaptersBtn) chaptersBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      function setCollapsedState(collapsed) {
+        if (!miniNav || !navToggleBtn) return;
+        miniNav.classList.toggle('collapsed', collapsed);
+        navToggleBtn.textContent = collapsed ? '◀' : '▶';
+        navToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        navToggleBtn.setAttribute('aria-label', collapsed ? 'Afficher le menu flottant' : 'Réduire le menu flottant');
+        if (collapsed) closeChaptersMenu();
+      }
+
+      setCollapsedState(localStorage.getItem(NAV_STATE_KEY) === '1');
+
+      if (navToggleBtn) {
+        navToggleBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const nextCollapsed = !miniNav.classList.contains('collapsed');
+          localStorage.setItem(NAV_STATE_KEY, nextCollapsed ? '1' : '0');
+          setCollapsedState(nextCollapsed);
+        });
+      }
 
       function updateMiniNav() {
         if (!miniNav) return;
         const threshold = headerEl ? headerEl.offsetHeight : 180;
-        const pastHeader = window.scrollY > threshold;
-        miniNav.classList.toggle('visible', pastHeader);
+        miniNav.classList.toggle('visible', window.scrollY > threshold);
       }
 
       if (topBtn) {
         topBtn.addEventListener('click', function () {
+          closeChaptersMenu();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
+
+      if (chaptersBtn && chaptersPopup) {
+        chaptersBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const willOpen = !chaptersPopup.classList.contains('open');
+          chaptersPopup.classList.toggle('open', willOpen);
+          chaptersBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+      }
+
+      if (chaptersCloseBtn) {
+        chaptersCloseBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          closeChaptersMenu();
+        });
+      }
+
+      document.addEventListener('click', function (ev) {
+        const anchor = ev.target.closest('#chapters-popup-list a');
+        if (anchor) {
+          closeChaptersMenu();
+          return;
+        }
+        if (!chaptersPopup || !chaptersPopup.classList.contains('open')) return;
+        if (!chaptersPopup.contains(ev.target) && ev.target !== chaptersBtn) {
+          closeChaptersMenu();
+        }
+      });
 
       window.addEventListener('scroll', updateMiniNav, { passive: true });
       window.addEventListener('resize', updateMiniNav);
       updateMiniNav();
     })();
   </script>
-
 
   <script>
     const calibresPresets = {
