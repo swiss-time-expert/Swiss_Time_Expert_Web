@@ -3,19 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert - 1. Das Handaufzugswerk</title>
+  <title>Swiss Time Expert — Das Handaufzugswerk: Energie & Federhaus</title>
   
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="shortcut icon" type="image/png" href="../favicon.png?v=2">
   <link rel="stylesheet" href="../_stile.css">
   
   <style>
-    /* Allineamento forzato per sincronizzare Header e Notebook durante lo zoom */
-    .header-card, .notebook-container {
+    /* Allineamento forzato per sincronizzare Header, Notebook, Navigazione e Footer durante lo zoom */
+    .header-card, .notebook-container, .btn-nav-row, footer {
       max-width: 1100px !important;
-      margin: 0 auto !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
       width: 100%;
       box-sizing: border-box;
+    }
+    .header-card {
+      margin-bottom: 24px !important;
+    }
+    footer {
+      padding-left: 12px;
+      padding-right: 12px;
     }
 
     /* Stili per le Lingue */
@@ -480,6 +488,308 @@
       display: block;
       background: #0b1933;
     }
+
+    .quick-section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      margin: 0 0 22px 0;
+      background: #0d131f;
+      border: 1px solid #263652;
+      border-left: 4px solid #d4af37;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+    .quick-section-label {
+      color: #ffd43b;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .quick-section-link {
+      color: #e2e8f0;
+      text-decoration: none;
+      background: #131c2e;
+      border: 1px solid #263652;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .quick-section-link:hover {
+      background: #19253c;
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    html[data-theme="light"] .quick-section-bar {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      border-left-color: #b8860b;
+    }
+    html[data-theme="light"] .quick-section-label { color: #132238; }
+    html[data-theme="light"] .quick-section-link {
+      background: #f8fafc;
+      color: #132238;
+      border-color: #cbd5e1;
+    }
+
+    .continuous-chapter-divider {
+      margin: 42px 0 26px 0;
+      padding-top: 22px;
+      border-top: 2px solid #d4af37;
+    }
+
+    /* =========================================================================
+       TESTATA BILANCIATA (TITOLI A SX, LOGO + COMANDI A DX) & RESPONSIVE
+       ========================================================================= */
+    .header-card {
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 24px !important;
+      padding: 20px 26px !important;
+      margin-bottom: 24px !important;
+    }
+    .header-left-block {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      text-align: left !important;
+    }
+    .header-left-block h1 {
+      font-size: 1.55rem !important;
+      line-height: 1.25 !important;
+      margin: 8px 0 6px 0 !important;
+    }
+    .header-left-block .subtitle {
+      margin: 0 !important;
+      font-size: 0.95rem !important;
+    }
+    .header-right-block {
+      flex: 0 0 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-end !important;
+      justify-content: center !important;
+      gap: 10px !important;
+    }
+    .header-right-block .header-logo-link img {
+      max-height: 54px !important;
+      width: auto !important;
+      display: block !important;
+    }
+    .header-controls {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      gap: 8px !important;
+      margin-top: 0 !important;
+    }
+    .header-controls .dropdown { margin-right: 0 !important; }
+    .header-controls .dropdown-content { left: auto !important; right: 0 !important; }
+    .header-controls .lang-switcher { margin-right: 0 !important; gap: 5px !important; }
+    .header-controls .lang-btn { padding: 5px 9px !important; font-size: 0.8rem !important; }
+    .header-controls .dropbtn,
+    .header-controls .theme-toggle-btn { padding: 5px 11px !important; font-size: 0.84rem !important; }
+
+    @media (max-width: 768px) {
+      .header-card {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 16px !important;
+        gap: 14px !important;
+      }
+      .header-right-block {
+        order: -1;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100% !important;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      }
+      .header-right-block .header-logo-link img { max-height: 40px !important; }
+      .header-controls { justify-content: flex-end !important; gap: 6px !important; }
+      .header-controls .dropdown-content { left: 0 !important; right: auto !important; min-width: 260px !important; }
+      .header-left-block h1 { font-size: 1.25rem !important; }
+    }
+
+    /* =========================================================================
+       CONTRASTO DARK ATELIER SU SCHEDE, TABELLE E FORMULE
+       ========================================================================= */
+    .formula-math {
+      display: block !important;
+      margin: 8px 0 !important;
+      padding: 7px 12px !important;
+      line-height: 1.4 !important;
+      background: #0d131f !important;
+      color: #ffd43b !important;
+      border: 1px solid rgba(212, 175, 55, 0.35) !important;
+      border-radius: 6px !important;
+    }
+
+    /* =========================================================================
+       MENU FLOTTANTE A SCOMPARSA IN BASSO A DESTRA: FRECCETTA + HOME + 1..12 + 3D
+       ========================================================================= */
+    .floating-mini-nav {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 950;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .floating-mini-nav.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .mini-nav-toggle {
+      background: #0d131f;
+      color: #ffd43b;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      width: 36px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      transition: background 0.15s, color 0.15s, transform 0.12s;
+      flex-shrink: 0;
+    }
+    .mini-nav-toggle:hover {
+      background: #19253c;
+    }
+    .mini-nav-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+    .floating-mini-nav.collapsed .mini-nav-panel {
+      display: none;
+    }
+    .mini-nav-btn {
+      background: #131c2e;
+      color: #f8fafc;
+      border: 1px solid #263652;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .mini-nav-btn:hover,
+    .mini-nav-btn.active {
+      background: #19253c;
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    .mini-nav-btn.home-btn {
+      color: #ffd43b;
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+    .mini-nav-sep {
+      height: 1px;
+      background: rgba(148, 163, 184, 0.22);
+      margin: 2px 0;
+    }
+
+    /* Pop-up sottomenu Capitoli 1..12 */
+    .chapters-popup-menu {
+      position: fixed;
+      right: 175px;
+      bottom: 16px;
+      width: 310px;
+      max-width: calc(100vw - 190px);
+      max-height: 75vh;
+      overflow-y: auto;
+      z-index: 960;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
+      display: none;
+      color: #f8fafc;
+    }
+    .chapters-popup-menu.open {
+      display: block;
+    }
+    .chapters-popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #ffd43b;
+    }
+    .chapters-popup-close {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .chapters-popup-close:hover {
+      color: #ffd43b;
+    }
+    .chapters-popup-list a {
+      display: block;
+      padding: 6px 8px;
+      margin-bottom: 3px;
+      border-radius: 6px;
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .chapters-popup-list a:hover {
+      background: #19253c;
+      border-color: rgba(212, 175, 55, 0.45);
+      color: #ffd43b;
+    }
+    @media (max-width: 640px) {
+      .floating-mini-nav {
+        right: 10px;
+        bottom: 10px;
+      }
+      .chapters-popup-menu {
+        right: 10px;
+        bottom: 245px;
+        width: 270px;
+        max-width: calc(100vw - 20px);
+      }
+    }
+
+    [id] {
+      scroll-margin-top: 24px;
+    }
   </style>
 
   <!-- Import Map unico per Three.js r160 -->
@@ -497,34 +807,24 @@
   <div id="mobile-rotate-guard" aria-live="polite">
     <div class="rotate-guard-card">
       <div class="rotate-guard-icon">↻</div>
-      <div class="rotate-guard-title">Tournez votre appareil à l'horizontale</div>
-      <div class="rotate-guard-text">Le mode paysage est recommandé pour consulter les schémas et vues 3D sur mobile.</div>
+      <div class="rotate-guard-title">Gerät horizontal ausrichten</div>
+      <div class="rotate-guard-text">Der Querformatmodus wird empfohlen, um Schemata und 3D-Ansichten auf dem Smartphone zu betrachten.</div>
     </div>
   </div>
 
   <div class="header-card">
-    
-    <!-- COLONNA SINISTRA: Testi e Navigazione -->
     <div class="header-left-block">
       <div class="badge">Haute Horlogerie — Eidgenössischer Fachausweis</div>
-      <h1>1. Das Handaufzugswerk: Wie funktioniert eine mechanische Uhr?</h1>
+      <h1>Das Handaufzugswerk</h1>
       <p class="subtitle">Uhrmacher-Fachkurs — Energie, Federhaus &amp; Räderwerk</p>
-      
-      <div class="header-controls">
-        <div class="dropdown">
-          <button class="dropbtn">☰ Hauptmenü</button>
-          <div class="dropdown-content">
-            <a href="_001A-Mouvement_Manuel.html">1. Le Mouvement à Remontage Manuel</a>
-            <a href="_002-la-montre-automatique.html">2. La Montre Automatique</a>
-            <a href="_003-Horloge_Electronique.html">3. L'Horloge Électronique &amp; Quartz</a>
-            <a href="_004-Complications.html">4. Les Complications</a>
-            <a href="_005-Familles_Matieres.html">5. Les Familles de Matières</a>
-            <a href="_006-Fhasses_Fabrication.html">6. Phases et Technologies de Fabrication</a>
-            <a href="_007-Habillage.html">7. L'Habillage de la Montre</a>
-            <a href="_008-Histoire_Mesure_Temps.html">8. Histoire de la Mesure du Temps</a>
-          </div>
-        </div>
+    </div>
 
+    <div class="header-right-block">
+      <a href="index.html" class="header-logo-link" title="Swiss Time Expert Startseite">
+        <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
+      </a>
+
+      <div class="header-controls">
         <div class="lang-switcher">
           <a href="../FR/_001A-Mouvement_Manuel.html" class="lang-btn">FR</a>
           <a href="../EN/_001A-Mouvement_Manuel.html" class="lang-btn">EN</a>
@@ -532,16 +832,22 @@
         </div>
 
         <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Zwischen dunklem und hellem Thema wechseln">Light</button>
+
+        <div class="dropdown">
+          <button class="dropbtn">☰ Menü</button>
+          <div class="dropdown-content">
+            <a href="_001A-Mouvement_Manuel.html">1. Das Handaufzugswerk</a>
+            <a href="_002-la-montre-automatique.html">2. Die Automatikuhr</a>
+            <a href="_003-Horloge_Electronique.html">3. Elektronische Uhr &amp; Quarz</a>
+            <a href="_004-Complications.html">4. Komplikationen</a>
+            <a href="_005-Familles_Matieres.html">5. Werkstofffamilien</a>
+            <a href="_006-Fhasses_Fabrication.html">6. Fertigungsphasen &amp; Technologien</a>
+            <a href="_007-Habillage.html">7. Äussere Bestandteile (Gehäuse)</a>
+            <a href="_008-Histoire_Mesure_Temps.html">8. Geschichte der Zeitmessung</a>
+          </div>
+        </div>
       </div>
     </div>
-    
-    <!-- COLONNA DESTRA: Logo collegato alla Home -->
-    <div class="header-right-block">
-      <a href="index.html" class="header-logo-link" title="Swiss Time Expert Startseite">
-        <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
-      </a>
-    </div>
-
   </div>
 
   <div class="notebook-container" id="notebook-main">
@@ -554,6 +860,17 @@
     </div>
 
     <div class="handwritten-body" id="course-content-area">
+
+      <nav class="quick-section-bar" aria-label="Schnellnavigation des Kapitels">
+        <span class="quick-section-label">Direkt zu :</span>
+        <a href="#p1" class="quick-section-link">Blockschaltbild</a>
+        <a href="#eta-6498-section" class="quick-section-link">ETA 6498-1 (3D)</a>
+        <a href="#barillet" class="quick-section-link">Federhaus</a>
+        <a href="#croix-de-malte" class="quick-section-link">Malteserkreuz &amp; Schnecke</a>
+        <a href="#p4" class="quick-section-link" data-jump-part="0">Nivaflex®</a>
+        <a href="#p5" class="quick-section-link" data-jump-part="0">Übertragung &amp; Räderwerk</a>
+        <a href="#banc-essai" class="quick-section-link" data-jump-part="0">Prüfstand</a>
+      </nav>
 
       <h2 id="p1">1. Blockschaltbild des mechanischen Uhrwerks</h2>
       <p>Das Blockschaltbild beschreibt die grundlegende Funktionsarchitektur einer mechanischen Handaufzugsuhr. Die gespeicherte Energie wird kontinuierlich übertragen, verteilt und reguliert:</p>
@@ -570,7 +887,7 @@
 
       <!-- 1. MODELLO 3D INTERATTIVO DEL TRENO IN ALTO -->
       <div class="ste-container">
-        <div class="train-studio-card">
+        <div class="train-studio-card" id="train-3d-section">
           <div class="train-studio-header">
             <div>
               <h3 class="train-studio-title">⚙️ Interaktive 3D-Kinematik — Haute-Horlogerie-Finish</h3>
@@ -620,24 +937,24 @@
         
         <div class="ste-grid">
           <div class="ste-card">
-            <div class="ste-step">Étape 1 : Énergie</div>
-            <h3 class="ste-title">Le Ressort &amp; Le Barillet</h3>
-            <p class="ste-text">Le moteur de la montre. Le ressort-moteur, logé à l'intérieur du tambour (1), emmagasine l'énergie mécanique lors de l'armage.</p>
+            <div class="ste-step">Schritt 1 : Energie</div>
+            <h3 class="ste-title">Zugfeder &amp; Federhaus</h3>
+            <p class="ste-text">Der Antrieb der Uhr. Die im Federhaustrommel (1) liegende Zugfeder speichert beim Aufziehen mechanische Energie.</p>
           </div>
           <div class="ste-card">
-            <div class="ste-step">Étape 2 : Transmission</div>
-            <h3 class="ste-title">Le Rouage de Finissage</h3>
-            <p class="ste-text">La démultiplication de la force. Le train d'engrenages (2) achemine l'énergie.</p>
+            <div class="ste-step">Schritt 2 : Übertragung</div>
+            <h3 class="ste-title">Das Räderwerk</h3>
+            <p class="ste-text">Kraftübersetzung und Untersetzung. Das Räderwerk (2) leitet die Energie weiter.</p>
           </div>
           <div class="ste-card">
-            <div class="ste-step">Étape 3 : Distribution</div>
-            <h3 class="ste-title">L'Échappement</h3>
-            <p class="ste-text">Le convertisseur cinématique. La roue d'échappement (3) transforme le mouvement rotatif continu en impulsions.</p>
+            <div class="ste-step">Schritt 3 : Verteilung</div>
+            <h3 class="ste-title">Die Hemmung</h3>
+            <p class="ste-text">Kinematischer Wandler. Das Hemmungsrad (3) verwandelt die kontinuierliche Drehung in Impulse.</p>
           </div>
           <div class="ste-card">
-            <div class="ste-step">Étape 4 : Régulation</div>
-            <h3 class="ste-title">L'Oscillateur</h3>
-            <p class="ste-text">Le cœur isochrone. L'ensemble balancier-spiral (4) dicte le rythme absolu.</p>
+            <div class="ste-step">Schritt 4 : Regulierung</div>
+            <h3 class="ste-title">Der Schwinger</h3>
+            <p class="ste-text">Das isochrone Herz. Das Schwingsystem aus Unruh und Spirale (4) gibt den genauen Takt vor.</p>
           </div>
         </div>
       </div>
@@ -680,33 +997,33 @@
       <div class="atelier-embed-card" id="atelier-assemblage-section">
         <div class="atelier-embed-top">
           <div>
-            <h3 class="atelier-embed-title">🛠️ Exercice Pratique 3D — Assemblage du Mouvement par Cycles (ETA 6498-1)</h3>
-            <p class="atelier-embed-sub">Prenez chaque composant sur l'établi (doigt ou souris) et assemblez-le sur la platine : les vis s'aimantent automatiquement.</p>
+            <h3 class="atelier-embed-title">🛠️ Praktische 3D-Übung — Werkmontage in Zyklen (ETA 6498-1)</h3>
+            <p class="atelier-embed-sub">Nehmen Sie jedes Bauteil von der Werkbank (Touch oder Maus) und setzen Sie es auf die Platine: Schrauben rasten automatisch ein.</p>
           </div>
-          <a href="assemblage-eta6498.html" target="_blank" rel="noopener noreferrer" class="atelier-open-link">↗ Ouvrir l'atelier en pleine page</a>
+          <a href="assemblage-eta6498.html" target="_blank" rel="noopener noreferrer" class="atelier-open-link">↗ Werkstatt im Vollbild öffnen</a>
         </div>
 
         <iframe
           src="assemblage-eta6498.html"
           class="atelier-iframe"
-          title="Atelier Virtuel 3D — Assemblage Interactif Calibre ETA 6498-1"
+          title="Virtuelle 3D-Werkstatt — Interaktive Montage Kaliber ETA 6498-1"
           allow="fullscreen"
           loading="lazy">
         </iframe>
       </div>
 
       <details class="image-popover">
-        <summary>📷 FEUILLET MANUSCRIT ORIGINAL (01-02) — Schéma Bloc &amp; Introduction</summary>
-        <div class="img-container"><img src="../01-02 Scema Bloc-Energie-Trasmission-Distribution-Regulation.jpg" alt="Fiche 01-02"></div>
+        <summary>📷 ORIGINAL-MANUSKRIPTBLATT (01-02) — Blockschaltbild &amp; Einführung</summary>
+        <div class="img-container"><img src="../01-02 Scema Bloc-Energie-Trasmission-Distribution-Regulation.jpg" alt="Blatt 01-02"></div>
       </details>
 
-      <h2 id="barillet">2. Organe Moteur (Énergie) : Le Barillet &amp; Systèmes de Remontage</h2>
-      <p>Le barillet est le composant central du stockage d'énergie potentielle du mouvement mécanique. L'ensemble est constitué de quatre éléments fondamentaux :</p>
+      <h2 id="barillet">2. Antriebsorgan (Energie) : Das Federhaus &amp; Aufzugssysteme</h2>
+      <p>Das Federhaus ist das zentrale Bauteil zur Speicherung potenzieller mechanischer Energie im Uhrwerk. Die Baugruppe besteht aus vier wesentlichen Elementen:</p>
       <ul>
-        <li><strong>Le Tambour :</strong> Boîte cylindrique abritant le ressort et portant la denture extérieure qui engrène avec le pignon de centre.</li>
-        <li><strong>Le Ressort-moteur :</strong> Lame élastique enroulée à l'intérieur, dont l'extrémité extérieure est fixée à la paroi du tambour.</li>
-        <li><strong>L'Arbre de barillet :</strong> Axe pivotant entre le pont et la platine, muni d'une bonde avec crochet pour l'attache intérieure du ressort.</li>
-        <li><strong>Le Couvercle :</strong> Élément de fermeture qui assure le guidage axial de l'arbre et protège le mécanisme des poussières.</li>
+        <li><strong>Die Federhaustrommel :</strong> Zylindrische Dose, die die Zugfeder aufnimmt und aussen die Verzahnung trägt, die in den Zentrumstrieb eingreift.</li>
+        <li><strong>Die Zugfeder :</strong> Aufgerollte elastische Metallklinge im Inneren, deren äusseres Ende an der Trommelwand befestigt ist.</li>
+        <li><strong>Die Federhauswelle :</strong> Welle zwischen Kloben und Platine mit Federkern und Haken zur Befestigung des inneren Federendes.</li>
+        <li><strong>Der Federhausdeckel :</strong> Verschlussteil, das die axiale Führung der Welle unterstützt und das Werk vor Staub schützt.</li>
       </ul>
 
       <!-- 3. MODELLO 3D INTERATTIVO DEL BARILLET (OUVERTURE LATÉRALE EN COUCHE + RESSORT EN HAUT + PIVOT FIXE) -->
@@ -714,110 +1031,101 @@
         <div class="interactive-wrapper" style="position: relative; background: #ffffff; border: 1px solid #dcdcdc; border-radius: 8px; padding: 15px;">
           
           <div id="canvas-container-barillet" style="width: 100%; height: 470px; background-color: #ffffff; border-radius: 8px; position: relative; overflow: hidden; border: 1px solid #e4e8ee;">
-            <div id="label-tambour" style="position: absolute; display: none; background: #1a365d; color: #fff; padding: 4px 9px; font-size: 11px; font-weight: bold; border-radius: 4px; pointer-events: none; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.25); white-space: nowrap;">1. Tambour &amp; Roue</div>
-            <div id="label-molla" style="position: absolute; display: none; background: #b8860b; color: #fff; padding: 4px 9px; font-size: 11px; font-weight: bold; border-radius: 4px; pointer-events: none; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.25); white-space: nowrap;">2. Ressort-moteur</div>
-            <div id="label-arbre" style="position: absolute; display: none; background: #1a365d; color: #fff; padding: 4px 9px; font-size: 11px; font-weight: bold; border-radius: 4px; pointer-events: none; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.25); white-space: nowrap;">3. Arbre de barillet</div>
-            <div id="label-coperchio" style="position: absolute; display: none; background: #1a365d; color: #fff; padding: 4px 9px; font-size: 11px; font-weight: bold; border-radius: 4px; pointer-events: none; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.25); white-space: nowrap;">4. Couvercle</div>
+            <div id="label-tambour" style="position: absolute; display: none; background: #1a365d; color: #fff; padding: 4px 9px; font-size: 11px; font-weight: bold; border-radius: 4px; pointer-events: none; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.25); white-space: nowrap;">1. Trommel &amp; Rad</div>
+            <div id="label-molla" style="position: absolute; display: none; background: #b8860b; color: #fff; padding: 4px 9px; font-size: 11px; font-weight: bold; border-radius: 4px; pointer-events: none; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.25); white-space: nowrap;">2. Zugfeder</div>
+            <div id="label-arbre" style="position: absolute; display: none; background: #1a365d; color: #fff; padding: 4px 9px; font-size: 11px; font-weight: bold; border-radius: 4px; pointer-events: none; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.25); white-space: nowrap;">3. Federhauswelle</div>
+            <div id="label-coperchio" style="position: absolute; display: none; background: #1a365d; color: #fff; padding: 4px 9px; font-size: 11px; font-weight: bold; border-radius: 4px; pointer-events: none; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.25); white-space: nowrap;">4. Deckel</div>
           </div>
 
           <div style="margin-top: 15px; padding: 10px 14px; background: #f8f9fa; border-radius: 6px; display: flex; align-items: center; gap: 15px; border: 1px solid #e2e8f0;">
-            <label for="exploder-barillet" style="font-size: 14px; font-weight: bold; color: #1a365d; white-space: nowrap;">⚙️ Contrôle de l'Exploso :</label>
+            <label for="exploder-barillet" style="font-size: 14px; font-weight: bold; color: #1a365d; white-space: nowrap;">⚙️ Explosionssteuerung :</label>
             <input type="range" id="exploder-barillet" min="0" max="100" value="0" style="flex-grow: 1; cursor: pointer; accent-color: #b8860b;">
             <span id="val-scale-barillet" style="font-size: 13px; font-weight: bold; color: #1a365d; min-width: 42px; text-align: right;">0%</span>
           </div>
 
-          <div class="img-caption" style="margin-top: 10px;">📷 VUE TECHNIQUE 3D — Barillet ETA 6498-1 (Faites glisser pour pivoter librement ; ouvrez avec le curseur pour dégager le couvercle et le tambour latéralement avec le ressort en haut).</div>
+          <div class="img-caption" style="margin-top: 10px;">📷 3D-TECHNIKANSICHT — Federhaus ETA 6498-1 (Ziehen zum Drehen; mit dem Schieberegler öffnen, um Deckel und Trommel seitlich mit der Feder oben freizulegen).</div>
         </div>
       </div>
 
       <!-- BLOCCO DI APPROFONDIMENTO TECNICO CON LA BARRA ORO A SINISTRA -->
       <div class="tech-doc-box">
-        <h3>4.1 Généralités et Rôle de l'Accumulateur d'Énergie</h3>
-        <p>Dans l'architecture d'un mouvement mécanique, l'énergie initiale est apportée par l'utilisateur lorsqu'il manipule la couronne de remontoir pour armer le ressort de barillet. Le système fonctionne ainsi comme un accumulateur d'énergie cinétique convertie en énergie potentielle élastique.</p>
-        <p>La chaîne fonctionnelle classique de l'horlogerie se décompose en cinq grands sous-ensembles :</p>
+        <h3>2.1 Allgemeines und Funktion des Energiespeichers</h3>
+        <p>In der Architektur eines mechanischen Uhrwerks wird die Anfangsenergie beim Betätigen der Aufzugskrone zum Spannen der Zugfeder zugeführt. Das System wirkt als Energiespeicher, der kinetische Energie in elastische potenzielle Energie umwandelt.</p>
+        <p>Die klassische Funktionskette der Uhrmacherei gliedert sich in fünf Hauptbaugruppen :</p>
         <ul>
-          <li><strong>Source d'énergie :</strong> Armage manuel ou automatique.</li>
-          <li><strong>Accumulateur :</strong> Barillet et son ressort.</li>
-          <li><strong>Comptage et Transmission :</strong> Rouage.</li>
-          <li><strong>Distribution :</strong> Échappement.</li>
-          <li><strong>Régulation &amp; Affichage :</strong> Organe réglant et affichage de l'heure.</li>
+          <li><strong>Energiequelle :</strong> Hand- oder Automatischer Aufzug.</li>
+          <li><strong>Energiespeicher :</strong> Federhaus und Zugfeder.</li>
+          <li><strong>Zählung und Übertragung :</strong> Räderwerk.</li>
+          <li><strong>Verteilung :</strong> Hemmung.</li>
+          <li><strong>Regulierung &amp; Anzeige :</strong> Gangregler und Zeitanzeige.</li>
         </ul>
 
-        <h3>4.2 Le Barillet et son Ressort</h3>
-        <h4>4.2.1 Descriptif technique de l'assemblage</h4>
-        <p>L'ensemble du barillet est généralement composé de quatre éléments fondamentaux :</p>
+        <h3>2.2 Physikalisches Prinzip, Geometrie und Kinematik der Zugfeder</h3>
+        <h4>2.2.1 Geometrische Entwicklung und Energieabgabe</h4>
+        <p>Die Feder besitzt einen rechteckigen Querschnitt. Da sie nach dem engen Aufwickeln um den Federkern in ihre ursprüngliche Form zurückstrebt, erzeugt sie das für den Gang des Werkes erforderliche Drehmoment.</p>
+        <p>Historisch entwickelte sich die Federgeometrie von der klassischen Spirale hin zur S-förmigen Gleitzaum-Feder, abgestimmt auf die Elastizitätsgrenze des Werkstoffs für eine gleichmässigere Drehmomentabgabe. Die Umfangsverzahnung der Trommel überträgt dieses Moment direkt auf das Räderwerk.</p>
+
+        <h4>2.2.2 Umgangsanzahl und Federzustände</h4>
+        <p>Zur kinematischen Beschreibung unterscheidet man drei grundlegende Umgangsanzahlen :</p>
         <ul>
-          <li><strong>Tambour de barillet :</strong> Boîte cylindrique abritant le ressort et servant de pivotement à l'arbre. Une encoche ou un dégagement sur le diamètre intérieur permet d'accrocher l'extrémité du ressort pour assurer l'entraînement du tambour.</li>
-          <li><strong>Ressort de barillet :</strong> Lame élastique enroulée à l'intérieur du tambour.</li>
-          <li><strong>Arbre de barillet :</strong> Axe pivotant entre le pont et la platine, comportant une bonde munie d'un crochet pour fixer l'attache intérieure du ressort.</li>
-          <li><strong>Couvercle de barillet :</strong> Élément de fermeture de la boîte qui participe également au guidage et au pivotement de l'arbre.</li>
+          <li><strong>N'' :</strong> Umgangsanzahl der vollständig aufgezogenen Feder (eng um den Federkern gewickelt).</li>
+          <li><strong>N' :</strong> Umgangsanzahl der im Federhaus entspannten Feder (an der Innenwand R anliegend).</li>
+          <li><strong>N₀ :</strong> Theoretische Umgangsanzahl im freien, ungespannten Zustand ausserhalb des Federhauses.</li>
+        </ul>
+        <p>Der Unterschied zwischen dem Raum des Federkerns (r) und dem Trommelinnenradius (R) ist so ausgelegt, dass rund 50 % belegte Fläche und 50 % freie Fläche verbleiben, um die Speicherkapazität zu maximieren.</p>
+        <p><strong>Grundformeln der Umgänge :</strong></p>
+        <ul>
+          <li>Gesamte Umgänge (ΔN_t) : <div class="formula-math">ΔN_t = N'' - N₀</div></li>
+          <li>Nutzbare Umgänge im Federhaus (ΔN_u) : <div class="formula-math">ΔN_u = N'' - N'</div></li>
         </ul>
 
-        <h4>4.2.2 Principe physique et évolution géométrique</h4>
-        <p>Le ressort se présente sous la forme d'une lame à section rectangulaire. En cherchant à reprendre sa forme initiale après avoir été enroulé serré autour de la bonde de l'arbre, il produit le couple nécessaire au fonctionnement du mouvement.</p>
-        <p>Historiquement, la géométrie du ressort a évolué d'un enroulement spiralé classique vers la forme en S inversé (ou bride à retour), optimisée en fonction de la limite d'élasticité du matériau pour garantir une restitution d'énergie plus linéaire. La denture périphérique du tambour transmet directement ce couple au rouage de minuterie et de moyenne.</p>
-
-        <h3>4.3 Analyse Cinématique : Nombre de Tours et États du Ressort</h3>
-        <p>Pour modéliser le comportement du ressort, on distingue trois états fondamentaux de développement :</p>
-        <ul>
-          <li><strong>N'' :</strong> Nombre de tours du ressort entièrement armé (enroulé serré autour de la bonde).</li>
-          <li><strong>N' :</strong> Nombre de tours du ressort détendu à l'intérieur du tambour (en appui contre la paroi interne R).</li>
-          <li><strong>N₀ :</strong> Nombre de tours théorique du ressort à l'état libre (détendu hors du barillet).</li>
-        </ul>
-        <p>La différence entre l'espace de la bonde (r) et le rayon interne du tambour (R) est calculée pour réserver environ 50 % de surface occupée et 50 % de surface libre, maximisant ainsi la capacité d'accumulation d'énergie.</p>
-        <p><strong>Formules fondamentales de développement :</strong></p>
-        <ul>
-          <li>Nombre de tours de développement total (ΔN_t) : <div class="formula-math">ΔN_t = N'' - N₀</div></li>
-          <li>Nombre de tours utiles dans le barillet (ΔN_u) : <div class="formula-math">ΔN_u = N'' - N'</div></li>
-        </ul>
-
-        <h3>4.4 Paramètres de Conception et Formules d'Ingénierie</h3>
-        <h4>4.4.1 Longueur théorique du ressort</h4>
-        <p>La longueur active <em>L</em> du ressort dépend de la géométrie du tambour et de la bonde :</p>
+        <h3>2.3 Auslegungsparameter und Konstruktionsformeln</h3>
+        <h4>2.3.1 Theoretische Federlänge</h4>
+        <p>Die wirksame Länge <em>L</em> der Zugfeder hängt von den Radien der Trommel und des Federkerns ab :</p>
         <div class="formula-math">L ≈ (R² - r²) / (2 · e)</div>
-        <p><em>(Note empirique d'atelier : pour optimiser l'énergie réelle, cette longueur théorique est généralement majorée de 10 % à 33 % selon les dimensions du mouvement).</em></p>
+        <p><em>(Werkstatt-Erfahrungswert : zur Optimierung der realen Energie wird diese theoretische Länge je nach Werkgrösse meist um 10 % bis 33 % erhöht).</em></p>
 
-        <h4>4.4.2 Moment de force maximal (M_opmax)</h4>
-        <p>Lorsque le ressort est complètement armé autour de la bonde, le moment de force maximal se calcule via l'expression :</p>
+        <h4>2.3.2 Maximales Drehmoment (M_opmax)</h4>
+        <p>Bei voll aufgezogener Feder um den Federkern berechnet sich das maximale Drehmoment nach :</p>
         <div class="formula-math">M_opmax = (E · h · e³) / (12 · L) · 2π · ΔN_t</div>
-        <p><strong>Où :</strong></p>
+        <p><strong>Dabei bedeuten :</strong></p>
         <ul>
-          <li><strong>E</strong> = Module d'élasticité du matériau (2,2 × 10⁵ à 2,3 × 10⁵ MPa ou N·mm⁻²).</li>
-          <li><strong>h</strong> = Hauteur (largeur) de la lame du ressort [mm].</li>
-          <li><strong>e</strong> = Épaisseur de la lame [mm].</li>
-          <li><strong>L</strong> = Longueur du ressort [mm].</li>
-          <li><strong>Δ N_t</strong> = Nombre de tours de développement total.</li>
+          <li><strong>E</strong> = Elastizitätsmodul des Werkstoffs (2,2 × 10⁵ bis 2,3 × 10⁵ MPa bzw. N·mm⁻²).</li>
+          <li><strong>h</strong> = Höhe (Breite) der Federklinge [mm].</li>
+          <li><strong>e</strong> = Klingenstärke (Dicke) [mm].</li>
+          <li><strong>L</strong> = Federlänge [mm].</li>
+          <li><strong>Δ N_t</strong> = Gesamte Umgangsanzahl.</li>
         </ul>
 
-        <h4>4.4.3 Propriétés de la Matière</h4>
-        <p>Les ressorts modernes de haute horlogerie utilisent des alliages à durcissement structural à base de cobalt, nickel et chrome (ex. Nivaflex). Ces matériaux amagnétiques offrent une ductilité élevée, une résistance à la corrosion et supportent de fortes contraintes élastiques sans déformation plastique permanente.</p>
-        <p><strong>Tension limite admissible (σ_max) :</strong> Comprise entre 2840 MPa et 3340 MPa selon les grades.</p>
+        <h4>2.3.3 Werkstoffeigenschaften</h4>
+        <p>Moderne Zugfedern der Haute Horlogerie bestehen aus aushärtbaren Kobalt-, Nickel- und Chromlegierungen (z. B. Nivaflex). Diese antimagnetischen Werkstoffe bieten hohe Zähigkeit, Korrosionsbeständigkeit und halten hohen elastischen Spannungen ohne bleibende Verformung stand.</p>
+        <p><strong>Zulässige Grenzspannung (σ_max) :</strong> Je nach Sorte zwischen 2840 MPa und 3340 MPa.</p>
       </div>
 
-      <h2 id="croix-de-malte">3. Fixation du Ressort &amp; Régulation de Couple</h2>
+      <h2 id="croix-de-malte">3. Federbefestigung &amp; Drehmomentregulierung</h2>
       <div class="img-always-visible">
-        <img src="../croix-de-malte.png" alt="Principe de fonctionnement de la Croix de Malte">
-        <div class="img-caption">📷 SCHÉMA TECHNIQUE — La Croix de Malte : blocage de la rotation pour l'exploitation de la plage de couple linéaire.</div>
+        <img src="../croix-de-malte.png" alt="Funktionsprinzip des Malteserkreuzes">
+        <div class="img-caption">📷 TECHNISCHES SCHEMA — Das Malteserkreuz : Begrenzung der Umgänge auf den linearen Drehmomentbereich.</div>
       </div>
 
       <details class="image-popover">
-        <summary>📷 FEUILLET MANUSCRIT ORIGINAL (01-03) — Fixation du Ressort, Croix de Malte &amp; Fusée</summary>
-        <div class="img-container"><img src="../01-03 Energie - Le Ressort (F4.4P46).jpg" alt="Fiche 01-03"></div>
+        <summary>📷 ORIGINAL-MANUSKRIPTBLATT (01-03) — Federbefestigung, Malteserkreuz &amp; Schnecke</summary>
+        <div class="img-container"><img src="../01-03 Energie - Le Ressort (F4.4P46).jpg" alt="Blatt 01-03"></div>
       </details>
 
       <!-- FUSÉE-CHAÎNE -->
       <div style="display: flex; gap: 20px; align-items: center; background: #fff; padding: 20px; border: 1px solid #dcdcdc; border-radius: 8px; margin-top: 25px; margin-bottom: 25px;">
         <div style="flex: 0 0 45%;">
-          <img src="../fusee-chaine.png" alt="Système Fusée-Chaîne" style="width: 100%; height: auto; border-radius: 4px;">
+          <img src="../fusee-chaine.png" alt="Schnecken- und Kettensystem" style="width: 100%; height: auto; border-radius: 4px;">
         </div>
         <div style="flex: 1;">
-          <h4 style="margin-top: 0; color: #2c4d75; font-size: 16px;">Force Constante : La Fusée-Chaîne</h4>
+          <h4 style="margin-top: 0; color: #2c4d75; font-size: 16px;">Konstante Kraft : Schnecke und Kette</h4>
           <p style="font-size: 14px; margin-bottom: 10px;">
-            Ce mécanisme historique agit comme une boîte de vitesses à variation continue pour compenser la perte de couple du ressort moteur au fur et à mesure de son désarmage.
+            Dieser historische Mechanismus wirkt wie ein stufenloses Getriebe und gleicht den Drehmomentabfall der Zugfeder während des Ablaufs aus.
           </p>
           <ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.5;">
-            <li><strong>Armage maximal :</strong> Le ressort est fort, la chaîne tire sur le <em>petit diamètre</em> de la fusée (bras de levier court).</li>
-            <li><strong>Désarmage :</strong> Le ressort s'affaiblit, la chaîne tire sur le <em>grand diamètre</em> de la fusée (bras de levier long), égalisant ainsi parfaitement la force transmise à l'échappement.</li>
+            <li><strong>Voller Aufzug :</strong> Die Feder ist stark, die Kette zieht am <em>kleinen Durchmesser</em> der Schnecke (kurzer Hebelarm).</li>
+            <li><strong>Ablauf :</strong> Die Feder lässt nach, die Kette zieht am <em>grossen Durchmesser</em> der Schnecke (langer Hebelarm) und hält die Kraft an der Hemmung konstant.</li>
           </ul>
         </div>
       </div>
@@ -825,8 +1133,43 @@
     </div> 
   </div> 
 
-  <div class="btn-nav-row" style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #b0c4de; justify-content: flex-end;">
-    <a href="_001B-Mouvement_Manuel.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Weiterlesen ➔</a>
+  <div id="continuous-stream-sentinel" aria-hidden="true" style="height: 1px; width: 100%;"></div>
+
+  <!-- Menu flottante a scomparsa in basso a destra : Freccetta + Startseite + Kapitel 1..12 + 3D -->
+  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Schwebende Navigation">
+    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Schwebendes Menü ein- oder ausblenden" title="Menü ein- / ausblenden">▶</button>
+    <div class="mini-nav-panel" id="mini-nav-panel">
+      <a href="index.html" class="mini-nav-btn home-btn">🏠 Startseite</a>
+      <button type="button" class="mini-nav-btn" id="chapters-menu-btn" aria-expanded="false" aria-controls="chapters-popup-menu">📖 Kapitel 1–12</button>
+      <div class="mini-nav-sep"></div>
+      <a href="#train-3d-section" class="mini-nav-btn">⚙️ Räderwerk 3D</a>
+      <a href="#eta-6498-section" class="mini-nav-btn">🔧 Explosions 3D</a>
+      <a href="#atelier-assemblage-section" class="mini-nav-btn">🛠️ Werkbank 3D</a>
+      <div class="mini-nav-sep"></div>
+      <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Oben</button>
+    </div>
+  </nav>
+
+  <!-- Pop-up sottomenu Kapitel 1..12 -->
+  <div class="chapters-popup-menu" id="chapters-popup-menu" role="region" aria-label="Liste der Kapitel 1 bis 12">
+    <div class="chapters-popup-header">
+      <span>Modul 01 — Kapitel 1 bis 12</span>
+      <button type="button" class="chapters-popup-close" id="chapters-popup-close" aria-label="Kapitelmenü schliessen">✕</button>
+    </div>
+    <div class="chapters-popup-list" id="chapters-popup-list">
+      <a href="#p1" data-jump-part="0">1. Blockschaltbild des mechanischen Uhrwerks</a>
+      <a href="#barillet" data-jump-part="0">2. Das Federhaus &amp; Aufzugssysteme</a>
+      <a href="#croix-de-malte" data-jump-part="0">3. Federbefestigung, Malteserkreuz &amp; Schnecke</a>
+      <a href="#p4" data-jump-part="0">4. Zugfederlegierungen (Nivaflex®)</a>
+      <a href="#p5" data-jump-part="0">5. Übertragung &amp; Räderwerk</a>
+      <a href="#p5-2" data-jump-part="0">6. Übersetzungsverhältnisse &amp; Berechnungen</a>
+      <a href="#p7" data-jump-part="1">7. Schweizer Ankerhemmung</a>
+      <a href="#p8" data-jump-part="1">8. Gangregler (Unruh &amp; Spirale)</a>
+      <a href="#p9" data-jump-part="1">9. Isochronismus &amp; Stosssicherung</a>
+      <a href="#p10" data-jump-part="2">10. Spirale &amp; Reguliervorrichtungen</a>
+      <a href="#p11" data-jump-part="2">11. Zeigerwerk &amp; Anzeige</a>
+      <a href="#p12" data-jump-part="2">12. Aufzugskrone &amp; Zeigerstellmechanismus</a>
+    </div>
   </div>
   
   <footer>© 2026 Swiss Time Expert. Alle Rechte vorbehalten.</footer>
@@ -874,9 +1217,6 @@
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-    // =========================================================================
-    // 0. VISUALIZZATORE 3D DARK STUDIO — CHAÎNE CINÉMATIQUE (TRENO DEL TEMPO)
-    // =========================================================================
     const TRAIN_MODEL_URL = '../Train_fix.main_design.glb';
     const trainContainer = document.getElementById('canvas-container-train');
     let sharedEnvMap = null;
@@ -940,7 +1280,7 @@
             MIDDLE: THREE.MOUSE.DOLLY,
             RIGHT: THREE.MOUSE.PAN
           };
-          modeHintEl.textContent = 'Clic sur une pièce : fiche technique • Glisser : pivoter • Boutons 🔍 + / − : zoom';
+          modeHintEl.textContent = 'Klick auf Teil: Datenblatt • Ziehen: drehen • Tasten 🔍 + / −: Zoom';
         } else {
           controlsTrain.enableRotate = false;
           controlsTrain.enablePan = true;
@@ -949,7 +1289,7 @@
             MIDDLE: THREE.MOUSE.DOLLY,
             RIGHT: THREE.MOUSE.PAN
           };
-          modeHintEl.textContent = 'Mode Déplacer actif : glisser pour déplacer la vue latéralement';
+          modeHintEl.textContent = 'Verschieben aktiv: ziehen, um die Ansicht seitlich zu verschieben';
         }
       }
 
@@ -1001,23 +1341,23 @@
       const popupRoleEl = document.getElementById('train-popup-role');
       const popupCloseBtn = document.getElementById('train-popup-close');
 
-      const TRAIN_SPECS_FR = [
-        { match: /tambour|barillet|barrel/i, name: 'Tambour de Barillet', teeth: '72 à 80 dents', material: 'Laiton doré (CuZn37)', role: 'Stockage et restitution du couple moteur' },
-        { match: /arbre|albero|shaft|asse/i, name: 'Arbre de Barillet', teeth: 'Carré de remontoir', material: 'Acier trempé poli', role: 'Pivotement et armage du ressort-moteur' },
-        { match: /centre|center|grande\s*moyenne/i, name: 'Roue de Centre (Grande Moyenne)', teeth: '64 à 80 dents (1 tour / heure)', material: 'Laiton doré & pignon acier', role: 'Transmission principale & entraînement minuterie' },
-        { match: /troisi[eè]me|third|petite\s*moyenne/i, name: 'Roue de Troisième (Petite Moyenne)', teeth: '60 à 75 dents', material: 'Laiton doré & pignon acier trempé', role: 'Démultiplication intermédiaire du rouage' },
-        { match: /seconde|fourth|second/i, name: 'Roue de Seconde', teeth: '60 à 70 dents (1 tour / minute)', material: 'Laiton doré & pignon acier trempé', role: 'Affichage des secondes & liaison échappement' },
-        { match: /[eé]chappement|escape/i, name: "Roue d'Échappement", teeth: '15 dents inclinées', material: 'Acier trempé haute dureté', role: 'Distribution des impulsions à l’ancre' },
-        { match: /ancre|pallet|palette|lev[eé]e/i, name: 'Ancre Suisse & Levées', teeth: '2 palettes (entrée / sortie)', material: 'Acier poli & Rubis synthétique (Corindon)', role: 'Verrouillage et entretien des oscillations' },
-        { match: /balancier|balance/i, name: 'Balancier Annulaire', teeth: 'Sans denture (organe oscillant)', material: 'Glucydur / Laiton doré & axe acier', role: 'Base de temps isochrone (2,5 – 4 Hz)' },
-        { match: /spiral|hairspring/i, name: 'Spiral Régulateur', teeth: '12 à 16 spires concentriques', material: 'Alliage Nivarox / Acier bleui', role: 'Couple de rappel élastique du balancier' },
-        { match: /aiguille|lancetta|hand|index/i, name: 'Aiguille / Index Indicateur', teeth: 'Canon ajusté sur axe', material: 'Acier bleui à la flamme', role: 'Lecture visuelle de la rotation' },
-        { match: /pignon|pinion/i, name: 'Pignon de Finissage', teeth: '8 à 12 ailes (profil épicycloïdal)', material: 'Acier trempé poli-miroir', role: 'Réception du couple entre mobiles' },
-        { match: /rubis|ruby|pierre|jewel/i, name: 'Coussinet / Palette Rubis', teeth: 'Sans denture', material: 'Rubis synthétique (Al₂O₃)', role: 'Réduction minimale des frottements' }
+      const TRAIN_SPECS_DE = [
+        { match: /tambour|barillet|barrel/i, name: 'Federhaustrommel', teeth: '72 bis 80 Zähne', material: 'Vergoldetes Messing (CuZn37)', role: 'Speicherung und Abgabe des Federhausdrehmoments' },
+        { match: /arbre|albero|shaft|asse/i, name: 'Federhauswelle', teeth: 'Aufzugsvierkant', material: 'Gehärteter, polierter Stahl', role: 'Lagerung und Spannen der Zugfeder' },
+        { match: /centre|center|grande\s*moyenne/i, name: 'Minutenrad (Zentrum)', teeth: '64 bis 80 Zähne (1 Umdr. / Std.)', material: 'Vergoldetes Messing & Stahl-Trieb', role: 'Hauptübertragung & Antrieb des Zeigerwerks' },
+        { match: /troisi[eè]me|third|petite\s*moyenne/i, name: 'Kleinbodenrad (3. Rad)', teeth: '60 bis 75 Zähne', material: 'Vergoldetes Messing & gehärteter Stahl', role: 'Zwischenuntersetzung im Räderwerk' },
+        { match: /seconde|fourth|second/i, name: 'Sekundenrad (4. Rad)', teeth: '60 bis 70 Zähne (1 Umdr. / Min.)', material: 'Vergoldetes Messing & gehärteter Stahl', role: 'Sekundenanzeige & Anbindung an die Hemmung' },
+        { match: /[eé]chappement|escape/i, name: 'Hemmungsrad (Steigrad)', teeth: '15 geneigte Zähne', material: 'Hochfester gehärteter Stahl', role: 'Impulsabgabe an den Anker' },
+        { match: /ancre|pallet|palette|lev[eé]e/i, name: 'Anker & Hebesteine', teeth: '2 Hebesteine (Eingang / Ausgang)', material: 'Polierter Stahl & Synthetischer Rubin (Korund)', role: 'Sperrung und Impulsgebung an die Unruh' },
+        { match: /balancier|balance/i, name: 'Unruhreif', teeth: 'Ohne Verzahnung (Schwingsystem)', material: 'Glucydur / Vergoldetes Messing & Welle', role: 'Isochrone Zeitbasis (2,5 – 4 Hz)' },
+        { match: /spiral|hairspring/i, name: 'Unruhspirale', teeth: '12 bis 16 konzentrische Umgänge', material: 'Nivarox-Legierung / Gebläuter Stahl', role: 'Elastisches Rückstellmoment der Unruh' },
+        { match: /aiguille|lancetta|hand|index/i, name: 'Zeiger / Anzeigeindex', teeth: 'Auf Welle aufgesetzt', material: 'Flammengebläuter Stahl', role: 'Visuelle Anzeige der Drehbewegung' },
+        { match: /pignon|pinion/i, name: 'Trieb', teeth: '8 bis 12 Triebstöcke (Zykloidenprofil)', material: 'Spiegelpolierter gehärteter Stahl', role: 'Drehmomentübernahme zwischen den Rädern' },
+        { match: /rubis|ruby|pierre|jewel/i, name: 'Rubinlager / Hebestein', teeth: 'Ohne Verzahnung', material: 'Synthetischer Rubin (Al₂O₃)', role: 'Minimale Reibung an Lager- und Impulsflächen' }
       ];
 
-      function formatFrenchComponentLabel(rawText) {
-        let s = (rawText || 'Mobile du train de rouage')
+      function formatGermanComponentLabel(rawText) {
+        let s = (rawText || 'Räderwerkteil')
           .replace(/\.(glb|gltf|blend|step|stp|sldprt|sldasm)$/i, '')
           .replace(/\s*\.\d+$/, '')
           .replace(/[_-]+/g, ' ')
@@ -1025,63 +1365,61 @@
           .trim();
 
         const replacements = [
-          [/ tamburo /gi, 'Tambour'],
-          [/ corona /gi, 'Couronne'],
-          [/ denti /gi, 'dents'],
-          [/ dente /gi, 'dent'],
-          [/ fermo /gi, 'arrêt'],
-          [/ gola /gi, 'gorge'],
-          [/ coperchio /gi, 'couvercle'],
-          [/ ottone\d* /gi, 'laiton'],
-          [/ albero /gi, 'Arbre'],
-          [/ asse /gi, 'Axe'],
-          [/ molla /gi, 'Ressort'],
-          [/ ruota /gi, 'Roue'],
-          [/ aiguille /gi, 'Aiguille'],
-          [/ lancetta /gi, 'Aiguille'],
-          [/ barrel /gi, 'Barillet'],
-          [/ drum /gi, 'Tambour'],
-          [/ cover /gi, 'Couvercle'],
-          [/ shaft /gi, 'Arbre'],
-          [/ wheel /gi, 'Roue'],
-          [/ pinion /gi, 'Pignon'],
-          [/ spring /gi, 'Ressort'],
-          [/ brass /gi, 'Laiton'],
-          [/ steel /gi, 'Acier'],
-          [/ ruby /gi, 'Rubis'],
-          [/ teeth /gi, 'dents'],
-          [/ tooth /gi, 'dent']
+          [/ tamburo /gi, 'Trommel'],
+          [/ corona /gi, 'Kranz'],
+          [/ denti /gi, 'Zähne'],
+          [/ dente /gi, 'Zahn'],
+          [/ fermo /gi, 'Anschlag'],
+          [/ gola /gi, 'Nut'],
+          [/ coperchio /gi, 'Deckel'],
+          [/ ottone\d* /gi, 'Messing'],
+          [/ albero /gi, 'Welle'],
+          [/ asse /gi, 'Achse'],
+          [/ molla /gi, 'Feder'],
+          [/ ruota /gi, 'Rad'],
+          [/ aiguille /gi, 'Zeiger'],
+          [/ lancetta /gi, 'Zeiger'],
+          [/ barrel /gi, 'Federhaus'],
+          [/ drum /gi, 'Trommel'],
+          [/ cover /gi, 'Deckel'],
+          [/ shaft /gi, 'Welle'],
+          [/ wheel /gi, 'Rad'],
+          [/ pinion /gi, 'Trieb'],
+          [/ spring /gi, 'Feder'],
+          [/ brass /gi, 'Messing'],
+          [/ steel /gi, 'Stahl'],
+          [/ ruby /gi, 'Rubin']
         ];
 
-        for (const [re, frReplacement] of replacements) {
-          s = s.replace(re, frReplacement);
+        for (const [re, deReplacement] of replacements) {
+          s = s.replace(re, deReplacement);
         }
 
-        s = s.replace(/\s*—\s*laiton$/i, '').replace(/\s+/g, ' ').trim();
-        return s ? s.charAt(0).toUpperCase() + s.slice(1) : 'Mobile du train de rouage';
+        s = s.replace(/\s*—\s*messing$/i, '').replace(/\s+/g, ' ').trim();
+        return s ? s.charAt(0).toUpperCase() + s.slice(1) : 'Räderwerkteil';
       }
 
       function detectMaterialLabel(mesh) {
         const matName = (mesh.material?.name || '').toLowerCase();
         if (matName.includes('ottone') || matName.includes('brass') || matName.includes('laiton') || matName.includes('gold')) {
-          return 'Laiton doré (CuZn)';
+          return 'Vergoldetes Messing (CuZn)';
         }
         if (matName.includes('azzurr') || matName.includes('blue') || matName.includes('bleui')) {
-          return 'Acier bleui thermiquement';
+          return 'Thermisch gebläuter Stahl';
         }
         if (matName.includes('rubin') || matName.includes('ruby') || matName.includes('rubis')) {
-          return 'Rubis synthétique (Corindon)';
+          return 'Synthetischer Rubin (Korund)';
         }
         if (matName.includes('acciaio') || matName.includes('steel') || matName.includes('acier') || matName.includes('rodiat')) {
-          return 'Acier trempé rhodié';
+          return 'Rhodinierter gehärteter Stahl';
         }
         if (mesh.material?.color) {
           const c = mesh.material.color;
-          if (c.r > 0.55 && c.g < 0.2 && c.b < 0.2) return 'Rubis synthétique (Corindon)';
-          if (c.b > 0.45 && c.r < 0.25) return 'Acier bleui thermiquement';
-          if (c.r > 0.65 && c.g > 0.45 && c.b < 0.35) return 'Laiton doré (CuZn)';
+          if (c.r > 0.55 && c.g < 0.2 && c.b < 0.2) return 'Synthetischer Rubin (Korund)';
+          if (c.b > 0.45 && c.r < 0.25) return 'Thermisch gebläuter Stahl';
+          if (c.r > 0.65 && c.g > 0.45 && c.b < 0.35) return 'Vergoldetes Messing (CuZn)';
         }
-        return 'Acier horloger trempé';
+        return 'Gehärteter Uhrmacherstahl';
       }
 
       function resolveTrainComponentInfo(mesh) {
@@ -1092,10 +1430,10 @@
           cur = cur.parent;
         }
 
-        const explicitTeethMatch = fullHierarchyName.match(/(?: z\s*(\d{1,3}) | (\d{1,3})\s*(?:dents|denti|teeth|d) )/i);
-        const explicitTeeth = explicitTeethMatch ? `${explicitTeethMatch[1] || explicitTeethMatch[2]} dents` : null;
+        const explicitTeethMatch = fullHierarchyName.match(/(?: z\s*(\d{1,3}) | (\d{1,3})\s*(?:dents|denti|teeth|zähne|d) )/i);
+        const explicitTeeth = explicitTeethMatch ? `${explicitTeethMatch[1] || explicitTeethMatch[2]} Zähne` : null;
 
-        for (const spec of TRAIN_SPECS_FR) {
+        for (const spec of TRAIN_SPECS_DE) {
           if (spec.match.test(fullHierarchyName)) {
             return {
               name: spec.name,
@@ -1106,12 +1444,12 @@
           }
         }
 
-        const frenchName = formatFrenchComponentLabel(mesh.name || mesh.parent?.name);
+        const germanName = formatGermanComponentLabel(mesh.name || mesh.parent?.name);
         return {
-          name: frenchName,
-          teeth: explicitTeeth || 'Denture de précision',
+          name: germanName,
+          teeth: explicitTeeth || 'Präzisionsverzahnung',
           material: detectMaterialLabel(mesh),
-          role: 'Transmission cinématique du mouvement'
+          role: 'Kinematische Kraftübertragung im Uhrwerk'
         };
       }
 
@@ -1183,13 +1521,13 @@
         },
         (xhr) => {
           if (xhr.total > 0 && trainLoaderText) {
-            trainLoaderText.textContent = `Chargement : ${Math.round((xhr.loaded / xhr.total) * 100)}%`;
+            trainLoaderText.textContent = `Lade : ${Math.round((xhr.loaded / xhr.total) * 100)}%`;
           }
         },
         (err) => {
           console.error('Erreur chargement Train GLB:', err);
           if (trainLoaderText) {
-            trainLoaderText.innerHTML = 'Erreur de chargement de "Train_fix.main_design.glb".';
+            trainLoaderText.innerHTML = 'Fehler beim Laden von "Train_fix.main_design.glb".';
           }
         }
       );
@@ -1556,6 +1894,239 @@
         etaFsBtn.style.color = isFs ? '#ffffff' : '';
       });
     }
+  </script>
+
+  <!-- Script menu flottante a scomparsa + sottomenu capitoli 1..12 -->
+  <script>
+    (function () {
+      const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
+      const miniNav = document.getElementById('floating-mini-nav');
+      const navToggleBtn = document.getElementById('mini-nav-toggle');
+      const headerEl = document.querySelector('.header-card');
+      const topBtn = document.getElementById('scroll-top-btn');
+      const chaptersBtn = document.getElementById('chapters-menu-btn');
+      const chaptersPopup = document.getElementById('chapters-popup-menu');
+      const chaptersCloseBtn = document.getElementById('chapters-popup-close');
+
+      function closeChaptersMenu() {
+        if (chaptersPopup) chaptersPopup.classList.remove('open');
+        if (chaptersBtn) chaptersBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      function setCollapsedState(collapsed) {
+        if (!miniNav || !navToggleBtn) return;
+        miniNav.classList.toggle('collapsed', collapsed);
+        navToggleBtn.textContent = collapsed ? '◀' : '▶';
+        navToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        navToggleBtn.setAttribute('aria-label', collapsed ? 'Schwebendes Menü einblenden' : 'Schwebendes Menü ausblenden');
+        if (collapsed) closeChaptersMenu();
+      }
+
+      setCollapsedState(localStorage.getItem(NAV_STATE_KEY) === '1');
+
+      if (navToggleBtn) {
+        navToggleBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const nextCollapsed = !miniNav.classList.contains('collapsed');
+          localStorage.setItem(NAV_STATE_KEY, nextCollapsed ? '1' : '0');
+          setCollapsedState(nextCollapsed);
+        });
+      }
+
+      function updateMiniNav() {
+        if (!miniNav) return;
+        const threshold = headerEl ? headerEl.offsetHeight : 180;
+        miniNav.classList.toggle('visible', window.scrollY > threshold);
+      }
+
+      if (topBtn) {
+        topBtn.addEventListener('click', function () {
+          closeChaptersMenu();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      if (chaptersBtn && chaptersPopup) {
+        chaptersBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const willOpen = !chaptersPopup.classList.contains('open');
+          chaptersPopup.classList.toggle('open', willOpen);
+          chaptersBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+      }
+
+      if (chaptersCloseBtn) {
+        chaptersCloseBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          closeChaptersMenu();
+        });
+      }
+
+      document.addEventListener('click', function (ev) {
+        if (!chaptersPopup || !chaptersPopup.classList.contains('open')) return;
+        if (!chaptersPopup.contains(ev.target) && ev.target !== chaptersBtn) {
+          closeChaptersMenu();
+        }
+      });
+
+      window.addEventListener('scroll', updateMiniNav, { passive: true });
+      window.addEventListener('resize', updateMiniNav);
+      updateMiniNav();
+    })();
+  </script>
+
+  <!-- Motore di lettura continua: carica e accoda automaticamente _001B, _001C, _001D senza biscotti -->
+  <script>
+    (function () {
+      const PARTS = [
+        { file: '_001B-Mouvement_Manuel.html' },
+        { file: '_001C-Mouvement_Manuel.html' },
+        { file: '_001D-Mouvement_Manuel.html' }
+      ];
+
+      const contentArea = document.getElementById('course-content-area');
+      const sentinel = document.getElementById('continuous-stream-sentinel');
+      let nextIndex = 0;
+      let isLoading = false;
+
+      function executeEmbeddedScripts(container) {
+        const scripts = Array.from(container.querySelectorAll('script'));
+        scripts.forEach(function (oldScript) {
+          const srcAttr = oldScript.getAttribute('src') || '';
+          if (srcAttr.includes('script.js') || srcAttr.includes('_ricerca.js')) {
+            oldScript.remove();
+            return;
+          }
+          const newScript = document.createElement('script');
+          if (oldScript.type) newScript.type = oldScript.type;
+          if (srcAttr) {
+            newScript.src = srcAttr;
+          } else {
+            newScript.textContent = oldScript.textContent;
+          }
+          oldScript.replaceWith(newScript);
+        });
+
+        if (typeof window.calculateRouage === 'function') {
+          window.calculateRouage();
+        }
+      }
+
+      async function loadNextPart() {
+        if (isLoading || nextIndex >= PARTS.length || !contentArea) return false;
+        isLoading = true;
+        const part = PARTS[nextIndex];
+
+        try {
+          const response = await fetch(part.file, { cache: 'no-cache' });
+          if (!response.ok) {
+            nextIndex = PARTS.length;
+            isLoading = false;
+            return false;
+          }
+
+          const htmlText = await response.text();
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(htmlText, 'text/html');
+
+          const incomingBody = doc.querySelector('#course-content-area') || doc.querySelector('.handwritten-body');
+
+          if (!incomingBody) {
+            nextIndex++;
+            isLoading = false;
+            return false;
+          }
+
+          const dupQuickBar = incomingBody.querySelector('.quick-section-bar');
+          if (dupQuickBar) dupQuickBar.remove();
+          const dupHead = incomingBody.querySelector('.handwritten-heading');
+          if (dupHead && dupHead.parentElement) dupHead.parentElement.remove();
+
+          const sectionWrap = document.createElement('section');
+          sectionWrap.className = 'continuous-chapter-part';
+          sectionWrap.setAttribute('data-source-file', part.file);
+
+          if (nextIndex > 0) {
+            const divider = document.createElement('div');
+            divider.className = 'continuous-chapter-divider';
+            sectionWrap.appendChild(divider);
+          }
+
+          while (incomingBody.firstChild) {
+            sectionWrap.appendChild(incomingBody.firstChild);
+          }
+
+          const trailingScripts = Array.from(doc.body.querySelectorAll('script')).filter(function (s) {
+            const src = s.getAttribute('src') || '';
+            return !src && !s.textContent.includes('floating-mini-nav') && !s.textContent.includes('ste_theme_mode');
+          });
+          trailingScripts.forEach(function (s) {
+            sectionWrap.appendChild(s.cloneNode(true));
+          });
+
+          contentArea.appendChild(sectionWrap);
+          executeEmbeddedScripts(sectionWrap);
+
+          nextIndex++;
+          isLoading = false;
+          return true;
+        } catch (err) {
+          console.info('Fortlaufendes Laden wartet auf HTTP-/GitHub-Pages-Server :', err);
+          isLoading = false;
+          return false;
+        }
+      }
+
+      if ('IntersectionObserver' in window && sentinel) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              loadNextPart();
+            }
+          });
+        }, { rootMargin: '600px 0px' });
+        observer.observe(sentinel);
+      }
+
+      window.__steLoadUpToPart = async function (neededIndex) {
+        while (nextIndex <= neededIndex && nextIndex < PARTS.length) {
+          const ok = await loadNextPart();
+          if (!ok) break;
+        }
+      };
+
+      window.addEventListener('load', function () {
+        setTimeout(async function () {
+          await window.__steLoadUpToPart(2);
+        }, 450);
+      });
+
+      document.addEventListener('click', async function (ev) {
+        const link = ev.target.closest('a[data-jump-part]');
+        if (!link) return;
+        const hash = link.getAttribute('href');
+        if (!hash || !hash.startsWith('#')) return;
+
+        const popupEl = document.getElementById('chapters-popup-menu');
+        const chapBtn = document.getElementById('chapters-menu-btn');
+        if (popupEl) popupEl.classList.remove('open');
+        if (chapBtn) chapBtn.setAttribute('aria-expanded', 'false');
+
+        let targetEl = document.querySelector(hash);
+        if (!targetEl) {
+          ev.preventDefault();
+          const neededIndex = Number(link.getAttribute('data-jump-part') || 0);
+          await window.__steLoadUpToPart(neededIndex);
+          targetEl = document.querySelector(hash);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            const fallbackFile = PARTS[neededIndex] ? PARTS[neededIndex].file : '_001B-Mouvement_Manuel.html';
+            window.location.href = fallbackFile + hash;
+          }
+        }
+      });
+    })();
   </script>
   
   <script src="../_ricerca.js"></script>
