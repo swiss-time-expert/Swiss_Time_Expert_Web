@@ -542,29 +542,6 @@
       padding-top: 22px;
       border-top: 2px solid #d4af37;
     }
-    .continuous-chapter-kicker {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #ffd43b;
-      background: #0d131f;
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      border-radius: 999px;
-      padding: 3px 11px;
-      margin-bottom: 8px;
-    }
-    .continuous-chapter-title {
-      font-family: 'Inter', 'Segoe UI', sans-serif;
-      font-size: 16pt;
-      font-weight: 800;
-      color: #ffd43b;
-      margin: 0;
-    }
-    html[data-theme="light"] .continuous-chapter-title {
-      color: #132238;
-    }
 
     /* Box interni dentro .tech-doc-box */
     .tech-doc-box div[style*="background: #fff"],
@@ -2169,26 +2146,13 @@
     })();
   </script>
 
-  <!-- Motore di lettura continua: carica e accoda automaticamente _001B, _001C, _001D -->
+  <!-- Motore di lettura continua: carica e accoda automaticamente _001B, _001C, _001D senza biscotti -->
   <script>
     (function () {
       const PARTS = [
-        {
-          file: '_001B-Mouvement_Manuel.html',
-          kicker: 'Chaîne Cinématique',
-          fallbackTitle: 'Alliages de Ressort &amp; Train de Rouage'
-        },
-        {
-          file: '_001C-Mouvement_Manuel.html',
-          kicker: 'Distribution & Régulation',
-          fallbackTitle: 'Échappement à Ancre Suisse & Organe Réglant'
-        },
-        {
-          file: '_001D-Mouvement_Manuel.html',
-          kicker: '',
-          fallbackTitle: '',
-          skipHeaderBlock: true
-        }
+        { file: '_001B-Mouvement_Manuel.html' },
+        { file: '_001C-Mouvement_Manuel.html' },
+        { file: '_001D-Mouvement_Manuel.html' }
       ];
 
       const contentArea = document.getElementById('course-content-area');
@@ -2236,7 +2200,6 @@
           const parser = new DOMParser();
           const doc = parser.parseFromString(htmlText, 'text/html');
 
-          const incomingHeading = doc.querySelector('.handwritten-heading');
           const incomingBody = doc.querySelector('#course-content-area') || doc.querySelector('.handwritten-body');
 
           if (!incomingBody) {
@@ -2254,14 +2217,9 @@
           sectionWrap.className = 'continuous-chapter-part';
           sectionWrap.setAttribute('data-source-file', part.file);
 
-          if (!part.skipHeaderBlock) {
+          if (nextIndex > 0) {
             const divider = document.createElement('div');
             divider.className = 'continuous-chapter-divider';
-            divider.innerHTML =
-              '<div class="continuous-chapter-kicker">' + part.kicker + '</div>' +
-              '<h2 class="continuous-chapter-title">' +
-                (incomingHeading ? incomingHeading.innerHTML : part.fallbackTitle) +
-              '</h2>';
             sectionWrap.appendChild(divider);
           }
 
