@@ -151,7 +151,7 @@
     }
 
     /* =========================================================================
-       MENU FLOTTANTE IN BASSO A DESTRA: HOME + MENU (1..12) + 3 TASTI 3D
+       MENU FLOTTANTE IN BASSO A DESTRA: HOME + MENU (1..12) + COLLEGAMENTI 3D
        ========================================================================= */
     .floating-mini-nav {
       position: fixed;
@@ -209,10 +209,10 @@
     /* Pop-up sottomenu Capitoli 1..12 */
     .chapters-popup-menu {
       position: fixed;
-      right: 118px;
+      right: 132px;
       bottom: 18px;
       width: 310px;
-      max-width: calc(100vw - 136px);
+      max-width: calc(100vw - 150px);
       max-height: 75vh;
       overflow-y: auto;
       z-index: 960;
@@ -273,35 +273,46 @@
       }
       .chapters-popup-menu {
         right: 10px;
-        bottom: 225px;
+        bottom: 245px;
         width: 270px;
       }
     }
 
-
     [id] {
       scroll-margin-top: 24px;
     }
-
   </style>
 </head>
 <body>
 
   <!-- ================= HEADER A DUE COLONNE ================= -->
   <div class="header-card">
-    
     <div class="header-left-block">
       <div class="badge">Haute Horlogerie — Brevet Fédéral</div>
       <h1>Le Mouvement à Remontage Manuel</h1>
-      <p class="subtitle">Cours d'expertise horlogère — Réglage & Affichage</p>
-      
+      <p class="subtitle">Cours d'expertise horlogère — Réglage &amp; Affichage</p>
+    </div>
+
+    <div class="header-right-block">
+      <a href="index.html" class="header-logo-link" title="Accueil Swiss Time Expert">
+        <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
+      </a>
+
       <div class="header-controls">
+        <div class="lang-switcher">
+          <a href="#" class="lang-btn active">FR</a>
+          <a href="../EN/_001D-Mouvement_Manuel.html" class="lang-btn">EN</a>
+          <a href="../DE/_001D-Mouvement_Manuel.html" class="lang-btn">DE</a>
+        </div>
+
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Basculer entre thème sombre et clair">Light</button>
+
         <div class="dropdown">
-          <button class="dropbtn">☰ Menu Principal</button>
+          <button class="dropbtn">☰ Menu</button>
           <div class="dropdown-content">
             <a href="_001A-Mouvement_Manuel.html">1. Le Mouvement à Remontage Manuel</a>
             <a href="_002-la-montre-automatique.html">2. La Montre Automatique</a>
-            <a href="_003-Horloge_Electronique.html">3. L'Horloge Électronique & Quartz</a>
+            <a href="_003-Horloge_Electronique.html">3. L'Horloge Électronique &amp; Quartz</a>
             <a href="_004-Complications.html">4. Les Complications</a>
             <a href="_005-Familles_Matieres.html">5. Les Familles de Matières</a>
             <a href="_006-Fhasses_Fabrication.html">6. Phases et Technologies de Fabrication</a>
@@ -309,19 +320,8 @@
             <a href="_008-Histoire_Mesure_Temps.html">8. Histoire de la Mesure du Temps</a>
           </div>
         </div>
-
-        <div class="lang-switcher">
-          <a href="#" class="lang-btn active">FR</a>
-          <a href="../EN/_001D-Mouvement_Manuel.html" class="lang-btn">EN</a>
-          <a href="../DE/_001D-Mouvement_Manuel.html" class="lang-btn">DE</a>
-        </div>
       </div>
     </div>
-    
-    <div class="header-right-block">
-      <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
-    </div>
-
   </div>
 
   <!-- ================= NOTEBOOK ================= -->
@@ -329,9 +329,9 @@
     
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Module 01 : Réglage, Affichage & Remontoir</h2>
+        <h2 class="handwritten-heading">Module 01 : Réglage, Affichage &amp; Remontoir</h2>
       </div>
-      <div class="tag-chic">✍️ Notes de Cours & Schémas</div>
+      <div class="tag-chic">✍️ Notes de Cours &amp; Schémas</div>
     </div>
 
     <div class="handwritten-body" id="course-content-area">
@@ -365,7 +365,7 @@
       </ul>
 
       <details class="image-popover">
-        <summary>📷 FEUILLET MANUSCRIT ORIGINAL (01-10) — Spiral Breguet & Raquette</summary>
+        <summary>📷 FEUILLET MANUSCRIT ORIGINAL (01-10) — Spiral Breguet &amp; Raquette</summary>
         <div class="img-container"><img src="../01-10 Regulation-Le balancier Spiral.jpg" alt="Fiche 01-10"></div>
       </details>
       <details class="image-popover">
@@ -398,7 +398,129 @@
 
     </div>
   </div>
-<footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
-<script src="../script.js"></script>
+
+  <!-- Menu flottant en bas à droite : Home + Menu (1..12) + Liens 3D -->
+  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation flottante">
+    <a href="index.html" class="mini-nav-btn home-btn">🏠 Accueil</a>
+    <button type="button" class="mini-nav-btn" id="chapters-menu-btn" aria-expanded="false" aria-controls="chapters-popup-menu">📖 Chapitres 1–12</button>
+    <div class="mini-nav-sep"></div>
+    <a href="_001A-Mouvement_Manuel.html#train-3d-section" class="mini-nav-btn">⚙️ Train 3D</a>
+    <a href="_001A-Mouvement_Manuel.html#eta-6498-section" class="mini-nav-btn">🔧 Éclaté 3D</a>
+    <a href="_001A-Mouvement_Manuel.html#atelier-assemblage-section" class="mini-nav-btn">🛠️ Atelier 3D</a>
+    <div class="mini-nav-sep"></div>
+    <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Haut</button>
+  </nav>
+
+  <!-- Pop-up sottomenu Chapitres 1..12 -->
+  <div class="chapters-popup-menu" id="chapters-popup-menu" role="region" aria-label="Liste des chapitres 1 à 12">
+    <div class="chapters-popup-header">
+      <span>Module 01 — Chapitres 1 à 12</span>
+      <button type="button" class="chapters-popup-close" id="chapters-popup-close" aria-label="Fermer le menu des chapitres">✕</button>
+    </div>
+    <div class="chapters-popup-list" id="chapters-popup-list">
+      <a href="_001A-Mouvement_Manuel.html#p1">1. Schéma Bloc du Mouvement Mécanique</a>
+      <a href="_001A-Mouvement_Manuel.html#barillet">2. Le Barillet &amp; Systèmes de Remontage</a>
+      <a href="_001A-Mouvement_Manuel.html#croix-de-malte">3. Fixation du Ressort, Croix de Malte &amp; Fusée</a>
+      <a href="_001B-Mouvement_Manuel.html#p4">4. Alliages de Ressort (Nivaflex®)</a>
+      <a href="_001B-Mouvement_Manuel.html#p5">5. Transmission &amp; Train de Rouage</a>
+      <a href="_001B-Mouvement_Manuel.html#p5-2">6. Rapports de Transmission &amp; Calculs</a>
+      <a href="_001C-Mouvement_Manuel.html#p7">7. Échappement à Ancre Suisse</a>
+      <a href="_001C-Mouvement_Manuel.html#p8">8. Organe Réglant (Balancier &amp; Spiral)</a>
+      <a href="_001C-Mouvement_Manuel.html#p9">9. Isochronisme &amp; Réglage</a>
+      <a href="#p10">10. Courbe du Spiral &amp; Raquetterie</a>
+      <a href="#p11">11. Remontage &amp; Mise à l'Heure</a>
+      <a href="#p12">12. Couronne de Charge &amp; Finitions</a>
+    </div>
+  </div>
+
+  <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ste_theme_mode';
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      function applyTheme(mode) {
+        if (mode === 'light') {
+          root.setAttribute('data-theme', 'light');
+          if (btn) btn.textContent = 'Dark';
+        } else {
+          root.removeAttribute('data-theme');
+          if (btn) btn.textContent = 'Light';
+        }
+      }
+      applyTheme(localStorage.getItem(STORAGE_KEY) || 'dark');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const nextMode = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          localStorage.setItem(STORAGE_KEY, nextMode);
+          applyTheme(nextMode);
+        });
+      }
+    })();
+  </script>
+
+  <!-- Script menu flottante + sottomenu capitoli 1..12 -->
+  <script>
+    (function () {
+      const miniNav = document.getElementById('floating-mini-nav');
+      const headerEl = document.querySelector('.header-card');
+      const topBtn = document.getElementById('scroll-top-btn');
+      const chaptersBtn = document.getElementById('chapters-menu-btn');
+      const chaptersPopup = document.getElementById('chapters-popup-menu');
+      const chaptersCloseBtn = document.getElementById('chapters-popup-close');
+
+      function updateMiniNav() {
+        if (!miniNav) return;
+        const threshold = headerEl ? headerEl.offsetHeight : 180;
+        miniNav.classList.toggle('visible', window.scrollY > threshold);
+      }
+
+      function closeChaptersMenu() {
+        if (chaptersPopup) chaptersPopup.classList.remove('open');
+        if (chaptersBtn) chaptersBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (topBtn) {
+        topBtn.addEventListener('click', function () {
+          closeChaptersMenu();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      if (chaptersBtn && chaptersPopup) {
+        chaptersBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const willOpen = !chaptersPopup.classList.contains('open');
+          chaptersPopup.classList.toggle('open', willOpen);
+          chaptersBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+      }
+
+      if (chaptersCloseBtn) {
+        chaptersCloseBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          closeChaptersMenu();
+        });
+      }
+
+      document.addEventListener('click', function (ev) {
+        const anchor = ev.target.closest('#chapters-popup-list a');
+        if (anchor) {
+          closeChaptersMenu();
+          return;
+        }
+        if (!chaptersPopup || !chaptersPopup.classList.contains('open')) return;
+        if (!chaptersPopup.contains(ev.target) && ev.target !== chaptersBtn) {
+          closeChaptersMenu();
+        }
+      });
+
+      window.addEventListener('scroll', updateMiniNav, { passive: true });
+      window.addEventListener('resize', updateMiniNav);
+      updateMiniNav();
+    })();
+  </script>
+  <script src="../script.js"></script>
 </body>
 </html>
