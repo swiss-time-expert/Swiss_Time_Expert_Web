@@ -1089,21 +1089,16 @@
     }
 
     /* =========================================================================
-       MENU FLOTTANTE IN BASSO A DESTRA: HOME + MENU (1..12) + COLLEGAMENTI 3D
+       MENU FLOTTANTE A SCOMPARSA IN BASSO A DESTRA: FRECCETTA + HOME + 1..12 + 3D
        ========================================================================= */
     .floating-mini-nav {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
+      right: 16px;
+      bottom: 16px;
       z-index: 950;
       display: flex;
-      flex-direction: column;
+      align-items: flex-end;
       gap: 6px;
-      background: #0d131f;
-      border: 1px solid #d4af37;
-      border-radius: 10px;
-      padding: 8px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
@@ -1113,6 +1108,39 @@
       opacity: 1;
       transform: translateY(0);
       pointer-events: auto;
+    }
+    .mini-nav-toggle {
+      background: #0d131f;
+      color: #ffd43b;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      width: 36px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      transition: background 0.15s, color 0.15s, transform 0.12s;
+      flex-shrink: 0;
+    }
+    .mini-nav-toggle:hover {
+      background: #19253c;
+    }
+    .mini-nav-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+    .floating-mini-nav.collapsed .mini-nav-panel {
+      display: none;
     }
     .mini-nav-btn {
       background: #131c2e;
@@ -1147,10 +1175,10 @@
     /* Pop-up sottomenu Capitoli 1..12 */
     .chapters-popup-menu {
       position: fixed;
-      right: 132px;
-      bottom: 18px;
+      right: 175px;
+      bottom: 16px;
       width: 310px;
-      max-width: calc(100vw - 150px);
+      max-width: calc(100vw - 190px);
       max-height: 75vh;
       overflow-y: auto;
       z-index: 960;
@@ -1207,12 +1235,12 @@
       .floating-mini-nav {
         right: 10px;
         bottom: 10px;
-        padding: 6px;
       }
       .chapters-popup-menu {
         right: 10px;
         bottom: 245px;
         width: 270px;
+        max-width: calc(100vw - 20px);
       }
     }
 
@@ -1493,21 +1521,12 @@
           <li><strong>Régulation &amp; Affichage :</strong> Organe réglant et affichage de l'heure.</li>
         </ul>
 
-        <h3>2.2 Le Barillet et son Ressort</h3>
-        <h4>2.2.1 Descriptif technique de l'assemblage</h4>
-        <p>L'ensemble du barillet est généralement composé de quatre éléments fondamentaux :</p>
-        <ul>
-          <li><strong>Tambour de barillet :</strong> Boîte cylindrique abritant le ressort et servant de pivotement à l'arbre. Une encoche ou un dégagement sur le diamètre intérieur permet d'accrocher l'extrémité du ressort pour assurer l'entraînement du tambour.</li>
-          <li><strong>Ressort de barillet :</strong> Lame élastique enroulée à l'intérieur du tambour.</li>
-          <li><strong>Arbre de barillet :</strong> Axe pivotant entre le pont et la platine, comportant une bonde munie d'un crochet pour fixer l'attache intérieure du ressort.</li>
-          <li><strong>Couvercle de barillet :</strong> Élément de fermeture de la boîte qui participe également au guidage et au pivotement de l'arbre.</li>
-        </ul>
-
-        <h4>2.2.2 Principe physique et évolution géométrique</h4>
+        <h3>2.2 Principe Physique, Géométrie et Cinématique du Ressort</h3>
+        <h4>2.2.1 Évolution géométrique et restitution d'énergie</h4>
         <p>Le ressort se présente sous la forme d'une lame à section rectangulaire. En cherchant à reprendre sa forme initiale après avoir été enroulé serré autour de la bonde de l'arbre, il produit le couple nécessaire au fonctionnement du mouvement.</p>
         <p>Historiquement, la géométrie du ressort a évolué d'un enroulement spiralé classique vers la forme en S inversé (ou bride à retour), optimisée en fonction de la limite d'élasticité du matériau pour garantir une restitution d'énergie plus linéaire. La denture périphérique du tambour transmet directement ce couple au rouage de minuterie et de moyenne.</p>
 
-        <h3>2.3 Analyse Cinématique : Nombre de Tours et États du Ressort</h3>
+        <h4>2.2.2 Nombre de tours et états de développement</h4>
         <p>Pour modéliser le comportement du ressort, on distingue trois états fondamentaux de développement :</p>
         <ul>
           <li><strong>N'' :</strong> Nombre de tours du ressort entièrement armé (enroulé serré autour de la bonde).</li>
@@ -1521,13 +1540,13 @@
           <li>Nombre de tours utiles dans le barillet (ΔN_u) : <div class="formula-math">ΔN_u = N'' - N'</div></li>
         </ul>
 
-        <h3>2.4 Paramètres de Conception et Formules d'Ingénierie</h3>
-        <h4>2.4.1 Longueur théorique du ressort</h4>
+        <h3>2.3 Paramètres de Conception et Formules d'Ingénierie</h3>
+        <h4>2.3.1 Longueur théorique du ressort</h4>
         <p>La longueur active <em>L</em> du ressort dépend de la géométrie du tambour et de la bonde :</p>
         <div class="formula-math">L ≈ (R² - r²) / (2 · e)</div>
         <p><em>(Note empirique d'atelier : pour optimiser l'énergie réelle, cette longueur théorique est généralement majorée de 10 % à 33 % selon les dimensions du mouvement).</em></p>
 
-        <h4>2.4.2 Moment de force maximal (M_opmax)</h4>
+        <h4>2.3.2 Moment de force maximal (M_opmax)</h4>
         <p>Lorsque le ressort est complètement armé autour de la bonde, le moment de force maximal se calcule via l'expression :</p>
         <div class="formula-math">M_opmax = (E · h · e³) / (12 · L) · 2π · ΔN_t</div>
         <p><strong>Où :</strong></p>
@@ -1539,7 +1558,7 @@
           <li><strong>Δ N_t</strong> = Nombre de tours de développement total.</li>
         </ul>
 
-        <h4>2.4.3 Propriétés de la Matière</h4>
+        <h4>2.3.3 Propriétés de la Matière</h4>
         <p>Les ressorts modernes de haute horlogerie utilisent des alliages à durcissement structural à base de cobalt, nickel et chrome (ex. Nivaflex). Ces matériaux amagnétiques offrent une ductilité élevée, une résistance à la corrosion et supportent de fortes contraintes élastiques sans déformation plastique permanente.</p>
         <p><strong>Tension limite admissible (σ_max) :</strong> Comprise entre 2840 MPa et 3340 MPa selon les grades.</p>
       </div>
@@ -1577,16 +1596,19 @@
 
   <div id="continuous-stream-sentinel" aria-hidden="true" style="height: 1px; width: 100%;"></div>
 
-  <!-- Menu flottant en bas à droite : Home + Menu (1..12) + Liens 3D -->
+  <!-- Menu flottant à scomparsa en bas à droite : Freccetta + Accueil + Chapitres 1..12 + Liens 3D -->
   <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation flottante">
-    <a href="index.html" class="mini-nav-btn home-btn">🏠 Accueil</a>
-    <button type="button" class="mini-nav-btn" id="chapters-menu-btn" aria-expanded="false" aria-controls="chapters-popup-menu">📖 Chapitres 1–12</button>
-    <div class="mini-nav-sep"></div>
-    <a href="#train-3d-section" class="mini-nav-btn">⚙️ Train 3D</a>
-    <a href="#eta-6498-section" class="mini-nav-btn">🔧 Éclaté 3D</a>
-    <a href="#atelier-assemblage-section" class="mini-nav-btn">🛠️ Atelier 3D</a>
-    <div class="mini-nav-sep"></div>
-    <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Haut</button>
+    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Réduire / Afficher le menu">▶</button>
+    <div class="mini-nav-panel" id="mini-nav-panel">
+      <a href="index.html" class="mini-nav-btn home-btn">🏠 Accueil</a>
+      <button type="button" class="mini-nav-btn" id="chapters-menu-btn" aria-expanded="false" aria-controls="chapters-popup-menu">📖 Chapitres 1–12</button>
+      <div class="mini-nav-sep"></div>
+      <a href="#train-3d-section" class="mini-nav-btn">⚙️ Train 3D</a>
+      <a href="#eta-6498-section" class="mini-nav-btn">🔧 Éclaté 3D</a>
+      <a href="#atelier-assemblage-section" class="mini-nav-btn">🛠️ Atelier 3D</a>
+      <div class="mini-nav-sep"></div>
+      <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Haut</button>
+    </div>
   </nav>
 
   <!-- Pop-up sottomenu Chapitres 1..12 -->
@@ -1601,11 +1623,11 @@
       <a href="#croix-de-malte" data-jump-part="0">3. Fixation du Ressort, Croix de Malte &amp; Fusée</a>
       <a href="#p4" data-jump-part="0">4. Alliages de Ressort (Nivaflex®)</a>
       <a href="#p5" data-jump-part="0">5. Transmission &amp; Train de Rouage</a>
-      <a href="#p6" data-jump-part="0">6. Rapports de Transmission &amp; Calculs</a>
+      <a href="#p5-2" data-jump-part="0">6. Rapports de Transmission &amp; Calculs</a>
       <a href="#p7" data-jump-part="1">7. Échappement à Ancre Suisse</a>
       <a href="#p8" data-jump-part="1">8. Organe Réglant (Balancier &amp; Spiral)</a>
       <a href="#p9" data-jump-part="1">9. Isochronisme &amp; Réglage</a>
-      <a href="#p10" data-jump-part="1">10. Courbe du Spiral &amp; Raquetterie</a>
+      <a href="#p10" data-jump-part="2">10. Courbe du Spiral &amp; Raquetterie</a>
       <a href="#p11" data-jump-part="2">11. Remontage &amp; Mise à l'Heure</a>
       <a href="#p12" data-jump-part="2">12. Couronne de Charge &amp; Finitions</a>
     </div>
@@ -2068,25 +2090,47 @@
     }
   </script>
 
-  <!-- Script menu flottante + sottomenu capitoli 1..12 -->
+  <!-- Script menu flottante a scomparsa + sottomenu capitoli 1..12 -->
   <script>
     (function () {
+      const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
       const miniNav = document.getElementById('floating-mini-nav');
+      const navToggleBtn = document.getElementById('mini-nav-toggle');
       const headerEl = document.querySelector('.header-card');
       const topBtn = document.getElementById('scroll-top-btn');
       const chaptersBtn = document.getElementById('chapters-menu-btn');
       const chaptersPopup = document.getElementById('chapters-popup-menu');
       const chaptersCloseBtn = document.getElementById('chapters-popup-close');
 
+      function closeChaptersMenu() {
+        if (chaptersPopup) chaptersPopup.classList.remove('open');
+        if (chaptersBtn) chaptersBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      function setCollapsedState(collapsed) {
+        if (!miniNav || !navToggleBtn) return;
+        miniNav.classList.toggle('collapsed', collapsed);
+        navToggleBtn.textContent = collapsed ? '◀' : '▶';
+        navToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        navToggleBtn.setAttribute('aria-label', collapsed ? 'Afficher le menu flottant' : 'Réduire le menu flottant');
+        if (collapsed) closeChaptersMenu();
+      }
+
+      setCollapsedState(localStorage.getItem(NAV_STATE_KEY) === '1');
+
+      if (navToggleBtn) {
+        navToggleBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const nextCollapsed = !miniNav.classList.contains('collapsed');
+          localStorage.setItem(NAV_STATE_KEY, nextCollapsed ? '1' : '0');
+          setCollapsedState(nextCollapsed);
+        });
+      }
+
       function updateMiniNav() {
         if (!miniNav) return;
         const threshold = headerEl ? headerEl.offsetHeight : 180;
         miniNav.classList.toggle('visible', window.scrollY > threshold);
-      }
-
-      function closeChaptersMenu() {
-        if (chaptersPopup) chaptersPopup.classList.remove('open');
-        if (chaptersBtn) chaptersBtn.setAttribute('aria-expanded', 'false');
       }
 
       if (topBtn) {
@@ -2131,7 +2175,7 @@
       const PARTS = [
         {
           file: '_001B-Mouvement_Manuel.html',
-          kicker: 'Chaîne Cinématique — Suite',
+          kicker: 'Chaîne Cinématique',
           fallbackTitle: 'Alliages de Ressort &amp; Train de Rouage'
         },
         {
