@@ -3,172 +3,294 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Swiss Time Expert — Virtual 3D Cycle Assembly Bench (ETA 6498-1)</title>
+  <title>Swiss Time Expert — 3D Virtual Assembly Bench (ETA 6498-1)</title>
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="shortcut icon" type="image/png" href="../favicon.png?v=2">
   <style>
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
-      padding: 14px;
+      padding: 0;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: #0b1933;
+      background: #0d131f;
       color: #f8fafc;
     }
-    .test-shell {
-      max-width: 1240px;
-      margin: 0 auto;
-      background: #ffffff;
-      color: #1a365d;
-      border-radius: 12px;
+    body {
       padding: 16px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
-    .test-shell:fullscreen,
-    .test-shell:-webkit-full-screen {
+    .studio-shell {
+      max-width: 1260px;
+      margin: 0 auto;
+      background: #131c2e;
+      border: 1px solid #24324a;
+      border-top: 3px solid #d4af37;
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .studio-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #24324a;
+    }
+    .studio-badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.15);
+      color: #ffd43b;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .studio-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #ffd43b;
+    }
+    .studio-sub {
+      margin: 3px 0 0 0;
+      font-size: 0.83rem;
+      color: #cbd5e1;
+    }
+
+    /* Stage 3D Dark Studio */
+    #canvas-stage {
+      width: 100%;
+      height: 580px;
+      background: radial-gradient(circle at 38% 50%, #1b263b 0%, #090d16 100%);
+      border: 1px solid #2b3d5c;
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+    }
+    #canvas-stage.hover-piece { cursor: pointer; }
+    #canvas-stage.loupe-active { cursor: none; }
+    #canvas-stage:fullscreen,
+    #canvas-stage:-webkit-full-screen {
       width: 100vw !important;
       height: 100vh !important;
-      max-width: none !important;
       border-radius: 0;
-      padding: 14px 18px;
+      border: none;
+    }
+
+    /* Overlay Anteprima (fuori dallo schermo pieno) */
+    #preview-gate {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(13, 19, 31, 0.62) 0%, rgba(9, 13, 22, 0.90) 100%);
+      backdrop-filter: blur(4px);
       display: flex;
       flex-direction: column;
-      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 35;
+      transition: opacity 0.25s ease;
     }
-    .test-shell:fullscreen #canvas-stage,
-    .test-shell:-webkit-full-screen #canvas-stage {
-      flex: 1 1 auto;
-      min-height: 420px;
-      height: auto !important;
+    #canvas-stage:fullscreen #preview-gate,
+    #canvas-stage:-webkit-full-screen #preview-gate,
+    #canvas-stage.active-unlocked #preview-gate {
+      display: none;
     }
-    .test-header {
+    .preview-card {
+      max-width: 580px;
+      background: rgba(19, 28, 46, 0.94);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 14px;
+      padding: 24px 28px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
+    .preview-pill {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.18);
+      color: #ffd43b;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+    .preview-card h2 {
+      margin: 0 0 8px 0;
+      font-size: 1.35rem;
+      color: #ffffff;
+    }
+    .preview-card p {
+      margin: 0 0 18px 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+    .btn-launch-fs {
+      background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+      color: #090d16;
+      border: 1px solid #ffe066;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.35);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-launch-fs:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Avviso rotazione mobile portrait */
+    #portrait-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #090d16;
+      color: #f8fafc;
+      z-index: 9999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+    }
+    @media screen and (max-width: 820px) and (orientation: portrait) {
+      #portrait-overlay { display: flex; }
+    }
+    .rotate-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      animation: tiltPhone 1.8s ease-in-out infinite;
+    }
+    @keyframes tiltPhone {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-90deg); }
+    }
+
+    /* Barra superiore HUD Dark Studio */
+    .stage-top-bar {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #e2e8f0;
-    }
-    .test-title {
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #1a365d;
-    }
-    .test-sub {
-      margin: 3px 0 0 0;
-      font-size: 0.84rem;
-      color: #4a5568;
-    }
-
-    #canvas-stage {
-      width: 100%;
-      height: 640px;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
+      background: rgba(13, 19, 31, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-left: 4px solid #d4af37;
       border-radius: 10px;
-      position: relative;
-      overflow: hidden;
-      touch-action: none;
-      cursor: default;
-    }
-    #canvas-stage.hover-piece { cursor: grab; }
-    #canvas-stage.grabbing { cursor: grabbing; }
-    #canvas-stage.orbit-mode { cursor: move; }
-
-    .stage-top-bar {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      right: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      background: rgba(248, 250, 252, 0.96);
-      backdrop-filter: blur(8px);
-      border: 1px solid #cbd5e1;
-      border-left: 5px solid #b8860b;
-      border-radius: 10px;
-      padding: 8px 14px;
+      padding: 10px 16px;
       z-index: 26;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
-      font-size: 0.9rem;
-      color: #1a365d;
-      transition: background 0.2s, border-color 0.2s;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      color: #f8fafc;
+      transition: border-color 0.2s, background 0.2s;
     }
     .stage-top-bar.error-strip {
-      background: #fef2f2;
-      border-color: #fca5a5;
-      border-left-color: #dc2626;
-      color: #991b1b;
+      background: rgba(127, 29, 29, 0.94);
+      border-color: #f87171;
+      border-left-color: #ef4444;
     }
     .stage-top-bar.success-strip {
-      background: #f0fdf4;
-      border-color: #86efac;
-      border-left-color: #16a34a;
-      color: #14532d;
+      background: rgba(20, 83, 45, 0.94);
+      border-color: #4ade80;
+      border-left-color: #22c55e;
     }
-    .cycle-badge {
+    .step-badge {
       background: #b8860b;
       color: #ffffff;
       padding: 4px 11px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      margin-right: 8px;
+      letter-spacing: 0.03em;
+    }
+    .target-label {
+      font-size: 0.86rem;
+      color: #cbd5e1;
       margin-right: 6px;
     }
-    .step-badge {
-      background: #1a365d;
+    .target-piece-name {
+      font-size: 0.98rem;
+      font-weight: 800;
       color: #ffd43b;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.8rem;
-      margin-right: 8px;
     }
-    .progress-pill {
-      font-weight: 800;
-      color: #1a365d;
-      background: #e2e8f0;
+    .target-fr-sub {
+      font-size: 0.8rem;
+      font-style: italic;
+      color: #94a3b8;
+      margin-left: 6px;
+    }
+    .hud-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .score-pill {
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: #ffd43b;
       padding: 4px 12px;
       border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+    .progress-pill {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid #3b4c66;
+      color: #e2e8f0;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
       font-size: 0.82rem;
     }
 
-    #grab-tooltip {
+    /* Banner centrale feedback (Rosso / Verde) */
+    #feedback-banner {
       position: absolute;
-      top: 66px;
+      top: 72px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(13, 19, 31, 0.95);
-      color: #ffd43b;
-      border: 2px solid #d4af37;
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 700;
+      font-size: 0.95rem;
+      font-weight: 800;
       pointer-events: none;
       display: none;
       z-index: 28;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
-      max-width: calc(100% - 32px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
       text-align: center;
+      max-width: calc(100% - 32px);
     }
-    #grab-tooltip.visible { display: block; }
-    #grab-tooltip.error {
+    #feedback-banner.visible { display: block; }
+    #feedback-banner.error {
       background: #991b1b;
       color: #ffffff;
-      border-color: #fca5a5;
+      border: 2px solid #fca5a5;
       animation: shakeBanner 0.34s ease;
     }
-    #grab-tooltip.success {
+    #feedback-banner.success {
       background: #14532d;
       color: #f0fdf4;
-      border-color: #4ade80;
+      border: 2px solid #4ade80;
     }
     @keyframes shakeBanner {
       0%, 100% { transform: translateX(-50%); }
@@ -176,26 +298,42 @@
       75% { transform: translateX(calc(-50% + 8px)); }
     }
 
-    #hover-pill {
+    /* Cerchio fisico della Lente d'Ingrandimento */
+    #watchmaker-loupe {
       position: absolute;
-      top: 66px;
-      left: 16px;
-      background: rgba(26, 54, 93, 0.94);
-      color: #ffffff;
-      border: 1px solid #93c5fd;
-      padding: 7px 14px;
-      border-radius: 7px;
-      font-size: 0.86rem;
-      font-weight: 700;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      border: 4px solid #d4af37;
+      box-shadow:
+        0 0 0 3px #090d16,
+        0 14px 34px rgba(0, 0, 0, 0.7),
+        inset 0 0 22px rgba(255, 255, 255, 0.14);
       pointer-events: none;
       display: none;
-      z-index: 24;
+      z-index: 29;
+      transform: translate(-50%, -50%);
+      overflow: hidden;
     }
-    #hover-pill.visible { display: block; }
+    #watchmaker-loupe::after {
+      content: attr(data-zoom);
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(9, 13, 22, 0.85);
+      color: #ffd43b;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
 
+    /* Plancia comandi in basso */
     .hud-dock {
       position: absolute;
-      bottom: 14px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
@@ -204,22 +342,22 @@
       align-items: center;
       gap: 8px;
       background: rgba(13, 19, 31, 0.94);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       border: 1px solid rgba(212, 175, 55, 0.5);
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 9px 14px;
       z-index: 25;
       width: max-content;
       max-width: calc(100% - 24px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     }
     .hud-btn {
       background: rgba(30, 41, 59, 0.95);
       color: #f8fafc;
-      border: 1px solid #475569;
-      padding: 9px 14px;
+      border: 1px solid #3b4c66;
+      padding: 8px 13px;
       border-radius: 8px;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -238,142 +376,158 @@
       color: #ffffff;
     }
     .hud-btn.gold-action {
-      background: #9a6b00;
-      border-color: #f3c64f;
-      color: #ffffff;
+      background: rgba(184, 134, 11, 0.25);
+      border-color: #d4af37;
+      color: #ffd43b;
     }
     .hud-btn.gold-action:hover {
       background: #b8860b;
+      color: #ffffff;
     }
     .hud-sep {
       width: 1px;
-      height: 24px;
-      background: rgba(148, 163, 184, 0.3);
-      margin: 0 2px;
+      height: 22px;
+      background: rgba(148, 163, 184, 0.28);
     }
 
-    .test-shell:fullscreen .hud-btn,
-    .test-shell:-webkit-full-screen .hud-btn {
-      padding: 11px 16px;
-      font-size: 1rem;
-    }
-
+    /* Loader */
     #loader-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(255, 255, 255, 0.94);
+      background: #0d131f;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      z-index: 30;
-      color: #1a365d;
+      z-index: 40;
+      color: #ffd43b;
       font-weight: 700;
       font-size: 0.95rem;
+      transition: opacity 0.3s ease;
     }
     .spinner {
-      width: 36px;
-      height: 36px;
-      border: 3px solid #d9e2ec;
-      border-top-color: #1a365d;
+      width: 38px;
+      height: 38px;
+      border: 3px solid rgba(212, 175, 55, 0.25);
+      border-top-color: #d4af37;
       border-radius: 50%;
       animation: spin 0.85s linear infinite;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    /* Scheda tecnica sotto il canvas */
     .info-card {
       margin-top: 14px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-left: 5px solid #b8860b;
-      border-radius: 8px;
+      background: #0f172a;
+      border: 1px solid #24324a;
+      border-left: 4px solid #d4af37;
+      border-radius: 10px;
       padding: 14px 16px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
+      gap: 14px;
       font-size: 0.86rem;
+      color: #e2e8f0;
     }
     .info-card strong {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #64748b;
-      margin-bottom: 3px;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      margin-bottom: 4px;
     }
     .info-main-name {
       font-size: 1rem;
       font-weight: 800;
-      color: #1a365d;
+      color: #ffd43b;
     }
   </style>
 
   <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-      }
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
     }
+  }
   </script>
 </head>
 <body>
 
-  <div class="test-shell" id="test-shell">
-    <div class="test-header">
+  <div id="portrait-overlay">
+    <div class="rotate-icon">📱</div>
+    <h2 style="color:#ffd43b; margin:0 0 8px 0;">Rotate your device to landscape</h2>
+    <p style="color:#cbd5e1; max-width:340px; margin:0; font-size:0.92rem; line-height:1.5;">The ETA 6498-1 virtual bench requires a wide horizontal view to display the movement and the 5 floating candidates.</p>
+  </div>
+
+  <div class="studio-shell">
+    <div class="studio-header">
       <div>
-        <h1 class="test-title">🛠️ Virtual 3D Bench — Cycle Assembly (Calibre ETA 6498-1)</h1>
-        <p class="test-sub">Components arrive on the bench in logical batches (4 to 5 parts per cycle) without overlap • Magnetic screws auto-seat.</p>
+        <span class="studio-badge">Haute Horlogerie — Interactive 3D Workshop</span>
+        <h1 class="studio-title">3D Virtual Assembly Bench — Calibre ETA 6498-1</h1>
+        <p class="studio-sub">Official ETA 6498-1 sequence • 5 floating candidates • Watchmaker loupe • Magnetic screws</p>
       </div>
     </div>
 
     <div id="canvas-stage">
+      <!-- Gate Anteprima: scompare automaticamente in Fullscreen -->
+      <div id="preview-gate">
+        <div class="preview-card">
+          <span class="preview-pill">Preview Mode</span>
+          <h2>3D Watchmaking Assembly Bench — Calibre ETA 6498-1</h2>
+          <p>Enter full-screen mode to assemble the ETA 6498-1 calibre following the official ETA technical sequence: pick the requested component among the 5 floating parts, inspect details with the watchmaker loupe, and watch the screws glide smoothly into place.</p>
+          <button type="button" class="btn-launch-fs" id="btn-start-fullscreen">⛶ Launch Full-Screen Workshop</button>
+        </div>
+      </div>
+
+      <!-- Barra superiore HUD -->
       <div class="stage-top-bar" id="status-strip">
         <div>
-          <span class="cycle-badge" id="cycle-badge">Cycle 1/3</span>
-          <span class="step-badge" id="step-badge">Step 1</span>
-          <span id="step-instruction">Loading bench components...</span>
+          <span class="step-badge" id="step-badge">Step 1/30</span>
+          <span class="target-label">Next part to install:</span>
+          <span class="target-piece-name" id="target-name">...</span>
+          <span class="target-fr-sub" id="target-fr-sub"></span>
         </div>
-        <div class="progress-pill" id="progress-pill">0 / 0 mounted</div>
+        <div class="hud-pills">
+          <span class="score-pill" id="score-pill">Score: 0</span>
+          <span class="progress-pill" id="progress-pill">0 / 30 installed</span>
+        </div>
       </div>
 
       <div id="loader-overlay">
         <div class="spinner"></div>
-        <div id="loader-text">Preparing ETA 6498-1 assembly bench...</div>
+        <div id="loader-text">Loading ETA 6498-1 calibre (updated ruby & metal shaders)...</div>
       </div>
 
-      <div id="grab-tooltip">🤏 Part grabbed: drop it onto the golden target</div>
-      <div id="hover-pill">Component</div>
+      <div id="feedback-banner"></div>
+      <div id="watchmaker-loupe" data-zoom="2.5×"></div>
 
+      <!-- Plancia comandi inferiore -->
       <div class="hud-dock">
-        <button type="button" class="hud-btn active" id="btn-mode-guided" title="Step-by-step watchmaking sequence">🧭 Guided Mode</button>
-        <button type="button" class="hud-btn" id="btn-mode-free" title="Assemble any visible part in the current batch">🔓 Free Mode</button>
-        <button type="button" class="hud-btn" id="btn-auto-place" title="Auto-place the next component">⚡ Place Step</button>
-        <button type="button" class="hud-btn gold-action" id="btn-reset-all" title="Return all parts to the bench">↺ Reset</button>
+        <button type="button" class="hud-btn" id="btn-loupe">🔎 Loupe</button>
+        <button type="button" class="hud-btn" id="btn-hint">💡 Hint</button>
+        <button type="button" class="hud-btn" id="btn-auto">⚡ Auto-install</button>
         <span class="hud-sep"></span>
-        <button type="button" class="hud-btn active" id="hud-tool-grab" title="Grab and drag parts (left click / touch)">🤏 Grab</button>
-        <button type="button" class="hud-btn" id="hud-tool-orbit" title="Orbit camera freely">⟳ Orbit</button>
-        <button type="button" class="hud-btn" id="hud-zoom-in" title="Zoom in">🔍 +</button>
-        <button type="button" class="hud-btn" id="hud-zoom-out" title="Zoom out">🔍 −</button>
-        <button type="button" class="hud-btn" id="hud-reset-cam" title="Reset camera">Center</button>
-        <button type="button" class="hud-btn" id="hud-fullscreen" title="Full Screen">⛶ Full Screen</button>
+        <button type="button" class="hud-btn gold-action" id="btn-reset">↺ Restart</button>
+        <button type="button" class="hud-btn" id="btn-fullscreen">⛶ Full Screen</button>
       </div>
     </div>
 
     <div class="info-card">
       <div>
-        <strong>Last assembled component (EN / FR / DE)</strong>
-        <div class="info-main-name" id="card-name">Waiting for first assembly step...</div>
-        <div id="card-multilang" style="color:#475569; font-size:0.8rem; margin-top:2px;">—</div>
+        <strong>Last Assembled Component</strong>
+        <div class="info-main-name" id="card-name">Awaiting first component...</div>
+        <div id="card-fr-sub" style="color:#94a3b8; font-size:0.8rem; font-style:italic; margin-top:2px;">—</div>
       </div>
       <div>
-        <strong>Mechanical function</strong>
-        <div id="card-role">Grab a part from the tray on the left and bring it toward the mainplate.</div>
+        <strong>Horological Function & ETA Sequence</strong>
+        <div id="card-role">Hover over the 5 floating parts on the right to enlarge them, then click the requested component.</div>
       </div>
       <div>
-        <strong>Lubrication &amp; Magnetic Screws</strong>
-        <div id="card-lube">Corresponding fastening screws seat automatically once the wheel or bridge is placed.</div>
+        <strong>Lubrication & Fasteners</strong>
+        <div id="card-lube">Corresponding screws glide smoothly into place automatically once a bridge or wheel is seated.</div>
       </div>
     </div>
   </div>
@@ -384,359 +538,315 @@
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-    const MODEL_URL = '../ETA6498-1_Web.glb';
+    const CANDIDATE_MODELS = [
+      '../ETA_6498-1_Movement_parts.glb',
+      '/ETA_6498-1_Movement_parts.glb',
+      './ETA_6498-1_Movement_parts.glb'
+    ];
+
+    const TXT = {
+      stepLabel: 'Step',
+      scoreLabel: 'Score',
+      mountedLabel: 'installed',
+      btnLoupe: '🔎 Loupe',
+      btnLoupeOff: '🔎 Loupe (On)',
+      btnExitFs: '✕ Exit',
+      btnEnterFs: '⛶ Full Screen',
+      loupeHint: 'Move the loupe over the movement or the 5 floating parts (scroll wheel / click to adjust magnification)',
+      msgWrong: '❌ Wrong component! Look for: “{target}” (-15 pts)',
+      msgOk: '✅ Spot on! “{target}” installed (+{pts} pts)',
+      msgDone: '🏆 Calibre ETA 6498-1 fully assembled! Final score: {score} pts ({acc}% accuracy)',
+      doneTitle: 'ETA 6498-1 Movement Complete'
+    };
+
+    const CATALOG = [
+      { key: 'barrel', order: 10, pattern: /180\s*movement\s*barrel|barrel\s*complete/i, exclude: /bridge/i, label: '180 — Movement barrel complete', frSub: 'Barillet complet', role: 'Mainspring drum, arbor and mainspring (46-hour power reserve).', lube: 'Moebius HP-1300 on arbor pivots; high-pressure grease on drum wall.' },
+      { key: 'centre', order: 20, pattern: /201\s*centre\s*wheel/i, exclude: /bridge/i, label: '201 — Centre wheel', frSub: 'Roue de centre', role: 'First wheel of the going train driven by the barrel (1 rev / hour).', lube: 'Heavy oil Moebius HP-1300 on both pivots.' },
+      { key: 'third', order: 30, pattern: /210\s*third\s*wheel/i, exclude: /bridge/i, label: '210 — Third wheel', frSub: 'Roue moyenne', role: 'Intermediate gear transmitting torque to the fourth wheel.', lube: 'Fine oil Moebius 9010 on pivots.' },
+      { key: 'second', order: 40, pattern: /220\s*second\s*wheel/i, exclude: /bridge/i, label: '220 — Second wheel (Fourth wheel)', frSub: 'Roue de seconde', role: 'Completes 1 rev / minute and carries the small seconds hand at 6 o’clock.', lube: 'Fine oil Moebius 9010 on pivots.' },
+      { key: 'train_bridge', order: 50, pattern: /110\s*train\s*wheel\s*bridge/i, exclude: null, label: '110 — Train wheel bridge, jewelled', frSub: 'Pont de rouage empierré', role: 'Maintains axial alignment of the going train (+ 2 screws 5110).', lube: 'HP-1300 on centre; Moebius 9010 on third and second jewels.' },
+      { key: 'barrel_bridge', order: 60, pattern: /105m?\s*barrel\s*bridge/i, exclude: null, label: '105M — Barrel bridge, jewelled', frSub: 'Pont de barillet empierré', role: 'Closes the barrel and supports winding wheels (+ 3 screws 5105).', lube: 'Heavy oil Moebius HP-1300 on upper barrel arbor bearing.' },
+      { key: 'click', order: 70, pattern: /425\s*click/i, exclude: /screw/i, label: '425 — Click', frSub: 'Cliquet', role: 'Locks the ratchet wheel to prevent mainspring unwinding (+ screw 5425).', lube: 'Trace of heavy oil HP-1300 beneath the click.' },
+      { key: 'crown_ring', order: 80, pattern: /422\s*crown\s*wheel\s*ring/i, exclude: null, label: '422 — Crown wheel ring', frSub: 'Bague de roue de couronne', role: 'Provides axial guidance and centring for the crown wheel.', lube: 'Heavy oil Moebius HP-1300 SC on bearing surface.' },
+      { key: 'crown_wheel', order: 90, pattern: /420\s*crown\s*wheel/i, exclude: /ring|screw/i, label: '420 — Crown wheel', frSub: 'Roue de couronne', role: 'Transmits winding torque from the winding pinion to the ratchet (+ left-hand screw 5420).', lube: 'Heavy oil Moebius HP-1300 SC.' },
+      { key: 'ratchet', order: 100, pattern: /415\s*ratchet\s*wheel/i, exclude: /screw/i, label: '415 — Ratchet wheel', frSub: 'Rochet', role: 'Fitted onto the barrel arbor square to wind the mainspring (+ screw 5415).', lube: 'Heavy oil HP-1300 beneath the seating.' },
+      { key: 'escape', order: 110, pattern: /705\s*escape\s*wheel/i, exclude: null, label: '705 — Escape wheel', frSub: 'Roue d’échappement', role: 'Final wheel of the going train; delivers impulses to the pallet stones.', lube: 'Fine oil Moebius 9010 on pivots; Fixodrop epilame.' },
+      { key: 'pallet_fork', order: 120, pattern: /710\s*pallet\s*fork/i, exclude: /bridge/i, label: '710 — Pallet fork', frSub: 'Ancre suisse', role: 'Locks the escape wheel and maintains balance oscillations (44° lift angle).', lube: 'Special oil Moebius 9415 on pallet stones (pivots dry).' },
+      { key: 'pallet_bridge', order: 130, pattern: /125\s*pallet\s*bridge/i, exclude: /screw/i, label: '125 — Pallet bridge, jewelled', frSub: 'Pont d’ancre empierré', role: 'Secures the pallet staff (+ 2 screws 5125).', lube: 'Pallet pivots strictly dry.' },
+      { key: 'balance', order: 140, pattern: /721\s*balance/i, exclude: /bridge/i, label: '721 — Timed balance & hairspring', frSub: 'Balancier-spiral complet', role: 'Regulating organ beating at 18,000 vph (2.5 Hz) with collet and roller.', lube: 'Hairspring dry; fine oil 9010 in cap jewels.' },
+      { key: 'balance_bridge', order: 150, pattern: /121\s*balancing\s*bridge/i, exclude: /screw/i, label: '121 — Balance bridge', frSub: 'Pont de balancier', role: 'Supports the regulating organ and stud holder (+ screw 5121).', lube: 'Fine oil Moebius 9010 in Incabloc shock absorber.' },
+      { key: 'regulator', order: 160, pattern: /303\s*two/i, exclude: null, label: '303 — Two-piece regulator (ETACHRON)', frSub: 'Raquette ETACHRON', role: 'Allows fine adjustment of rate and beat error.', lube: 'Dry adjustment on balance cock.' },
+      { key: 'incabloc_over', order: 170, pattern: /incabloc\s*over/i, exclude: null, label: 'Incabloc upper assembly (Cock)', frSub: 'Incabloc supérieur', role: 'Upper shock absorber: setting, pierced jewel, cap jewel and brass lyre spring.', lube: 'Micro-drop of Moebius 9010 between hole and cap jewel.' },
+      { key: 'incabloc_under', order: 180, pattern: /incabloc\s*under/i, exclude: null, label: 'Incabloc lower assembly (Main plate)', frSub: 'Incabloc inférieur', role: 'Main-plate shock absorber with brass lyre spring.', lube: 'Micro-drop of Moebius 9010.' },
+      { key: 'winding_stem', order: 190, pattern: /401\s*winding\s*stem/i, exclude: null, label: '401 — Winding stem', frSub: 'Tige de remontoir', role: 'Control shaft linking the crown to winding and hand-setting mechanisms.', lube: 'Watchmaker grease Moebius 9504 on bearing surfaces.' },
+      { key: 'winding_pinion', order: 200, pattern: /407\s*winding\s*pinion/i, exclude: null, label: '407 — Winding pinion', frSub: 'Pignon de remontoir', role: 'Meshes with the crown wheel in the winding position.', lube: 'Grease Moebius 9504 inside bore.' },
+      { key: 'sliding_pinion', order: 210, pattern: /410\s*sliding\s*pinion/i, exclude: null, label: '410 — Sliding pinion', frSub: 'Pignon coulant', role: 'Slides along the stem square between winding and hand-setting.', lube: 'Grease Moebius 9504 in clutch groove.' },
+      { key: 'yoke', order: 220, pattern: /435\s*yoke/i, exclude: /spring/i, label: '435 — Yoke', frSub: 'Bascule', role: 'Pushes the sliding pinion into engagement with the winding pinion.', lube: 'Grease Moebius 9504 at contact points.' },
+      { key: 'yoke_spring', order: 230, pattern: /440\s*yoke\s*spring/i, exclude: null, label: '440 — Yoke spring', frSub: 'Ressort de bascule', role: 'Maintains constant tension on the yoke against the sliding pinion.', lube: 'Light lubrication with Moebius 9504.' },
+      { key: 'setting_lever', order: 240, pattern: /443m?\s*setting\s*lever/i, exclude: /jumper|screw/i, label: '443M — Setting lever', frSub: 'Tirette', role: 'Controls axial shifting of the yoke according to stem position (+ screw 5443).', lube: 'Grease Moebius 9504 on pin.' },
+      { key: 'setting_jumper', order: 250, pattern: /445m?\s*setting\s*lever\s*jumper/i, exclude: /screw/i, label: '445M — Setting lever jumper', frSub: 'Sautoir de tirette', role: 'Positively indexes stem positions 1 and 2 (+ screw 5445).', lube: 'Grease Moebius 9504 on jumper beak.' },
+      { key: 'inter_setting', order: 260, pattern: /453\s*intermediate\s*setting\s*wheel/i, exclude: null, label: '453 — Intermediate setting wheel', frSub: 'Roue intermédiaire de mise à l’heure', role: 'Couples the sliding pinion to the minute wheel when stem is pulled.', lube: 'Heavy oil HP-1300 on post.' },
+      { key: 'setting_wheel', order: 270, pattern: /450\s*setting\s*wheel/i, exclude: /453|intermediate/i, label: '450 — Setting wheel', frSub: 'Roue de mise à l’heure', role: 'Drives the minute wheel during hand-setting.', lube: 'Heavy oil HP-1300 on post.' },
+      { key: 'minute_wheel', order: 280, pattern: /260\s*minute\s*wheel/i, exclude: null, label: '260 — Minute wheel', frSub: 'Roue de minuterie', role: 'Provides the 1:12 reduction between cannon pinion and hour wheel.', lube: 'Heavy oil HP-1300 on post.' },
+      { key: 'cannon_pinion', order: 290, pattern: /240\s*driver\s*cannon\s*pinion/i, exclude: null, label: '240 — Driver cannon pinion', frSub: 'Chaussée', role: 'Friction-fitted onto the centre wheel arbor; carries the minute hand.', lube: 'Grease Moebius 9504 on centre arbor.' },
+      { key: 'hour_wheel', order: 300, pattern: /250\s*hour\s*wheel/i, exclude: null, label: '250 — Hour wheel', frSub: 'Roue des heures', role: 'Completes 1 revolution every 12 hours and carries the hour hand.', lube: 'Dry fit over cannon pinion pipe.' }
+    ];
+
+    const SCREW_RE = /5105|5110|5121|5125|5415|5420|5425|5443|5445|screw|vis|schraube/i;
+    const BASE_RE = /100\s*main\s*plate|main\s*plate|platine|werkplatte/i;
+
     const stage = document.getElementById('canvas-stage');
-    const shellEl = document.getElementById('test-shell');
+    const previewGate = document.getElementById('preview-gate');
+    const loupeEl = document.getElementById('watchmaker-loupe');
 
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xffffff);
-
-    const camera = new THREE.PerspectiveCamera(36, stage.clientWidth / stage.clientHeight, 0.01, 1000);
-    const DEFAULT_CAM_POS = new THREE.Vector3(-0.35, 5.2, 2.45);
-    const DEFAULT_CAM_TARGET = new THREE.Vector3(-0.35, -0.1, 0);
-    camera.position.copy(DEFAULT_CAM_POS);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    // Renderer principale con scissor test per la lente d'ingrandimento
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(stage.clientWidth, stage.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.45;
+    renderer.toneMappingExposure = 1.85;
+    renderer.setScissorTest(true);
     stage.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+
+    // Camera principale (calibro orizzontale a sinistra + 5 candidati flottanti a destra)
+    const camera = new THREE.PerspectiveCamera(35, stage.clientWidth / stage.clientHeight, 0.01, 100);
+    const DEFAULT_CAM_POS = new THREE.Vector3(0.15, 3.85, 2.55);
+    const DEFAULT_CAM_TARGET = new THREE.Vector3(0.15, 0.0, 0.0);
+    camera.position.copy(DEFAULT_CAM_POS);
+
+    // Camera secondaria dedicata alla Lente d'Ingrandimento
+    const loupeCamera = new THREE.PerspectiveCamera(14, 1, 0.01, 100);
+    let loupeActive = false;
+    let loupeZoom = 2.6;
+    const pointerClient = { x: 0, y: 0, inside: false };
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-    scene.add(new THREE.AmbientLight(0xffffff, 1.45));
+    scene.add(new THREE.AmbientLight(0xffffff, 1.35));
     const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-    keyLight.position.set(4, 10, 6);
+    keyLight.position.set(3.5, 8.0, 5.5);
     scene.add(keyLight);
-    const fillLight = new THREE.DirectionalLight(0xdbe8ff, 1.2);
-    fillLight.position.set(-5, 6, -4);
-    scene.add(fillLight);
+    const rimLight = new THREE.DirectionalLight(0xffe6c7, 1.15);
+    rimLight.position.set(-4.5, 4.0, -4.0);
+    scene.add(rimLight);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.dampingFactor = 0.07;
+    controls.dampingFactor = 0.05;
+    controls.enableZoom = false; // Come richiesto: niente zoom standard, si usa la lente!
     controls.target.copy(DEFAULT_CAM_TARGET);
     controls.update();
 
-    let interactionMode = 'grab';
-    const btnHudGrab = document.getElementById('hud-tool-grab');
-    const btnHudOrbit = document.getElementById('hud-tool-orbit');
-
-    function setInteractionMode(mode) {
-      interactionMode = mode;
-      btnHudGrab.classList.toggle('active', mode === 'grab');
-      btnHudOrbit.classList.toggle('active', mode === 'orbit');
-      stage.classList.toggle('orbit-mode', mode === 'orbit');
-
-      if (mode === 'grab') {
-        controls.mouseButtons = {
-          LEFT: null,
-          MIDDLE: THREE.MOUSE.DOLLY,
-          RIGHT: THREE.MOUSE.ROTATE
-        };
-      } else {
-        controls.mouseButtons = {
-          LEFT: THREE.MOUSE.ROTATE,
-          MIDDLE: THREE.MOUSE.DOLLY,
-          RIGHT: THREE.MOUSE.PAN
-        };
-      }
-    }
-    btnHudGrab.addEventListener('click', () => setInteractionMode('grab'));
-    btnHudOrbit.addEventListener('click', () => setInteractionMode('orbit'));
-    setInteractionMode('grab');
-
-    const TRAY_Y = -0.18;
-    const trayGroup = new THREE.Group();
-    const trayPlaneGeo = new THREE.PlaneGeometry(2.3, 2.95);
-    const trayPlaneMat = new THREE.MeshBasicMaterial({ color: 0xf1f5f9, side: THREE.DoubleSide });
-    const trayMesh = new THREE.Mesh(trayPlaneGeo, trayPlaneMat);
-    trayMesh.rotation.x = -Math.PI / 2;
-    trayMesh.position.set(-1.82, TRAY_Y, 0);
-    trayGroup.add(trayMesh);
-
-    const trayBorder = new THREE.LineSegments(
-      new THREE.EdgesGeometry(trayPlaneGeo),
-      new THREE.LineBasicMaterial({ color: 0x1a365d })
-    );
-    trayBorder.rotation.x = -Math.PI / 2;
-    trayBorder.position.set(-1.82, TRAY_Y + 0.002, 0);
-    trayGroup.add(trayBorder);
-    scene.add(trayGroup);
-
-    const tweezersGroup = new THREE.Group();
-    const legGeo = new THREE.BoxGeometry(0.025, 0.75, 0.05);
-    const legMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.85, roughness: 0.25 });
-    const leg1 = new THREE.Mesh(legGeo, legMat);
-    leg1.position.set(-0.04, 0.36, 0);
-    leg1.rotation.z = -0.09;
-    const leg2 = new THREE.Mesh(legGeo, legMat);
-    leg2.position.set(0.04, 0.36, 0);
-    leg2.rotation.z = 0.09;
-    tweezersGroup.add(leg1, leg2);
-    tweezersGroup.visible = false;
-    scene.add(tweezersGroup);
-
-    const targetRingGeo = new THREE.RingGeometry(0.16, 0.24, 32);
-    const targetRingMat = new THREE.MeshBasicMaterial({
-      color: 0xd4af37,
-      side: THREE.DoubleSide,
-      transparent: true,
-      opacity: 0.9
-    });
-    const targetMarker = new THREE.Mesh(targetRingGeo, targetRingMat);
-    targetMarker.rotation.x = -Math.PI / 2;
-    targetMarker.visible = false;
-    scene.add(targetMarker);
-
-    const CYCLE_TITLES = {
-      1: 'Cycle 1/3 — Energy & Going Train',
-      2: 'Cycle 2/3 — Bridges & Winding Organs',
-      3: 'Cycle 3/3 — Escapement, Regulation & Setting'
-    };
-
-    const CATALOG = [
-      {
-        cycle: 1,
-        key: 'barrel_unit',
-        order: 10,
-        pattern: /barrel|tambour|barillet|federhaus/i,
-        exclude: /bridge|pont|br[uü]cke/i,
-        en: 'Movement barrel complete (Drum, Arbor & Mainspring)',
-        fr: 'Barillet complet',
-        de: 'Federhaus vollständig',
-        role: 'Mechanical energy accumulator (theoretical power reserve: 46 hours).',
-        lube: 'Moebius HP-1300 thick oil on arbor pivots; high-pressure grease on barrel wall.'
-      },
-      {
-        cycle: 1,
-        key: 'center_wheel_unit',
-        order: 20,
-        pattern: /center|centre|minutenrad/i,
-        exclude: /bridge|pont|cannon|chauss/i,
-        en: 'Center wheel',
-        fr: 'Roue de centre',
-        de: 'Minutenrad',
-        role: 'First train wheel driven by the barrel (1 revolution / hour).',
-        lube: 'Moebius HP-1300 thick oil on both pivots.'
-      },
-      {
-        cycle: 1,
-        key: 'third_wheel_unit',
-        order: 30,
-        pattern: /third|moyenne|kleinbodenrad/i,
-        exclude: /bridge|pont|fourth|second/i,
-        en: 'Third wheel',
-        fr: 'Roue moyenne',
-        de: 'Kleinbodenrad',
-        role: 'Intermediate gear transmitting torque toward the fourth (seconds) wheel.',
-        lube: 'Moebius 9010 fine oil on pivots.'
-      },
-      {
-        cycle: 1,
-        key: 'fourth_wheel_unit',
-        order: 40,
-        pattern: /fourth|second\s*wheel|seconde|sekundenrad/i,
-        exclude: /bridge|pont|third|moyenne/i,
-        en: 'Fourth (seconds) wheel',
-        fr: 'Roue de seconde',
-        de: 'Sekundenrad',
-        role: 'Completes 1 revolution per minute (60 s) and carries small seconds at 6 o’clock.',
-        lube: 'Moebius 9010 fine oil on pivots.'
-      },
-      {
-        cycle: 1,
-        key: 'escape_wheel_unit',
-        order: 50,
-        pattern: /escape|echappement|hemmungsrad/i,
-        exclude: /bridge|pont|fork|ancre/i,
-        en: 'Escape wheel',
-        fr: "Roue d'échappement",
-        de: 'Hemmungsrad',
-        role: 'Final train wheel; delivers impulses to the pallet stones.',
-        lube: 'Moebius 9010 fine oil on pivots; Fixodrop epilame recommended.'
-      },
-      {
-        cycle: 2,
-        key: 'train_bridge_unit',
-        order: 60,
-        pattern: /train.*bridge|gear.*bridge|pont.*rouage|r[aä]derwerkbr/i,
-        en: 'Train wheel bridge, jewelled (+ 2 magnetic screws)',
-        fr: 'Pont de rouage empierré',
-        de: 'Räderwerkbrücke mit Steinen',
-        role: 'Maintains axial alignment of the going train. Its 2 cylindrical screws seat automatically.',
-        lube: 'HP-1300 thick oil on center; 9010 fine oil on third and fourth wheels.'
-      },
-      {
-        cycle: 2,
-        key: 'barrel_bridge_unit',
-        order: 70,
-        pattern: /barrel.*bridge|pont.*barillet|federhausbr/i,
-        en: 'Barrel bridge, jewelled (+ 3 magnetic screws)',
-        fr: 'Pont de barillet empierré',
-        de: 'Federhausbrücke mit Steinen',
-        role: 'Closes the barrel and supports winding parts. Its 3 screws seat automatically.',
-        lube: 'Moebius HP-1300 thick oil on upper arbor jewel.'
-      },
-      {
-        cycle: 2,
-        key: 'crown_wheel_unit',
-        order: 80,
-        pattern: /crown|couronne|kronrad/i,
-        en: 'Crown wheel & ring (+ magnetic left-hand screw)',
-        fr: 'Roue de couronne & Bague',
-        de: 'Kronrad & Kronradring',
-        role: 'Transfers winding pinion rotation to the ratchet wheel. Left-hand screw seats automatically.',
-        lube: 'Moebius HP-1300 SC on ring and bearing seat.'
-      },
-      {
-        cycle: 2,
-        key: 'ratchet_wheel_unit',
-        order: 90,
-        pattern: /ratchet|rochet|sperrrad/i,
-        en: 'Ratchet wheel (+ magnetic screw)',
-        fr: 'Rochet',
-        de: 'Sperrrad',
-        role: 'Keyed to the barrel arbor winding square to tension the mainspring.',
-        lube: 'Moebius HP-1300 thick oil under the seat.'
-      },
-      {
-        cycle: 3,
-        key: 'pallet_fork_unit',
-        order: 100,
-        pattern: /pallet|anchor|ancre|anker/i,
-        exclude: /bridge|pont|br[uü]cke/i,
-        en: 'Swiss lever pallet fork',
-        fr: 'Ancre suisse',
-        de: 'Anker',
-        role: 'Locks the escape wheel and sustains balance oscillations (lift angle: 44°).',
-        lube: 'Moebius 9415 special oil on ruby impulse faces (pivots run dry).'
-      },
-      {
-        cycle: 3,
-        key: 'pallet_bridge_unit',
-        order: 110,
-        pattern: /pallet.*bridge|escapement.*bridge|pont.*ancre|ankerbr/i,
-        en: 'Pallet bridge, jewelled (+ 2 magnetic screws)',
-        fr: "Pont d'ancre empierré",
-        de: 'Ankerbrücke mit Steinen',
-        role: 'Secures the pallet fork staff. Its 2 screws seat automatically.',
-        lube: 'Dry on pallet fork pivots.'
-      },
-      {
-        cycle: 3,
-        key: 'balance_unit',
-        order: 120,
-        pattern: /balance|balancier|unruh|hairspring|spiral|incabloc|etachron|stud|regulator|raquette/i,
-        en: 'Balance-Hairspring & ETACHRON Bridge (+ magnetic screw)',
-        fr: 'Ensemble Balancier-Spiral & Pont ETACHRON',
-        de: 'Unruh & Unruhbrücke komplett',
-        role: 'Oscillating regulator at 18,000 vph (2.5 Hz) with INCABLOC shock protection.',
-        lube: 'Moebius 9010 fine oil in INCABLOC endstones; hairspring runs dry.'
-      },
-      {
-        cycle: 3,
-        key: 'stem_system_unit',
-        order: 130,
-        pattern: /winding|stem|tige|aufzug|setting|tirette|yoke|bascule|clutch|coulant|click|cliquet|minute\s*wheel|hour\s*wheel|cannon|chauss/i,
-        en: 'Winding stem & Setting mechanism',
-        fr: 'Tige de remontoir & Organes de commande',
-        de: 'Aufzugwelle & Zeigerstellmechanismus',
-        role: 'Provides winding (Pos. 1) and hand-setting (Pos. 2).',
-        lube: 'Moebius 9504 watchmaking grease and HP-1300 thick oil.'
-      }
-    ];
-
-    const SCREW_RE = /screw|\bvis\b|schraube|boulon|pin\b|goupille|stift|jewel|ruby|rubis|washer|rondelle/i;
-    const BASE_RE = /main\s*plate|base\s*plate|platine|werkplatte/i;
-
-    let guidedMode = true;
-    let currentCycle = 1;
-    let maxCycle = 3;
+    // Stato gioco & montaggio
     const mountableItems = [];
-    const hitboxes = [];
     const magneticScrews = [];
     const animations = [];
-    let draggedItem = null;
-    let hoveredItem = null;
-    let bannerTimer = null;
-    let errorStripTimer = null;
+    const candidateSlots = []; // 5 slot flottanti stile Tetris/carosello a destra
+    const candidateHitboxes = [];
+    let currentStepIndex = 0;
+    let score = 0;
+    let attemptsTotal = 0;
+    let firstTryHits = 0;
+    let stepHadError = false;
+    let hoveredSlot = null;
+
+    // Posizioni dei 5 slot flottanti sul lato destro dello schermo (colonna sfalsata elegante)
+    const SLOT_POSITIONS = [
+      new THREE.Vector3(1.55, 0.62, -0.78),
+      new THREE.Vector3(2.18, 0.56, -0.38),
+      new THREE.Vector3(1.55, 0.50,  0.02),
+      new THREE.Vector3(2.18, 0.44,  0.42),
+      new THREE.Vector3(1.55, 0.38,  0.82)
+    ];
 
     const statusStripEl = document.getElementById('status-strip');
-    const cycleBadgeEl = document.getElementById('cycle-badge');
     const stepBadgeEl = document.getElementById('step-badge');
-    const stepInstructionEl = document.getElementById('step-instruction');
+    const targetNameEl = document.getElementById('target-name');
+    const targetFrSubEl = document.getElementById('target-fr-sub');
+    const scorePillEl = document.getElementById('score-pill');
     const progressPillEl = document.getElementById('progress-pill');
-    const grabTooltipEl = document.getElementById('grab-tooltip');
-    const hoverPillEl = document.getElementById('hover-pill');
+    const feedbackBannerEl = document.getElementById('feedback-banner');
 
     const cardNameEl = document.getElementById('card-name');
-    const cardMultilangEl = document.getElementById('card-multilang');
+    const cardFrSubEl = document.getElementById('card-fr-sub');
     const cardRoleEl = document.getElementById('card-role');
     const cardLubeEl = document.getElementById('card-lube');
 
-    function showBanner(text, type = 'normal', autoHideMs = 0) {
+    let bannerTimer = null;
+    let stripTimer = null;
+
+    function showBanner(text, type, ms = 2400) {
       clearTimeout(bannerTimer);
-      grabTooltipEl.textContent = text;
-      grabTooltipEl.className = 'visible' + (type === 'error' ? ' error' : type === 'success' ? ' success' : '');
-      if (autoHideMs > 0) {
+      feedbackBannerEl.textContent = text;
+      feedbackBannerEl.className = 'visible ' + type;
+      if (ms > 0) {
         bannerTimer = setTimeout(() => {
-          grabTooltipEl.className = '';
-        }, autoHideMs);
+          feedbackBannerEl.className = '';
+        }, ms);
       }
     }
 
-    function hideBanner() {
-      clearTimeout(bannerTimer);
-      grabTooltipEl.className = '';
-    }
-
-    function showTemporaryWrongPieceError(wrongName, expectedName) {
-      clearTimeout(errorStripTimer);
-
-      const errMsg = `❌ Wrong part: "${wrongName}". Pick "${expectedName}" first.`;
-      statusStripEl.classList.remove('success-strip');
-      statusStripEl.classList.add('error-strip');
-      stepInstructionEl.textContent = errMsg;
-      showBanner(errMsg, 'error', 3000);
-
-      errorStripTimer = setTimeout(() => {
-        statusStripEl.classList.remove('error-strip');
-        updateStatusUI();
-      }, 3000);
-    }
-
-    function matchCatalog(rawName) {
-      for (const entry of CATALOG) {
-        if (entry.pattern.test(rawName) && !(entry.exclude && entry.exclude.test(rawName))) {
-          return entry;
-        }
+    function flashStrip(type, ms = 1800) {
+      clearTimeout(stripTimer);
+      statusStripEl.classList.remove('error-strip', 'success-strip');
+      if (type) statusStripEl.classList.add(type);
+      if (ms > 0) {
+        stripTimer = setTimeout(() => {
+          statusStripEl.classList.remove('error-strip', 'success-strip');
+        }, ms);
       }
-      return null;
     }
 
-    function getActiveCycleItems() {
-      return mountableItems.filter((it) => it.meta.cycle === currentCycle);
+    function updateHUD() {
+      const total = mountableItems.length;
+      const mountedCount = mountableItems.filter(it => it.mounted).length;
+      scorePillEl.textContent = `${TXT.scoreLabel}: ${score}`;
+      progressPillEl.textContent = `${mountedCount} / ${total} ${TXT.mountedLabel}`;
+
+      const currentItem = mountableItems[currentStepIndex];
+      if (!currentItem) {
+        stepBadgeEl.textContent = '100%';
+        targetNameEl.textContent = TXT.doneTitle;
+        targetFrSubEl.textContent = '';
+        const acc = attemptsTotal > 0 ? Math.round((firstTryHits / total) * 100) : 100;
+        showBanner(
+          TXT.msgDone.replace('{score}', score).replace('{acc}', acc),
+          'success',
+          0
+        );
+        return;
+      }
+
+      stepBadgeEl.textContent = `${TXT.stepLabel} ${mountedCount + 1}/${total}`;
+      targetNameEl.textContent = currentItem.meta.label;
+      targetFrSubEl.textContent = currentItem.meta.frSub ? `(${currentItem.meta.frSub})` : '';
     }
 
-    function getNextPendingItem() {
-      return getActiveCycleItems().find((it) => !it.mounted)
-        || mountableItems.find((it) => !it.mounted)
-        || null;
-    }
-
-    function setItemVisible(item, visible) {
-      item.meshes.forEach((m) => {
-        m.visible = visible;
+    function animateEntries(entries, durationMs = 420, onDone = null) {
+      animations.push({
+        entries: entries.map(e => ({
+          obj: e.obj,
+          startPos: e.obj.position.clone(),
+          endPos: e.endPos.clone(),
+          startScale: e.obj.scale.clone(),
+          endScale: e.endScale ? e.endScale.clone() : e.obj.scale.clone()
+        })),
+        startTime: performance.now(),
+        duration: durationMs,
+        onDone
       });
-      item.hitbox.visible = visible && !item.mounted;
     }
 
-    function setItemHighlight(item, hex, intensity) {
-      if (!item) return;
-      item.meshes.forEach((mesh) => {
+    // Discesa morbida e ben visibile delle viti dopo l'installazione del componente
+    function triggerSoftScrews(item) {
+      if (!item.screws || item.screws.length === 0) return;
+      item.screws.forEach((sc, idx) => {
+        sc.mesh.visible = true;
+        const startPos = sc.assembledPos.clone().add(new THREE.Vector3(0, 0.55 + idx * 0.12, 0));
+        sc.mesh.position.copy(startPos);
+        setTimeout(() => {
+          animateEntries([{ obj: sc.mesh, endPos: sc.assembledPos }], 780);
+        }, idx * 160);
+      });
+    }
+
+    // Costruisce i 5 candidati 3D flottanti (1 corretto + 4 distrattori reali dal movimento)
+    function rebuildFloatingCandidates() {
+      // Pulizia slot precedenti
+      while (candidateSlots.length > 0) {
+        const s = candidateSlots.pop();
+        scene.remove(s.pivot);
+      }
+      candidateHitboxes.length = 0;
+      hoveredSlot = null;
+
+      const targetItem = mountableItems[currentStepIndex];
+      if (!targetItem) return;
+
+      // Scegliamo 4 distrattori tra i pezzi non ancora montati (o altri pezzi del calibro se siamo alla fine)
+      let pool = mountableItems.filter((it, idx) => idx !== currentStepIndex && !it.mounted);
+      if (pool.length < 4) {
+        const extra = mountableItems.filter((it, idx) => idx !== currentStepIndex && !pool.includes(it));
+        pool = pool.concat(extra);
+      }
+      // Shuffle pool
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      const chosen = [targetItem, ...pool.slice(0, 4)];
+      // Shuffle dei 5 candidati nelle 5 posizioni
+      for (let i = chosen.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [chosen[i], chosen[j]] = [chosen[j], chosen[i]];
+      }
+
+      const hitGeo = new THREE.SphereGeometry(0.27, 16, 16);
+      const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+
+      chosen.forEach((item, slotIdx) => {
+        const pivot = new THREE.Group();
+        pivot.position.copy(SLOT_POSITIONS[slotIdx]);
+
+        // Clona le mesh del pezzo e centrane il baricentro nel pivot
+        const cloneGroup = new THREE.Group();
+        const box = new THREE.Box3();
+        item.meshes.forEach(m => {
+          m.updateMatrixWorld(true);
+          box.expandByObject(m);
+        });
+        const center = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+        const maxDim = Math.max(size.x, size.y, size.z) || 0.2;
+        // Normalizza dimensione per renderli compatti e ben leggibili senza affollare
+        const baseScale = THREE.MathUtils.clamp(0.34 / maxDim, 0.42, 1.35);
+
+        item.meshes.forEach(m => {
+          const c = m.clone();
+          // Posiziona rispetto al centro mondiale del gruppo
+          const wPos = m.getWorldPosition(new THREE.Vector3());
+          const wQuat = m.getWorldQuaternion(new THREE.Quaternion());
+          const wScale = m.getWorldScale(new THREE.Vector3());
+          c.position.copy(wPos).sub(center);
+          c.quaternion.copy(wQuat);
+          c.scale.copy(wScale);
+          c.visible = true;
+          cloneGroup.add(c);
+        });
+
+        cloneGroup.scale.setScalar(baseScale);
+        // Leggera inclinazione iniziale per mostrare volume 3D
+        cloneGroup.rotation.set(0.38, slotIdx * 0.7, 0.15);
+        pivot.add(cloneGroup);
+
+        const hitbox = new THREE.Mesh(hitGeo, hitMat);
+        pivot.add(hitbox);
+
+        scene.add(pivot);
+
+        const slotObj = {
+          pivot,
+          cloneGroup,
+          hitbox,
+          item,
+          basePos: SLOT_POSITIONS[slotIdx].clone(),
+          baseScale: 1.0,
+          targetScale: 1.0,
+          currentScale: 1.0,
+          phase: slotIdx * 1.25,
+          rotSpeed: 0.48 + (slotIdx % 3) * 0.12
+        };
+        hitbox.userData.slot = slotObj;
+        candidateSlots.push(slotObj);
+        candidateHitboxes.push(hitbox);
+      });
+    }
+
+    function highlightItem(item, hex, intensity) {
+      item.meshes.forEach(mesh => {
         if (!mesh.material || !('emissive' in mesh.material)) return;
         if (!mesh.userData.clonedMat) {
           mesh.material = mesh.material.clone();
@@ -747,53 +857,34 @@
       });
     }
 
-    function updateStatusUI() {
-      clearTimeout(errorStripTimer);
-      statusStripEl.classList.remove('error-strip');
+    function installStepItem(slotObj) {
+      const item = slotObj.item;
+      if (item.mounted) return;
+      item.mounted = true;
+      attemptsTotal++;
 
-      const mountedCount = mountableItems.filter((it) => it.mounted).length;
-      const total = mountableItems.length;
-      progressPillEl.textContent = `${mountedCount} / ${total} mounted`;
-      cycleBadgeEl.textContent = CYCLE_TITLES[currentCycle] || `Cycle ${currentCycle}/${maxCycle}`;
+      const gained = stepHadError ? 40 : 100;
+      if (!stepHadError) firstTryHits++;
+      score += gained;
+      stepHadError = false;
 
-      const next = getNextPendingItem();
-      if (!next) {
-        cycleBadgeEl.textContent = 'Assembly complete';
-        stepBadgeEl.textContent = 'Done';
-        stepInstructionEl.textContent = '🎉 Well done! All 3 cycles are complete and all screws are seated.';
-        targetMarker.visible = false;
-        return;
-      }
-
-      const stepNum = mountedCount + 1;
-      stepBadgeEl.textContent = `Step ${stepNum}/${total}`;
-      stepInstructionEl.textContent = guidedMode
-        ? `Pick from the tray: ${next.meta.en}`
-        : `Free mode (Batch ${currentCycle}): pick any visible part on the tray`;
-
-      getActiveCycleItems().forEach((it) => {
-        if (it.mounted || it === draggedItem || it === hoveredItem) return;
-        const highlight = guidedMode && it === next;
-        setItemHighlight(it, highlight ? 0xd4af37 : 0x000000, highlight ? 0.35 : 0);
-      });
-    }
-
-    function moveItemVisualCenterTo(item, targetWorldCenter) {
+      // Posiziona temporaneamente il pezzo reale sul punto dello slot cliccato e fallo volare in sede
+      const startWorld = slotObj.pivot.position.clone();
       const box = new THREE.Box3();
-      item.meshes.forEach((m) => {
+      item.meshes.forEach(m => {
+        m.visible = true;
         m.updateMatrixWorld(true);
         box.expandByObject(m);
       });
-      const currentWorldCenter = box.getCenter(new THREE.Vector3());
-      const worldDelta = targetWorldCenter.clone().sub(currentWorldCenter);
+      const curWorldCenter = box.getCenter(new THREE.Vector3());
+      const worldDelta = startWorld.clone().sub(curWorldCenter);
 
-      item.meshes.forEach((mesh) => {
+      const flyEntries = item.meshes.map((mesh, idx) => {
         if (mesh.parent) {
           const pQuat = new THREE.Quaternion();
           mesh.parent.getWorldQuaternion(pQuat);
           const pScale = new THREE.Vector3();
           mesh.parent.getWorldScale(pScale);
-
           const localDelta = worldDelta.clone().applyQuaternion(pQuat.invert());
           localDelta.x /= pScale.x || 1;
           localDelta.y /= pScale.y || 1;
@@ -802,523 +893,373 @@
         } else {
           mesh.position.add(worldDelta);
         }
-        mesh.updateMatrixWorld(true);
-      });
-    }
-
-    function animateItemToPositions(entries, durationMs = 280, onDone = null) {
-      animations.push({
-        entries: entries.map((e) => ({
-          mesh: e.mesh,
-          start: e.mesh.position.clone(),
-          end: e.targetLocalPos.clone()
-        })),
-        startTime: performance.now(),
-        duration: durationMs,
-        onDone
-      });
-    }
-
-    function triggerMagneticScrews(item) {
-      if (!item.screws || item.screws.length === 0) return;
-      item.screws.forEach((sc, idx) => {
-        sc.mesh.visible = true;
-        const dropStart = sc.assembledLocalPos.clone().add(new THREE.Vector3(0, 0.45 + idx * 0.08, 0));
-        sc.mesh.position.copy(dropStart);
-        setTimeout(() => {
-          animateItemToPositions([{ mesh: sc.mesh, targetLocalPos: sc.assembledLocalPos }], 280);
-        }, idx * 65);
-      });
-    }
-
-    function activateCycleTray(cycleNumber, announce = false) {
-      currentCycle = cycleNumber;
-      hoveredItem = null;
-      hoverPillEl.classList.remove('visible');
-
-      mountableItems.forEach((it) => {
-        if (!it.mounted) {
-          setItemVisible(it, it.meta.cycle === currentCycle);
-        }
+        return {
+          obj: mesh,
+          endPos: item.assembledLocalPositions[idx]
+        };
       });
 
-      const batch = getActiveCycleItems().filter((it) => !it.mounted);
-      if (batch.length === 0) {
-        updateStatusUI();
-        return;
-      }
-
-      const cols = 2;
-      const rows = Math.ceil(batch.length / cols);
-      const spacingX = 1.12;
-      const spacingZ = 1.02;
-      const trayWidth = cols * spacingX + 0.55;
-      const trayDepth = rows * spacingZ + 0.55;
-      const trayCenterX = -1.82;
-
-      trayMesh.geometry.dispose();
-      trayMesh.geometry = new THREE.PlaneGeometry(trayWidth, trayDepth);
-      trayMesh.position.set(trayCenterX, TRAY_Y, 0);
-
-      trayBorder.geometry.dispose();
-      trayBorder.geometry = new THREE.EdgesGeometry(trayMesh.geometry);
-      trayBorder.position.set(trayCenterX, TRAY_Y + 0.002, 0);
-
-      const startX = trayCenterX - ((cols - 1) * spacingX) / 2;
-      const startZ = -((rows - 1) * spacingZ) / 2;
-
-      batch.forEach((item, idx) => {
-        const col = idx % cols;
-        const row = Math.floor(idx / cols);
-
-        const slotX = startX + col * spacingX;
-        const slotZ = startZ + row * spacingZ;
-        const targetCenter = new THREE.Vector3(
-          slotX,
-          TRAY_Y + 0.02 + item.halfHeight,
-          slotZ
-        );
-
-        moveItemVisualCenterTo(item, targetCenter);
-        item.trayLocalPositions = item.meshes.map((m) => m.position.clone());
-        item.trayWorldCenter = targetCenter.clone();
-
-        item.hitbox.position.set(slotX, TRAY_Y + 0.10, slotZ);
-        item.hitbox.visible = true;
+      highlightItem(item, 0x22c55e, 0.55);
+      animateEntries(flyEntries, 460, () => {
+        // Una volta montato, nessun effetto pop-up o bagliore residuo
+        highlightItem(item, 0x000000, 0);
+        triggerSoftScrews(item);
       });
 
-      if (announce) {
-        showBanner(`📦 ${CYCLE_TITLES[currentCycle]} ready on the bench!`, 'success', 2600);
-      }
-      updateStatusUI();
-    }
+      // Feedback verde & scheda tecnica
+      flashStrip('success-strip', 1600);
+      showBanner(
+        TXT.msgOk.replace('{target}', item.meta.label).replace('{pts}', gained),
+        'success',
+        1800
+      );
 
-    function completeItemAssembly(item) {
-      if (item.mounted) return;
-      item.mounted = true;
-      item.hitbox.visible = false;
-      setItemHighlight(item, 0x27ae60, 0.45);
-
-      const targets = item.meshes.map((m, idx) => ({
-        mesh: m,
-        targetLocalPos: item.assembledLocalPositions[idx]
-      }));
-
-      animateItemToPositions(targets, 240, () => {
-        setItemHighlight(item, 0x000000, 0);
-        triggerMagneticScrews(item);
-
-        const remainingInCycle = getActiveCycleItems().filter((it) => !it.mounted);
-        if (remainingInCycle.length === 0 && currentCycle < maxCycle) {
-          setTimeout(() => {
-            activateCycleTray(currentCycle + 1, true);
-          }, 550);
-        }
-      });
-
-      statusStripEl.classList.remove('error-strip');
-      statusStripEl.classList.add('success-strip');
-      setTimeout(() => statusStripEl.classList.remove('success-strip'), 2000);
-
-      showBanner(`✅ Mounted: "${item.meta.en}"`, 'success', 2200);
-
-      cardNameEl.textContent = item.meta.en;
-      cardMultilangEl.textContent = `FR: ${item.meta.fr}  •  DE: ${item.meta.de}`;
+      cardNameEl.textContent = item.meta.label;
+      cardFrSubEl.textContent = item.meta.frSub ? item.meta.frSub : 'ETA 6498-1';
       cardRoleEl.textContent = item.meta.role;
       cardLubeEl.textContent = item.meta.lube;
 
-      updateStatusUI();
+      currentStepIndex++;
+      rebuildFloatingCandidates();
+      updateHUD();
     }
 
-    function resetAllCycles() {
-      hideBanner();
-      mountableItems.forEach((it) => {
-        it.mounted = false;
-        setItemHighlight(it, 0x000000, 0);
+    function handleWrongChoice(slotObj) {
+      attemptsTotal++;
+      stepHadError = true;
+      score = Math.max(0, score - 15);
+      const targetItem = mountableItems[currentStepIndex];
+
+      // Flash rosso sul candidato sbagliato
+      slotObj.cloneGroup.traverse(c => {
+        if (c.isMesh && c.material && 'emissive' in c.material) {
+          c.material = c.material.clone();
+          c.material.emissive.setHex(0xef4444);
+          c.material.emissiveIntensity = 0.9;
+          setTimeout(() => {
+            if (c.material) {
+              c.material.emissive.setHex(0x000000);
+              c.material.emissiveIntensity = 0;
+            }
+          }, 650);
+        }
       });
-      magneticScrews.forEach((sc) => {
+
+      flashStrip('error-strip', 2200);
+      showBanner(
+        TXT.msgWrong.replace('{target}', targetItem ? targetItem.meta.label : ''),
+        'error',
+        2400
+      );
+      updateHUD();
+    }
+
+    function resetAtelier() {
+      clearTimeout(bannerTimer);
+      clearTimeout(stripTimer);
+      feedbackBannerEl.className = '';
+      statusStripEl.classList.remove('error-strip', 'success-strip');
+
+      currentStepIndex = 0;
+      score = 0;
+      attemptsTotal = 0;
+      firstTryHits = 0;
+      stepHadError = false;
+
+      mountableItems.forEach(it => {
+        it.mounted = false;
+        highlightItem(it, 0x000000, 0);
+        it.meshes.forEach((m, idx) => {
+          m.position.copy(it.assembledLocalPositions[idx]);
+          m.visible = false;
+        });
+      });
+      magneticScrews.forEach(sc => {
+        sc.mesh.position.copy(sc.assembledPos);
         sc.mesh.visible = false;
       });
-      activateCycleTray(1, false);
+
+      rebuildFloatingCandidates();
+      updateHUD();
     }
 
+    // Caricamento nuovo GLB con fallback percorso
     const loaderEl = document.getElementById('loader-overlay');
     const loaderTextEl = document.getElementById('loader-text');
+    const gltfLoader = new GLTFLoader();
 
-    new GLTFLoader().load(
-      MODEL_URL,
-      (gltf) => {
-        const root = gltf.scene;
+    function loadModelAt(pathIdx) {
+      if (pathIdx >= CANDIDATE_MODELS.length) {
+        loaderTextEl.textContent = 'GLB not found: ETA_6498-1_Movement_parts.glb';
+        return;
+      }
+      gltfLoader.load(
+        CANDIDATE_MODELS[pathIdx],
+        (gltf) => {
+          const root = gltf.scene;
 
-        const box = new THREE.Box3().setFromObject(root);
-        const size = box.getSize(new THREE.Vector3());
-        const maxDim = Math.max(size.x, size.y, size.z) || 1;
-        root.scale.setScalar(2.35 / maxDim);
+          // Scala e orienta il calibro in orizzontale sul lato sinistro del banco
+          const box = new THREE.Box3().setFromObject(root);
+          const size = box.getSize(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+          root.scale.setScalar(2.35 / maxDim);
 
-        const sBox = new THREE.Box3().setFromObject(root);
-        const sSize = sBox.getSize(new THREE.Vector3());
-        if (sSize.z < sSize.y && sSize.z < sSize.x) {
-          root.rotation.x = -Math.PI / 2;
-        }
-
-        const cBox = new THREE.Box3().setFromObject(root);
-        const center = cBox.getCenter(new THREE.Vector3());
-        root.position.sub(center);
-
-        const alignedBox = new THREE.Box3().setFromObject(root);
-        root.position.x += 0.92;
-        root.position.y += (TRAY_Y - alignedBox.min.y);
-
-        scene.add(root);
-        root.updateMatrixWorld(true);
-
-        const groupedByKey = new Map();
-        const orphanMeshes = [];
-
-        root.traverse((child) => {
-          if (!child.isMesh) return;
-
-          let fullName = '';
-          let cur = child;
-          while (cur && cur !== root) {
-            if (cur.name) fullName += ' ' + cur.name;
-            cur = cur.parent;
-          }
-          fullName = fullName.trim();
-
-          const wBox = new THREE.Box3().setFromObject(child);
-          const wCenter = wBox.getCenter(new THREE.Vector3());
-          const wSize = wBox.getSize(new THREE.Vector3());
-          const diag = wSize.length();
-
-          if (BASE_RE.test(fullName) || diag > 1.85) {
-            return;
+          const sBox = new THREE.Box3().setFromObject(root);
+          const sSize = sBox.getSize(new THREE.Vector3());
+          if (sSize.z < sSize.y && sSize.z < sSize.x) {
+            root.rotation.x = -Math.PI / 2;
           }
 
-          if (SCREW_RE.test(fullName) || diag < 0.28) {
-            magneticScrews.push({
-              mesh: child,
-              assembledLocalPos: child.position.clone(),
-              worldCenter: wCenter.clone()
-            });
-            return;
-          }
+          const cBox = new THREE.Box3().setFromObject(root);
+          const center = cBox.getCenter(new THREE.Vector3());
+          root.position.sub(center);
+          root.position.x -= 0.72; // Posiziona il movimento a sinistra, lasciando spazio ai 5 pezzi a destra
 
-          const catalogEntry = matchCatalog(fullName);
-          if (catalogEntry) {
-            if (!groupedByKey.has(catalogEntry.key)) {
-              groupedByKey.set(catalogEntry.key, {
-                meta: catalogEntry,
-                meshes: []
+          scene.add(root);
+          root.updateMatrixWorld(true);
+
+          const groupedByKey = new Map();
+          const orphanMeshes = [];
+
+          root.traverse(child => {
+            if (!child.isMesh) return;
+            let fullName = '';
+            let cur = child;
+            while (cur && cur !== root) {
+              if (cur.name) fullName += ' ' + cur.name;
+              cur = cur.parent;
+            }
+            fullName = fullName.trim();
+
+            const wBox = new THREE.Box3().setFromObject(child);
+            const wCenter = wBox.getCenter(new THREE.Vector3());
+            const wSize = wBox.getSize(new THREE.Vector3());
+            const diag = wSize.length();
+
+            // 1. Platina resta sempre visibile sul banco come base
+            if (BASE_RE.test(fullName)) {
+              child.visible = true;
+              return;
+            }
+
+            // 2. Viti di fissaggio escluse dai candidati -> scendono automaticamente
+            if (SCREW_RE.test(fullName)) {
+              magneticScrews.push({
+                mesh: child,
+                assembledPos: child.position.clone(),
+                worldCenter: wCenter.clone()
               });
+              return;
             }
-            groupedByKey.get(catalogEntry.key).meshes.push(child);
-          } else {
-            orphanMeshes.push({ mesh: child, wCenter });
-          }
-        });
 
-        orphanMeshes.forEach((orp) => {
-          let bestGroup = null;
-          let bestDist = Infinity;
-          groupedByKey.forEach((grp) => {
-            const gBox = new THREE.Box3();
-            grp.meshes.forEach((m) => gBox.expandByObject(m));
-            const d = orp.wCenter.distanceTo(gBox.getCenter(new THREE.Vector3()));
-            if (d < bestDist) {
-              bestDist = d;
-              bestGroup = grp;
+            // 3. Match catalogo sequenza ufficiale ETA
+            let matched = null;
+            for (const entry of CATALOG) {
+              if (entry.pattern.test(fullName) && !(entry.exclude && entry.exclude.test(fullName))) {
+                matched = entry;
+                break;
+              }
+            }
+
+            if (matched) {
+              if (!groupedByKey.has(matched.key)) {
+                groupedByKey.set(matched.key, { meta: matched, meshes: [] });
+              }
+              groupedByKey.get(matched.key).meshes.push(child);
+            } else {
+              orphanMeshes.push({ mesh: child, wCenter });
             }
           });
-          if (bestGroup) {
-            bestGroup.meshes.push(orp.mesh);
-          } else {
-            magneticScrews.push({
-              mesh: orp.mesh,
-              assembledLocalPos: orp.mesh.position.clone(),
-              worldCenter: orp.wCenter.clone()
+
+          // Aggancia eventuali sotto-mesh al gruppo più vicino
+          orphanMeshes.forEach(orp => {
+            let bestGrp = null;
+            let bestDist = Infinity;
+            groupedByKey.forEach(grp => {
+              const gBox = new THREE.Box3();
+              grp.meshes.forEach(m => gBox.expandByObject(m));
+              const d = orp.wCenter.distanceTo(gBox.getCenter(new THREE.Vector3()));
+              if (d < bestDist) {
+                bestDist = d;
+                bestGrp = grp;
+              }
             });
-          }
-        });
+            if (bestGrp) bestGrp.meshes.push(orp.mesh);
+          });
 
-        const hitGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.30, 16);
-        const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+          groupedByKey.forEach(grp => {
+            const gBox = new THREE.Box3();
+            grp.meshes.forEach(m => gBox.expandByObject(m));
+            mountableItems.push({
+              meta: grp.meta,
+              meshes: grp.meshes,
+              assembledLocalPositions: grp.meshes.map(m => m.position.clone()),
+              assembledWorldCenter: gBox.getCenter(new THREE.Vector3()),
+              screws: [],
+              mounted: false
+            });
+          });
 
-        groupedByKey.forEach((grp) => {
-          const groupBox = new THREE.Box3();
-          grp.meshes.forEach((m) => groupBox.expandByObject(m));
-          const groupCenter = groupBox.getCenter(new THREE.Vector3());
-          const groupSize = groupBox.getSize(new THREE.Vector3());
+          mountableItems.sort((a, b) => a.meta.order - b.meta.order);
 
-          const hitbox = new THREE.Mesh(hitGeo, hitMat);
-          scene.add(hitbox);
-
-          const item = {
-            meshes: grp.meshes,
-            hitbox,
-            assembledLocalPositions: grp.meshes.map((m) => m.position.clone()),
-            assembledWorldCenter: groupCenter.clone(),
-            halfHeight: Math.max(0.02, groupSize.y * 0.5),
-            meta: grp.meta,
-            screws: [],
-            mounted: false
-          };
-
-          hitbox.userData.item = item;
-          hitboxes.push(hitbox);
-          mountableItems.push(item);
-        });
-
-        mountableItems.sort((a, b) => a.meta.order - b.meta.order);
-        maxCycle = mountableItems.reduce((mx, it) => Math.max(mx, it.meta.cycle), 1);
-
-        magneticScrews.forEach((sc) => {
-          let bestItem = null;
-          let bestDist = Infinity;
-          mountableItems.forEach((it) => {
-            const d = sc.worldCenter.distanceTo(it.assembledWorldCenter);
-            const weight = /bridge|pont|crown|couronne|ratchet|rochet/i.test(it.meta.en) ? 0.55 : 1.0;
-            if (d * weight < bestDist) {
-              bestDist = d * weight;
-              bestItem = it;
+          // Collega ogni vite al ponte/componente corrispondente
+          magneticScrews.forEach(sc => {
+            let bestItem = null;
+            let bestScore = Infinity;
+            mountableItems.forEach(it => {
+              const d = sc.worldCenter.distanceTo(it.assembledWorldCenter);
+              const bonus = /bridge|crown|ratchet|click|setting_lever|setting_jumper/.test(it.meta.key) ? 0.45 : 1.2;
+              if (d * bonus < bestScore) {
+                bestScore = d * bonus;
+                bestItem = it;
+              }
+            });
+            if (bestItem) {
+              bestItem.screws.push(sc);
+            } else {
+              sc.mesh.visible = true;
             }
           });
-          if (bestItem) {
-            bestItem.screws.push(sc);
-          } else {
-            sc.mesh.visible = true;
-          }
-        });
 
-        resetAllCycles();
-
-        loaderEl.style.opacity = '0';
-        setTimeout(() => loaderEl.remove(), 300);
-      },
-      (xhr) => {
-        if (xhr.total > 0) {
-          loaderTextEl.textContent = `Loading: ${Math.round((xhr.loaded / xhr.total) * 100)}%`;
-        }
-      },
-      (err) => {
-        console.error(err);
-        loaderTextEl.textContent = 'Error loading ../ETA6498-1_Web.glb';
-      }
-    );
-
-    const raycaster = new THREE.Raycaster();
-    const pointer = new THREE.Vector2();
-    const dragPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -(TRAY_Y + 0.28));
-    const dragIntersect = new THREE.Vector3();
-
-    function updatePointerCoords(ev) {
-      const rect = renderer.domElement.getBoundingClientRect();
-      pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+          resetAtelier();
+          loaderEl.style.opacity = '0';
+          setTimeout(() => loaderEl.remove(), 300);
+        },
+        undefined,
+        () => loadModelAt(pathIdx + 1)
+      );
     }
+    loadModelAt(0);
 
-    function pickTrayItem(ev) {
-      updatePointerCoords(ev);
-      raycaster.setFromCamera(pointer, camera);
+    // Raycasting per hover (pop-up ingrandimento) e clic diretto sui 5 candidati
+    const raycaster = new THREE.Raycaster();
+    const pointerNDC = new THREE.Vector2();
 
-      const activeHitboxes = hitboxes.filter((hb) => hb.visible && hb.userData.item && !hb.userData.item.mounted);
-      const hbHits = raycaster.intersectObjects(activeHitboxes, false);
-      if (hbHits.length > 0 && hbHits[0].object.userData.item) {
-        return hbHits[0].object.userData.item;
+    function pickCandidateSlot(ev) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointerNDC.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNDC.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointerNDC, camera);
+      const hits = raycaster.intersectObjects(candidateHitboxes, false);
+      if (hits.length > 0 && hits[0].object.userData.slot) {
+        return hits[0].object.userData.slot;
       }
-
-      const pendingMeshes = [];
-      getActiveCycleItems().forEach((it) => {
-        if (!it.mounted) pendingMeshes.push(...it.meshes);
-      });
-      const meshHits = raycaster.intersectObjects(pendingMeshes, false);
-      if (meshHits.length > 0) {
-        return mountableItems.find((it) => !it.mounted && it.meshes.includes(meshHits[0].object)) || null;
-      }
-
-      if (raycaster.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -TRAY_Y), dragIntersect)) {
-        let nearest = null;
-        let minD = 0.42;
-        getActiveCycleItems().forEach((it) => {
-          if (it.mounted) return;
-          const d = Math.hypot(dragIntersect.x - it.trayWorldCenter.x, dragIntersect.z - it.trayWorldCenter.z);
-          if (d < minD) {
-            minD = d;
-            nearest = it;
-          }
-        });
-        if (nearest) return nearest;
-      }
-
       return null;
     }
 
     renderer.domElement.addEventListener('pointermove', (ev) => {
-      if (draggedItem) {
-        updatePointerCoords(ev);
-        raycaster.setFromCamera(pointer, camera);
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointerClient.x = ev.clientX - rect.left;
+      pointerClient.y = ev.clientY - rect.top;
+      pointerClient.inside = true;
 
-        if (raycaster.ray.intersectPlane(dragPlane, dragIntersect)) {
-          moveItemVisualCenterTo(draggedItem, dragIntersect);
-          tweezersGroup.position.set(dragIntersect.x + 0.06, dragIntersect.y + 0.03, dragIntersect.z);
-
-          const distToSlot = Math.hypot(
-            dragIntersect.x - draggedItem.assembledWorldCenter.x,
-            dragIntersect.z - draggedItem.assembledWorldCenter.z
-          );
-          if (distToSlot < 0.65) {
-            targetRingMat.color.setHex(0x27ae60);
-            targetMarker.scale.setScalar(1.22);
-          } else {
-            targetRingMat.color.setHex(0xd4af37);
-            targetMarker.scale.setScalar(1.0);
-          }
-        }
-        return;
+      if (loupeActive) {
+        loupeEl.style.left = pointerClient.x + 'px';
+        loupeEl.style.top = pointerClient.y + 'px';
       }
 
-      if (interactionMode !== 'grab') {
-        hoverPillEl.classList.remove('visible');
-        return;
-      }
-
-      const over = pickTrayItem(ev);
-      if (over !== hoveredItem) {
-        if (hoveredItem && !hoveredItem.mounted) {
-          const isNext = guidedMode && hoveredItem === getNextPendingItem();
-          setItemHighlight(hoveredItem, isNext ? 0xd4af37 : 0x000000, isNext ? 0.35 : 0);
-        }
-        hoveredItem = over;
-        if (hoveredItem) {
-          setItemHighlight(hoveredItem, 0x38bdf8, 0.55);
+      const slot = pickCandidateSlot(ev);
+      if (slot !== hoveredSlot) {
+        if (hoveredSlot) hoveredSlot.targetScale = 1.0;
+        hoveredSlot = slot;
+        if (hoveredSlot) {
+          hoveredSlot.targetScale = 1.48; // Pop-up ingrandimento morbido al passaggio del mouse
           stage.classList.add('hover-piece');
-          hoverPillEl.textContent = `🔍 ${hoveredItem.meta.en}`;
-          hoverPillEl.classList.add('visible');
         } else {
           stage.classList.remove('hover-piece');
-          hoverPillEl.classList.remove('visible');
         }
       }
+    });
+
+    renderer.domElement.addEventListener('pointerleave', () => {
+      pointerClient.inside = false;
+      if (hoveredSlot) {
+        hoveredSlot.targetScale = 1.0;
+        hoveredSlot = null;
+      }
+      stage.classList.remove('hover-piece');
     });
 
     renderer.domElement.addEventListener('pointerdown', (ev) => {
-      if (ev.button !== 0 || interactionMode !== 'grab' || mountableItems.length === 0) return;
+      if (ev.button !== 0 || mountableItems.length === 0) return;
+      const slot = pickCandidateSlot(ev);
+      if (!slot) return;
 
-      const hitItem = pickTrayItem(ev);
-      if (!hitItem) return;
+      const targetItem = mountableItems[currentStepIndex];
+      if (!targetItem) return;
 
-      const nextExpected = getNextPendingItem();
-      if (guidedMode && nextExpected && hitItem !== nextExpected) {
-        setItemHighlight(hitItem, 0xef4444, 0.85);
-        setTimeout(() => {
-          if (!hitItem.mounted) setItemHighlight(hitItem, 0x000000, 0);
-        }, 800);
-
-        showTemporaryWrongPieceError(hitItem.meta.en, nextExpected.meta.en);
-        return;
-      }
-
-      draggedItem = hitItem;
-      hoverPillEl.classList.remove('visible');
-      stage.classList.add('grabbing');
-      setItemHighlight(draggedItem, 0xd4af37, 0.7);
-
-      targetMarker.position.set(
-        draggedItem.assembledWorldCenter.x,
-        draggedItem.assembledWorldCenter.y + 0.04,
-        draggedItem.assembledWorldCenter.z
-      );
-      targetMarker.visible = true;
-
-      tweezersGroup.visible = true;
-      showBanner(`🤏 ${draggedItem.meta.en} — Drop onto the golden target`, 'normal');
-    });
-
-    window.addEventListener('pointerup', () => {
-      if (!draggedItem) return;
-
-      const boxNow = new THREE.Box3();
-      draggedItem.meshes.forEach((m) => boxNow.expandByObject(m));
-      const centerNow = boxNow.getCenter(new THREE.Vector3());
-      const dist = Math.hypot(
-        centerNow.x - draggedItem.assembledWorldCenter.x,
-        centerNow.z - draggedItem.assembledWorldCenter.z
-      );
-
-      tweezersGroup.visible = false;
-      targetMarker.visible = false;
-      stage.classList.remove('grabbing');
-
-      const itemToCheck = draggedItem;
-      draggedItem = null;
-
-      if (dist < 0.75) {
-        completeItemAssembly(itemToCheck);
+      if (slot.item === targetItem) {
+        installStepItem(slot);
       } else {
-        hideBanner();
-        setItemHighlight(itemToCheck, 0x000000, 0);
-        const backTargets = itemToCheck.meshes.map((m, idx) => ({
-          mesh: m,
-          targetLocalPos: itemToCheck.trayLocalPositions[idx]
-        }));
-        animateItemToPositions(backTargets, 240, updateStatusUI);
+        handleWrongChoice(slot);
       }
     });
 
-    const btnGuided = document.getElementById('btn-mode-guided');
-    const btnFree = document.getElementById('btn-mode-free');
+    // Regolazione ingrandimento lente con rotella del mouse quando la lente è attiva
+    renderer.domElement.addEventListener('wheel', (ev) => {
+      if (!loupeActive) return;
+      ev.preventDefault();
+      loupeZoom = THREE.MathUtils.clamp(loupeZoom + (ev.deltaY < 0 ? 0.35 : -0.35), 1.8, 4.5);
+      loupeEl.setAttribute('data-zoom', loupeZoom.toFixed(1) + '×');
+    }, { passive: false });
 
-    btnGuided.addEventListener('click', () => {
-      guidedMode = true;
-      btnGuided.classList.add('active');
-      btnFree.classList.remove('active');
-      hideBanner();
-      updateStatusUI();
+    // Pulsante Lente d'Ingrandimento
+    const btnLoupe = document.getElementById('btn-loupe');
+    btnLoupe.addEventListener('click', () => {
+      loupeActive = !loupeActive;
+      btnLoupe.classList.toggle('active', loupeActive);
+      btnLoupe.textContent = loupeActive ? TXT.btnLoupeOff : TXT.btnLoupe;
+      stage.classList.toggle('loupe-active', loupeActive);
+      loupeEl.style.display = loupeActive ? 'block' : 'none';
+      if (loupeActive) {
+        loupeEl.style.left = (stage.clientWidth * 0.5) + 'px';
+        loupeEl.style.top = (stage.clientHeight * 0.5) + 'px';
+        showBanner(TXT.loupeHint, 'success', 2800);
+      }
     });
 
-    btnFree.addEventListener('click', () => {
-      guidedMode = false;
-      btnFree.classList.add('active');
-      btnGuided.classList.remove('active');
-      hideBanner();
-      updateStatusUI();
+    // Pulsante Indice (fa pulsare il candidato corretto)
+    document.getElementById('btn-hint').addEventListener('click', () => {
+      const targetItem = mountableItems[currentStepIndex];
+      const rightSlot = candidateSlots.find(s => s.item === targetItem);
+      if (!rightSlot) return;
+      rightSlot.targetScale = 1.62;
+      setTimeout(() => {
+        if (hoveredSlot !== rightSlot) rightSlot.targetScale = 1.0;
+      }, 1100);
     });
 
-    document.getElementById('btn-auto-place').addEventListener('click', () => {
-      const next = getNextPendingItem();
-      if (next) completeItemAssembly(next);
+    // Pulsante Auto-montaggio passo corrente
+    document.getElementById('btn-auto').addEventListener('click', () => {
+      const targetItem = mountableItems[currentStepIndex];
+      const rightSlot = candidateSlots.find(s => s.item === targetItem);
+      if (rightSlot) installStepItem(rightSlot);
     });
 
-    document.getElementById('btn-reset-all').addEventListener('click', () => {
-      resetAllCycles();
-      cardNameEl.textContent = 'Bench reset (Cycle 1/3)';
-      cardMultilangEl.textContent = '—';
-      cardRoleEl.textContent = 'Grab a Cycle 1 part from the tray on the left to start assembly.';
-      cardLubeEl.textContent = 'Corresponding screws will seat automatically.';
-    });
+    document.getElementById('btn-reset').addEventListener('click', resetAtelier);
 
-    function zoomCam(factor) {
-      const offset = camera.position.clone().sub(controls.target);
-      offset.setLength(THREE.MathUtils.clamp(offset.length() * factor, 1.2, 12.0));
-      camera.position.copy(controls.target).add(offset);
-      controls.update();
+    // Gestione Fullscreen (obbligatorio per sbloccare l'Atelier dal sito)
+    const btnStartFs = document.getElementById('btn-start-fullscreen');
+    const btnFs = document.getElementById('btn-fullscreen');
+
+    function enterAtelierFullscreen() {
+      if (stage.requestFullscreen) {
+        stage.requestFullscreen().catch(() => {
+          stage.classList.add('active-unlocked');
+        });
+      } else if (stage.webkitRequestFullscreen) {
+        stage.webkitRequestFullscreen();
+      } else {
+        stage.classList.add('active-unlocked');
+      }
     }
 
-    document.getElementById('hud-zoom-in').addEventListener('click', () => zoomCam(0.85));
-    document.getElementById('hud-zoom-out').addEventListener('click', () => zoomCam(1.18));
-    document.getElementById('hud-reset-cam').addEventListener('click', () => {
-      camera.position.copy(DEFAULT_CAM_POS);
-      controls.target.copy(DEFAULT_CAM_TARGET);
-      setInteractionMode('grab');
-      controls.update();
-    });
-
-    const fsBtn = document.getElementById('hud-fullscreen');
-    fsBtn.addEventListener('click', () => {
-      if (!document.fullscreenElement) {
-        shellEl.requestFullscreen?.();
+    btnStartFs.addEventListener('click', enterAtelierFullscreen);
+    btnFs.addEventListener('click', () => {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        enterAtelierFullscreen();
       } else {
-        document.exitFullscreen?.();
+        (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
       }
     });
 
@@ -1328,21 +1269,26 @@
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
-      fsBtn.textContent = document.fullscreenElement === shellEl ? '✕ Exit' : '⛶ Full Screen';
+      const isFs = document.fullscreenElement === stage || document.webkitFullscreenElement === stage;
+      btnFs.textContent = isFs ? TXT.btnExitFs : TXT.btnEnterFs;
     }
-
     document.addEventListener('fullscreenchange', onResize);
+    document.addEventListener('webkitfullscreenchange', onResize);
     window.addEventListener('resize', onResize);
 
+    // Loop di animazione + rendering lente d'ingrandimento
     function animate(now) {
       requestAnimationFrame(animate);
+      const tSec = now * 0.001;
 
+      // Animazioni di volo pezzi e discesa morbida viti
       for (let i = animations.length - 1; i >= 0; i--) {
         const a = animations[i];
         const t = Math.min(1, (now - a.startTime) / a.duration);
         const ease = 1 - Math.pow(1 - t, 3);
-        a.entries.forEach((ent) => {
-          ent.mesh.position.lerpVectors(ent.start, ent.end, ease);
+        a.entries.forEach(ent => {
+          ent.obj.position.lerpVectors(ent.startPos, ent.endPos, ease);
+          ent.obj.scale.lerpVectors(ent.startScale, ent.endScale, ease);
         });
         if (t >= 1) {
           animations.splice(i, 1);
@@ -1350,8 +1296,49 @@
         }
       }
 
+      // Fluttuazione, rotazione continua e pop-up hover dei 5 candidati
+      candidateSlots.forEach(slot => {
+        slot.pivot.position.y = slot.basePos.y + Math.sin(tSec * 2.1 + slot.phase) * 0.032;
+        slot.cloneGroup.rotation.y += slot.rotSpeed * 0.016;
+        slot.currentScale += (slot.targetScale - slot.currentScale) * 0.16;
+        slot.pivot.scale.setScalar(slot.currentScale);
+      });
+
       controls.update();
+
+      const w = renderer.domElement.clientWidth || stage.clientWidth;
+      const h = renderer.domElement.clientHeight || stage.clientHeight;
+
+      // 1. Render vista principale a schermo intero
+      renderer.setViewport(0, 0, w, h);
+      renderer.setScissor(0, 0, w, h);
       renderer.render(scene, camera);
+
+      // 2. Render lente d'ingrandimento circolare attorno al cursore
+      if (loupeActive && pointerClient.inside) {
+        const LOUPE_PX = 210;
+        const cx = pointerClient.x;
+        const cy = h - pointerClient.y; // WebGL Y parte dal basso
+        const left = Math.max(0, Math.round(cx - LOUPE_PX / 2));
+        const bottom = Math.max(0, Math.round(cy - LOUPE_PX / 2));
+
+        // Punta la loupeCamera esattamente sul raggio sotto il cursore
+        const ndcX = (pointerClient.x / w) * 2 - 1;
+        const ndcY = -(pointerClient.y / h) * 2 + 1;
+        raycaster.setFromCamera(new THREE.Vector2(ndcX, ndcY), camera);
+        const focusPoint = new THREE.Vector3();
+        raycaster.ray.at(camera.position.distanceTo(controls.target), focusPoint);
+
+        loupeCamera.position.copy(camera.position);
+        loupeCamera.fov = camera.fov / loupeZoom;
+        loupeCamera.aspect = 1;
+        loupeCamera.lookAt(focusPoint);
+        loupeCamera.updateProjectionMatrix();
+
+        renderer.setViewport(left, bottom, LOUPE_PX, LOUPE_PX);
+        renderer.setScissor(left, bottom, LOUPE_PX, LOUPE_PX);
+        renderer.render(scene, loupeCamera);
+      }
     }
     requestAnimationFrame(animate);
   </script>
