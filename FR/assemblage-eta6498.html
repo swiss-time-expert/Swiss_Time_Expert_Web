@@ -612,8 +612,8 @@
 
     // Camera principale (calibro orizzontale a sinistra + 5 candidati flottanti a destra)
     const camera = new THREE.PerspectiveCamera(35, stage.clientWidth / stage.clientHeight, 0.01, 100);
-    const DEFAULT_CAM_POS = new THREE.Vector3(0.15, 3.85, 2.55);
-    const DEFAULT_CAM_TARGET = new THREE.Vector3(0.15, 0.0, 0.0);
+    const DEFAULT_CAM_POS = new THREE.Vector3(0.18, 3.85, 2.55);
+    const DEFAULT_CAM_TARGET = new THREE.Vector3(0.18, 0.0, 0.0);
     camera.position.copy(DEFAULT_CAM_POS);
 
     // Camera secondaria dedicata alla Lente d'Ingrandimento
@@ -655,11 +655,11 @@
 
     // Posizioni dei 5 slot flottanti sul lato destro dello schermo (colonna sfalsata elegante)
     const SLOT_POSITIONS = [
-      new THREE.Vector3(1.55, 0.62, -0.78),
-      new THREE.Vector3(2.18, 0.56, -0.38),
-      new THREE.Vector3(1.55, 0.50,  0.02),
-      new THREE.Vector3(2.18, 0.44,  0.42),
-      new THREE.Vector3(1.55, 0.38,  0.82)
+      new THREE.Vector3(-1.35, 0.62, -0.78),
+      new THREE.Vector3(-1.98, 0.56, -0.38),
+      new THREE.Vector3(-1.35, 0.50,  0.02),
+      new THREE.Vector3(-1.98, 0.44,  0.42),
+      new THREE.Vector3(-1.35, 0.38,  0.82)
     ];
 
     const statusStripEl = document.getElementById('status-strip');
@@ -1013,7 +1013,7 @@
           const cBox = new THREE.Box3().setFromObject(root);
           const center = cBox.getCenter(new THREE.Vector3());
           root.position.sub(center);
-          root.position.x -= 0.72; // Posiziona il movimento a sinistra, lasciando spazio ai 5 pezzi a destra
+          root.position.x += 0.72; // Posiziona il movimento a destra, lasciando spazio ai 5 pezzi a sinistra
 
           scene.add(root);
           root.updateMatrixWorld(true);
@@ -1052,10 +1052,12 @@
               return;
             }
 
-            // 3. Match catalogo sequenza ufficiale ETA
+            // 3. Match catalogo sequenza ufficiale ETA (normalizza trattini/spazi)
+            const normName = fullName.replace(/[_–—-]+/g, ' ');
             let matched = null;
             for (const entry of CATALOG) {
-              if (entry.pattern.test(fullName) && !(entry.exclude && entry.exclude.test(fullName))) {
+              if ((entry.pattern.test(fullName) || entry.pattern.test(normName)) &&
+                  !(entry.exclude && (entry.exclude.test(fullName) || entry.exclude.test(normName)))) {
                 matched = entry;
                 break;
               }
@@ -1322,15 +1324,23 @@
         const left = Math.max(0, Math.round(cx - LOUPE_PX / 2));
         const bottom = Math.max(0, Math.round(cy - LOUPE_PX / 2));
 
-        // Punta la loupeCamera esattamente sul raggio sotto il cursore
+        // Punta la loupeCamera esattamente sul punto sotto il cursore (intersezione mesh o piano y=0)
         const ndcX = (pointerClient.x / w) * 2 - 1;
         const ndcY = -(pointerClient.y / h) * 2 + 1;
         raycaster.setFromCamera(new THREE.Vector2(ndcX, ndcY), camera);
+        const planeY0 = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
         const focusPoint = new THREE.Vector3();
-        raycaster.ray.at(camera.position.distanceTo(controls.target), focusPoint);
+        const hitPlane = raycaster.ray.intersectPlane(planeY0, focusPoint);
+        if (!hitPlane) {
+          raycaster.ray.at(camera.position.distanceTo(controls.target), focusPoint);
+        }
 
-        loupeCamera.position.copy(camera.position);
-        loupeCamera.fov = camera.fov / loupeZoom;
+        // Più alto è loupeZoom (es. 2.6x -> 4.5x), più stretto è il FOV -> più ingrandisce!
+        const effectiveZoom = THREE.MathUtils.clamp(loupeZoom, 1.8, 5.0);
+        const dist = camera.position.distanceTo(focusPoint);
+        const dir = focusPoint.clone().sub(camera.position).normalize();
+        loupeCamera.position.copy(focusPoint).addScaledVector(dir, -Math.min(dist, 2.2));
+        loupeCamera.fov = THREE.MathUtils.clamp(camera.fov / (effectiveZoom * 0.72), 6, 28);
         loupeCamera.aspect = 1;
         loupeCamera.lookAt(focusPoint);
         loupeCamera.updateProjectionMatrix();
