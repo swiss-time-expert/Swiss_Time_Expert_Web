@@ -76,8 +76,7 @@
       user-select: none;
     }
     #canvas-stage.hover-piece { cursor: pointer; }
-    #canvas-stage.loupe-active { cursor: none; }
-    #canvas-stage:fullscreen,
+        #canvas-stage:fullscreen,
     #canvas-stage:-webkit-full-screen {
       width: 100vw !important;
       height: 100vh !important;
@@ -298,38 +297,6 @@
       75% { transform: translateX(calc(-50% + 8px)); }
     }
 
-    /* Cerchio fisico della Lente d'Ingrandimento */
-    #watchmaker-loupe {
-      position: absolute;
-      width: 210px;
-      height: 210px;
-      border-radius: 50%;
-      border: 4px solid #d4af37;
-      box-shadow:
-        0 0 0 3px #090d16,
-        0 14px 34px rgba(0, 0, 0, 0.7),
-        inset 0 0 22px rgba(255, 255, 255, 0.14);
-      pointer-events: none;
-      display: none;
-      z-index: 29;
-      transform: translate(-50%, -50%);
-      overflow: hidden;
-    }
-    #watchmaker-loupe::after {
-      content: attr(data-zoom);
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(9, 13, 22, 0.85);
-      color: #ffd43b;
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
     /* Plancia comandi in basso */
     .hud-dock {
       position: absolute;
@@ -467,7 +434,7 @@
       <div>
         <span class="studio-badge">Haute Horlogerie — Atelier Interactif 3D</span>
         <h1 class="studio-title">Atelier Virtuel d’Assemblage — Calibre ETA 6498-1</h1>
-        <p class="studio-sub">Séquence officielle ETA 6498-1 • 5 pièces flottantes • Loupe d’horloger • Visserie aimantée</p>
+        <p class="studio-sub">Séquence officielle ETA 6498-1 • 5 pièces flottantes • Visserie aimantée</p>
       </div>
     </div>
 
@@ -477,7 +444,7 @@
         <div class="preview-card">
           <span class="preview-pill">Mode Aperçu</span>
           <h2>Atelier d’Assemblage 3D — Calibre ETA 6498-1</h2>
-          <p>Passez en mode plein écran pour assembler le calibre ETA 6498-1 selon la fiche technique officielle : sélectionnez la pièce demandée parmi les 5 composants flottants, inspectez les détails à la loupe et observez les vis descendre automatiquement.</p>
+          <p>Passez en mode plein écran pour assembler le calibre ETA 6498-1 selon la fiche technique officielle : sélectionnez la pièce demandée parmi les 5 composants flottants et observez les vis descendre automatiquement.</p>
           <button type="button" class="btn-launch-fs" id="btn-start-fullscreen">⛶ Lancer l’Atelier en Plein Écran</button>
         </div>
       </div>
@@ -502,11 +469,9 @@
       </div>
 
       <div id="feedback-banner"></div>
-      <div id="watchmaker-loupe" data-zoom="2.5×"></div>
 
       <!-- Plancia comandi inferiore -->
       <div class="hud-dock">
-        <button type="button" class="hud-btn" id="btn-loupe">🔎 Loupe</button>
         <button type="button" class="hud-btn" id="btn-hint">💡 Indice</button>
         <button type="button" class="hud-btn" id="btn-auto">⚡ Monter l’étape</button>
         <span class="hud-sep"></span>
@@ -548,11 +513,8 @@
       stepLabel: 'Étape',
       scoreLabel: 'Score',
       mountedLabel: 'montés',
-      btnLoupe: '🔎 Loupe',
-      btnLoupeOff: '🔎 Loupe (Actif)',
       btnExitFs: '✕ Quitter',
       btnEnterFs: '⛶ Plein Écran',
-      loupeHint: 'Déplacez la loupe sur le mouvement ou les 5 pièces flottantes (molette / clic pour ajuster le grossissement)',
       msgWrong: '❌ Mauvaise pièce ! Recherchez : « {target} » (-15 pts)',
       msgOk: '✅ Parfait ! « {target} » assemblé (+{pts} pts)',
       msgDone: '🏆 Calibre ETA 6498-1 entièrement assemblé ! Score final : {score} pts ({acc}% de précision)',
@@ -597,7 +559,6 @@
 
     const stage = document.getElementById('canvas-stage');
     const previewGate = document.getElementById('preview-gate');
-    const loupeEl = document.getElementById('watchmaker-loupe');
 
     // Renderer principale con scissor test per la lente d'ingrandimento
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -605,22 +566,17 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.85;
-    renderer.setScissorTest(true);
     stage.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
 
     // Camera principale (calibro orizzontale a sinistra + 5 candidati flottanti a destra)
     const camera = new THREE.PerspectiveCamera(35, stage.clientWidth / stage.clientHeight, 0.01, 100);
-    const DEFAULT_CAM_POS = new THREE.Vector3(0.18, 3.85, 2.55);
-    const DEFAULT_CAM_TARGET = new THREE.Vector3(0.18, 0.0, 0.0);
+    const DEFAULT_CAM_POS = new THREE.Vector3(0.0, 3.95, 2.65);
+    const DEFAULT_CAM_TARGET = new THREE.Vector3(0.0, 0.0, 0.0);
     camera.position.copy(DEFAULT_CAM_POS);
 
-    // Camera secondaria dedicata alla Lente d'Ingrandimento
-    const loupeCamera = new THREE.PerspectiveCamera(14, 1, 0.01, 100);
-    let loupeActive = false;
-    let loupeZoom = 2.6;
-    const pointerClient = { x: 0, y: 0, inside: false };
+
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -655,11 +611,11 @@
 
     // Posizioni dei 5 slot flottanti sul lato destro dello schermo (colonna sfalsata elegante)
     const SLOT_POSITIONS = [
-      new THREE.Vector3(-1.35, 0.62, -0.78),
-      new THREE.Vector3(-1.98, 0.56, -0.38),
-      new THREE.Vector3(-1.35, 0.50,  0.02),
-      new THREE.Vector3(-1.98, 0.44,  0.42),
-      new THREE.Vector3(-1.35, 0.38,  0.82)
+      new THREE.Vector3(-1.05, 0.62, -0.76),
+      new THREE.Vector3(-1.62, 0.56, -0.38),
+      new THREE.Vector3(-1.05, 0.50,  0.00),
+      new THREE.Vector3(-1.62, 0.44,  0.38),
+      new THREE.Vector3(-1.05, 0.38,  0.76)
     ];
 
     const statusStripEl = document.getElementById('status-strip');
@@ -1013,7 +969,7 @@
           const cBox = new THREE.Box3().setFromObject(root);
           const center = cBox.getCenter(new THREE.Vector3());
           root.position.sub(center);
-          root.position.x += 0.72; // Posiziona il movimento a destra, lasciando spazio ai 5 pezzi a sinistra
+          root.position.x += 1.05; // Posiziona il movimento più a destra per bilanciare lo schermo
 
           scene.add(root);
           root.updateMatrixWorld(true);
@@ -1036,14 +992,15 @@
             const wSize = wBox.getSize(new THREE.Vector3());
             const diag = wSize.length();
 
-            // 1. Platina resta sempre visibile sul banco come base
-            if (BASE_RE.test(fullName)) {
+            // 1. Platina resta sempre visibile sul banco come base (controllo solo nome proprio/genitore diretto, NON l'intero albero!)
+            const ownAndDirectParent = ((child.parent ? child.parent.name : '') + ' ' + child.name).replace(/[_–—-]+/g, ' ');
+            if (BASE_RE.test(ownAndDirectParent)) {
               child.visible = true;
               return;
             }
 
             // 2. Viti di fissaggio escluse dai candidati -> scendono automaticamente
-            if (SCREW_RE.test(fullName)) {
+            if (SCREW_RE.test(ownAndDirectParent)) {
               magneticScrews.push({
                 mesh: child,
                 assembledPos: child.position.clone(),
@@ -1052,12 +1009,11 @@
               return;
             }
 
-            // 3. Match catalogo sequenza ufficiale ETA (normalizza trattini/spazi)
-            const normName = fullName.replace(/[_–—-]+/g, ' ');
+            // 3. Match catalogo sequenza ufficiale ETA (usa il nome proprio/occurrence diretto)
             let matched = null;
             for (const entry of CATALOG) {
-              if ((entry.pattern.test(fullName) || entry.pattern.test(normName)) &&
-                  !(entry.exclude && (entry.exclude.test(fullName) || entry.exclude.test(normName)))) {
+              if (entry.pattern.test(ownAndDirectParent) &&
+                  !(entry.exclude && entry.exclude.test(ownAndDirectParent))) {
                 matched = entry;
                 break;
               }
@@ -1150,16 +1106,6 @@
     }
 
     renderer.domElement.addEventListener('pointermove', (ev) => {
-      const rect = renderer.domElement.getBoundingClientRect();
-      pointerClient.x = ev.clientX - rect.left;
-      pointerClient.y = ev.clientY - rect.top;
-      pointerClient.inside = true;
-
-      if (loupeActive) {
-        loupeEl.style.left = pointerClient.x + 'px';
-        loupeEl.style.top = pointerClient.y + 'px';
-      }
-
       const slot = pickCandidateSlot(ev);
       if (slot !== hoveredSlot) {
         if (hoveredSlot) hoveredSlot.targetScale = 1.0;
@@ -1174,7 +1120,6 @@
     });
 
     renderer.domElement.addEventListener('pointerleave', () => {
-      pointerClient.inside = false;
       if (hoveredSlot) {
         hoveredSlot.targetScale = 1.0;
         hoveredSlot = null;
@@ -1197,28 +1142,7 @@
       }
     });
 
-    // Regolazione ingrandimento lente con rotella del mouse quando la lente è attiva
-    renderer.domElement.addEventListener('wheel', (ev) => {
-      if (!loupeActive) return;
-      ev.preventDefault();
-      loupeZoom = THREE.MathUtils.clamp(loupeZoom + (ev.deltaY < 0 ? 0.35 : -0.35), 1.8, 4.5);
-      loupeEl.setAttribute('data-zoom', loupeZoom.toFixed(1) + '×');
-    }, { passive: false });
 
-    // Pulsante Lente d'Ingrandimento
-    const btnLoupe = document.getElementById('btn-loupe');
-    btnLoupe.addEventListener('click', () => {
-      loupeActive = !loupeActive;
-      btnLoupe.classList.toggle('active', loupeActive);
-      btnLoupe.textContent = loupeActive ? TXT.btnLoupeOff : TXT.btnLoupe;
-      stage.classList.toggle('loupe-active', loupeActive);
-      loupeEl.style.display = loupeActive ? 'block' : 'none';
-      if (loupeActive) {
-        loupeEl.style.left = (stage.clientWidth * 0.5) + 'px';
-        loupeEl.style.top = (stage.clientHeight * 0.5) + 'px';
-        showBanner(TXT.loupeHint, 'success', 2800);
-      }
-    });
 
     // Pulsante Indice (fa pulsare il candidato corretto)
     document.getElementById('btn-hint').addEventListener('click', () => {
@@ -1308,47 +1232,7 @@
 
       controls.update();
 
-      const w = renderer.domElement.clientWidth || stage.clientWidth;
-      const h = renderer.domElement.clientHeight || stage.clientHeight;
-
-      // 1. Render vista principale a schermo intero
-      renderer.setViewport(0, 0, w, h);
-      renderer.setScissor(0, 0, w, h);
       renderer.render(scene, camera);
-
-      // 2. Render lente d'ingrandimento circolare attorno al cursore
-      if (loupeActive && pointerClient.inside) {
-        const LOUPE_PX = 210;
-        const cx = pointerClient.x;
-        const cy = h - pointerClient.y; // WebGL Y parte dal basso
-        const left = Math.max(0, Math.round(cx - LOUPE_PX / 2));
-        const bottom = Math.max(0, Math.round(cy - LOUPE_PX / 2));
-
-        // Punta la loupeCamera esattamente sul punto sotto il cursore (intersezione mesh o piano y=0)
-        const ndcX = (pointerClient.x / w) * 2 - 1;
-        const ndcY = -(pointerClient.y / h) * 2 + 1;
-        raycaster.setFromCamera(new THREE.Vector2(ndcX, ndcY), camera);
-        const planeY0 = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-        const focusPoint = new THREE.Vector3();
-        const hitPlane = raycaster.ray.intersectPlane(planeY0, focusPoint);
-        if (!hitPlane) {
-          raycaster.ray.at(camera.position.distanceTo(controls.target), focusPoint);
-        }
-
-        // Più alto è loupeZoom (es. 2.6x -> 4.5x), più stretto è il FOV -> più ingrandisce!
-        const effectiveZoom = THREE.MathUtils.clamp(loupeZoom, 1.8, 5.0);
-        const dist = camera.position.distanceTo(focusPoint);
-        const dir = focusPoint.clone().sub(camera.position).normalize();
-        loupeCamera.position.copy(focusPoint).addScaledVector(dir, -Math.min(dist, 2.2));
-        loupeCamera.fov = THREE.MathUtils.clamp(camera.fov / (effectiveZoom * 0.72), 6, 28);
-        loupeCamera.aspect = 1;
-        loupeCamera.lookAt(focusPoint);
-        loupeCamera.updateProjectionMatrix();
-
-        renderer.setViewport(left, bottom, LOUPE_PX, LOUPE_PX);
-        renderer.setScissor(left, bottom, LOUPE_PX, LOUPE_PX);
-        renderer.render(scene, loupeCamera);
-      }
     }
     requestAnimationFrame(animate);
   </script>
