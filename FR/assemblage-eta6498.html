@@ -616,7 +616,7 @@
     let stepHadError = false;
     let hoveredSlot = null;
     let movementRoot = null;
-    let movementBaseRotX = 0;
+    let movementBaseQuat = new THREE.Quaternion();
     let movementFlipped = false;
 
     // Posizioni dei 5 slot flottanti sul lato destro dello schermo (colonna sfalsata elegante)
@@ -849,7 +849,8 @@
       const curWorldCenter = box.getCenter(new THREE.Vector3());
       const worldDelta = startWorld.clone().sub(curWorldCenter);
 
-      // Approccio assiale perpendicolare sopra la sede così il pezzo non attraversa mai la platina
+      // Approccio naturale sopra la faccia visibile della platina, senza attraversarla né fare flash
+      const outwardSign = movementFlipped ? -1 : 1;
       const approachEntries = item.meshes.map((mesh, idx) => {
         if (mesh.parent) {
           const pQuat = new THREE.Quaternion();
@@ -864,7 +865,9 @@
         } else {
           mesh.position.add(worldDelta);
         }
-        const hoverAboveLocal = item.assembledLocalPositions[idx].clone().add(new THREE.Vector3(0, 0, 0.34));
+        const hoverAboveLocal = item.assembledLocalPositions[idx]
+          .clone()
+          .add(new THREE.Vector3(0, 0, 0.32 * outwardSign));
         return {
           obj: mesh,
           endPos: hoverAboveLocal
@@ -876,7 +879,7 @@
         endPos: item.assembledLocalPositions[idx]
       }));
 
-      highlightItem(item, 0x22c55e, 0.55);
+      highlightItem(item, 0x22c55e, 0.25);
       animateEntries(approachEntries, 320, () => {
         animateEntries(seatEntries, 260, () => {
           highlightItem(item, 0x000000, 0);
@@ -897,26 +900,25 @@
       cardRoleEl.textContent = item.meta.role;
       cardLubeEl.textContent = item.meta.lube;
 
+      const wasFirstSide = item.meta.order < 200;
       currentStepIndex++;
       const nextIt = mountableItems[currentStepIndex];
-      if (movementRoot && !movementFlipped && nextIt && nextIt.meta.order >= 200) {
+      if (movementRoot && !movementFlipped && wasFirstSide && nextIt && nextIt.meta.order >= 200) {
         movementFlipped = true;
-        const startX = movementRoot.rotation.x;
-        const targetX = startX + Math.PI;
+        const startQuat = movementRoot.quaternion.clone();
+        const endQuat = startQuat.clone().premultiply(
+          new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI)
+        );
         const flipStart = performance.now();
-        const flipDur = 850;
-        showBanner('🔄 Rotation de 180° sur l’axe central horizontal : assemblage du reste du mouvement !', 'success', 2800);
+        const flipDur = 900;
+        showBanner('🔄 Flip vertical unique de 180° : passage au reste du mouvement !', 'success', 2800);
         const stepFlip = (nowFlip) => {
           const p = Math.min(1, (nowFlip - flipStart) / flipDur);
           const e = 1 - Math.pow(1 - p, 3);
-          movementRoot.rotation.x = startX + (targetX - startX) * e;
+          movementRoot.quaternion.copy(startQuat).slerp(endQuat, e);
           if (p < 1) requestAnimationFrame(stepFlip);
         };
         requestAnimationFrame(stepFlip);
-      }
-      if (movementRoot) {
-        movementRoot.rotation.x = movementBaseRotX;
-        movementFlipped = false;
       }
       rebuildFloatingCandidates();
       updateHUD();
@@ -985,7 +987,7 @@
       });
 
       if (movementRoot) {
-        movementRoot.rotation.x = movementBaseRotX;
+        movementRoot.quaternion.copy(movementBaseQuat);
         movementFlipped = false;
       }
       rebuildFloatingCandidates();
@@ -1024,10 +1026,9 @@
           const center = cBox.getCenter(new THREE.Vector3());
           root.position.sub(center);
           root.position.x += 1.05; // Posiziona il movimento più a destra per bilanciare lo schermo
-          // Rotazione iniziale di 180° sull'asse orizzontale centrale (asse X) per partire dal lato con meno pezzi
-          root.rotation.x += Math.PI;
-          movementBaseRotX = root.rotation.x;
-          movementFlipped = false;
+          // Ribaltamento verticale di 180° attorno all'asse orizzontale centrale del mondo
+          root.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), Math.PI);
+          const movementBaseQuat = root.quaternion.clone();
 
           scene.add(root);
           root.updateMatrixWorld(true);
