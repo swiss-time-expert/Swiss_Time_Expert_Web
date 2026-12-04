@@ -190,92 +190,95 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      background: rgba(13, 19, 31, 0.92);
+      gap: 12px;
+      background: rgba(13, 19, 31, 0.94);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-left: 4px solid #d4af37;
-      border-radius: 10px;
-      padding: 10px 16px;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-left: 5px solid #d4af37;
+      border-radius: 12px;
+      padding: 13px 20px;
       z-index: 26;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
       color: #f8fafc;
       transition: border-color 0.2s, background 0.2s;
     }
     .stage-top-bar.error-strip {
-      background: rgba(127, 29, 29, 0.94);
+      background: rgba(127, 29, 29, 0.96);
       border-color: #f87171;
       border-left-color: #ef4444;
     }
     .stage-top-bar.success-strip {
-      background: rgba(20, 83, 45, 0.94);
+      background: rgba(20, 83, 45, 0.96);
       border-color: #4ade80;
       border-left-color: #22c55e;
     }
     .step-badge {
       background: #b8860b;
       color: #ffffff;
-      padding: 4px 11px;
+      padding: 6px 14px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.78rem;
-      margin-right: 8px;
+      font-size: 0.96rem;
+      margin-right: 10px;
       letter-spacing: 0.03em;
     }
     .target-label {
-      font-size: 0.86rem;
+      font-size: 1.02rem;
       color: #cbd5e1;
-      margin-right: 6px;
+      margin-right: 8px;
+      font-weight: 600;
     }
     .target-piece-name {
-      font-size: 0.98rem;
+      font-size: 1.24rem;
       font-weight: 800;
       color: #ffd43b;
+      letter-spacing: 0.01em;
     }
     .target-fr-sub {
-      font-size: 0.8rem;
+      font-size: 0.95rem;
       font-style: italic;
       color: #94a3b8;
-      margin-left: 6px;
+      margin-left: 8px;
     }
     .hud-pills {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
     .score-pill {
-      background: rgba(212, 175, 55, 0.16);
-      border: 1px solid rgba(212, 175, 55, 0.55);
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid rgba(212, 175, 55, 0.65);
       color: #ffd43b;
-      padding: 4px 12px;
+      padding: 6px 15px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.98rem;
     }
     .progress-pill {
-      background: rgba(30, 41, 59, 0.9);
-      border: 1px solid #3b4c66;
-      color: #e2e8f0;
-      padding: 4px 12px;
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid #475569;
+      color: #f1f5f9;
+      padding: 6px 15px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.98rem;
     }
 
     /* Banner centrale feedback (Rosso / Verde) */
     #feedback-banner {
       position: absolute;
-      top: 72px;
+      top: 84px;
       left: 50%;
       transform: translateX(-50%);
-      padding: 10px 22px;
-      border-radius: 10px;
-      font-size: 0.95rem;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 1.08rem;
+      line-height: 1.45;
       font-weight: 800;
       pointer-events: none;
       display: none;
       z-index: 28;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
       text-align: center;
       max-width: calc(100% - 32px);
     }
@@ -460,6 +463,7 @@
         <div class="hud-pills">
           <span class="score-pill" id="score-pill">Score: 0</span>
           <span class="progress-pill" id="progress-pill">0 / 30 montés</span>
+          <span class="progress-pill" id="accuracy-pill">Précision : 100%</span>
         </div>
       </div>
 
@@ -515,7 +519,7 @@
       mountedLabel: 'montés',
       btnExitFs: '✕ Quitter',
       btnEnterFs: '⛶ Plein Écran',
-      msgWrong: '❌ Pièce incorrecte ! Il faut sélectionner : « {target} » (-15 pts)',
+      msgWrong: '❌ Pièce incorrecte : vous avez cliqué sur « {wrong} » (-15 pts) — Pièce attendue : « {target} »',
       msgOk: '✅ Parfait ! « {target} » assemblé (+{pts} pts)',
       msgDone: '🏆 Calibre ETA 6498-1 entièrement assemblé ! Score final : {score} pts ({acc}% de précision)',
       doneTitle: 'Mouvement ETA 6498-1 complet'
@@ -526,32 +530,32 @@
       { key: 'centre', order: 20, pattern: /201\s*centre\s*wheel/i, exclude: /bridge/i, label: '201 — Roue de centre', frSub: '', role: 'Premier mobile du rouage de finissage entraîné par le barillet (1 tour / heure).', lube: 'Huile épaisse Moebius HP-1300 aux deux pivots de la roue de centre.' },
       { key: 'third', order: 30, pattern: /210\s*third\s*wheel/i, exclude: /bridge/i, label: '210 — Roue moyenne', frSub: '', role: 'Mobile intermédiaire du rouage transmettant le mouvement vers la roue de seconde.', lube: 'Huile fine Moebius 9010 sur les pivots de la roue moyenne.' },
       { key: 'second', order: 40, pattern: /220\s*second\s*wheel/i, exclude: /bridge/i, label: '220 — Roue de seconde', frSub: '', role: 'Mobile effectuant 1 tour par minute et portant la petite seconde.', lube: 'Huile fine Moebius 9010 sur les pivots de la roue de seconde.' },
-      { key: 'train_bridge', order: 50, pattern: /110\s*train\s*wheel\s*bridge/i, exclude: null, label: '110 — Pont de rouage empierré', frSub: '', role: 'Pont maintenant l’axe des mobiles du rouage, verrouillé ensuite par ses 2 vis 5110.', lube: 'Lubrification spécifique des coussinets/rubis de ce pont de rouage après pose.' },
-      { key: 'barrel_bridge', order: 60, pattern: /105m?\s*barrel\s*bridge/i, exclude: null, label: '105M — Pont de barillet empierré', frSub: '', role: 'Pont coiffant le barillet et supportant les axes associés, verrouillé par ses 3 vis 5105.', lube: 'Huile épaisse Moebius HP-1300 au palier supérieur du barillet sur ce pont.' },
-      { key: 'click', order: 70, pattern: /425\s*click/i, exclude: /screw/i, label: '425 — Cliquet', frSub: '', role: 'Cliquet d’anti-retour bloquant le rochet, suivi de la descente de sa vis 5425.', lube: 'Légère trace d’huile épaisse HP-1300 sous l’articulation de ce cliquet.' },
-      { key: 'crown_ring', order: 80, pattern: /422\s*crown\s*wheel\s*ring/i, exclude: null, label: '422 — Bague de roue de couronne', frSub: '', role: 'Bague de guidage posée avant la roue de couronne et sa vis de fixation.', lube: 'Huile épaisse Moebius HP-1300 SC sur la portée de cette bague.' },
-      { key: 'crown_wheel', order: 90, pattern: /420\s*crown\s*wheel/i, exclude: /ring|screw/i, label: '420 — Roue de couronne', frSub: '', role: 'Roue de couronne posée sur sa bague, suivie de la descente de sa vis 5420 dans son logement.', lube: 'Huile épaisse Moebius HP-1300 SC sur l’appui de cette roue de couronne.' },
-      { key: 'ratchet', order: 100, pattern: /415\s*ratchet\s*wheel/i, exclude: /screw/i, label: '415 — Rochet', frSub: '', role: 'Rochet de remontage monté sur le carré de barillet, suivi de la descente de sa vis 5415.', lube: 'Huile épaisse HP-1300 sous la portée de ce rochet.' },
-      { key: 'escape', order: 110, pattern: /705\s*escape\s*wheel/i, exclude: null, label: '705 — Roue d’échappement', frSub: '', role: 'Roue d’échappement délivrant les impulsions à l’ancre.', lube: 'Huile fine Moebius 9010 aux pivots de cette roue d’échappement.' },
-      { key: 'pallet_fork', order: 120, pattern: /710\s*pallet\s*fork/i, exclude: /bridge/i, label: '710 — Ancre suisse', frSub: '', role: 'Ancre régulant l’échappement et entretenant l’oscillation du balancier.', lube: 'Huile spéciale Moebius 9415 uniquement sur les levées en rubis de cette ancre.' },
-      { key: 'pallet_bridge', order: 130, pattern: /125\s*pallet\s*bridge/i, exclude: /screw/i, label: '125 — Pont d’ancre empierré', frSub: '', role: 'Pont d’ancre fermant la cage de l’ancre, verrouillé ensuite par ses 2 vis 5125.', lube: 'Pivots d’ancre strictement à sec sous ce pont.' },
-      { key: 'incabloc_under', order: 140, pattern: /incabloc\s*under/i, exclude: null, label: 'Incabloc inférieur (Platine)', frSub: '', role: 'Système antichoc inférieur monté en amont du balancier-spiral.', lube: 'Gouttelette d’huile fine Moebius 9010 sur ce dispositif antichoc inférieur.' },
-      { key: 'balance', order: 150, pattern: /721\s*balance/i, exclude: /bridge/i, label: '721 — Balancier-spiral complet', frSub: '', role: 'Organe régulateur (balancier et spiral) mis en place après l’Incabloc inférieur.', lube: 'Spiral à sec ; huile fine 9010 dans les contre-pivots de ce balancier.' },
-      { key: 'regulator', order: 160, pattern: /303\s*two/i, exclude: null, label: '303 — Raquette ETACHRON', frSub: '', role: 'Raquette de réglage fin posée avant l’Incabloc supérieur et le pont de balancier.', lube: 'Ajustement à sec de cette raquette.' },
-      { key: 'incabloc_over', order: 170, pattern: /incabloc\s*over/i, exclude: null, label: 'Incabloc supérieur', frSub: '', role: 'Système antichoc supérieur monté après la raquette et avant le pont de balancier.', lube: 'Gouttelette d’huile fine Moebius 9010 sur cet antichoc supérieur.' },
-      { key: 'balance_bridge', order: 180, pattern: /121\s*balancing\s*bridge/i, exclude: /screw/i, label: '121 — Pont de balancier', frSub: '', role: 'Pont de balancier posé en fermeture sur l’ensemble régulateur, suivi de sa vis 5121.', lube: 'Huile fine Moebius 9010 sur le palier de ce pont de balancier.' },
-      { key: 'winding_stem', order: 190, pattern: /401\s*winding\s*stem/i, exclude: null, label: '401 — Tige de remontoir', frSub: '', role: 'Tige de commande du remontage et de la mise à l’heure.', lube: 'Graisse horlogère Moebius 9504 sur les portées de cette tige.' },
-      { key: 'winding_pinion', order: 200, pattern: /407\s*winding\s*pinion/i, exclude: null, label: '407 — Pignon de remontoir', frSub: '', role: 'Pignon de remontage assurant la transmission d’armage.', lube: 'Graisse Moebius 9504 dans l’alésage de ce pignon de remontoir.' },
-      { key: 'sliding_pinion', order: 210, pattern: /410\s*sliding\s*pinion/i, exclude: null, label: '410 — Pignon coulant', frSub: '', role: 'Pignon coulant coulissant sur le carré de la tige entre fonctions.', lube: 'Graisse Moebius 9504 dans la gorge de ce pignon coulant.' },
-      { key: 'yoke', order: 220, pattern: /435\s*yoke/i, exclude: /spring/i, label: '435 — Bascule', frSub: '', role: 'Bascule guidant le déplacement du pignon coulant.', lube: 'Graisse Moebius 9504 aux points de contact de cette bascule.' },
-      { key: 'yoke_spring', order: 230, pattern: /440\s*yoke\s*spring/i, exclude: null, label: '440 — Ressort de bascule', frSub: '', role: 'Ressort exerçant la pression de rappel sur la bascule.', lube: 'Légère lubrification Moebius 9504 sur ce ressort de bascule.' },
-      { key: 'setting_lever', order: 240, pattern: /443m?\s*setting\s*lever/i, exclude: /jumper|screw/i, label: '443M — Tirette', frSub: '', role: 'Tirette commandant la position axiale, suivie de la descente de sa vis 5443.', lube: 'Graisse Moebius 9504 sur le plot de cette tirette.' },
-      { key: 'setting_jumper', order: 250, pattern: /445m?\s*setting\s*lever\s*jumper/i, exclude: /screw/i, label: '445M — Sautoir de tirette', frSub: '', role: 'Sautoir indexant les crans de la tirette, suivi de la descente de sa vis 5445.', lube: 'Graisse Moebius 9504 sur le bec de ce sautoir.' },
-      { key: 'inter_setting', order: 260, pattern: /453\s*intermediate\s*setting\s*wheel/i, exclude: null, label: '453 — Roue intermédiaire de mise à l’heure', frSub: '', role: 'Roue intermédiaire reliant le pignon coulant au renvoi de mise à l’heure.', lube: 'Huile épaisse HP-1300 sur le tenon de cette roue intermédiaire.' },
-      { key: 'setting_wheel', order: 270, pattern: /450\s*setting\s*wheel/i, exclude: /453|intermediate/i, label: '450 — Roue de mise à l’heure', frSub: '', role: 'Roue de mise à l’heure entraînant le renvoi des aiguilles.', lube: 'Huile épaisse HP-1300 sur le tenon de cette roue de mise à l’heure.' },
-      { key: 'minute_wheel', order: 280, pattern: /260\s*minute\s*wheel/i, exclude: null, label: '260 — Roue de minuterie', frSub: '', role: 'Roue de minuterie assurant la démultiplication vers la roue des heures.', lube: 'Huile épaisse HP-1300 sur le tenon de cette roue de minuterie.' },
-      { key: 'cannon_pinion', order: 290, pattern: /240\s*driver\s*cannon\s*pinion/i, exclude: null, label: '240 — Chaussée', frSub: '', role: 'Chaussée montée sur l’axe central pour l’aiguille des minutes.', lube: 'Graisse Moebius 9504 sur l’axe central de cette chaussée.' },
-      { key: 'hour_wheel', order: 300, pattern: /250\s*hour\s*wheel/i, exclude: null, label: '250 — Roue des heures', frSub: '', role: 'Roue des heures entraînant l’aiguille des heures.', lube: 'À sec sur le canon de cette roue des heures.' }
+      { key: 'winding_stem', order: 50, pattern: /401\s*winding\s*stem/i, exclude: null, label: '401 — Tige de remontoir', frSub: '', role: 'Tige de commande du remontage et de la mise à l’heure.', lube: 'Graisse horlogère Moebius 9504 sur les portées de cette tige.' },
+      { key: 'winding_pinion', order: 60, pattern: /407\s*winding\s*pinion/i, exclude: null, label: '407 — Pignon de remontoir', frSub: '', role: 'Pignon de remontage assurant la transmission d’armage.', lube: 'Graisse Moebius 9504 dans l’alésage de ce pignon de remontoir.' },
+      { key: 'sliding_pinion', order: 70, pattern: /410\s*sliding\s*pinion/i, exclude: null, label: '410 — Pignon coulant', frSub: '', role: 'Pignon coulant coulissant sur le carré de la tige entre fonctions.', lube: 'Graisse Moebius 9504 dans la gorge de ce pignon coulant.' },
+      { key: 'yoke', order: 80, pattern: /435\s*yoke/i, exclude: /spring/i, label: '435 — Bascule', frSub: '', role: 'Bascule guidant le déplacement du pignon coulant.', lube: 'Graisse Moebius 9504 aux points de contact de cette bascule.' },
+      { key: 'yoke_spring', order: 90, pattern: /440\s*yoke\s*spring/i, exclude: null, label: '440 — Ressort de bascule', frSub: '', role: 'Ressort exerçant la pression de rappel sur la bascule.', lube: 'Légère lubrification Moebius 9504 sur ce ressort de bascule.' },
+      { key: 'setting_lever', order: 100, pattern: /443m?\s*setting\s*lever/i, exclude: /jumper|screw/i, label: '443M — Tirette', frSub: '', role: 'Tirette commandant la position axiale, suivie de la descente de sa vis 5443.', lube: 'Graisse Moebius 9504 sur le plot de cette tirette.' },
+      { key: 'setting_jumper', order: 110, pattern: /445m?\s*setting\s*lever\s*jumper/i, exclude: /screw/i, label: '445M — Sautoir de tirette', frSub: '', role: 'Sautoir indexant les crans de la tirette, suivi de la descente de sa vis 5445.', lube: 'Graisse Moebius 9504 sur le bec de ce sautoir.' },
+      { key: 'inter_setting', order: 120, pattern: /453\s*intermediate\s*setting\s*wheel/i, exclude: null, label: '453 — Roue intermédiaire de mise à l’heure', frSub: '', role: 'Roue intermédiaire reliant le pignon coulant au renvoi de mise à l’heure.', lube: 'Huile épaisse HP-1300 sur le tenon de cette roue intermédiaire.' },
+      { key: 'setting_wheel', order: 130, pattern: /450\s*setting\s*wheel/i, exclude: /453|intermediate/i, label: '450 — Roue de mise à l’heure', frSub: '', role: 'Roue de mise à l’heure entraînant le renvoi des aiguilles.', lube: 'Huile épaisse HP-1300 sur le tenon de cette roue de mise à l’heure.' },
+      { key: 'minute_wheel', order: 140, pattern: /260\s*minute\s*wheel/i, exclude: null, label: '260 — Roue de minuterie', frSub: '', role: 'Roue de minuterie assurant la démultiplication vers la roue des heures.', lube: 'Huile épaisse HP-1300 sur le tenon de cette roue de minuterie.' },
+      { key: 'cannon_pinion', order: 150, pattern: /240\s*driver\s*cannon\s*pinion/i, exclude: null, label: '240 — Chaussée', frSub: '', role: 'Chaussée montée sur l’axe central pour l’aiguille des minutes.', lube: 'Graisse Moebius 9504 sur l’axe central de cette chaussée.' },
+      { key: 'hour_wheel', order: 160, pattern: /250\s*hour\s*wheel/i, exclude: null, label: '250 — Roue des heures', frSub: '', role: 'Roue des heures entraînant l’aiguille des heures.', lube: 'À sec sur le canon de cette roue des heures.' },
+      { key: 'click', order: 170, pattern: /425\s*click/i, exclude: /screw/i, label: '425 — Cliquet', frSub: '', role: 'Cliquet d’anti-retour bloquant le rochet, suivi de la descente de sa vis 5425.', lube: 'Légère trace d’huile épaisse HP-1300 sous l’articulation de ce cliquet.' },
+      { key: 'crown_ring', order: 180, pattern: /422\s*crown\s*wheel\s*ring/i, exclude: null, label: '422 — Bague de roue de couronne', frSub: '', role: 'Bague de guidage posée avant la roue de couronne et sa vis de fixation.', lube: 'Huile épaisse Moebius HP-1300 SC sur la portée de cette bague.' },
+      { key: 'crown_wheel', order: 190, pattern: /420\s*crown\s*wheel/i, exclude: /ring|screw/i, label: '420 — Roue de couronne', frSub: '', role: 'Roue de couronne posée sur sa bague, suivie de la descente de sa vis 5420 dans son logement.', lube: 'Huile épaisse Moebius HP-1300 SC sur l’appui de cette roue de couronne.' },
+      { key: 'ratchet', order: 200, pattern: /415\s*ratchet\s*wheel/i, exclude: /screw/i, label: '415 — Rochet', frSub: '', role: 'Rochet de remontage monté sur le carré de barillet, suivi de la descente de sa vis 5415.', lube: 'Huile épaisse HP-1300 sous la portée de ce rochet.' },
+      { key: 'escape', order: 210, pattern: /705\s*escape\s*wheel/i, exclude: null, label: '705 — Roue d’échappement', frSub: '', role: 'Roue d’échappement délivrant les impulsions à l’ancre.', lube: 'Huile fine Moebius 9010 aux pivots de cette roue d’échappement.' },
+      { key: 'pallet_fork', order: 220, pattern: /710\s*pallet\s*fork/i, exclude: /bridge/i, label: '710 — Ancre suisse', frSub: '', role: 'Ancre régulant l’échappement et entretenant l’oscillation du balancier.', lube: 'Huile spéciale Moebius 9415 uniquement sur les levées en rubis de cette ancre.' },
+      { key: 'pallet_bridge', order: 230, pattern: /125\s*pallet\s*bridge/i, exclude: /screw/i, label: '125 — Pont d’ancre empierré', frSub: '', role: 'Pont d’ancre fermant la cage de l’ancre, verrouillé ensuite par ses 2 vis 5125.', lube: 'Pivots d’ancre strictement à sec sous ce pont.' },
+      { key: 'incabloc_under', order: 240, pattern: /incabloc\s*under/i, exclude: null, label: 'Incabloc inférieur (Platine)', frSub: '', role: 'Système antichoc inférieur monté en amont du balancier-spiral.', lube: 'Gouttelette d’huile fine Moebius 9010 sur ce dispositif antichoc inférieur.' },
+      { key: 'balance', order: 250, pattern: /721\s*balance/i, exclude: /bridge/i, label: '721 — Balancier-spiral complet', frSub: '', role: 'Organe régulateur (balancier et spiral) mis en place après l’Incabloc inférieur.', lube: 'Spiral à sec ; huile fine 9010 dans les contre-pivots de ce balancier.' },
+      { key: 'regulator', order: 260, pattern: /303\s*two/i, exclude: null, label: '303 — Raquette ETACHRON', frSub: '', role: 'Raquette de réglage fin posée avant l’Incabloc supérieur et le pont de balancier.', lube: 'Ajustement à sec de cette raquette.' },
+      { key: 'incabloc_over', order: 270, pattern: /incabloc\s*over/i, exclude: null, label: 'Incabloc supérieur', frSub: '', role: 'Système antichoc supérieur monté après la raquette et avant le pont de balancier.', lube: 'Gouttelette d’huile fine Moebius 9010 sur cet antichoc supérieur.' },
+      { key: 'balance_bridge', order: 280, pattern: /121\s*balancing\s*bridge/i, exclude: /screw/i, label: '121 — Pont de balancier', frSub: '', role: 'Pont de balancier posé en fermeture sur l’ensemble régulateur, suivi de sa vis 5121.', lube: 'Huile fine Moebius 9010 sur le palier de ce pont de balancier.' },
+      { key: 'train_bridge', order: 290, pattern: /110\s*train\s*wheel\s*bridge/i, exclude: null, label: '110 — Pont de rouage empierré', frSub: '', role: 'Pont maintenant l’axe des mobiles du rouage, verrouillé ensuite par ses 2 vis 5110.', lube: 'Lubrification spécifique des coussinets/rubis de ce pont de rouage après pose.' },
+      { key: 'barrel_bridge', order: 300, pattern: /105m?\s*barrel\s*bridge/i, exclude: null, label: '105M — Pont de barillet empierré', frSub: '', role: 'Pont coiffant le barillet et supportant les axes associés, verrouillé par ses 3 vis 5105.', lube: 'Huile épaisse Moebius HP-1300 au palier supérieur du barillet sur ce pont.' }
     ];
 
     const SCREW_RE = /5105|5110|5121|5125|5415|5420|5425|5443|5445|screw|vis|schraube/i;
@@ -624,6 +628,7 @@
     const targetFrSubEl = document.getElementById('target-fr-sub');
     const scorePillEl = document.getElementById('score-pill');
     const progressPillEl = document.getElementById('progress-pill');
+    const accuracyPillEl = document.getElementById('accuracy-pill');
     const feedbackBannerEl = document.getElementById('feedback-banner');
 
     const cardNameEl = document.getElementById('card-name');
@@ -659,8 +664,10 @@
     function updateHUD() {
       const total = mountableItems.length;
       const mountedCount = mountableItems.filter(it => it.mounted).length;
+      const liveAcc = attemptsTotal > 0 ? Math.round((firstTryHits / attemptsTotal) * 100) : 100;
       scorePillEl.textContent = `${TXT.scoreLabel}: ${score}`;
       progressPillEl.textContent = `${mountedCount} / ${total} ${TXT.mountedLabel}`;
+      if (accuracyPillEl) accuracyPillEl.textContent = `Précision : ${liveAcc}%`;
 
       const currentItem = mountableItems[currentStepIndex];
       if (!currentItem) {
@@ -902,14 +909,18 @@
         }
       });
 
+      const wrongItem = slotObj.item;
+      const wrongLabel = wrongItem
+        ? (wrongItem.meta.label + (wrongItem.meta.teeth ? ` (${wrongItem.meta.teeth} dents)` : ''))
+        : '';
       const correctLabel = targetItem
         ? (targetItem.meta.label + (targetItem.meta.teeth ? ` (${targetItem.meta.teeth} dents)` : ''))
         : '';
-      flashStrip('error-strip', 5200);
+      flashStrip('error-strip', 5500);
       showBanner(
-        TXT.msgWrong.replace('{target}', correctLabel),
+        TXT.msgWrong.replace('{wrong}', wrongLabel).replace('{target}', correctLabel),
         'error',
-        5200
+        5500
       );
       updateHUD();
     }
