@@ -3,539 +3,436 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert - Table des Matières</title>
-  <meta name="description" content="Index interactif des modules et laboratoires 3D de haute horlogerie de Swiss Time Expert.">
-
+  <title>Swiss Time Expert — Haute Horlogerie</title>
+  <meta name="description" content="Plateforme d'expertise horlogère, vues 3D interactives et modules de formation Swiss Time Expert.">
   <link rel="icon" type="image/png" href="favicon.png?v=2">
   <link rel="shortcut icon" type="image/png" href="favicon.png?v=2">
-  <link rel="stylesheet" href="_stile.css">
-
   <style>
     * { box-sizing: border-box; }
-    body.atelier-index-page {
-      background: #0d131f !important;
-      background-image: none !important;
-      color: #f8fafc;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    html, body {
       margin: 0;
       padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0d131f;
+      color: #f8fafc;
+      line-height: 1.5;
+      overflow-x: hidden;
     }
-    .atelier-index-page .header-card {
-      max-width: 1120px !important;
-      margin: 18px auto 0 auto !important;
-      width: calc(100% - 24px);
-      background: #131c2e !important;
-      color: #f8fafc !important;
+
+    .page-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px 42px 14px;
+    }
+
+    /* Header / Banner principale ben impaginato su mobile e desktop */
+    .top-banner {
+      background: #131c2e;
       border: 1px solid #263652;
       border-top: 3px solid #d4af37;
       border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
-    .atelier-index-page .badge {
-      background: rgba(212, 175, 55, 0.16);
-      color: #ffd43b;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-    }
-    .atelier-index-page .subtitle {
-      color: #cbd5e1;
-    }
-    .lang-switcher { display: flex; gap: 8px; align-items: center; }
-    .lang-btn {
-      background: rgba(255, 255, 255, 0.1);
-      color: #f8fafc;
-      text-decoration: none;
-      padding: 6px 13px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      transition: all 0.2s ease;
-    }
-    .lang-btn:hover { background: rgba(255, 255, 255, 0.2); border-color: #d4af37; }
-    .lang-btn.active {
-      background: #b8860b;
-      border-color: #f3c64f;
-      color: #ffffff;
-      pointer-events: none;
-    }
-
-    .atelier-wrap {
-      max-width: 1120px;
-      margin: 22px auto 40px auto;
-      padding: 0 12px;
-    }
-
-    .atelier-hero {
-      background: linear-gradient(135deg, #162238 0%, #0e1626 100%);
-      border: 1px solid #263652;
-      border-left: 4px solid #d4af37;
-      border-radius: 12px;
-      padding: 24px 28px;
-      margin-bottom: 28px;
+    .banner-top-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 20px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+      justify-content: space-between;
+      gap: 16px;
     }
-    .atelier-hero-text { max-width: 680px; }
-    .atelier-kicker {
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #ffd43b;
-      margin-bottom: 6px;
-    }
-    .atelier-hero h2 {
-      margin: 0 0 8px 0;
-      font-size: 1.45rem;
-      color: #ffffff;
-      font-weight: 700;
-    }
-    .atelier-hero p {
-      margin: 0;
-      color: #cbd5e1;
-      font-size: 0.94rem;
-      line-height: 1.55;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn-gold {
-      background: #b8860b;
-      color: #ffffff;
-      text-decoration: none;
+    .banner-brand-box {
+      background: #ffffff;
       padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      border: 1px solid #f3c64f;
-      transition: background 0.15s ease;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
     }
-    .btn-gold:hover { background: #cfa01e; }
-    .btn-ghost {
-      background: rgba(30, 41, 59, 0.9);
+    .banner-brand-box img {
+      max-height: 54px;
+      max-width: 240px;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.08);
       color: #f8fafc;
       text-decoration: none;
-      padding: 10px 16px;
+      padding: 7px 14px;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.88rem;
-      border: 1px solid #3b4c66;
-      transition: border-color 0.15s ease;
+      font-size: 0.85rem;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      transition: all 0.18s ease;
     }
-    .btn-ghost:hover { border-color: #d4af37; }
+    .lang-btn:hover {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: #d4af37;
+    }
+    .banner-title-block {
+      width: 100%;
+    }
+    .banner-badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.15);
+      color: #ffd43b;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .banner-title-block h1 {
+      margin: 0 0 6px 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffffff;
+      word-break: normal;
+      overflow-wrap: normal;
+    }
+    .banner-title-block p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: #cbd5e1;
+      max-width: 780px;
+    }
 
-    .section-head {
+    /* Sezioni */
+    .section-title {
+      margin: 24px 0 14px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #24344d;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
-      gap: 10px;
-      margin: 8px 0 16px 0;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #24344d;
+      gap: 8px;
     }
-    .section-head h2 {
+    .section-title h2 {
       margin: 0;
       font-size: 1.15rem;
       font-weight: 800;
       color: #f8fafc;
     }
-    .section-head span {
+    .section-title span {
       font-size: 0.84rem;
       color: #94a3b8;
     }
 
-    .labs-grid {
+    /* Griglia 4 riquadri 3D in evidenza — interamente cliccabili */
+    .featured-3d-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
-      margin-bottom: 34px;
+      margin-bottom: 30px;
     }
-    .lab-card {
-      background: #141e30;
-      border: 1px solid #263652;
-      border-radius: 10px;
-      overflow: hidden;
+    .card-link-box {
       display: flex;
       flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      background: #141e30;
+      border: 1px solid #263652;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
     }
-    .lab-thumb {
+    .card-link-box:hover {
+      transform: translateY(-3px);
+      border-color: #d4af37;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42);
+    }
+    .card-img-wrap {
       position: relative;
-      height: 145px;
+      height: 158px;
       background: #0b111c;
       overflow: hidden;
     }
-    .lab-thumb img {
+    .card-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .lab-tag {
+    .card-pill {
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(13, 19, 31, 0.88);
+      background: rgba(13, 19, 31, 0.9);
       color: #ffd43b;
-      border: 1px solid rgba(212, 175, 55, 0.5);
+      border: 1px solid rgba(212, 175, 55, 0.55);
       font-size: 0.7rem;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-    .lab-body {
-      padding: 14px 16px 16px 16px;
+    .card-content-3d {
+      padding: 15px 16px 17px 16px;
       display: flex;
       flex-direction: column;
       flex: 1;
     }
-    .lab-body h3 {
+    .card-content-3d h3 {
       margin: 0 0 6px 0;
-      font-size: 0.98rem;
+      font-size: 1rem;
+      font-weight: 800;
       color: #ffffff;
     }
-    .lab-body p {
-      margin: 0 0 12px 0;
-      font-size: 0.83rem;
+    .card-content-3d p {
+      margin: 0;
+      font-size: 0.84rem;
       color: #cbd5e1;
-      line-height: 1.45;
-      flex: 1;
+      line-height: 1.48;
     }
 
-    .mods-grid {
+    /* Griglia 8 moduli/capitoli sotto */
+    .chapters-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 18px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
     }
-    .mod-card {
+    .chapter-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
       background: #f8f5ee;
       color: #1a2639;
       border: 1px solid #dfd7c5;
       border-radius: 10px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     }
-    .mod-top {
-      position: relative;
-      height: 155px;
+    .chapter-card:hover {
+      transform: translateY(-2px);
+      border-color: #b8860b;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.32);
+    }
+    .chapter-thumb {
+      height: 140px;
       background: #131c2e;
       overflow: hidden;
     }
-    .mod-top img {
+    .chapter-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .mod-num {
-      position: absolute;
-      bottom: 10px;
-      right: 12px;
-      background: #131c2e;
-      color: #ffd43b;
-      border: 1px solid #d4af37;
-      font-size: 0.74rem;
+    .chapter-body {
+      padding: 14px 16px;
+    }
+    .chapter-body h3 {
+      margin: 0 0 5px 0;
+      font-size: 0.98rem;
       font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 6px;
-      letter-spacing: 0.05em;
-    }
-    .mod-content {
-      padding: 16px 18px 18px 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .mod-content h3 {
-      margin: 0 0 6px 0;
-      font-size: 1.04rem;
-      line-height: 1.3;
-    }
-    .mod-content h3 a {
       color: #132238;
-      text-decoration: none;
     }
-    .mod-content h3 a:hover {
-      color: #9a6b00;
-      text-decoration: underline;
-    }
-    .mod-content p {
-      margin: 0 0 12px 0;
-      font-size: 0.85rem;
+    .chapter-body p {
+      margin: 0;
+      font-size: 0.83rem;
       color: #3f4e63;
-      line-height: 1.5;
-    }
-    .mod-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-      margin-top: auto;
-    }
-    .mod-links a {
-      background: #ffffff;
-      color: #1a365d;
-      border: 1px solid #cbd5e1;
-      text-decoration: none;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 6px;
-      transition: all 0.15s ease;
-    }
-    .mod-links a:hover {
-      background: #132238;
-      color: #ffd43b;
-      border-color: #132238;
-    }
-    .card-cta {
-      align-self: flex-start;
-      color: #ffd43b;
-      background: #132238;
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 6px;
-      border: 1px solid #2b3e5e;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .card-cta:hover {
-      background: #1e3352;
-      border-color: #d4af37;
+      line-height: 1.45;
     }
 
-    .atelier-index-page footer {
-      max-width: 1120px;
-      margin: 0 auto 28px auto;
-      color: #94a3b8;
-      background: transparent;
-      border-top: 1px solid #1e2d44;
+    footer {
+      margin-top: 28px;
       padding-top: 16px;
+      border-top: 1px solid #1e2d44;
+      color: #94a3b8;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .top-banner { padding: 16px 14px; }
+      .banner-title-block h1 { font-size: 1.25rem; }
+      .featured-3d-grid, .chapters-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body class="atelier-index-page">
+<body>
+  <div class="page-container">
 
-  <div class="header-card">
-    <div class="header-left-block">
-      <div class="badge">Haute Horlogerie — Brevet Fédéral</div>
-      <h1>Swiss Time Expert — Table des Matières</h1>
-      <p class="subtitle">Index des modules de formation, schémas techniques et vues 3D interactives</p>
-
-      <div class="header-controls" style="margin-top: 14px;">
-        <div class="lang-switcher">
-          <a href="#" class="lang-btn active">FR</a>
+    <header class="top-banner">
+      <div class="banner-top-row">
+        <div class="banner-brand-box">
+          <img src="Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
+        </div>
+        <nav class="lang-bar" aria-label="Sélection de la langue">
+          <a href="FR/index.html" class="lang-btn">FR</a>
           <a href="EN/index.html" class="lang-btn">EN</a>
           <a href="DE/index.html" class="lang-btn">DE</a>
+        </nav>
+      </div>
+      <div class="banner-title-block">
+        <span class="banner-badge">Haute Horlogerie — Brevet Fédéral</span>
+        <h1>Swiss Time Expert</h1>
+        <p>Choisissez votre langue ou accédez directement aux laboratoires 3D interactifs et aux huit modules d'expertise horlogère.</p>
+      </div>
+    </header>
+
+    <div class="section-title">
+      <h2>Laboratoires 3D Actifs</h2>
+      <span>Cliquez sur un riquadro pour ouvrir l'outil</span>
+    </div>
+
+    <section class="featured-3d-grid">
+      <a href="FR/swiss_time_expert_gear_train_animation.html" class="card-link-box">
+        <div class="card-img-wrap">
+          <img src="Treno_del_tempo.png" alt="Le train du temps en 3D">
+          <span class="card-pill">Train du Temps</span>
         </div>
-      </div>
-    </div>
+        <div class="card-content-3d">
+          <h3>Le Train du Temps</h3>
+          <p>Transmission du couple et rapports d'engrenage du barillet jusqu'à l'organe régulateur.</p>
+        </div>
+      </a>
 
-    <div class="header-right-block">
-      <img src="Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
-    </div>
-  </div>
+      <a href="FR/assemblage-eta6498.html" class="card-link-box">
+        <div class="card-img-wrap">
+          <img src="Movimento_carica_automatica.jpg" alt="Vue éclatée 3D du mouvement">
+          <span class="card-pill">Vue Éclatée 3D</span>
+        </div>
+        <div class="card-content-3d">
+          <h3>Vue Éclatée 3D du Mouvement</h3>
+          <p>Exploration tridimensionnelle des composants, ponts, rubis et axes du calibre.</p>
+        </div>
+      </a>
 
-  <main class="atelier-wrap">
+      <a href="FR/assemblage-eta6498.html" class="card-link-box">
+        <div class="card-img-wrap">
+          <img src="echappement-ancre.jpg" alt="Atelier et quiz de montage ETA 6498-1">
+          <span class="card-pill">Atelier & Quiz ETA</span>
+        </div>
+        <div class="card-content-3d">
+          <h3>Montage Interactif ETA 6498-1</h3>
+          <p>Sélectionnez les pièces dans l'ordre d'assemblage et testez votre précision horlogère.</p>
+        </div>
+      </a>
 
-    <section class="atelier-hero">
-      <div class="atelier-hero-text">
-        <div class="atelier-kicker">Atelier &amp; Formation Horlogère</div>
-        <h2>Architecture complète du mouvement à la terminaison suisse</h2>
-        <p>Explorez les huit modules d'expertise horlogère et accédez directement aux schémas mécaniques, aux vues éclatées 3D et aux ateliers de montage.</p>
-      </div>
-      <div class="hero-actions">
-        <a href="FR/_001A-Mouvement_Manuel.html" class="btn-gold">Ouvrir le Module 01 (3D)</a>
-        <a href="FR/_006-Fhasses_Fabrication.html" class="btn-ghost">Usinage &amp; Finitions (Mod. 06)</a>
-      </div>
+      <a href="FR/_008-Histoire_Mesure_Temps.html" class="card-link-box">
+        <div class="card-img-wrap">
+          <img src="Collo a cigno.jpg" alt="Tourbillon 3D">
+          <span class="card-pill">Tourbillon 3D</span>
+        </div>
+        <div class="card-content-3d">
+          <h3>Tourbillon 3D</h3>
+          <p>Cage tournante, échappement et balancier-spiral en vue interactive et éclatée.</p>
+        </div>
+      </a>
     </section>
 
-    <div class="section-head">
-      <h2>Laboratoires 3D &amp; Outils Interactifs</h2>
-      <span>Accès direct aux vues éclatées, bancs d'assemblage et simulations</span>
-    </div>
-
-    <section class="labs-grid">
-      <article class="lab-card">
-        <div class="lab-thumb">
-          <img src="Treno_del_tempo.png" alt="Chaîne cinématique du mouvement">
-          <span class="lab-tag">Cinématique 3D</span>
-        </div>
-        <div class="lab-body">
-          <h3>Chaîne Cinématique &amp; Rouage</h3>
-          <p>Visualisation interactive du train de rouage et de la transmission du couple.</p>
-          <a href="FR/_001A-Mouvement_Manuel.html" class="card-cta">Ouvrir le module ➔</a>
-        </div>
-      </article>
-      <article class="lab-card">
-        <div class="lab-thumb">
-          <img src="Movimento_carica_automatica.jpg" alt="Architecture du mouvement automatique">
-          <span class="lab-tag">Remontage Auto</span>
-        </div>
-        <div class="lab-body">
-          <h3>Architecture Calibre &amp; Remontage</h3>
-          <p>Étude des mécanismes de remontage automatique, masses oscillantes et inverseurs.</p>
-          <a href="FR/_002-la-montre-automatique.html" class="card-cta">Explorer ➔</a>
-        </div>
-      </article>
-      <article class="lab-card">
-        <div class="lab-thumb">
-          <img src="echappement-ancre.jpg" alt="Échappement à ancre suisse">
-          <span class="lab-tag">Régulation</span>
-        </div>
-        <div class="lab-body">
-          <h3>Échappement &amp; Balancier-Spiral</h3>
-          <p>Analyse de l'impulsion, des angles de levée et de la régulation chronométrique.</p>
-          <a href="FR/_001A-Mouvement_Manuel.html#p7" class="card-cta">Voir la section ➔</a>
-        </div>
-      </article>
-      <article class="lab-card">
-        <div class="lab-thumb">
-          <img src="Silicium.jpg" alt="Composants en silicium et micro-usinage">
-          <span class="lab-tag">Micro-Usinage</span>
-        </div>
-        <div class="lab-body">
-          <h3>Usinage Suisse &amp; Décorations</h3>
-          <p>Flancs, anglage, poli noir, trovalisation, roulage et micro-fabrication.</p>
-          <a href="FR/_006-Fhasses_Fabrication.html" class="card-cta">Ouvrir le Mod. 06 ➔</a>
-        </div>
-      </article>
-    </section>
-
-    <div class="section-head">
+    <div class="section-title">
       <h2>Modules du Cours d'Expertise</h2>
-      <span>Sélectionnez un module ou accédez directement à un chapitre spécifique</span>
+      <span>Huit modules thématiques</span>
     </div>
 
-    <section class="mods-grid">
-      <article class="mod-card">
-        <div class="mod-top">
+    <section class="chapters-grid">
+      <a href="FR/_001A-Mouvement_Manuel.html" class="chapter-card">
+        <div class="chapter-thumb">
           <img src="Treno_del_tempo.png" alt="Mouvement à remontage manuel">
-          <span class="mod-num">MOD 01</span>
         </div>
-        <div class="mod-content">
-          <h3><a href="FR/_001A-Mouvement_Manuel.html">1. Le Mouvement à Remontage Manuel</a></h3>
-          <p>Barillet, rouage, échappement à ancre suisse, balancier-spiral et minuterie.</p>
-          <div class="mod-links">
-            <a href="FR/_001A-Mouvement_Manuel.html#p1">1. Schéma bloc</a><a href="FR/_001A-Mouvement_Manuel.html#p2">2. Le barillet</a><a href="FR/_001A-Mouvement_Manuel.html#p7">7. Échappement</a><a href="FR/_001D-Mouvement_Manuel.html#p10">10. Spiral &amp; réglage</a>
-          </div>
-          <a href="FR/_001A-Mouvement_Manuel.html" class="card-cta">Ouvrir ➔</a>
+        <div class="chapter-body">
+          <h3>Mouvement à Remontage Manuel</h3>
+          <p>Énergie, transmission, échappement, régulation et mécanisme de mise à l'heure.</p>
         </div>
-      </article>
-      <article class="mod-card">
-        <div class="mod-top">
-          <img src="Movimento_carica_automatica.jpg" alt="Montre automatique">
-          <span class="mod-num">MOD 02</span>
+      </a>
+
+      <a href="FR/_002-la-montre-automatique.html" class="chapter-card">
+        <div class="chapter-thumb">
+          <img src="Movimento_carica_automatica.jpg" alt="La montre automatique">
         </div>
-        <div class="mod-content">
-          <h3><a href="FR/_002-la-montre-automatique.html">2. La Montre Automatique</a></h3>
-          <p>Masses oscillantes, inverseurs, cliquets, système Pellaton et Magic Lever.</p>
-          <div class="mod-links">
-            <a href="FR/_002-la-montre-automatique.html#a1">1. Historique</a><a href="FR/_002-la-montre-automatique.html#a2">2. Masses &amp; systèmes</a><a href="FR/_002-la-montre-automatique.html#a5">5. Inverseurs</a><a href="FR/_002-la-montre-automatique.html#a6">6. Pellaton &amp; Magic Lever</a>
-          </div>
-          <a href="FR/_002-la-montre-automatique.html" class="card-cta">Ouvrir ➔</a>
+        <div class="chapter-body">
+          <h3>La Montre Automatique</h3>
+          <p>Masses oscillantes, inverseurs, cliquets et systèmes de remontage automatique.</p>
         </div>
-      </article>
-      <article class="mod-card">
-        <div class="mod-top">
+      </a>
+
+      <a href="FR/_003-Horloge_Electronique.html" class="chapter-card">
+        <div class="chapter-thumb">
           <img src="Quartz_Clock_Motor.jpg" alt="Horloge électronique et quartz">
-          <span class="mod-num">MOD 03</span>
         </div>
-        <div class="mod-content">
-          <h3><a href="FR/_003-Horloge_Electronique.html">3. L'Horloge Électronique &amp; Quartz</a></h3>
-          <p>Effet piézoélectrique, diviseur de fréquence 32'768 Hz et moteur Lavet.</p>
-          <div class="mod-links">
-            <a href="FR/_003-Horloge_Electronique.html#q1">1. Quartz &amp; piézoélectricité</a><a href="FR/_003-Horloge_Electronique.html#q2">2. Diviseur 32'768 Hz</a><a href="FR/_003-Horloge_Electronique.html#q3">3. Moteur pas à pas Lavet</a><a href="FR/_003-Horloge_Electronique.html#q4">4. Thermo-compensation</a>
-          </div>
-          <a href="FR/_003-Horloge_Electronique.html" class="card-cta">Ouvrir ➔</a>
+        <div class="chapter-body">
+          <h3>Horloge Électronique &amp; Quartz</h3>
+          <p>Quartz, division de fréquence, moteurs pas à pas et compensation thermique.</p>
         </div>
-      </article>
-      <article class="mod-card">
-        <div class="mod-top">
+      </a>
+
+      <a href="FR/_004-Complications.html" class="chapter-card">
+        <div class="chapter-thumb">
           <img src="Omega_Cal._1861_Chronograph_Movement.jpg" alt="Complications horlogères">
-          <span class="mod-num">MOD 04</span>
         </div>
-        <div class="mod-content">
-          <h3><a href="FR/_004-Complications.html">4. Les Complications</a></h3>
-          <p>Quantièmes, chronographe, phases de lune, répétition minutes et tourbillon.</p>
-          <div class="mod-links">
-            <a href="FR/_004-Complications.html#c1">1. Chronographe</a><a href="FR/_004-Complications.html#c2">2. Quantièmes</a><a href="FR/_004-Complications.html#c4">4. Répétition minutes</a><a href="FR/_004-Complications.html#c5">5. Tourbillon &amp; carroussel</a>
-          </div>
-          <a href="FR/_004-Complications.html" class="card-cta">Ouvrir ➔</a>
+        <div class="chapter-body">
+          <h3>Complications</h3>
+          <p>Quantièmes, chronographe, phases de lune, sonneries et tourbillon.</p>
         </div>
-      </article>
-      <article class="mod-card">
-        <div class="mod-top">
-          <img src="mat-01-fer.jpg" alt="Familles de matières horlogères">
-          <span class="mod-num">MOD 05</span>
+      </a>
+
+      <a href="FR/_005-Familles_Matieres.html" class="chapter-card">
+        <div class="chapter-thumb">
+          <img src="mat-01-fer.jpg" alt="Familles de matières">
         </div>
-        <div class="mod-content">
-          <h3><a href="FR/_005-Familles_Matieres.html">5. Les Familles de Matières</a></h3>
-          <p>Alliages ferreux, bases cuivre, métaux précieux, silicium et céramiques.</p>
-          <div class="mod-links">
-            <a href="FR/_005-Familles_Matieres.html#m1">1. Métaux non ferreux</a><a href="FR/_005-Familles_Matieres.html#m2">2. Aciers &amp; traitements</a><a href="FR/_005-Familles_Matieres.html#m3">3. Métaux précieux</a><a href="FR/_005-Familles_Matieres.html#m4">4. Silicium &amp; céramiques</a>
-          </div>
-          <a href="FR/_005-Familles_Matieres.html" class="card-cta">Ouvrir ➔</a>
+        <div class="chapter-body">
+          <h3>Familles de Matières</h3>
+          <p>Aciers, alliages de cuivre, métaux précieux, silicium et céramiques.</p>
         </div>
-      </article>
-      <article class="mod-card">
-        <div class="mod-top">
-          <img src="silicium-wafer-1.jpg" alt="Usinage horloger suisse, finitions et décorations">
-          <span class="mod-num">MOD 06</span>
+      </a>
+
+      <a href="FR/_006-Fhasses_Fabrication.html" class="chapter-card">
+        <div class="chapter-thumb">
+          <img src="silicium-wafer-1.jpg" alt="Usinage et finitions">
         </div>
-        <div class="mod-content">
-          <h3><a href="FR/_006-Fhasses_Fabrication.html">6. Usinage Horloger Suisse, Finitions &amp; Décorations</a></h3>
-          <p>Flancs, anglage, poli noir, trovalisation, roulage, UV-LIGA et décorations.</p>
-          <div class="mod-links">
-            <a href="FR/_006-Fhasses_Fabrication.html#sec1">1. Ponts, flancs &amp; anglage</a><a href="FR/_006-Fhasses_Fabrication.html#sec2">2. Mobiles &amp; pivots</a><a href="FR/_006-Fhasses_Fabrication.html#sec3">3. Décorations de surface</a><a href="FR/_006-Fhasses_Fabrication.html#sec4">4. Lexique &amp; micro-usinage</a>
-          </div>
-          <a href="FR/_006-Fhasses_Fabrication.html" class="card-cta">Ouvrir ➔</a>
+        <div class="chapter-body">
+          <h3>Usinage, Finitions &amp; Décorations</h3>
+          <p>Anglage, poli noir, trovalisation, roulage, traitements et micro-usinage.</p>
         </div>
-      </article>
-      <article class="mod-card">
-        <div class="mod-top">
+      </a>
+
+      <a href="FR/_007-Habillage.html" class="chapter-card">
+        <div class="chapter-thumb">
           <img src="elements-boite.png" alt="Habillage de la montre">
-          <span class="mod-num">MOD 07</span>
         </div>
-        <div class="mod-content">
-          <h3><a href="FR/_007-Habillage.html">7. L'Habillage de la Montre</a></h3>
+        <div class="chapter-body">
+          <h3>Habillage de la Montre</h3>
           <p>Boîte, étanchéité, glaces, cadrans, aiguilles et fermoirs.</p>
-          <div class="mod-links">
-            <a href="FR/_007-Habillage.html#h1">1. Boîte &amp; étanchéité</a><a href="FR/_007-Habillage.html#h2">2. Glaces horlogères</a><a href="FR/_007-Habillage.html#h3">3. Cadrans &amp; aiguilles</a><a href="FR/_007-Habillage.html#h4">4. Bracelets &amp; boucles</a>
-          </div>
-          <a href="FR/_007-Habillage.html" class="card-cta">Ouvrir ➔</a>
         </div>
-      </article>
-      <article class="mod-card">
-        <div class="mod-top">
+      </a>
+
+      <a href="FR/_008-Histoire_Mesure_Temps.html" class="chapter-card">
+        <div class="chapter-thumb">
           <img src="Collo a cigno.jpg" alt="Histoire de la mesure du temps">
-          <span class="mod-num">MOD 08</span>
         </div>
-        <div class="mod-content">
-          <h3><a href="FR/_008-Histoire_Mesure_Temps.html">8. Histoire de la Mesure du Temps</a></h3>
-          <p>Évolution chronométrique, chronomètres de marine, Breguet et tourbillon 3D.</p>
-          <div class="mod-links">
-            <a href="FR/_008-Histoire_Mesure_Temps.html#intro">1. Origines &amp; cadrans</a><a href="FR/_008-Histoire_Mesure_Temps.html#chronometrie">2. Chronométrie marine</a><a href="FR/_008-Histoire_Mesure_Temps.html#tourbillon">3. Breguet &amp; tourbillon</a>
-          </div>
-          <a href="FR/_008-Histoire_Mesure_Temps.html" class="card-cta">Ouvrir ➔</a>
+        <div class="chapter-body">
+          <h3>Histoire de la Mesure du Temps</h3>
+          <p>Évolution de la chronométrie, garde-temps historiques et tourbillon.</p>
         </div>
-      </article>
+      </a>
     </section>
 
-  </main>
-
-  <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
-
-  <script src="_ricerca.js"></script>
-  <script src="script.js"></script>
+    <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
+  </div>
 </body>
 </html>
