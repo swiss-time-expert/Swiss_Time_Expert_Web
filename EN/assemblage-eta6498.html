@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Swiss Time Expert — 3D Virtual Assembly Bench (ETA 6498-1)</title>
+  <title>Swiss Time Expert — 3D Virtual Assembly Atelier (ETA 6498-1)</title>
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="shortcut icon" type="image/png" href="../favicon.png?v=2">
   <style>
@@ -76,8 +76,7 @@
       user-select: none;
     }
     #canvas-stage.hover-piece { cursor: pointer; }
-    #canvas-stage.loupe-active { cursor: none; }
-    #canvas-stage:fullscreen,
+        #canvas-stage:fullscreen,
     #canvas-stage:-webkit-full-screen {
       width: 100vw !important;
       height: 100vh !important;
@@ -191,92 +190,95 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      background: rgba(13, 19, 31, 0.92);
+      gap: 12px;
+      background: rgba(13, 19, 31, 0.94);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-left: 4px solid #d4af37;
-      border-radius: 10px;
-      padding: 10px 16px;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-left: 5px solid #d4af37;
+      border-radius: 12px;
+      padding: 13px 20px;
       z-index: 26;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
       color: #f8fafc;
       transition: border-color 0.2s, background 0.2s;
     }
     .stage-top-bar.error-strip {
-      background: rgba(127, 29, 29, 0.94);
+      background: rgba(127, 29, 29, 0.96);
       border-color: #f87171;
       border-left-color: #ef4444;
     }
     .stage-top-bar.success-strip {
-      background: rgba(20, 83, 45, 0.94);
+      background: rgba(20, 83, 45, 0.96);
       border-color: #4ade80;
       border-left-color: #22c55e;
     }
     .step-badge {
       background: #b8860b;
       color: #ffffff;
-      padding: 4px 11px;
+      padding: 6px 14px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.78rem;
-      margin-right: 8px;
+      font-size: 0.96rem;
+      margin-right: 10px;
       letter-spacing: 0.03em;
     }
     .target-label {
-      font-size: 0.86rem;
+      font-size: 1.02rem;
       color: #cbd5e1;
-      margin-right: 6px;
+      margin-right: 8px;
+      font-weight: 600;
     }
     .target-piece-name {
-      font-size: 0.98rem;
+      font-size: 1.24rem;
       font-weight: 800;
       color: #ffd43b;
+      letter-spacing: 0.01em;
     }
     .target-fr-sub {
-      font-size: 0.8rem;
+      font-size: 0.95rem;
       font-style: italic;
       color: #94a3b8;
-      margin-left: 6px;
+      margin-left: 8px;
     }
     .hud-pills {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
     .score-pill {
-      background: rgba(212, 175, 55, 0.16);
-      border: 1px solid rgba(212, 175, 55, 0.55);
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid rgba(212, 175, 55, 0.65);
       color: #ffd43b;
-      padding: 4px 12px;
+      padding: 6px 15px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.98rem;
     }
     .progress-pill {
-      background: rgba(30, 41, 59, 0.9);
-      border: 1px solid #3b4c66;
-      color: #e2e8f0;
-      padding: 4px 12px;
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid #475569;
+      color: #f1f5f9;
+      padding: 6px 15px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.98rem;
     }
 
     /* Banner centrale feedback (Rosso / Verde) */
     #feedback-banner {
       position: absolute;
-      top: 72px;
+      top: 84px;
       left: 50%;
       transform: translateX(-50%);
-      padding: 10px 22px;
-      border-radius: 10px;
-      font-size: 0.95rem;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 1.08rem;
+      line-height: 1.45;
       font-weight: 800;
       pointer-events: none;
       display: none;
       z-index: 28;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
       text-align: center;
       max-width: calc(100% - 32px);
     }
@@ -296,38 +298,6 @@
       0%, 100% { transform: translateX(-50%); }
       25% { transform: translateX(calc(-50% - 8px)); }
       75% { transform: translateX(calc(-50% + 8px)); }
-    }
-
-    /* Cerchio fisico della Lente d'Ingrandimento */
-    #watchmaker-loupe {
-      position: absolute;
-      width: 210px;
-      height: 210px;
-      border-radius: 50%;
-      border: 4px solid #d4af37;
-      box-shadow:
-        0 0 0 3px #090d16,
-        0 14px 34px rgba(0, 0, 0, 0.7),
-        inset 0 0 22px rgba(255, 255, 255, 0.14);
-      pointer-events: none;
-      display: none;
-      z-index: 29;
-      transform: translate(-50%, -50%);
-      overflow: hidden;
-    }
-    #watchmaker-loupe::after {
-      content: attr(data-zoom);
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(9, 13, 22, 0.85);
-      color: #ffd43b;
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
     }
 
     /* Plancia comandi in basso */
@@ -458,16 +428,16 @@
 
   <div id="portrait-overlay">
     <div class="rotate-icon">📱</div>
-    <h2 style="color:#ffd43b; margin:0 0 8px 0;">Rotate your device to landscape</h2>
-    <p style="color:#cbd5e1; max-width:340px; margin:0; font-size:0.92rem; line-height:1.5;">The ETA 6498-1 virtual bench requires a wide horizontal view to display the movement and the 5 floating candidates.</p>
+    <h2 style="color:#ffd43b; margin:0 0 8px 0;">Rotate your device to landscape mode</h2>
+    <p style="color:#cbd5e1; max-width:340px; margin:0; font-size:0.92rem; line-height:1.5;">The ETA 6498-1 virtual workbench requires a wide horizontal view to display the movement and the 5 floating parts.</p>
   </div>
 
   <div class="studio-shell">
     <div class="studio-header">
       <div>
-        <span class="studio-badge">Haute Horlogerie — Interactive 3D Workshop</span>
-        <h1 class="studio-title">3D Virtual Assembly Bench — Calibre ETA 6498-1</h1>
-        <p class="studio-sub">Official ETA 6498-1 sequence • 5 floating candidates • Watchmaker loupe • Magnetic screws</p>
+        <span class="studio-badge">Fine Watchmaking — Interactive 3D Atelier</span>
+        <h1 class="studio-title">Virtual Assembly Atelier — Calibre ETA 6498-1</h1>
+        <p class="studio-sub">Official ETA 6498-1 Sequence • 5 Floating Parts • Magnetic Screws</p>
       </div>
     </div>
 
@@ -476,9 +446,9 @@
       <div id="preview-gate">
         <div class="preview-card">
           <span class="preview-pill">Preview Mode</span>
-          <h2>3D Watchmaking Assembly Bench — Calibre ETA 6498-1</h2>
-          <p>Enter full-screen mode to assemble the ETA 6498-1 calibre following the official ETA technical sequence: pick the requested component among the 5 floating parts, inspect details with the watchmaker loupe, and watch the screws glide smoothly into place.</p>
-          <button type="button" class="btn-launch-fs" id="btn-start-fullscreen">⛶ Launch Full-Screen Workshop</button>
+          <h2>3D Assembly Atelier — Calibre ETA 6498-1</h2>
+          <p>Switch to full screen to assemble the ETA 6498-1 calibre according to the official technical sequence: select the requested part among the 5 floating components and watch the screws lower automatically.</p>
+          <button type="button" class="btn-launch-fs" id="btn-start-fullscreen">⛶ Launch Atelier in Full Screen</button>
         </div>
       </div>
 
@@ -486,48 +456,47 @@
       <div class="stage-top-bar" id="status-strip">
         <div>
           <span class="step-badge" id="step-badge">Step 1/30</span>
-          <span class="target-label">Next part to install:</span>
+          <span class="target-label">Part to fit:</span>
           <span class="target-piece-name" id="target-name">...</span>
           <span class="target-fr-sub" id="target-fr-sub"></span>
         </div>
         <div class="hud-pills">
           <span class="score-pill" id="score-pill">Score: 0</span>
-          <span class="progress-pill" id="progress-pill">0 / 30 installed</span>
+          <span class="progress-pill" id="progress-pill">0 / 30 fitted</span>
+          <span class="progress-pill" id="accuracy-pill">Accuracy: 100%</span>
         </div>
       </div>
 
       <div id="loader-overlay">
         <div class="spinner"></div>
-        <div id="loader-text">Loading ETA 6498-1 calibre (updated ruby & metal shaders)...</div>
+        <div id="loader-text">Loading ETA 6498-1 calibre (updated materials & jewels)...</div>
       </div>
 
       <div id="feedback-banner"></div>
-      <div id="watchmaker-loupe" data-zoom="2.5×"></div>
 
       <!-- Plancia comandi inferiore -->
       <div class="hud-dock">
-        <button type="button" class="hud-btn" id="btn-loupe">🔎 Loupe</button>
         <button type="button" class="hud-btn" id="btn-hint">💡 Hint</button>
-        <button type="button" class="hud-btn" id="btn-auto">⚡ Auto-install</button>
+        <button type="button" class="hud-btn" id="btn-auto">⚡ Fit Step</button>
         <span class="hud-sep"></span>
-        <button type="button" class="hud-btn gold-action" id="btn-reset">↺ Restart</button>
+        <button type="button" class="hud-btn gold-action" id="btn-reset">↺ Reset</button>
         <button type="button" class="hud-btn" id="btn-fullscreen">⛶ Full Screen</button>
       </div>
     </div>
 
     <div class="info-card">
       <div>
-        <strong>Last Assembled Component</strong>
-        <div class="info-main-name" id="card-name">Awaiting first component...</div>
+        <strong>Last assembled component</strong>
+        <div class="info-main-name" id="card-name">Waiting for first assembly...</div>
         <div id="card-fr-sub" style="color:#94a3b8; font-size:0.8rem; font-style:italic; margin-top:2px;">—</div>
       </div>
       <div>
         <strong>Horological Function & ETA Sequence</strong>
-        <div id="card-role">Hover over the 5 floating parts on the right to enlarge them, then click the requested component.</div>
+        <div id="card-role">Hover over the 5 floating parts on the left to enlarge them, then click the requested one.</div>
       </div>
       <div>
-        <strong>Lubrication & Fasteners</strong>
-        <div id="card-lube">Corresponding screws glide smoothly into place automatically once a bridge or wheel is seated.</div>
+        <strong>Lubrication & Screws</strong>
+        <div id="card-lube">Securing screws lower smoothly into place once a bridge or wheel is fitted.</div>
       </div>
     </div>
   </div>
@@ -547,91 +516,96 @@
     const TXT = {
       stepLabel: 'Step',
       scoreLabel: 'Score',
-      mountedLabel: 'installed',
-      btnLoupe: '🔎 Loupe',
-      btnLoupeOff: '🔎 Loupe (On)',
+      mountedLabel: 'fitted',
       btnExitFs: '✕ Exit',
       btnEnterFs: '⛶ Full Screen',
-      loupeHint: 'Move the loupe over the movement or the 5 floating parts (scroll wheel / click to adjust magnification)',
-      msgWrong: '❌ Wrong component! Look for: “{target}” (-15 pts)',
-      msgOk: '✅ Spot on! “{target}” installed (+{pts} pts)',
-      msgDone: '🏆 Calibre ETA 6498-1 fully assembled! Final score: {score} pts ({acc}% accuracy)',
-      doneTitle: 'ETA 6498-1 Movement Complete'
+      msgWrong: '❌ Wrong part: you clicked « {wrong} » (-15 pts) — Expected part: « {target} »',
+      msgOk: '✅ Well done! « {target} » fitted (+{pts} pts)',
+      msgDone: '🏆 ETA 6498-1 calibre fully assembled! Final score: {score} pts ({acc}% accuracy)',
+      doneTitle: 'ETA 6498-1 movement complete'
     };
 
     const CATALOG = [
-      { key: 'barrel', order: 10, pattern: /180\s*movement\s*barrel|barrel\s*complete/i, exclude: /bridge/i, label: '180 — Movement barrel complete', frSub: 'Barillet complet', role: 'Mainspring drum, arbor and mainspring (46-hour power reserve).', lube: 'Moebius HP-1300 on arbor pivots; high-pressure grease on drum wall.' },
-      { key: 'centre', order: 20, pattern: /201\s*centre\s*wheel/i, exclude: /bridge/i, label: '201 — Centre wheel', frSub: 'Roue de centre', role: 'First wheel of the going train driven by the barrel (1 rev / hour).', lube: 'Heavy oil Moebius HP-1300 on both pivots.' },
-      { key: 'third', order: 30, pattern: /210\s*third\s*wheel/i, exclude: /bridge/i, label: '210 — Third wheel', frSub: 'Roue moyenne', role: 'Intermediate gear transmitting torque to the fourth wheel.', lube: 'Fine oil Moebius 9010 on pivots.' },
-      { key: 'second', order: 40, pattern: /220\s*second\s*wheel/i, exclude: /bridge/i, label: '220 — Second wheel (Fourth wheel)', frSub: 'Roue de seconde', role: 'Completes 1 rev / minute and carries the small seconds hand at 6 o’clock.', lube: 'Fine oil Moebius 9010 on pivots.' },
-      { key: 'train_bridge', order: 50, pattern: /110\s*train\s*wheel\s*bridge/i, exclude: null, label: '110 — Train wheel bridge, jewelled', frSub: 'Pont de rouage empierré', role: 'Maintains axial alignment of the going train (+ 2 screws 5110).', lube: 'HP-1300 on centre; Moebius 9010 on third and second jewels.' },
-      { key: 'barrel_bridge', order: 60, pattern: /105m?\s*barrel\s*bridge/i, exclude: null, label: '105M — Barrel bridge, jewelled', frSub: 'Pont de barillet empierré', role: 'Closes the barrel and supports winding wheels (+ 3 screws 5105).', lube: 'Heavy oil Moebius HP-1300 on upper barrel arbor bearing.' },
-      { key: 'click', order: 70, pattern: /425\s*click/i, exclude: /screw/i, label: '425 — Click', frSub: 'Cliquet', role: 'Locks the ratchet wheel to prevent mainspring unwinding (+ screw 5425).', lube: 'Trace of heavy oil HP-1300 beneath the click.' },
-      { key: 'crown_ring', order: 80, pattern: /422\s*crown\s*wheel\s*ring/i, exclude: null, label: '422 — Crown wheel ring', frSub: 'Bague de roue de couronne', role: 'Provides axial guidance and centring for the crown wheel.', lube: 'Heavy oil Moebius HP-1300 SC on bearing surface.' },
-      { key: 'crown_wheel', order: 90, pattern: /420\s*crown\s*wheel/i, exclude: /ring|screw/i, label: '420 — Crown wheel', frSub: 'Roue de couronne', role: 'Transmits winding torque from the winding pinion to the ratchet (+ left-hand screw 5420).', lube: 'Heavy oil Moebius HP-1300 SC.' },
-      { key: 'ratchet', order: 100, pattern: /415\s*ratchet\s*wheel/i, exclude: /screw/i, label: '415 — Ratchet wheel', frSub: 'Rochet', role: 'Fitted onto the barrel arbor square to wind the mainspring (+ screw 5415).', lube: 'Heavy oil HP-1300 beneath the seating.' },
-      { key: 'escape', order: 110, pattern: /705\s*escape\s*wheel/i, exclude: null, label: '705 — Escape wheel', frSub: 'Roue d’échappement', role: 'Final wheel of the going train; delivers impulses to the pallet stones.', lube: 'Fine oil Moebius 9010 on pivots; Fixodrop epilame.' },
-      { key: 'pallet_fork', order: 120, pattern: /710\s*pallet\s*fork/i, exclude: /bridge/i, label: '710 — Pallet fork', frSub: 'Ancre suisse', role: 'Locks the escape wheel and maintains balance oscillations (44° lift angle).', lube: 'Special oil Moebius 9415 on pallet stones (pivots dry).' },
-      { key: 'pallet_bridge', order: 130, pattern: /125\s*pallet\s*bridge/i, exclude: /screw/i, label: '125 — Pallet bridge, jewelled', frSub: 'Pont d’ancre empierré', role: 'Secures the pallet staff (+ 2 screws 5125).', lube: 'Pallet pivots strictly dry.' },
-      { key: 'balance', order: 140, pattern: /721\s*balance/i, exclude: /bridge/i, label: '721 — Timed balance & hairspring', frSub: 'Balancier-spiral complet', role: 'Regulating organ beating at 18,000 vph (2.5 Hz) with collet and roller.', lube: 'Hairspring dry; fine oil 9010 in cap jewels.' },
-      { key: 'balance_bridge', order: 150, pattern: /121\s*balancing\s*bridge/i, exclude: /screw/i, label: '121 — Balance bridge', frSub: 'Pont de balancier', role: 'Supports the regulating organ and stud holder (+ screw 5121).', lube: 'Fine oil Moebius 9010 in Incabloc shock absorber.' },
-      { key: 'regulator', order: 160, pattern: /303\s*two/i, exclude: null, label: '303 — Two-piece regulator (ETACHRON)', frSub: 'Raquette ETACHRON', role: 'Allows fine adjustment of rate and beat error.', lube: 'Dry adjustment on balance cock.' },
-      { key: 'incabloc_over', order: 170, pattern: /incabloc\s*over/i, exclude: null, label: 'Incabloc upper assembly (Cock)', frSub: 'Incabloc supérieur', role: 'Upper shock absorber: setting, pierced jewel, cap jewel and brass lyre spring.', lube: 'Micro-drop of Moebius 9010 between hole and cap jewel.' },
-      { key: 'incabloc_under', order: 180, pattern: /incabloc\s*under/i, exclude: null, label: 'Incabloc lower assembly (Main plate)', frSub: 'Incabloc inférieur', role: 'Main-plate shock absorber with brass lyre spring.', lube: 'Micro-drop of Moebius 9010.' },
-      { key: 'winding_stem', order: 190, pattern: /401\s*winding\s*stem/i, exclude: null, label: '401 — Winding stem', frSub: 'Tige de remontoir', role: 'Control shaft linking the crown to winding and hand-setting mechanisms.', lube: 'Watchmaker grease Moebius 9504 on bearing surfaces.' },
-      { key: 'winding_pinion', order: 200, pattern: /407\s*winding\s*pinion/i, exclude: null, label: '407 — Winding pinion', frSub: 'Pignon de remontoir', role: 'Meshes with the crown wheel in the winding position.', lube: 'Grease Moebius 9504 inside bore.' },
-      { key: 'sliding_pinion', order: 210, pattern: /410\s*sliding\s*pinion/i, exclude: null, label: '410 — Sliding pinion', frSub: 'Pignon coulant', role: 'Slides along the stem square between winding and hand-setting.', lube: 'Grease Moebius 9504 in clutch groove.' },
-      { key: 'yoke', order: 220, pattern: /435\s*yoke/i, exclude: /spring/i, label: '435 — Yoke', frSub: 'Bascule', role: 'Pushes the sliding pinion into engagement with the winding pinion.', lube: 'Grease Moebius 9504 at contact points.' },
-      { key: 'yoke_spring', order: 230, pattern: /440\s*yoke\s*spring/i, exclude: null, label: '440 — Yoke spring', frSub: 'Ressort de bascule', role: 'Maintains constant tension on the yoke against the sliding pinion.', lube: 'Light lubrication with Moebius 9504.' },
-      { key: 'setting_lever', order: 240, pattern: /443m?\s*setting\s*lever/i, exclude: /jumper|screw/i, label: '443M — Setting lever', frSub: 'Tirette', role: 'Controls axial shifting of the yoke according to stem position (+ screw 5443).', lube: 'Grease Moebius 9504 on pin.' },
-      { key: 'setting_jumper', order: 250, pattern: /445m?\s*setting\s*lever\s*jumper/i, exclude: /screw/i, label: '445M — Setting lever jumper', frSub: 'Sautoir de tirette', role: 'Positively indexes stem positions 1 and 2 (+ screw 5445).', lube: 'Grease Moebius 9504 on jumper beak.' },
-      { key: 'inter_setting', order: 260, pattern: /453\s*intermediate\s*setting\s*wheel/i, exclude: null, label: '453 — Intermediate setting wheel', frSub: 'Roue intermédiaire de mise à l’heure', role: 'Couples the sliding pinion to the minute wheel when stem is pulled.', lube: 'Heavy oil HP-1300 on post.' },
-      { key: 'setting_wheel', order: 270, pattern: /450\s*setting\s*wheel/i, exclude: /453|intermediate/i, label: '450 — Setting wheel', frSub: 'Roue de mise à l’heure', role: 'Drives the minute wheel during hand-setting.', lube: 'Heavy oil HP-1300 on post.' },
-      { key: 'minute_wheel', order: 280, pattern: /260\s*minute\s*wheel/i, exclude: null, label: '260 — Minute wheel', frSub: 'Roue de minuterie', role: 'Provides the 1:12 reduction between cannon pinion and hour wheel.', lube: 'Heavy oil HP-1300 on post.' },
-      { key: 'cannon_pinion', order: 290, pattern: /240\s*driver\s*cannon\s*pinion/i, exclude: null, label: '240 — Driver cannon pinion', frSub: 'Chaussée', role: 'Friction-fitted onto the centre wheel arbor; carries the minute hand.', lube: 'Grease Moebius 9504 on centre arbor.' },
-      { key: 'hour_wheel', order: 300, pattern: /250\s*hour\s*wheel/i, exclude: null, label: '250 — Hour wheel', frSub: 'Roue des heures', role: 'Completes 1 revolution every 12 hours and carries the hour hand.', lube: 'Dry fit over cannon pinion pipe.' }
+      { key: 'screw_5443', order: 10, pattern: /5443/i, exclude: null, label: '5443 — Setting lever screw', frSub: '', role: 'Securing screw for the setting lever.', lube: 'Moebius 9504 watch grease on the threads.' },
+      { key: 'cannon_pinion', order: 20, pattern: /240\s*driver\s*cannon\s*pinion/i, exclude: null, label: '240 — Cannon pinion', frSub: '', role: 'Friction-fitted on the centre arbor; drives the minute hand.', lube: 'Moebius 9504 grease on the centre arbor.' },
+      { key: 'hour_wheel', order: 30, pattern: /250\s*hour\s*wheel/i, exclude: null, label: '250 — Hour wheel', frSub: '', role: 'Completes one revolution every 12 hours and carries the hour hand.', lube: 'Dry on the cannon pinion barrel.' },
+      { key: 'inter_setting', order: 40, pattern: /453\s*intermediate\s*setting\s*wheel/i, exclude: null, label: '453 — Intermediate setting wheel', frSub: '', role: 'Connects the sliding pinion to the hand-setting gear train.', lube: 'HP-1300 thick oil on the post.' },
+      { key: 'setting_wheel', order: 50, pattern: /450\s*setting\s*wheel/i, exclude: /453|intermediate/i, label: '450 — Setting wheel', frSub: '', role: 'Drives the minute/hour hand-setting transmission.', lube: 'HP-1300 thick oil on the post.' },
+      { key: 'winding_pinion', order: 60, pattern: /407\s*winding\s*pinion/i, exclude: null, label: '407 — Winding pinion', frSub: '', role: 'Transmits winding torque from the sliding pinion.', lube: 'Moebius 9504 grease inside the bore.' },
+      { key: 'sliding_pinion', order: 70, pattern: /410\s*sliding\s*pinion/i, exclude: null, label: '410 — Sliding pinion', frSub: '', role: 'Slides along the winding stem square between winding and hand-setting.', lube: 'Moebius 9504 grease in the groove.' },
+      { key: 'winding_stem', order: 80, pattern: /401\s*winding\s*stem/i, exclude: null, label: '401 — Winding stem', frSub: '', role: 'Control stem for winding and setting the hands.', lube: 'Moebius 9504 watch grease on the bearing surfaces.' },
+      { key: 'minute_wheel', order: 90, pattern: /260\s*minute\s*wheel/i, exclude: null, label: '260 — Minute wheel', frSub: '', role: 'Provides the 12:1 reduction ratio between cannon pinion and hour wheel.', lube: 'HP-1300 thick oil on the post.' },
+      { key: 'yoke_spring', order: 100, pattern: /440\s*yoke\s*spring/i, exclude: null, label: '440 — Yoke spring', frSub: '', role: 'Applies spring tension to keep the yoke engaged.', lube: 'Light Moebius 9504 lubrication on the spring.' },
+      { key: 'yoke', order: 110, pattern: /435\s*yoke/i, exclude: /spring/i, label: '435 — Yoke', frSub: '', role: 'Guides axial displacement of the sliding pinion.', lube: 'Moebius 9504 grease at contact points.' },
+      { key: 'setting_lever', order: 120, pattern: /443m?\s*setting\s*lever/i, exclude: /jumper|screw/i, label: '443M — Setting lever', frSub: '', role: 'Controls axial setting position, followed by lowering its screw 5443.', lube: 'Moebius 9504 grease on the stud.' },
+      { key: 'setting_jumper', order: 130, pattern: /445m?\s*setting\s*lever\s*jumper/i, exclude: /screw/i, label: '445M — Setting lever jumper', frSub: '', role: 'Indexes setting lever positions cleanly, followed by lowering its screw 5445.', lube: 'Moebius 9504 grease on the jumper beak.' },
+      { key: 'screw_5445', order: 140, pattern: /5445/i, exclude: null, label: '5445 — Setting lever jumper screw', frSub: '', role: 'Securing screw for the setting lever jumper.', lube: 'Moebius 9504 watch grease on the threads.' },
+      { key: 'barrel', order: 200, pattern: /180\s*movement\s*barrel|barrel\s*complete/i, exclude: /bridge/i, label: '180 — Complete barrel', frSub: '', role: 'Drum, arbor and mainspring providing power reserve.', lube: 'HP-1300 on arbor pivots; high-pressure grease on the inside drum wall.' },
+      { key: 'centre', order: 210, pattern: /201\s*centre\s*wheel/i, exclude: /bridge/i, label: '201 — Centre wheel', frSub: '', role: 'First wheel of the going train (1 revolution per hour).', lube: 'Moebius HP-1300 thick oil on both pivots.' },
+      { key: 'third', order: 220, pattern: /210\s*third\s*wheel/i, exclude: /bridge/i, label: '210 — Third wheel', frSub: '', role: 'Intermediate going-train wheel transmitting torque toward the second wheel.', lube: 'Moebius 9010 fine oil on the pivots.' },
+      { key: 'second', order: 230, pattern: /220\s*second\s*wheel/i, exclude: /bridge/i, label: '220 — Second wheel', frSub: '', role: 'Completes 1 revolution per minute and carries the small seconds.', lube: 'Moebius 9010 fine oil on the pivots.' },
+      { key: 'click', order: 240, pattern: /425\s*click/i, exclude: /screw/i, label: '425 — Click', frSub: '', role: 'Prevents the ratchet wheel from unwinding, followed by lowering its screw 5425.', lube: 'Light trace of HP-1300 thick oil under the click.' },
+      { key: 'crown_ring', order: 250, pattern: /422\s*crown\s*wheel\s*ring/i, exclude: null, label: '422 — Crown wheel ring', frSub: '', role: 'Locating and guiding ring fitted beneath the crown wheel and its securing screw.', lube: 'Moebius HP-1300 SC thick oil on the seating surface.' },
+      { key: 'crown_wheel', order: 260, pattern: /420\s*crown\s*wheel/i, exclude: /ring|screw/i, label: '420 — Crown wheel', frSub: '', role: 'Crown wheel seated on its ring, followed by lowering its screw 5420 into its seat.', lube: 'Moebius HP-1300 SC thick oil on the bearing face.' },
+      { key: 'ratchet', order: 270, pattern: /415\s*ratchet\s*wheel/i, exclude: /screw/i, label: '415 — Ratchet wheel', frSub: '', role: 'Winding ratchet mounted on the barrel arbor square, followed by lowering its screw 5415.', lube: 'HP-1300 thick oil beneath the ratchet seat.' },
+      { key: 'escape', order: 280, pattern: /705\s*escape\s*wheel/i, exclude: null, label: '705 — Escape wheel', frSub: '', role: 'Final wheel of the going train; delivers impulses to the pallet fork.', lube: 'Moebius 9010 fine oil on pivots; Fixodrop epilame.' },
+      { key: 'pallet_fork', order: 290, pattern: /710\s*pallet\s*fork/i, exclude: /bridge/i, label: '710 — Swiss pallet fork', frSub: '', role: 'Locks the escape wheel and maintains balance oscillation.', lube: 'Moebius 9415 special oil on the ruby pallet stones (pivots dry).' },
+      { key: 'pallet_bridge', order: 300, pattern: /125\s*pallet\s*bridge/i, exclude: /screw/i, label: '125 — Jewelled pallet bridge', frSub: '', role: 'Secures the pallet fork pivots, locked afterward by its 2 screws 5125.', lube: 'Pallet pivots strictly dry under this bridge.' },
+      { key: 'incabloc_under', order: 310, pattern: /incabloc\s*under/i, exclude: null, label: 'Incabloc lower (Main plate)', frSub: '', role: 'Lower shock-absorber assembly on the main plate side.', lube: 'Tiny drop of Moebius 9010 fine oil on the shock setting.' },
+      { key: 'balance', order: 320, pattern: /721\s*balance/i, exclude: /bridge/i, label: '721 — Complete balance-hairspring', frSub: '', role: 'Regulating assembly (balance and hairspring) fitted after the lower Incabloc.', lube: 'Hairspring dry; Moebius 9010 fine oil in balance endstones.' },
+      { key: 'regulator', order: 330, pattern: /303\s*two/i, exclude: null, label: '303 — ETACHRON regulator', frSub: '', role: 'Fine rate and beat regulator fitted before the upper Incabloc and balance bridge.', lube: 'Dry adjustment on the regulator assembly.' },
+      { key: 'incabloc_over', order: 340, pattern: /incabloc\s*over/i, exclude: null, label: 'Incabloc upper', frSub: '', role: 'Upper shock-absorber assembly fitted after the regulator and before the balance bridge.', lube: 'Tiny drop of Moebius 9010 fine oil on the upper shock setting.' },
+      { key: 'balance_bridge', order: 350, pattern: /121\s*balancing\s*bridge/i, exclude: /screw/i, label: '121 — Balance bridge', frSub: '', role: 'Balance bridge closing the regulating assembly, followed by its screw 5121.', lube: 'Moebius 9010 fine oil on the balance bridge bearing.' },
+      { key: 'train_bridge', order: 360, pattern: /110\s*train\s*wheel\s*bridge/i, exclude: null, label: '110 — Jewelled train wheel bridge', frSub: '', role: 'Holds the going-train wheel pivots, locked afterward by its 2 screws 5110.', lube: 'Specific lubrication of the train bearings/jewels after fitting.' },
+      { key: 'barrel_bridge', order: 370, pattern: /105m?\s*barrel\s*bridge/i, exclude: null, label: '105M — Jewelled barrel bridge', frSub: '', role: 'Covers the barrel and supports associated arbors, locked afterward by its 3 screws 5105.', lube: 'Moebius HP-1300 thick oil on the upper barrel bearing.' }
     ];
 
-    const SCREW_RE = /5105|5110|5121|5125|5415|5420|5425|5443|5445|screw|vis|schraube/i;
+    const SCREW_RE = /5105|5110|5121|5125|5415|5420|5425|screw|vis|schraube/i;
     const BASE_RE = /100\s*main\s*plate|main\s*plate|platine|werkplatte/i;
 
     const stage = document.getElementById('canvas-stage');
     const previewGate = document.getElementById('preview-gate');
-    const loupeEl = document.getElementById('watchmaker-loupe');
 
     // Renderer principale con scissor test per la lente d'ingrandimento
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(stage.clientWidth, stage.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.85;
-    renderer.setScissorTest(true);
+    renderer.toneMappingExposure = 2.05;
     stage.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
 
     // Camera principale (calibro orizzontale a sinistra + 5 candidati flottanti a destra)
     const camera = new THREE.PerspectiveCamera(35, stage.clientWidth / stage.clientHeight, 0.01, 100);
-    const DEFAULT_CAM_POS = new THREE.Vector3(0.15, 3.85, 2.55);
-    const DEFAULT_CAM_TARGET = new THREE.Vector3(0.15, 0.0, 0.0);
+    const DEFAULT_CAM_POS = new THREE.Vector3(0.0, 3.95, 2.65);
+    const DEFAULT_CAM_TARGET = new THREE.Vector3(0.0, 0.0, 0.0);
     camera.position.copy(DEFAULT_CAM_POS);
 
-    // Camera secondaria dedicata alla Lente d'Ingrandimento
-    const loupeCamera = new THREE.PerspectiveCamera(14, 1, 0.01, 100);
-    let loupeActive = false;
-    let loupeZoom = 2.6;
-    const pointerClient = { x: 0, y: 0, inside: false };
+
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-    scene.add(new THREE.AmbientLight(0xffffff, 1.35));
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-    keyLight.position.set(3.5, 8.0, 5.5);
+    scene.add(new THREE.AmbientLight(0xffffff, 2.35));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xd8e2f0, 1.65));
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+    keyLight.position.set(2.5, 9.0, 5.0);
     scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0xffe6c7, 1.15);
-    rimLight.position.set(-4.5, 4.0, -4.0);
+
+    const leftPiecesLight = new THREE.DirectionalLight(0xffffff, 2.3);
+    leftPiecesLight.position.set(-4.5, 8.5, 4.0);
+    scene.add(leftPiecesLight);
+
+    const rimLight = new THREE.DirectionalLight(0xfff4e0, 1.5);
+    rimLight.position.set(0.0, 6.0, -5.5);
     scene.add(rimLight);
+
+    // Luce dedicata per illuminare bene la faccia quando la platina è girata / in ombra
+    const flippedSideLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    flippedSideLight.position.set(1.5, -7.5, 3.5);
+    scene.add(flippedSideLight);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -655,11 +629,11 @@
 
     // Posizioni dei 5 slot flottanti sul lato destro dello schermo (colonna sfalsata elegante)
     const SLOT_POSITIONS = [
-      new THREE.Vector3(1.55, 0.62, -0.78),
-      new THREE.Vector3(2.18, 0.56, -0.38),
-      new THREE.Vector3(1.55, 0.50,  0.02),
-      new THREE.Vector3(2.18, 0.44,  0.42),
-      new THREE.Vector3(1.55, 0.38,  0.82)
+      new THREE.Vector3(-1.05, 0.62, -0.76),
+      new THREE.Vector3(-1.62, 0.56, -0.38),
+      new THREE.Vector3(-1.05, 0.50,  0.00),
+      new THREE.Vector3(-1.62, 0.44,  0.38),
+      new THREE.Vector3(-1.05, 0.38,  0.76)
     ];
 
     const statusStripEl = document.getElementById('status-strip');
@@ -668,6 +642,7 @@
     const targetFrSubEl = document.getElementById('target-fr-sub');
     const scorePillEl = document.getElementById('score-pill');
     const progressPillEl = document.getElementById('progress-pill');
+    const accuracyPillEl = document.getElementById('accuracy-pill');
     const feedbackBannerEl = document.getElementById('feedback-banner');
 
     const cardNameEl = document.getElementById('card-name');
@@ -703,8 +678,10 @@
     function updateHUD() {
       const total = mountableItems.length;
       const mountedCount = mountableItems.filter(it => it.mounted).length;
+      const liveAcc = attemptsTotal > 0 ? Math.round((firstTryHits / attemptsTotal) * 100) : 100;
       scorePillEl.textContent = `${TXT.scoreLabel}: ${score}`;
       progressPillEl.textContent = `${mountedCount} / ${total} ${TXT.mountedLabel}`;
+      if (accuracyPillEl) accuracyPillEl.textContent = `Accuracy: ${liveAcc}%`;
 
       const currentItem = mountableItems[currentStepIndex];
       if (!currentItem) {
@@ -721,7 +698,8 @@
       }
 
       stepBadgeEl.textContent = `${TXT.stepLabel} ${mountedCount + 1}/${total}`;
-      targetNameEl.textContent = currentItem.meta.label;
+      const teethTxt = currentItem.meta.teeth ? ` • ${currentItem.meta.teeth} teeth` : '';
+      targetNameEl.textContent = currentItem.meta.label + teethTxt;
       targetFrSubEl.textContent = currentItem.meta.frSub ? `(${currentItem.meta.frSub})` : '';
     }
 
@@ -914,7 +892,7 @@
         1800
       );
 
-      cardNameEl.textContent = item.meta.label;
+      cardNameEl.textContent = item.meta.label + (item.meta.teeth ? ` (${item.meta.teeth} teeth)` : '');
       cardFrSubEl.textContent = item.meta.frSub ? item.meta.frSub : 'ETA 6498-1';
       cardRoleEl.textContent = item.meta.role;
       cardLubeEl.textContent = item.meta.lube;
@@ -945,11 +923,18 @@
         }
       });
 
-      flashStrip('error-strip', 2200);
+      const wrongItem = slotObj.item;
+      const wrongLabel = wrongItem
+        ? (wrongItem.meta.label + (wrongItem.meta.teeth ? ` (${wrongItem.meta.teeth} teeth)` : ''))
+        : '';
+      const correctLabel = targetItem
+        ? (targetItem.meta.label + (targetItem.meta.teeth ? ` (${targetItem.meta.teeth} teeth)` : ''))
+        : '';
+      flashStrip('error-strip', 5500);
       showBanner(
-        TXT.msgWrong.replace('{target}', targetItem ? targetItem.meta.label : ''),
+        TXT.msgWrong.replace('{wrong}', wrongLabel).replace('{target}', correctLabel),
         'error',
-        2400
+        5500
       );
       updateHUD();
     }
@@ -1013,7 +998,7 @@
           const cBox = new THREE.Box3().setFromObject(root);
           const center = cBox.getCenter(new THREE.Vector3());
           root.position.sub(center);
-          root.position.x -= 0.72; // Posiziona il movimento a sinistra, lasciando spazio ai 5 pezzi a destra
+          root.position.x += 1.05; // Posiziona il movimento più a destra per bilanciare lo schermo
 
           scene.add(root);
           root.updateMatrixWorld(true);
@@ -1036,14 +1021,15 @@
             const wSize = wBox.getSize(new THREE.Vector3());
             const diag = wSize.length();
 
-            // 1. Platina resta sempre visibile sul banco come base
-            if (BASE_RE.test(fullName)) {
+            // 1. Platina resta sempre visibile sul banco come base (controllo solo nome proprio/genitore diretto, NON l'intero albero!)
+            const ownAndDirectParent = ((child.parent ? child.parent.name : '') + ' ' + child.name).replace(/[_–—-]+/g, ' ');
+            if (BASE_RE.test(ownAndDirectParent)) {
               child.visible = true;
               return;
             }
 
             // 2. Viti di fissaggio escluse dai candidati -> scendono automaticamente
-            if (SCREW_RE.test(fullName)) {
+            if (SCREW_RE.test(ownAndDirectParent)) {
               magneticScrews.push({
                 mesh: child,
                 assembledPos: child.position.clone(),
@@ -1052,10 +1038,11 @@
               return;
             }
 
-            // 3. Match catalogo sequenza ufficiale ETA
+            // 3. Match catalogo sequenza ufficiale ETA (usa il nome proprio/occurrence diretto)
             let matched = null;
             for (const entry of CATALOG) {
-              if (entry.pattern.test(fullName) && !(entry.exclude && entry.exclude.test(fullName))) {
+              if (entry.pattern.test(ownAndDirectParent) &&
+                  !(entry.exclude && entry.exclude.test(ownAndDirectParent))) {
                 matched = entry;
                 break;
               }
@@ -1087,11 +1074,64 @@
             if (bestGrp) bestGrp.meshes.push(orp.mesh);
           });
 
+          function estimateTeethCount(meshes) {
+            let bestTeeth = 0;
+            meshes.forEach(m => {
+              const geom = m.geometry;
+              if (!geom || !geom.attributes || !geom.attributes.position) return;
+              const pos = geom.attributes.position;
+              if (pos.count < 24 || pos.count > 120000) return;
+              geom.computeBoundingBox();
+              const bb = geom.boundingBox;
+              const cx = (bb.min.x + bb.max.x) * 0.5;
+              const cz = (bb.min.z + bb.max.z) * 0.5;
+              const radii = [];
+              const step = Math.max(1, Math.floor(pos.count / 1200));
+              for (let i = 0; i < pos.count; i += step) {
+                const dx = pos.getX(i) - cx;
+                const dz = pos.getZ(i) - cz;
+                const r = Math.hypot(dx, dz);
+                if (r > 0.002) radii.push(r);
+              }
+              if (radii.length < 16) return;
+              radii.sort((a, b) => a - b);
+              const rInner = radii[Math.floor(radii.length * 0.25)];
+              const rOuter = radii[Math.floor(radii.length * 0.96)];
+              if (rOuter <= rInner * 1.03 || rOuter > rInner * 1.45) return;
+              const rMid = (rInner + rOuter) * 0.5;
+              // Conta i passaggi radiali attraverso rMid lungo l'angolo theta
+              const bins = 180;
+              const maxRPerBin = new Array(bins).fill(0);
+              for (let i = 0; i < pos.count; i += step) {
+                const dx = pos.getX(i) - cx;
+                const dz = pos.getZ(i) - cz;
+                const r = Math.hypot(dx, dz);
+                let ang = Math.atan2(dz, dx);
+                if (ang < 0) ang += Math.PI * 2;
+                const b = Math.min(bins - 1, Math.floor((ang / (Math.PI * 2)) * bins));
+                if (r > maxRPerBin[b]) maxRPerBin[b] = r;
+              }
+              let peaks = 0;
+              for (let b = 0; b < bins; b++) {
+                const prev = maxRPerBin[(b - 1 + bins) % bins];
+                const curr = maxRPerBin[b];
+                const next = maxRPerBin[(b + 1) % bins];
+                if (curr >= rMid && curr >= prev && curr > next) peaks++;
+              }
+              if (peaks >= 6 && peaks <= 120 && peaks > bestTeeth) {
+                bestTeeth = peaks;
+              }
+            });
+            return bestTeeth;
+          }
+
           groupedByKey.forEach(grp => {
             const gBox = new THREE.Box3();
             grp.meshes.forEach(m => gBox.expandByObject(m));
+            const teeth = estimateTeethCount(grp.meshes);
+            const enrichedMeta = Object.assign({}, grp.meta, { teeth });
             mountableItems.push({
-              meta: grp.meta,
+              meta: enrichedMeta,
               meshes: grp.meshes,
               assembledLocalPositions: grp.meshes.map(m => m.position.clone()),
               assembledWorldCenter: gBox.getCenter(new THREE.Vector3()),
@@ -1102,18 +1142,32 @@
 
           mountableItems.sort((a, b) => a.meta.order - b.meta.order);
 
-          // Collega ogni vite al ponte/componente corrispondente
+          // Collega ogni vite al componente corrispondente (5420 -> crown_wheel, ecc.)
           magneticScrews.forEach(sc => {
-            let bestItem = null;
-            let bestScore = Infinity;
-            mountableItems.forEach(it => {
-              const d = sc.worldCenter.distanceTo(it.assembledWorldCenter);
-              const bonus = /bridge|crown|ratchet|click|setting_lever|setting_jumper/.test(it.meta.key) ? 0.45 : 1.2;
-              if (d * bonus < bestScore) {
-                bestScore = d * bonus;
-                bestItem = it;
-              }
-            });
+            const sName = ((sc.mesh.parent ? sc.mesh.parent.name : '') + ' ' + sc.mesh.name).toLowerCase();
+            let forcedKey = null;
+            if (/5420|crown/.test(sName)) forcedKey = 'crown_wheel';
+            else if (/5415|ratchet/.test(sName)) forcedKey = 'ratchet';
+            else if (/5425|click/.test(sName)) forcedKey = 'click';
+            else if (/5443|setting\s*lever(?!.*jumper)/.test(sName)) forcedKey = 'setting_lever';
+            else if (/5445|jumper/.test(sName)) forcedKey = 'setting_jumper';
+            else if (/5121|balanc/.test(sName)) forcedKey = 'balance_bridge';
+            else if (/5125|pallet/.test(sName)) forcedKey = 'pallet_bridge';
+            else if (/5105|barrel/.test(sName)) forcedKey = 'barrel_bridge';
+            else if (/5110|train/.test(sName)) forcedKey = 'train_bridge';
+
+            let bestItem = forcedKey ? mountableItems.find(it => it.meta.key === forcedKey) : null;
+            if (!bestItem) {
+              let bestScore = Infinity;
+              mountableItems.forEach(it => {
+                const d = sc.worldCenter.distanceTo(it.assembledWorldCenter);
+                const bonus = /bridge|crown|ratchet|click|setting_lever|setting_jumper/.test(it.meta.key) ? 0.45 : 1.2;
+                if (d * bonus < bestScore) {
+                  bestScore = d * bonus;
+                  bestItem = it;
+                }
+              });
+            }
             if (bestItem) {
               bestItem.screws.push(sc);
             } else {
@@ -1148,16 +1202,6 @@
     }
 
     renderer.domElement.addEventListener('pointermove', (ev) => {
-      const rect = renderer.domElement.getBoundingClientRect();
-      pointerClient.x = ev.clientX - rect.left;
-      pointerClient.y = ev.clientY - rect.top;
-      pointerClient.inside = true;
-
-      if (loupeActive) {
-        loupeEl.style.left = pointerClient.x + 'px';
-        loupeEl.style.top = pointerClient.y + 'px';
-      }
-
       const slot = pickCandidateSlot(ev);
       if (slot !== hoveredSlot) {
         if (hoveredSlot) hoveredSlot.targetScale = 1.0;
@@ -1172,7 +1216,6 @@
     });
 
     renderer.domElement.addEventListener('pointerleave', () => {
-      pointerClient.inside = false;
       if (hoveredSlot) {
         hoveredSlot.targetScale = 1.0;
         hoveredSlot = null;
@@ -1195,28 +1238,7 @@
       }
     });
 
-    // Regolazione ingrandimento lente con rotella del mouse quando la lente è attiva
-    renderer.domElement.addEventListener('wheel', (ev) => {
-      if (!loupeActive) return;
-      ev.preventDefault();
-      loupeZoom = THREE.MathUtils.clamp(loupeZoom + (ev.deltaY < 0 ? 0.35 : -0.35), 1.8, 4.5);
-      loupeEl.setAttribute('data-zoom', loupeZoom.toFixed(1) + '×');
-    }, { passive: false });
 
-    // Pulsante Lente d'Ingrandimento
-    const btnLoupe = document.getElementById('btn-loupe');
-    btnLoupe.addEventListener('click', () => {
-      loupeActive = !loupeActive;
-      btnLoupe.classList.toggle('active', loupeActive);
-      btnLoupe.textContent = loupeActive ? TXT.btnLoupeOff : TXT.btnLoupe;
-      stage.classList.toggle('loupe-active', loupeActive);
-      loupeEl.style.display = loupeActive ? 'block' : 'none';
-      if (loupeActive) {
-        loupeEl.style.left = (stage.clientWidth * 0.5) + 'px';
-        loupeEl.style.top = (stage.clientHeight * 0.5) + 'px';
-        showBanner(TXT.loupeHint, 'success', 2800);
-      }
-    });
 
     // Pulsante Indice (fa pulsare il candidato corretto)
     document.getElementById('btn-hint').addEventListener('click', () => {
@@ -1306,39 +1328,7 @@
 
       controls.update();
 
-      const w = renderer.domElement.clientWidth || stage.clientWidth;
-      const h = renderer.domElement.clientHeight || stage.clientHeight;
-
-      // 1. Render vista principale a schermo intero
-      renderer.setViewport(0, 0, w, h);
-      renderer.setScissor(0, 0, w, h);
       renderer.render(scene, camera);
-
-      // 2. Render lente d'ingrandimento circolare attorno al cursore
-      if (loupeActive && pointerClient.inside) {
-        const LOUPE_PX = 210;
-        const cx = pointerClient.x;
-        const cy = h - pointerClient.y; // WebGL Y parte dal basso
-        const left = Math.max(0, Math.round(cx - LOUPE_PX / 2));
-        const bottom = Math.max(0, Math.round(cy - LOUPE_PX / 2));
-
-        // Punta la loupeCamera esattamente sul raggio sotto il cursore
-        const ndcX = (pointerClient.x / w) * 2 - 1;
-        const ndcY = -(pointerClient.y / h) * 2 + 1;
-        raycaster.setFromCamera(new THREE.Vector2(ndcX, ndcY), camera);
-        const focusPoint = new THREE.Vector3();
-        raycaster.ray.at(camera.position.distanceTo(controls.target), focusPoint);
-
-        loupeCamera.position.copy(camera.position);
-        loupeCamera.fov = camera.fov / loupeZoom;
-        loupeCamera.aspect = 1;
-        loupeCamera.lookAt(focusPoint);
-        loupeCamera.updateProjectionMatrix();
-
-        renderer.setViewport(left, bottom, LOUPE_PX, LOUPE_PX);
-        renderer.setScissor(left, bottom, LOUPE_PX, LOUPE_PX);
-        renderer.render(scene, loupeCamera);
-      }
     }
     requestAnimationFrame(animate);
   </script>
