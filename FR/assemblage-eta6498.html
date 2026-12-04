@@ -75,7 +75,7 @@
       touch-action: none;
       user-select: none;
     }
-    #canvas-stage.hover-piece, #canvas-stage.hover-piece canvas { cursor: pointer !important; }
+    #canvas-stage.hover-piece { cursor: pointer; }
         #canvas-stage:fullscreen,
     #canvas-stage:-webkit-full-screen {
       width: 100vw !important;
@@ -569,7 +569,7 @@
     renderer.setSize(stage.clientWidth, stage.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.55;
+    renderer.toneMappingExposure = 1.85;
     stage.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -594,9 +594,6 @@
     scene.add(rimLight);
 
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableRotate = false;
-    controls.enablePan = false;
-    controls.enableZoom = false;
     controls.enableDamping = true;
     controls.dampingFactor = 0.05;
     controls.enableZoom = false; // Come richiesto: niente zoom standard, si usa la lente!
@@ -618,11 +615,11 @@
 
     // Posizioni dei 5 slot flottanti sul lato destro dello schermo (colonna sfalsata elegante)
     const SLOT_POSITIONS = [
-      new THREE.Vector3(-1.02, 0.56, -0.96),
-      new THREE.Vector3(-1.86, 0.56, -0.48),
-      new THREE.Vector3(-1.02, 0.56,  0.00),
-      new THREE.Vector3(-1.86, 0.56,  0.48),
-      new THREE.Vector3(-1.02, 0.56,  0.96)
+      new THREE.Vector3(-1.05, 0.62, -0.76),
+      new THREE.Vector3(-1.62, 0.56, -0.38),
+      new THREE.Vector3(-1.05, 0.50,  0.00),
+      new THREE.Vector3(-1.62, 0.44,  0.38),
+      new THREE.Vector3(-1.05, 0.38,  0.76)
     ];
 
     const statusStripEl = document.getElementById('status-strip');
@@ -712,7 +709,7 @@
       if (!item.screws || item.screws.length === 0) return;
       item.screws.forEach((sc, idx) => {
         sc.mesh.visible = true;
-        const startPos = sc.assembledPos.clone().add(new THREE.Vector3(0, 0, 0.45 + idx * 0.10));
+        const startPos = sc.assembledPos.clone().add(new THREE.Vector3(0, 0.55 + idx * 0.12, 0));
         sc.mesh.position.copy(startPos);
         setTimeout(() => {
           animateEntries([{ obj: sc.mesh, endPos: sc.assembledPos }], 780);
@@ -751,7 +748,7 @@
         [chosen[i], chosen[j]] = [chosen[j], chosen[i]];
       }
 
-      const hitGeo = new THREE.SphereGeometry(0.36, 16, 16);
+      const hitGeo = new THREE.SphereGeometry(0.27, 16, 16);
       const hitMat = new THREE.MeshBasicMaterial({ visible: false });
 
       chosen.forEach((item, slotIdx) => {
@@ -786,7 +783,7 @@
 
         cloneGroup.scale.setScalar(baseScale);
         // Leggera inclinazione iniziale per mostrare volume 3D
-        cloneGroup.rotation.set(-Math.PI / 2, 0, 0);
+        cloneGroup.rotation.set(0.38, slotIdx * 0.7, 0.15);
         pivot.add(cloneGroup);
 
         const hitbox = new THREE.Mesh(hitGeo, hitMat);
@@ -846,8 +843,7 @@
       const curWorldCenter = box.getCenter(new THREE.Vector3());
       const worldDelta = startWorld.clone().sub(curWorldCenter);
 
-      // Approccio assiale perpendicolare sopra la sede così il pezzo non attraversa mai la platina
-      const approachEntries = item.meshes.map((mesh, idx) => {
+      const flyEntries = item.meshes.map((mesh, idx) => {
         if (mesh.parent) {
           const pQuat = new THREE.Quaternion();
           mesh.parent.getWorldQuaternion(pQuat);
@@ -861,24 +857,17 @@
         } else {
           mesh.position.add(worldDelta);
         }
-        const hoverAboveLocal = item.assembledLocalPositions[idx].clone().add(new THREE.Vector3(0, 0, 0.34));
         return {
           obj: mesh,
-          endPos: hoverAboveLocal
+          endPos: item.assembledLocalPositions[idx]
         };
       });
 
-      const seatEntries = item.meshes.map((mesh, idx) => ({
-        obj: mesh,
-        endPos: item.assembledLocalPositions[idx]
-      }));
-
       highlightItem(item, 0x22c55e, 0.55);
-      animateEntries(approachEntries, 320, () => {
-        animateEntries(seatEntries, 260, () => {
-          highlightItem(item, 0x000000, 0);
-          triggerSoftScrews(item);
-        });
+      animateEntries(flyEntries, 460, () => {
+        // Una volta montato, nessun effetto pop-up o bagliore residuo
+        highlightItem(item, 0x000000, 0);
+        triggerSoftScrews(item);
       });
 
       // Feedback verde & scheda tecnica
@@ -980,11 +969,11 @@
         (gltf) => {
           const root = gltf.scene;
 
-          // Scala e orienta il calibro in posizione piatta a destra, con lieve angolo 3D
+          // Scala e orienta il calibro in orizzontale sul lato sinistro del banco
           const box = new THREE.Box3().setFromObject(root);
           const size = box.getSize(new THREE.Vector3());
           const maxDim = Math.max(size.x, size.y, size.z) || 1;
-          root.scale.setScalar(2.30 / maxDim);
+          root.scale.setScalar(2.35 / maxDim);
 
           const sBox = new THREE.Box3().setFromObject(root);
           const sSize = sBox.getSize(new THREE.Vector3());
@@ -992,15 +981,10 @@
             root.rotation.x = -Math.PI / 2;
           }
 
-          // Ruota sul piano orizzontale per portare la tige / remontage in alto e aggiungere un leggero angolo 3D
-          root.rotation.z = Math.PI / 2 + 0.14;
-          root.rotation.x += 0.10;
-
           const cBox = new THREE.Box3().setFromObject(root);
           const center = cBox.getCenter(new THREE.Vector3());
           root.position.sub(center);
-          root.position.x += 1.05;
-          root.position.z -= 0.08;
+          root.position.x += 1.05; // Posiziona il movimento più a destra per bilanciare lo schermo
 
           scene.add(root);
           root.updateMatrixWorld(true);
@@ -1320,12 +1304,11 @@
         }
       }
 
-      // I 5 pezzi restano ben fermi nella loro postazione, con solo ingrandimento pop-up al passaggio del mouse
+      // Fluttuazione, rotazione continua e pop-up hover dei 5 candidati
       candidateSlots.forEach(slot => {
-        slot.pivot.position.x = slot.basePos.x;
-        slot.pivot.position.z = slot.basePos.z;
-        slot.pivot.position.y = slot.basePos.y + Math.sin(tSec * 1.4 + slot.phase) * 0.008;
-        slot.currentScale += (slot.targetScale - slot.currentScale) * 0.18;
+        slot.pivot.position.y = slot.basePos.y + Math.sin(tSec * 2.1 + slot.phase) * 0.032;
+        slot.cloneGroup.rotation.y += slot.rotSpeed * 0.016;
+        slot.currentScale += (slot.targetScale - slot.currentScale) * 0.16;
         slot.pivot.scale.setScalar(slot.currentScale);
       });
 
