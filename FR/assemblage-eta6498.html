@@ -571,7 +571,7 @@
     renderer.setSize(stage.clientWidth, stage.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.85;
+    renderer.toneMappingExposure = 2.05;
     stage.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -587,13 +587,25 @@
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-    scene.add(new THREE.AmbientLight(0xffffff, 1.35));
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-    keyLight.position.set(3.5, 8.0, 5.5);
+    scene.add(new THREE.AmbientLight(0xffffff, 2.35));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xd8e2f0, 1.65));
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+    keyLight.position.set(2.5, 9.0, 5.0);
     scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0xffe6c7, 1.15);
-    rimLight.position.set(-4.5, 4.0, -4.0);
+
+    const leftPiecesLight = new THREE.DirectionalLight(0xffffff, 2.3);
+    leftPiecesLight.position.set(-4.5, 8.5, 4.0);
+    scene.add(leftPiecesLight);
+
+    const rimLight = new THREE.DirectionalLight(0xfff4e0, 1.5);
+    rimLight.position.set(0.0, 6.0, -5.5);
     scene.add(rimLight);
+
+    // Luce dedicata per illuminare bene la faccia quando la platina è girata / in ombra
+    const flippedSideLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    flippedSideLight.position.set(1.5, -7.5, 3.5);
+    scene.add(flippedSideLight);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
