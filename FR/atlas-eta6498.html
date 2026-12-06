@@ -10,10 +10,14 @@
       --bg-dark: #090d16;
       --panel-dark: #0d131f;
       --card-dark: #131c2e;
+      --card-expanded: #18233a;
       --border-gold: #d4af37;
       --text-gold: #ffd43b;
       --text-light: #f8fafc;
       --text-muted: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #34d399;
+      --accent-rose: #fb7185;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -29,7 +33,7 @@
 
     .atlas-layout {
       display: grid;
-      grid-template-columns: 350px 1fr;
+      grid-template-columns: 390px 1fr;
       grid-template-rows: 58px 1fr;
       width: 100vw;
       height: 100vh;
@@ -66,7 +70,7 @@
       text-overflow: ellipsis;
     }
     .atlas-subtitle {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
     .atlas-top-actions {
@@ -81,7 +85,7 @@
       border: 1px solid #2b3c59;
       border-radius: 6px;
       padding: 6px 11px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
@@ -89,11 +93,18 @@
       align-items: center;
       gap: 5px;
       transition: all 0.15s;
+      white-space: nowrap;
     }
     .btn-top:hover, .btn-top.active, .select-hud:hover {
       background: #1b2842;
       border-color: var(--border-gold);
       color: var(--text-gold);
+    }
+    .btn-top.mode-active {
+      background: rgba(212, 175, 55, 0.22);
+      border-color: var(--text-gold);
+      color: var(--text-gold);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.28);
     }
 
     /* SIDEBAR CATALOGUE 81 PIECES */
@@ -119,7 +130,7 @@
       border: 1px solid #334666;
       border-radius: 6px;
       padding: 8px 10px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       outline: none;
     }
     .search-input:focus, .group-select:focus {
@@ -129,72 +140,151 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
     .parts-list {
       flex: 1 1 auto;
       overflow-y: auto;
-      padding: 8px;
+      padding: 8px 10px 24px 10px;
     }
     .group-header {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--text-gold);
-      padding: 10px 8px 5px 8px;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
-      margin-top: 4px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-    }
-    .group-header:hover {
-      background: rgba(212, 175, 55, 0.08);
-      border-radius: 4px;
-    }
-    .part-item {
-      padding: 7px 10px;
-      margin: 4px 0;
-      border-radius: 6px;
-      background: rgba(19, 28, 46, 0.65);
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all 0.14s;
-    }
-    .part-item:hover {
-      background: #19253c;
-      border-color: rgba(212, 175, 55, 0.45);
-    }
-    .part-item.selected {
-      background: #1e2d4a;
-      border-color: var(--border-gold);
-      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35);
-    }
-    .part-item-top {
+      padding: 10px 8px 6px 8px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+      margin-top: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .group-header:hover, .group-header.active-group {
+      background: rgba(212, 175, 55, 0.14);
+      border-radius: 5px;
+    }
+    .group-badge-action {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--text-gold);
+      flex-shrink: 0;
+    }
+
+    /* ACCORDION PART ITEM (NO 3D POPUP) */
+    .part-item {
+      padding: 8px 10px;
+      margin: 5px 0;
+      border-radius: 7px;
+      background: rgba(19, 28, 46, 0.72);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .part-item:hover {
+      background: #18243c;
+      border-color: rgba(212, 175, 55, 0.42);
+    }
+    .part-item.selected {
+      background: var(--card-expanded);
+      border-color: var(--border-gold);
+      border-left: 4px solid var(--text-gold);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+    .part-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.83rem;
       font-weight: 700;
       color: #f8fafc;
     }
     .part-code {
       color: var(--text-gold);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 4px;
+      padding: 1px 6px;
       font-variant-numeric: tabular-nums;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       flex-shrink: 0;
     }
     .part-item-sub {
       font-size: 0.72rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 3px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 6px;
+    }
+    .lube-pill-mini {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-cyan);
+    }
+    .lube-pill-mini.dry {
+      background: rgba(148, 163, 184, 0.12);
+      color: #94a3b8;
+    }
+
+    /* INLINE TECHNICAL SHEET INSIDE LEFT SIDEBAR */
+    .part-tech-sheet {
+      display: none;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      font-size: 0.77rem;
+      line-height: 1.42;
+      color: #e2e8f0;
+      cursor: default;
+    }
+    .part-item.selected .part-tech-sheet {
+      display: block;
+    }
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 5px 8px;
+      margin-bottom: 8px;
+    }
+    .tech-k {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .tech-v {
+      color: #f8fafc;
+      font-weight: 700;
+    }
+    .tech-v.lube {
+      color: var(--accent-cyan);
+    }
+    .tech-v.teeth {
+      color: var(--accent-emerald);
+    }
+    .tech-note {
+      background: rgba(9, 13, 22, 0.55);
+      border-left: 2px solid var(--border-gold);
+      padding: 6px 8px;
+      border-radius: 4px;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    .tech-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     /* VIEWPORT 3D */
@@ -215,7 +305,7 @@
     #atlas-loader {
       position: absolute;
       inset: 0;
-      background: rgba(9, 13, 22, 0.92);
+      background: rgba(9, 13, 22, 0.94);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -235,109 +325,141 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* SPEC CARD OVERLAY */
-    .spec-overlay {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      width: 340px;
-      max-width: calc(100% - 32px);
-      background: rgba(13, 19, 31, 0.94);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border-gold);
-      border-left: 5px solid var(--border-gold);
-      border-radius: 10px;
-      padding: 14px 16px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.65);
-      z-index: 25;
-      display: none;
-    }
-    .spec-overlay.visible { display: block; }
-    .spec-badge {
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-gold);
-    }
-    .spec-title {
-      font-size: 1rem;
-      font-weight: 800;
-      margin: 4px 0 8px 0;
-      color: #ffffff;
-    }
-    .spec-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.8rem;
-      padding: 5px 0;
-      border-top: 1px solid rgba(148, 163, 184, 0.18);
-    }
-    .spec-key { color: var(--text-muted); font-weight: 600; }
-    .spec-val { color: #f8fafc; font-weight: 700; text-align: right; }
-    .spec-desc {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(212, 175, 55, 0.3);
-      font-size: 0.8rem;
-      line-height: 1.45;
-      color: #cbd5e1;
-    }
-    .spec-actions {
-      display: flex;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    /* DIAGNOSTIC BAR */
+    /* TOP LEFT STATUS PILL */
     .diag-pill {
       position: absolute;
       top: 14px;
       left: 14px;
       background: rgba(13, 19, 31, 0.88);
+      backdrop-filter: blur(6px);
       border: 1px solid rgba(212, 175, 55, 0.45);
       border-radius: 8px;
-      padding: 6px 10px;
+      padding: 6px 11px;
       font-size: 0.74rem;
       color: #cbd5e1;
       z-index: 22;
-      max-width: 340px;
     }
     .diag-pill strong { color: var(--text-gold); }
+
+    /* CONTEXTUAL TIC / TAC BADGE (ONLY WHEN ANCRE/ECHAPPEMENT SELECTED IN SLOW-MOTION) */
+    .tictac-hud {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(13, 19, 31, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      z-index: 24;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    }
+    .tictac-hud.visible {
+      display: flex;
+    }
+    .tictac-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .tictac-lamps {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .lamp-box {
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      background: #131c2e;
+      color: #475569;
+      border: 1px solid #24324a;
+      transition: all 0.08s ease-out;
+    }
+    .lamp-box.tic-on {
+      background: rgba(255, 212, 59, 0.22);
+      color: var(--text-gold);
+      border-color: var(--text-gold);
+      box-shadow: 0 0 14px rgba(255, 212, 59, 0.55);
+      transform: scale(1.06);
+    }
+    .lamp-box.tac-on {
+      background: rgba(56, 189, 248, 0.22);
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+      transform: scale(1.06);
+    }
+    .tictac-sub {
+      font-size: 0.7rem;
+      color: #cbd5e1;
+      text-align: center;
+    }
 
     /* BOTTOM HUD CONTROLS */
     .hud-dock {
       position: absolute;
-      bottom: 16px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      background: rgba(13, 19, 31, 0.93);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 12px;
+      padding: 8px 14px;
+      z-index: 25;
+      max-width: calc(100% - 24px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+    }
+    .hud-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
       gap: 8px;
-      background: rgba(13, 19, 31, 0.92);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      border-radius: 10px;
-      padding: 8px 12px;
-      z-index: 25;
-      max-width: calc(100% - 24px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
     }
     .hud-slider-wrap {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
+      gap: 7px;
+      font-size: 0.77rem;
       font-weight: 700;
       color: var(--text-gold);
     }
     .hud-slider-wrap input[type="range"] {
-      width: 105px;
+      width: 125px;
       accent-color: var(--border-gold);
       cursor: pointer;
+    }
+    .hud-phase-tag {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 7px;
+      border-radius: 4px;
+      min-width: 135px;
+      text-align: center;
+    }
+    .hud-speed-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-gold);
+      min-width: 96px;
+      text-align: left;
     }
     .hud-sep {
       width: 1px;
@@ -345,10 +467,10 @@
       background: rgba(148, 163, 184, 0.28);
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 920px) {
       .atlas-layout {
         grid-template-columns: 1fr;
-        grid-template-rows: 54px 44vh 1fr;
+        grid-template-rows: 52px 46vh 1fr;
       }
       .atlas-sidebar {
         grid-row: 3;
@@ -358,11 +480,13 @@
       .atlas-viewport {
         grid-row: 2;
       }
-      .spec-overlay {
-        top: 8px;
-        right: 8px;
-        width: 270px;
-        padding: 10px 12px;
+      .hud-dock {
+        bottom: 8px;
+        padding: 6px 8px;
+        gap: 5px;
+      }
+      .hud-slider-wrap input[type="range"] {
+        width: 90px;
       }
     }
   </style>
@@ -384,7 +508,7 @@
       <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert">
       <div>
         <div class="atlas-title">Atlas Interactif 3D — Calibre ETA 6498-1 (81 Composants)</div>
-        <div class="atlas-subtitle">Inspection par pièce, isolation par sous-ensemble, éclaté Incabloc &amp; cinématique</div>
+        <div class="atlas-subtitle">Nomenclature officielle, lubrification Moebius, éclaté séquentiel &amp; cinématique haute précision</div>
       </div>
     </div>
     <div class="atlas-top-actions">
@@ -395,20 +519,19 @@
 
   <aside class="atlas-sidebar">
     <div class="sidebar-controls">
-      <input type="search" id="part-search" class="search-input" placeholder="Rechercher (ex. 710, Incabloc, 105M, Rubis...)">
+      <input type="search" id="part-search" class="search-input" placeholder="Rechercher (ex. 710, Ancre, Moebius 9415, Dents, Vis...)">
       <select id="group-filter" class="group-select">
-        <option value="ALL">Tous les groupes (81 composants)</option>
-        <option value="01_Platina">01 — Platina (6)</option>
-        <option value="02_Ponti">02 — Ponts &amp; Viti Ponti (17)</option>
-        <option value="03_Bariletto_e_Carica">03 — Barillet, Carica &amp; Cricchetto (11)</option>
-        <option value="04_Rimessa_e_Tiretto">04 — Rimessa &amp; Tiretto (9)</option>
-        <option value="05_Treno_Ingranaggi">05 — Treno d'Ingranaggi (17)</option>
-        <option value="06_Scappamento_Ancora">06 — Scappamento / Ancora (3)</option>
-        <option value="07_Bilanciere_e_Spirale">07 — Bilanciere, Spirale &amp; Incabloc (18)</option>
+        <option value="ALL">Tous les secteurs (6 groupes · 81 pièces)</option>
+        <option value="01_Platine">01 — Platine Principale (6)</option>
+        <option value="02_Ponts">02 — Ponts &amp; Vis de Ponts (17)</option>
+        <option value="03_Barillet">03 — Barillet, Armage &amp; Encliquetage (11)</option>
+        <option value="04_Remontoir">04 — Remontoir, Mise à l’Heure &amp; Tirette (11)</option>
+        <option value="05_Rouage">05 — Train de Finissage &amp; Minuterie (14)</option>
+        <option value="06_Regulateur">06 — Échappement &amp; Organe Régulateur (22)</option>
       </select>
       <div class="sidebar-stats">
         <span id="visible-count">81 composants affichés</span>
-        <span style="color:#ffd43b;">17 Rubis</span>
+        <span style="color:#ffd43b;">18'000 A/h · 17 Rubis</span>
       </div>
     </div>
     <div class="parts-list" id="parts-list"></div>
@@ -420,42 +543,44 @@
       <div id="loader-text">Chargement du calibre ETA 6498-1 (81 composants)...</div>
     </div>
 
-    <div class="diag-pill" id="diag-status">Analyse des nœuds 3D en cours...</div>
+    <div class="diag-pill" id="diag-status">Initialisation du calibre ETA 6498-1...</div>
+
+    <!-- Contextual TIC / TAC indicator (shown when Ancre/Échappement is selected in Slow-Motion) -->
+    <div class="tictac-hud" id="tictac-hud" aria-live="polite">
+      <div class="tictac-label">Impulsion Échappement (15 dents · 44°)</div>
+      <div class="tictac-lamps">
+        <div class="lamp-box" id="lamp-tic">TIC</div>
+        <div class="lamp-box" id="lamp-tac">TAC</div>
+      </div>
+      <div class="tictac-sub" id="tictac-detail">Palette d’entrée · 12° / alternance</div>
+    </div>
 
     <div id="canvas-atlas"></div>
 
-    <div class="spec-overlay" id="spec-overlay" role="dialog" aria-live="polite">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span class="spec-badge" id="spec-group">—</span>
-        <button type="button" id="spec-close" style="background:none;border:none;color:#94a3b8;font-size:1.1rem;cursor:pointer;">✕</button>
-      </div>
-      <div class="spec-title" id="spec-title">—</div>
-      <div class="spec-row"><span class="spec-key">Code / Objet 3D</span><span class="spec-val" id="spec-obj">—</span></div>
-      <div class="spec-row"><span class="spec-key">Mesh Blender</span><span class="spec-val" id="spec-mesh">—</span></div>
-      <div class="spec-row"><span class="spec-key">Matériaux</span><span class="spec-val" id="spec-mat">—</span></div>
-      <div class="spec-desc" id="spec-desc">—</div>
-      <div class="spec-actions">
-        <button type="button" class="btn-top" id="btn-isolate-part">🎯 Isoler ce composant</button>
-        <button type="button" class="btn-top" id="btn-focus-part">🔍 Zoomer</button>
-      </div>
-    </div>
-
     <div class="hud-dock">
-      <button type="button" class="btn-top" id="btn-anim-toggle">▶ Cinématique</button>
-      <select id="axis-select" class="select-hud" title="Axe de rotation / éclaté">
-        <option value="y" selected>Axe : Y (Vertical)</option>
-        <option value="z">Axe : Z</option>
-        <option value="x">Axe : X</option>
-      </select>
-      <span class="hud-sep"></span>
-      <div class="hud-slider-wrap">
-        <label for="incabloc-slider">🛡️ Éclaté Incabloc :</label>
-        <input type="range" id="incabloc-slider" min="0" max="100" value="0">
+      <div class="hud-row">
+        <button type="button" class="btn-top" id="btn-anim-toggle">▶ Marche (Échappement)</button>
+        <button type="button" class="btn-top" id="btn-wind-toggle">🔑 Remontage</button>
+        <span class="hud-sep"></span>
+        <div class="hud-slider-wrap">
+          <label for="speed-slider">⏱️ Vitesse :</label>
+          <input type="range" id="speed-slider" min="1" max="20" value="12" title="1 = Temps réel (18'000 A/h), 20 = Ralenti 1/20x">
+          <span class="hud-speed-tag" id="speed-label">1/12× (Ralenti)</span>
+        </div>
+        <button type="button" class="btn-top" id="btn-realtime-burst" title="Aperçu à vitesse réelle (5 alternances/s) pendant 15 secondes">⚡ 1× Réel (15 s)</button>
       </div>
-      <span class="hud-sep"></span>
-      <button type="button" class="btn-top active" id="btn-autorotate">↻ Auto</button>
-      <button type="button" class="btn-top" id="btn-reset-cam">Centrer</button>
-      <button type="button" class="btn-top" id="btn-fullscreen">⛶ Plein Écran</button>
+
+      <div class="hud-row">
+        <div class="hud-slider-wrap">
+          <label for="explode-slider">💥 Éclaté Séquentiel :</label>
+          <input type="range" id="explode-slider" min="0" max="100" value="0">
+          <span class="hud-phase-tag" id="explode-phase-label">Assemblé (0%)</span>
+        </div>
+        <span class="hud-sep"></span>
+        <button type="button" class="btn-top active" id="btn-autorotate">↻ Auto</button>
+        <button type="button" class="btn-top" id="btn-reset-cam">Centrer</button>
+        <button type="button" class="btn-top" id="btn-fullscreen">⛶ Plein Écran</button>
+      </div>
     </div>
   </main>
 </div>
@@ -468,140 +593,126 @@
 
   const MODEL_URL = '../ETA_6498-1_Movement_parts.glb';
 
+  // COMPLETE OFFICIAL ETA 6498-1 CATALOG (81 COMPONENTS IN 6 DIDACTIC SECTORS, 100% FRENCH)
   const PARTS_CATALOG = [
-    // 01_Platina (6)
-    { group: '01_Platina', groupLabel: '01 — Platina', name: 'Platine Principale (Corps & Logements)', obj: '100 Main Plate-1__Imported1', mesh: 'mesh2406_mesh', mat: 'MAT_Acciaio_Satinato, MAT_Rubino', note: 'Châssis principal du calibre portant les noyures et coussinets rubis.' },
-    { group: '01_Platina', groupLabel: '01 — Platina', name: 'Platine Principale — Coussinet Rubis A', obj: '100 Main Plate-1__Imported2', mesh: 'mesh2387_mesh', mat: 'MAT_Acciaio_Satinato, MAT_Rubino', note: 'Logement et pierre percée côté cadran / rouage.' },
-    { group: '01_Platina', groupLabel: '01 — Platina', name: 'Platine Principale — Coussinet Rubis B', obj: '100 Main Plate-1__Imported3', mesh: 'mesh2416_mesh', mat: 'MAT_Acciaio_Satinato, MAT_Rubino', note: 'Logement et pierre percée de mobile.' },
-    { group: '01_Platina', groupLabel: '01 — Platina', name: 'Platine Principale — Coussinet Rubis C', obj: '100 Main Plate-1__Imported4', mesh: 'mesh2396_mesh', mat: 'MAT_Acciaio_Satinato, MAT_Rubino', note: 'Logement et pierre percée de mobile.' },
-    { group: '01_Platina', groupLabel: '01 — Platina', name: 'Platine Principale — Coussinet Rubis D', obj: '100 Main Plate-1__Imported5', mesh: 'mesh2426_mesh', mat: 'MAT_Acciaio_Satinato, MAT_Rubino', note: 'Logement et pierre percée de mobile.' },
-    { group: '01_Platina', groupLabel: '01 — Platina', name: 'Platine Principale — Pilier / Tenon', obj: '100 Main Plate-1__Imported6', mesh: 'mesh2436_mesh', mat: 'MAT_Acciaio_Satinato', note: 'Élément structurel de positionnement sur la platine.' },
+    // 01_Platine (6)
+    { group: '01_Platine', groupLabel: '01 — Platine Principale', code: '100', name: 'Platine principale (corps et logements)', obj: '100 Main Plate-1__Imported1', mat: 'Laiton maillechort rhodié / perlé', teeth: '—', lube: 'À sec (châssis)', note: 'Châssis structurel Ø 36,60 mm (16½’’’) recevant les ponts, les noyures et les coussinets.' },
+    { group: '01_Platine', groupLabel: '01 — Platine Principale', code: '100-A', name: 'Platine — Coussinet rubis de rouage A', obj: '100 Main Plate-1__Imported2', mat: 'Rubis synthétique (corindon)', teeth: '—', lube: 'Moebius 9010 (huilier fin)', note: 'Pierre percée chassée côté cadran guidant le pivot inférieur du train de finissage.' },
+    { group: '01_Platine', groupLabel: '01 — Platine Principale', code: '100-B', name: 'Platine — Coussinet rubis de rouage B', obj: '100 Main Plate-1__Imported3', mat: 'Rubis synthétique (corindon)', teeth: '—', lube: 'Moebius 9010 (huilier fin)', note: 'Pierre percée de mobile intermédiaire limitant le coefficient de frottement.' },
+    { group: '01_Platine', groupLabel: '01 — Platine Principale', code: '100-C', name: 'Platine — Coussinet rubis de seconde C', obj: '100 Main Plate-1__Imported4', mat: 'Rubis synthétique (corindon)', teeth: '—', lube: 'Moebius 9010 (huilier fin)', note: 'Pierre percée à 6 h traversée par le pivot prolongé de petite seconde.' },
+    { group: '01_Platine', groupLabel: '01 — Platine Principale', code: '100-D', name: 'Platine — Coussinet rubis d’ancre D', obj: '100 Main Plate-1__Imported5', mat: 'Rubis synthétique (corindon)', teeth: '—', lube: 'À sec (pivot d’ancre)', note: 'Pierre percée inférieure de la tige d’ancre (jamais huilée sur ETA 6498-1).' },
+    { group: '01_Platine', groupLabel: '01 — Platine Principale', code: '100-P', name: 'Platine — Tenon / Pilier de positionnement', obj: '100 Main Plate-1__Imported6', mat: 'Acier trempé satiné', teeth: '—', lube: 'À sec', note: 'Plot de référence assurant l’alignement axial avec les ponts supérieurs.' },
 
-    // 02_Ponti (17)
-    { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Pont de Barillet (105M) — Corps & Rubis', obj: '105M Barrel bridge-1__Imported1', mesh: 'mesh4494_mesh', mat: 'MAT_Acciaio_Satinato, MAT_Rubino', note: 'Maintient l’arbre de barillet, le rochet et la roue de couronne.' },
-    { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Pont de Barillet (105M) — Pied / Bague 1', obj: '105M Barrel bridge-1__Imported2', mesh: 'mesh4384_mesh', mat: 'MAT_Acciaio_Satinato', note: 'Pied de positionnement du pont de barillet.' },
-    { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Pont de Barillet (105M) — Pied / Bague 2', obj: '105M Barrel bridge-1__Imported3', mesh: 'mesh4398_mesh', mat: 'MAT_Acciaio_Satinato', note: 'Pied de positionnement du pont de barillet.' },
-    { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Pont de Rouage (110) — Corps & Rubis', obj: '110 Train wheel bridge-1__Imported1', mesh: 'mesh1953_mesh', mat: 'MAT_Acciaio_Satinato, MAT_Rubino', note: 'Supporte les pivots supérieurs du train de finissage.' },
-    { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Pont de Rouage (110) — Pied de positionnement', obj: '110 Train wheel bridge-1__Imported2', mesh: 'mesh1983_mesh', mat: 'MAT_Acciaio_Satinato', note: 'Assure le centrage précis sur la platine.' },
-    { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Pont de Rouage (110) — Pierre de Moyenne', obj: '110 Train wheel bridge-1__Imported3', mesh: 'mesh1963_mesh', mat: 'MAT_Acciaio_Satinato, MAT_Rubino', note: 'Rubis de guidage du rouage.' },
-    { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Pont de Rouage (110) — Pierre de Seconde', obj: '110 Train wheel bridge-1__Imported4', mesh: 'mesh1973_mesh', mat: 'MAT_Acciaio_Lucido, MAT_Rubino', note: 'Rubis supérieur de roue de seconde.' },
-    { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Coq / Pont de Balancier (121)', obj: '121 Balancing bridge-1__Imported1', mesh: 'mesh365_mesh', mat: 'MAT_Acciaio_Satinato', note: 'Pont recevant l’antishock Incabloc supérieur et la raquetterie ETACHRON.' },
-    { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Pont d’Ancre (125) — Corps', obj: '125 Pallet bridge-1__Imported1', mesh: 'mesh1759_mesh', mat: 'MAT_Acciaio_Satinato', note: 'Maintient le pivot supérieur de la tige d’ancre.' },
-    { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Pont d’Ancre (125) — Pierre d’Ancre', obj: '125 Pallet bridge-1__Imported2', mesh: 'mesh1804_mesh', mat: 'MAT_Acciaio_Satinato, MAT_Rubino', note: 'Coussinet rubis supérieur de l’ancre.' },
-    { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Vis de Pont de Barillet #1 (5105)', obj: '5105 Screw for barrel bridge-1-1__Imported1', mesh: 'mesh3938_mesh', mat: 'MAT_Viti_Lucido', note: 'Fixation du pont de barillet.' },
-    { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Vis de Pont de Barillet #2 (5105)', obj: '5105 Screw for barrel bridge-1__Imported1', mesh: 'mesh164_mesh', mat: 'MAT_Viti_Lucido', note: 'Fixation du pont de barillet.' },
-    { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Vis de Pont de Barillet #3 (5105)', obj: '5105 Screw for barrel bridge-2-1__Imported1', mesh: 'mesh0_mesh', mat: 'MAT_Viti_Lucido', note: 'Fixation du pont de barillet.' },
-    { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Vis de Pont de Rouage (5110)', obj: '5110 Screw for train wheel bridge-1__Imported1', mesh: 'mesh1542_mesh', mat: 'MAT_Viti_Lucido', note: 'Fixation du pont de rouage.' },
-    { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Vis de Coq de Balancier (5121)', obj: '5121 Screw for balance bridge-1__Imported1', mesh: 'mesh4197_mesh', mat: 'MAT_Viti_Lucido', note: 'Fixation du pont de balancier.' },
-    { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Vis de Pont d’Ancre #1 (5125)', obj: '5125 Screw for pallet bridge-1-1__Imported1', mesh: 'mesh350_mesh', mat: 'MAT_Viti_Lucido', note: 'Fixation du pont d’ancre.' },
-    { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Vis de Pont d’Ancre #2 (5125)', obj: '5125 Screw for pallet bridge-1__Imported1', mesh: 'mesh3923_mesh', mat: 'MAT_Viti_Lucido', note: 'Fixation du pont d’ancre.' },
+    // 02_Ponts (17)
+    { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '105M', name: 'Pont de barillet — Corps et palier', obj: '105M Barrel bridge-1__Imported1', mat: 'Maillechort rhodié, Côtes de Genève', teeth: '—', lube: 'Moebius HP 1300 (palier d’arbre)', note: 'Maintient l’arbre de barillet, le rochet (415) et la roue de couronne (420).' },
+    { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '105M-1', name: 'Pont de barillet — Pied de positionnement 1', obj: '105M Barrel bridge-1__Imported2', mat: 'Acier trempé', teeth: '—', lube: 'À sec', note: 'Pied ajusté garantissant l’entraxe exact entre barillet et roue de centre.' },
+    { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '105M-2', name: 'Pont de barillet — Pied de positionnement 2', obj: '105M Barrel bridge-1__Imported3', mat: 'Acier trempé', teeth: '—', lube: 'À sec', note: 'Second pied de centrage du pont de barillet sur la platine.' },
+    { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '110', name: 'Pont de rouage — Corps et pierre de centre', obj: '110 Train wheel bridge-1__Imported1', mat: 'Maillechort rhodié & rubis', teeth: '—', lube: 'Moebius HP 1300 (centre) / 9010', note: 'Supporte les pivots supérieurs du train de finissage (centre, moyenne, seconde).' },
+    { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '110-P', name: 'Pont de rouage — Pied de centrage', obj: '110 Train wheel bridge-1__Imported2', mat: 'Acier trempé', teeth: '—', lube: 'À sec', note: 'Assure le parallélisme rigoureux des axes de rouage.' },
+    { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '110-M', name: 'Pont de rouage — Pierre de petite moyenne', obj: '110 Train wheel bridge-1__Imported3', mat: 'Rubis synthétique serti', teeth: '—', lube: 'Moebius 9010 (huilier fin)', note: 'Coussinet rubis supérieur de la roue de troisième (210).' },
+    { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '110-S', name: 'Pont de rouage — Pierre de seconde', obj: '110 Train wheel bridge-1__Imported4', mat: 'Rubis synthétique serti', teeth: '—', lube: 'Moebius 9010 (huilier fin)', note: 'Coussinet rubis supérieur de la roue de seconde (220).' },
+    { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '121', name: 'Coq / Pont de balancier', obj: '121 Balancing bridge-1__Imported1', mat: 'Maillechort rhodié', teeth: '—', lube: 'À sec (porte l’Incabloc)', note: 'Reçoit l’amortisseur Incabloc supérieur et l’ensemble de raquetterie ETACHRON.' },
+    { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '125', name: 'Pont d’ancre — Corps', obj: '125 Pallet bridge-1__Imported1', mat: 'Maillechort rhodié', teeth: '—', lube: 'À sec', note: 'Maintient le pivot supérieur de l’ancre avec un ébat axial contrôlé.' },
+    { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '125-R', name: 'Pont d’ancre — Pierre d’ancre supérieure', obj: '125 Pallet bridge-1__Imported2', mat: 'Rubis synthétique', teeth: '—', lube: 'À sec (ne jamais huiler)', note: 'Coussinet supérieur d’ancre : toute huile freinerait les impulsions à 2,5 Hz.' },
+    { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '5105-1', name: 'Vis de pont de barillet #1', obj: '5105 Screw for barrel bridge-1-1__Imported1', mat: 'Acier poli / bleui', teeth: 'Pas à droite', lube: 'À sec (filet propre)', note: 'Fixation principale du pont de barillet (couple maîtrisé).' },
+    { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '5105-2', name: 'Vis de pont de barillet #2', obj: '5105 Screw for barrel bridge-1__Imported1', mat: 'Acier poli / bleui', teeth: 'Pas à droite', lube: 'À sec (filet propre)', note: 'Fixation latérale du pont de barillet.' },
+    { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '5105-3', name: 'Vis de pont de barillet #3', obj: '5105 Screw for barrel bridge-2-1__Imported1', mat: 'Acier poli / bleui', teeth: 'Pas à droite', lube: 'À sec (filet propre)', note: 'Troisième point d’ancrage du pont de barillet.' },
+    { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '5110', name: 'Vis de pont de rouage', obj: '5110 Screw for train wheel bridge-1__Imported1', mat: 'Acier poli / bleui', teeth: 'Pas à droite', lube: 'À sec (filet propre)', note: 'Fixe le pont de rouage (110) sur la platine.' },
+    { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '5121', name: 'Vis de coq de balancier', obj: '5121 Screw for balance bridge-1__Imported1', mat: 'Acier poli / bleui', teeth: 'Pas à droite', lube: 'À sec (filet propre)', note: 'Maintient le coq (121) en garantissant le repère et la hauteur de balancier.' },
+    { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '5125-1', name: 'Vis de pont d’ancre #1', obj: '5125 Screw for pallet bridge-1-1__Imported1', mat: 'Acier poli', teeth: 'Pas à droite', lube: 'À sec', note: 'Fixation du pont d’ancre.' },
+    { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '5125-2', name: 'Vis de pont d’ancre #2', obj: '5125 Screw for pallet bridge-1__Imported1', mat: 'Acier poli', teeth: 'Pas à droite', lube: 'À sec', note: 'Fixation symétrique du pont d’ancre.' },
 
-    // 03_Bariletto_e_Carica (11)
-    { group: '03_Bariletto_e_Carica', groupLabel: '03 — Barillet, Carica & Cricchetto', name: 'Barillet Complet (180) — Tambour Denté', obj: '180 Movement barrel complete-1__Imported1', mesh: 'mesh2829_mesh', mat: 'MAT_Ottone', note: 'Tambour denté engrenant avec le pignon de centre (réserve 46 h).' },
-    { group: '03_Bariletto_e_Carica', groupLabel: '03 — Barillet, Carica & Cricchetto', name: 'Barillet Complet (180) — Ressort-Moteur', obj: '180 Movement barrel complete-1__Imported2', mesh: 'mesh3519_mesh', mat: 'MAT_Ottone', note: 'Accumulateur d’énergie élastique.' },
-    { group: '03_Bariletto_e_Carica', groupLabel: '03 — Barillet, Carica & Cricchetto', name: 'Barillet Complet (180) — Arbre de Barillet', obj: '180 Movement barrel complete-1__Imported3', mesh: 'mesh3475_mesh', mat: 'MAT_Ottone', note: 'Arbre central solidaire du rochet.' },
-    { group: '03_Bariletto_e_Carica', groupLabel: '03 — Barillet, Carica & Cricchetto', name: 'Barillet Complet (180) — Couvercle', obj: '180 Movement barrel complete-1__Imported4', mesh: 'mesh3507_mesh', mat: 'MAT_Ottone', note: 'Fermeture supérieure du tambour.' },
-    { group: '03_Bariletto_e_Carica', groupLabel: '03 — Barillet, Carica & Cricchetto', name: 'Rochet (415)', obj: '415 Ratchet wheel-1__Imported1', mesh: 'mesh440_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Roue d’armage fixée sur le carré de l’arbre de barillet.' },
-    { group: '03_Bariletto_e_Carica', groupLabel: '03 — Barillet, Carica & Cricchetto', name: 'Roue de Couronne (420)', obj: '420 Crown wheel-1__Imported1', mesh: 'mesh2086_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Transmet la rotation du pignon de remontoir au rochet.' },
-    { group: '03_Bariletto_e_Carica', groupLabel: '03 — Barillet, Carica & Cricchetto', name: 'Bague de Roue de Couronne (422)', obj: '422 Crown wheel ring-1__Imported1', mesh: 'mesh3531_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Bague de guidage interne de la roue de couronne.' },
-    { group: '03_Bariletto_e_Carica', groupLabel: '03 — Barillet, Carica & Cricchetto', name: 'Cliquet (425)', obj: '425 Click-1__Imported1', mesh: 'mesh1745_mesh', mat: 'MAT_Acciaio_Clip', note: 'Empêche le désarmage en arrière du rochet.' },
-    { group: '03_Bariletto_e_Carica', groupLabel: '03 — Barillet, Carica & Cricchetto', name: 'Vis de Rochet (5415)', obj: '5415 Screw for ratchet wheel-1__Imported1', mesh: 'mesh3537_mesh', mat: 'MAT_Viti_Lucido', note: 'Fixe le rochet sur l’arbre de barillet.' },
-    { group: '03_Bariletto_e_Carica', groupLabel: '03 — Barillet, Carica & Cricchetto', name: 'Vis de Roue de Couronne (5420)', obj: '5420 Screw for crown wheel-1__Imported1', mesh: 'mesh179_mesh', mat: 'MAT_Viti_Lucido', note: 'Fixation axiale de la roue de couronne.' },
-    { group: '03_Bariletto_e_Carica', groupLabel: '03 — Barillet, Carica & Cricchetto', name: 'Vis de Cliquet (5425)', obj: '5425 Screw for click-1__Imported1', mesh: 'mesh1938_mesh', mat: 'MAT_Viti_Lucido', note: 'Pivot et fixation du cliquet.' },
+    // 03_Barillet (11)
+    { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '180-1', name: 'Barillet complet — Tambour denté', obj: '180 Movement barrel complete-1__Imported1', mat: 'Laiton doré / rhodié', teeth: 'Z = 72 dents', lube: 'Klüber P125 (paroi interne)', note: 'Entraîne le pignon de centre (z = 12) ; assure ≥ 46 h de réserve de marche.' },
+    { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '180-2', name: 'Barillet complet — Ressort-moteur', obj: '180 Movement barrel complete-1__Imported2', mat: 'Alliage Nivaflex inoxydable', teeth: 'Bride fixe (manuel)', lube: 'Moebius 8200 / HP 1300 (spires)', note: 'Ressort à bride fixe (remontage manuel) restituant un couple régulier.' },
+    { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '180-3', name: 'Barillet complet — Arbre de barillet', obj: '180 Movement barrel complete-1__Imported3', mat: 'Acier trempé poli', teeth: 'Carré d’armage', lube: 'Moebius HP 1300 (portées)', note: 'Porte le crochet interne du ressort et reçoit le rochet (415) sur son carré.' },
+    { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '180-4', name: 'Barillet complet — Couvercle', obj: '180 Movement barrel complete-1__Imported4', mat: 'Laiton rhodié', teeth: '—', lube: 'Moebius HP 1300 (trou d’arbre)', note: 'Referme le tambour en maintenant l’ébat axial du ressort.' },
+    { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '415', name: 'Rochet', obj: '415 Ratchet wheel-1__Imported1', mat: 'Acier soleillé / poli', teeth: 'Z = 62 dents', lube: 'À sec sur la denture', note: 'Solidaire de l’arbre de barillet ; retenu dent par dent par le cliquet (425).' },
+    { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '420', name: 'Roue de couronne', obj: '420 Crown wheel-1__Imported1', mat: 'Acier soleillé', teeth: 'Z = 44 dents', lube: 'Moebius 9501 (portée bague)', note: 'Renvoie le couple du pignon de remontoir (407) vers le rochet (415).' },
+    { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '422', name: 'Bague de roue de couronne', obj: '422 Crown wheel ring-1__Imported1', mat: 'Acier trempé', teeth: '—', lube: 'Moebius 9501 (pourtour)', note: 'Portée centrale de centrage de la roue de couronne sur le pont de barillet.' },
+    { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '425', name: 'Cliquet (avec ressort intégré)', obj: '425 Click-1__Imported1', mat: 'Acier ressort trempé', teeth: 'Bec d’arrêt', lube: 'Moebius 9501 (bec & portée)', note: 'Fléchit élastiquement à chaque dent du rochet lors du remontage et bloque le retour.' },
+    { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '5415', name: 'Vis de rochet', obj: '5415 Screw for ratchet wheel-1__Imported1', mat: 'Acier poli', teeth: 'Pas à droite', lube: 'À sec', note: 'Verrouille le rochet sur le carré supérieur de l’arbre de barillet.' },
+    { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '5420', name: 'Vis de roue de couronne', obj: '5420 Screw for crown wheel-1__Imported1', mat: 'Acier poli (3 fentes)', teeth: 'Pas à gauche (inversé)', lube: 'À sec', note: 'Filetage à gauche (repéré par double/triple fente) pour éviter tout desserrage à l’armage.' },
+    { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '5425', name: 'Vis de cliquet', obj: '5425 Screw for click-1__Imported1', mat: 'Acier poli à portée', teeth: 'Pas à droite', lube: 'Moebius HP 1300 (portée)', note: 'Vis à portée permettant le pivotement libre et la flexion du cliquet.' },
 
-    // 04_Rimessa_e_Tiretto (9)
-    { group: '04_Rimessa_e_Tiretto', groupLabel: '04 — Rimessa & Tiretto', name: 'Tige de Remontoir (401)', obj: '401 Winding stem-1__Imported1', mesh: 'mesh1557_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Axe commandé par la couronne (armage et mise à l’heure).' },
-    { group: '04_Rimessa_e_Tiretto', groupLabel: '04 — Rimessa & Tiretto', name: 'Bascule (435)', obj: '435 Yoke-1__Imported1', mesh: 'mesh4021_mesh', mat: 'MAT_Acciaio_Clip', note: 'Déplace le pignon coulant entre position armage et mise à l’heure.' },
-    { group: '04_Rimessa_e_Tiretto', groupLabel: '04 — Rimessa & Tiretto', name: 'Ressort de Bascule (440)', obj: '440 Yoke Spring Compressed-1__Imported1', mesh: 'mesh194_mesh', mat: 'MAT_Acciaio_Clip', note: 'Rappelle la bascule vers le pignon de remontoir.' },
-    { group: '04_Rimessa_e_Tiretto', groupLabel: '04 — Rimessa & Tiretto', name: 'Tirette (443M)', obj: '443M Setting Lever-1__Imported1', mesh: 'mesh415_mesh', mat: 'MAT_Acciaio_Clip', note: 'Verrouille la tige de remontoir et commande la bascule.' },
-    { group: '04_Rimessa_e_Tiretto', groupLabel: '04 — Rimessa & Tiretto', name: 'Sautoir de Tirette (445M)', obj: '445M Setting Lever Jumper-1__Imported1', mesh: 'mesh1505_mesh', mat: 'MAT_Acciaio_Clip', note: 'Indexe les deux positions crantées de la tirette.' },
-    { group: '04_Rimessa_e_Tiretto', groupLabel: '04 — Rimessa & Tiretto', name: 'Renvoi de Mise à l’Heure (450)', obj: '450 Setting Wheel-1__Imported1', mesh: 'mesh2031_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Transmet la rotation du pignon coulant à la minuterie.' },
-    { group: '04_Rimessa_e_Tiretto', groupLabel: '04 — Rimessa & Tiretto', name: 'Renvoi Intermédiaire (453)', obj: '453 Intermediate Setting Wheel-1__Imported1', mesh: 'mesh1812_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Roue intermédiaire de mise à l’heure.' },
-    { group: '04_Rimessa_e_Tiretto', groupLabel: '04 — Rimessa & Tiretto', name: 'Vis de Tirette (5443)', obj: '5443 Screw for setting lever-1__Imported1', mesh: 'mesh1073_mesh', mat: 'MAT_Viti_Lucido', note: 'Maintient et libère la tirette lors de la dépose de la tige.' },
-    { group: '04_Rimessa_e_Tiretto', groupLabel: '04 — Rimessa & Tiretto', name: 'Vis de Sautoir de Tirette (5445)', obj: '5445 Screw for combined setting lever-1__Imported1', mesh: 'mesh202_mesh', mat: 'MAT_Viti_Lucido', note: 'Fixe le ressort/sautoir de tirette.' },
+    // 04_Remontoir (11)
+    { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '401', name: 'Tige de remontoir', obj: '401 Winding stem-1__Imported1', mat: 'Acier trempé haute résistance', teeth: 'Carré + gorge tirette', lube: 'Moebius 9501 (portées & carré)', note: '2 positions axiales : pos. 0 remontage manuel, pos. 1 mise à l’heure.' },
+    { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '407', name: 'Pignon de remontoir', obj: '407 Winding pinion-1__Imported1', mat: 'Acier trempé', teeth: 'z = 18 dents (Breguet)', lube: 'Moebius HP 1300 (alésage)', note: 'Fou sur la tige ; entraîné par la denture Breguet du pignon coulant en pos. 0.' },
+    { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '410', name: 'Pignon coulant', obj: '410 Sliding pinion-1__Imported1', mat: 'Acier trempé', teeth: 'z = 16 dents (double)', lube: 'Moebius 9501 (gorge bascule)', note: 'Coulisse sur le carré de tige : embraye le remontage (pos. 0) ou la mise à l’heure (pos. 1).' },
+    { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '435', name: 'Bascule', obj: '435 Yoke-1__Imported1', mat: 'Acier étampé trempé', teeth: '—', lube: 'Moebius 9501 (bec & pivot)', note: 'Guide le pignon coulant dans sa gorge et assure le retour en position armage.' },
+    { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '440', name: 'Ressort de bascule', obj: '440 Yoke Spring Compressed-1__Imported1', mat: 'Acier ressort trempé', teeth: '—', lube: 'Moebius 9501 (point d’appui)', note: 'Exerce une pression élastique constante sur la bascule vers le pignon de remontoir.' },
+    { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '443M', name: 'Tirette', obj: '443M Setting Lever-1__Imported1', mat: 'Acier trempé', teeth: 'Tenon de gorge', lube: 'Moebius 9501 (tenon & plot)', note: 'Engagée dans la gorge de tige ; commande la bascule lorsqu’on tire la couronne.' },
+    { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '445M', name: 'Sautoir de tirette', obj: '445M Setting Lever Jumper-1__Imported1', mat: 'Acier ressort poli', teeth: '2 crans d’indexage', lube: 'Moebius 9501 (crans)', note: 'Fléchit pour verrouiller nettement les positions 0 et 1 de la tirette.' },
+    { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '450', name: 'Renvoi de mise à l’heure', obj: '450 Setting Wheel-1__Imported1', mat: 'Acier trempé', teeth: 'Z = 20 dents', lube: 'Moebius HP 1300 (tenon)', note: 'Reçoit la rotation du pignon coulant en position tirée (pos. 1).' },
+    { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '453', name: 'Renvoi intermédiaire de mise à l’heure', obj: '453 Intermediate Setting Wheel-1__Imported1', mat: 'Acier trempé', teeth: 'Z = 20 dents', lube: 'Moebius HP 1300 (tenon)', note: 'Transmet le mouvement du renvoi (450) à la roue de minuterie (260).' },
+    { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '5443', name: 'Vis de tirette', obj: '5443 Screw for setting lever-1__Imported1', mat: 'Acier poli', teeth: 'Pas à droite', lube: 'À sec', note: 'Desserrer de 1,5 tour maximum pour libérer la tige de remontoir sans déboîter la tirette.' },
+    { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '5445', name: 'Vis de sautoir de tirette', obj: '5445 Screw for combined setting lever-1__Imported1', mat: 'Acier poli', teeth: 'Pas à droite', lube: 'À sec', note: 'Fixe le sautoir de tirette (445M) côté ponts.' },
 
-    // 05_Treno_Ingranaggi (17)
-    { group: '05_Treno_Ingranaggi', groupLabel: '05 — Treno d’Ingranaggi', name: 'Roue de Centre (201) — Axe / Tigette', obj: '201 Centre wheel-1__Imported1', mesh: 'mesh1320_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Axe central (1 tour par heure).' },
-    { group: '05_Treno_Ingranaggi', groupLabel: '05 — Treno d’Ingranaggi', name: 'Roue de Centre (201) — Planche & Pignon', obj: '201 Centre wheel-1__Imported2', mesh: 'mesh1097_mesh', mat: 'MAT_Ottone, MAT_Acciaio_Lucido', note: 'Premier mobile du train de finissage.' },
-    { group: '05_Treno_Ingranaggi', groupLabel: '05 — Treno d’Ingranaggi', name: 'Roue de Centre (201) — Portée Supérieure', obj: '201 Centre wheel-1__Imported3', mesh: 'mesh1310_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Portée de pivotement.' },
-    { group: '05_Treno_Ingranaggi', groupLabel: '05 — Treno d’Ingranaggi', name: 'Roue de Centre (201) — Pivot Inférieur', obj: '201 Centre wheel-1__Imported4', mesh: 'mesh1287_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Pivot côté chaussée.' },
-    { group: '05_Treno_Ingranaggi', groupLabel: '05 — Treno d’Ingranaggi', name: 'Roue de Troisième (210) — Pignon', obj: '210 Third wheel-1__Imported1', mesh: 'mesh1057_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Pignon mené par la roue de centre.' },
-    { group: '05_Treno_Ingranaggi', groupLabel: '05 — Treno d’Ingranaggi', name: 'Roue de Troisième (210) — Planche Laiton', obj: '210 Third wheel-1__Imported2', mesh: 'mesh791_mesh', mat: 'MAT_Ottone, MAT_Acciaio_Lucido', note: 'Mobile intermédiaire de démultiplication.' },
-    { group: '05_Treno_Ingranaggi', groupLabel: '05 — Treno d’Ingranaggi', name: 'Roue de Troisième (210) — Pivot', obj: '210 Third wheel-1__Imported3', mesh: 'mesh1017_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Pivot d’axe de petite moyenne.' },
-    { group: '05_Treno_Ingranaggi', groupLabel: '05 — Treno d’Ingranaggi', name: 'Roue de Seconde (220) — Pivot Petite Seconde', obj: '220 Second wheel-1__Imported1', mesh: 'mesh3815_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Pivot prolongé à 6 h pour l’aiguille de petite seconde (1 tr/min).' },
-    { group: '05_Treno_Ingranaggi', groupLabel: '05 — Treno d’Ingranaggi', name: 'Roue de Seconde (220) — Planche & Pignon', obj: '220 Second wheel-1__Imported2', mesh: 'mesh3615_mesh', mat: 'MAT_Ottone, MAT_Acciaio_Lucido', note: 'Entraîne le pignon de roue d’échappement.' },
-    { group: '05_Treno_Ingranaggi', groupLabel: '05 — Treno d’Ingranaggi', name: 'Roue de Seconde (220) — Axe Supérieur', obj: '220 Second wheel-1__Imported3', mesh: 'mesh3805_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Pivotage côté pont de rouage.' },
-    { group: '05_Treno_Ingranaggi', groupLabel: '05 — Treno d’Ingranaggi', name: 'Roue de Seconde (220) — Portée', obj: '220 Second wheel-1__Imported4', mesh: 'mesh3605_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Portée de guidage.' },
-    { group: '05_Treno_Ingranaggi', groupLabel: '05 — Treno d’Ingranaggi', name: 'Chaussée (240)', obj: '240 Driver Cannon Pinion-1__Imported1', mesh: 'mesh3552_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Ajustée à frottement gras sur l’axe de centre ; porte l’aiguille des minutes.' },
-    { group: '05_Treno_Ingranaggi', groupLabel: '05 — Treno d’Ingranaggi', name: 'Roue des Heures (250)', obj: '250 Hour Wheel-1__Imported1', mesh: 'mesh217_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Démultiplication 1:12 ; porte l’aiguille des heures.' },
-    { group: '05_Treno_Ingranaggi', groupLabel: '05 — Treno d’Ingranaggi', name: 'Roue de Minuterie (260)', obj: '260 Minute wheel-1__Imported1', mesh: 'mesh15_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Réduit la vitesse entre la chaussée et la roue des heures.' },
-    { group: '05_Treno_Ingranaggi', groupLabel: '05 — Treno d’Ingranaggi', name: 'Pignon de Remontoir (407)', obj: '407 Winding pinion-1__Imported1', mesh: 'mesh1867_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Engrène avec la roue de couronne lors de l’armage.' },
-    { group: '05_Treno_Ingranaggi', groupLabel: '05 — Treno d’Ingranaggi', name: 'Pignon Coulant (410)', obj: '410 Sliding pinion-1__Imported1', mesh: 'mesh4041_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Denture Breguet côté armage et denture droite côté mise à l’heure.' },
-    { group: '05_Treno_Ingranaggi', groupLabel: '05 — Treno d’Ingranaggi', name: 'Roue d’Échappement (705)', obj: '705 Escape wheel-1__Imported1', mesh: 'mesh4212_mesh', mat: 'MAT_Acciaio_Lucido', note: '15 dents à plan d’impulsion ; distribuée par l’ancre.' },
+    // 05_Rouage (14)
+    { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '201-1', name: 'Roue de centre — Axe / Tigette', obj: '201 Centre wheel-1__Imported1', mat: 'Acier trempé poli', teeth: '1 tour / heure', lube: 'Moebius HP 1300 (portées)', note: 'Mobile central portant la chaussée à frottement gras côté cadran.' },
+    { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '201-2', name: 'Roue de centre — Planche et pignon', obj: '201 Centre wheel-1__Imported2', mat: 'Laiton doré & acier', teeth: 'Z = 64 / z = 12', lube: 'À sec sur les dentures', note: 'Premier mobile du train de finissage ; engrène avec le tambour de barillet (Z = 72).' },
+    { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '201-3', name: 'Roue de centre — Portée supérieure', obj: '201 Centre wheel-1__Imported3', mat: 'Acier poli', teeth: '—', lube: 'Moebius HP 1300', note: 'Portée de pivotement sous le pont de rouage (110).' },
+    { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '201-4', name: 'Roue de centre — Pivot inférieur', obj: '201 Centre wheel-1__Imported4', mat: 'Acier poli', teeth: '—', lube: 'Moebius HP 1300', note: 'Guidage inférieur côté platine / chaussée.' },
+    { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '210-1', name: 'Roue de troisième (petite moyenne) — Pignon', obj: '210 Third wheel-1__Imported1', mat: 'Acier trempé poli', teeth: 'z = 8 ailes', lube: 'À sec sur les ailes', note: 'Mené par la roue de centre (rapport 64/8 = 8×).' },
+    { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '210-2', name: 'Roue de troisième — Planche laiton', obj: '210 Third wheel-1__Imported2', mat: 'Laiton doré', teeth: 'Z = 60 dents', lube: 'À sec sur les dents', note: 'Multiplie la vitesse angulaire vers le pignon de seconde (rapport 60/8 = 7,5×).' },
+    { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '210-3', name: 'Roue de troisième — Pivot', obj: '210 Third wheel-1__Imported3', mat: 'Acier poli roulé', teeth: '—', lube: 'Moebius 9010 (rubis)', note: 'Pivot roulé tournant à 8 tours par heure.' },
+    { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '220-1', name: 'Roue de seconde — Pivot petite seconde (6 h)', obj: '220 Second wheel-1__Imported1', mat: 'Acier poli roulé', teeth: '1 tour / minute', lube: 'Moebius 9010 (rubis)', note: 'Pivot prolongé traversant la platine à 6 h pour l’aiguille de petite seconde.' },
+    { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '220-2', name: 'Roue de seconde — Planche et pignon', obj: '220 Second wheel-1__Imported2', mat: 'Laiton doré & acier', teeth: 'Z = 60 / z = 8', lube: 'À sec sur les dentures', note: 'Entraîne le pignon de roue d’échappement (rapport 60/6 = 10×).' },
+    { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '220-3', name: 'Roue de seconde — Axe supérieur', obj: '220 Second wheel-1__Imported3', mat: 'Acier poli', teeth: '—', lube: 'Moebius 9010', note: 'Pivotage supérieur dans le pont de rouage (110).' },
+    { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '220-4', name: 'Roue de seconde — Portée', obj: '220 Second wheel-1__Imported4', mat: 'Acier poli', teeth: '—', lube: 'À sec', note: 'Épaulement de positionnement axial de la planche.' },
+    { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '240', name: 'Chaussée', obj: '240 Driver Cannon Pinion-1__Imported1', mat: 'Acier trempé', teeth: 'z = 14 ailes', lube: 'Moebius HP 1300 (lanterne)', note: 'Ajustée à frottement gras sur l’axe de centre ; porte l’aiguille des minutes.' },
+    { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '260', name: 'Roue de minuterie', obj: '260 Minute wheel-1__Imported1', mat: 'Acier / laiton', teeth: 'Z = 42 / z = 12', lube: 'Moebius HP 1300 (tenon)', note: 'Assure la réduction 1:3 entre la chaussée (14) et la roue de minuterie (42).' },
+    { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '250', name: 'Roue des heures', obj: '250 Hour Wheel-1__Imported1', mat: 'Laiton rhodié / acier', teeth: 'Z = 48 dents', lube: 'Moebius HP 1300 (canon)', note: 'Achève la démultiplication 1:12 (48/12 = 4×) ; porte l’aiguille des heures.' },
 
-    // 06_Scappamento_Ancora (3)
-    { group: '06_Scappamento_Ancora', groupLabel: '06 — Scappamento / Ancora', name: 'Ancre Suisse (710) — Palette Rubis Entrée', obj: '710 Pallet fork-1__Imported1', mesh: 'mesh1499_mesh', mat: 'MAT_Ottone, MAT_Rubino', note: 'Levée d’entrée solidaire de l’ancre.' },
-    { group: '06_Scappamento_Ancora', groupLabel: '06 — Scappamento / Ancora', name: 'Ancre Suisse (710) — Corps, Fourchette & Tige', obj: '710 Pallet fork-1__Imported2', mesh: 'mesh1436_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Ancre à levée de 44° assurant le verrouillage et l’entretien.' },
-    { group: '06_Scappamento_Ancora', groupLabel: '06 — Scappamento / Ancora', name: 'Ancre Suisse (710) — Palette Rubis Sortie', obj: '710 Pallet fork-1__Imported3', mesh: 'mesh1430_mesh', mat: 'MAT_Ottone, MAT_Rubino', note: 'Levée de sortie solidaire de l’ancre.' },
-
-    // 07_Bilanciere_e_Spirale (18)
-    { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Balancier Complet (721) — Double Plateau & Cheville', obj: '721 Balance-1__Imported1', mesh: 'mesh4017_mesh', mat: 'MAT_Ottone, MAT_Rubino', note: 'Grand plateau avec ellipse en rubis et petit plateau de sécurité.' },
-    { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Balancier Complet (721) — Axe de Balancier', obj: '721 Balance-1__Imported2', mesh: 'mesh3968_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Pivots coniques logés dans les amortisseurs Incabloc.' },
-    { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Balancier Complet (721) — Virole & Spiral', obj: '721 Balance-1__Imported3', mesh: 'mesh3953_mesh', mat: 'MAT_Ottone', note: 'Spiral plat assurant le couple de rappel isochrone (18’000 A/h).' },
-    { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Balancier Complet (721) — Serre-Virole / Anneau', obj: '721 Balance-1__Imported4', mesh: 'mesh3998_mesh', mat: 'MAT_Ottone', note: 'Liaison chassée sur l’axe.' },
-    { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Balancier Complet (721) — Serre de Balancier', obj: '721 Balance-1__Imported5', mesh: 'mesh3984_mesh', mat: 'MAT_Ottone', note: 'Organe inertiel oscillant à 2,5 Hz.' },
-    { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Raquetterie ETACHRON (303) — Index / Flèche', obj: '303 Two–piece regulator with pointer-1__Imported1', mesh: 'mesh4157_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Aiguille indicatrice de marche (avance / retard).' },
-    { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Raquetterie ETACHRON (303) — Porte-Piton', obj: '303 Two–piece regulator with pointer-1__Imported2', mesh: 'mesh4139_mesh', mat: 'MAT_Acciaio_Satinato', note: 'Permet le réglage fin du repère (battement).' },
-    { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Raquetterie ETACHRON (303) — Raquette & Goupilles', obj: '303 Two–piece regulator with pointer-1__Imported3', mesh: 'mesh4103_mesh', mat: 'MAT_Acciaio_Satinato', note: 'Modifie la longueur active du spiral.' },
-    { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Raquetterie ETACHRON (303) — Bague Supérieure', obj: '303 Two–piece regulator with pointer-1__Imported4', mesh: 'mesh4115_mesh', mat: 'MAT_Acciaio_Satinato', note: 'Anneau de friction autour du chaton.' },
-    { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Raquetterie ETACHRON (303) — Piton Mobile', obj: '303 Two–piece regulator with pointer-1__Imported5', mesh: 'mesh4173_mesh', mat: 'MAT_Acciaio_Satinato', note: 'Fixe l’extrémité extérieure du spiral.' },
-    { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Incabloc Supérieur — Contre-Pivot Rubis', obj: 'Incabloc over-1__Imported1', mesh: 'mesh2345_mesh', mat: 'MAT_Acciaio_Lucido, MAT_Rubino', note: 'Pierre contre-pivot supérieure sertie.' },
-    { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Incabloc Supérieur — Pierre Percée & Chaton', obj: 'Incabloc over-1__Imported2', mesh: 'mesh2376_mesh', mat: 'MAT_Acciaio_Lucido, MAT_Rubino', note: 'Coussinet conique centrant le pivot de balancier.' },
-    { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Incabloc Supérieur — Bloc / Siège Externe', obj: 'Incabloc over-1__Imported3', mesh: 'mesh2305_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Châssis logé dans le coq de balancier.' },
-    { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Incabloc Supérieur — Ressort Lyre', obj: 'Incabloc over-1__Imported4', mesh: 'mesh2350_mesh', mat: 'MAT_Ottone', note: 'Ressort élastique absorbant les chocs axiaux et radiaux.' },
-    { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Incabloc Inférieur — Bloc / Siège Externe', obj: 'Incabloc under-1__Imported1', mesh: 'mesh3869_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Châssis logé côté platine.' },
-    { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Incabloc Inférieur — Ressort Lyre', obj: 'Incabloc under-1__Imported2', mesh: 'mesh3897_mesh', mat: 'MAT_Ottone', note: 'Ressort lyre inférieur.' },
-    { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Incabloc Inférieur — Pierre Percée & Chaton', obj: 'Incabloc under-1__Imported3', mesh: 'mesh3853_mesh', mat: 'MAT_Acciaio_Lucido, MAT_Rubino', note: 'Coussinet rubis inférieur.' },
-    { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Incabloc Inférieur — Contre-Pivot Rubis', obj: 'Incabloc under-1__Imported4', mesh: 'mesh3862_mesh', mat: 'MAT_Acciaio_Lucido, MAT_Rubino', note: 'Pierre contre-pivot inférieure.' }
+    // 06_Regulateur (22) — Escapement + Balance + Etachron + Incabloc
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '705', name: 'Roue d’échappement', obj: '705 Escape wheel-1__Imported1', mat: 'Acier trempé poli', teeth: 'Z = 15 dents / z = 6', lube: 'Moebius 9010 (pivots uniquement)', note: 'Avance de 12° (½ dent) à chaque alternance TIC/TAC ; 1 tour complet en 6 secondes.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '710-1', name: 'Ancre suisse — Palette rubis d’entrée (TIC)', obj: '710 Pallet fork-1__Imported1', mat: 'Rubis synthétique poli', teeth: 'Levée 44°', lube: 'Moebius 9415 (plan d’impulsion)', note: 'Reçoit l’impulsion du dent de roue d’échappement sur la phase TIC.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '710-2', name: 'Ancre suisse — Corps, fourchette et dard', obj: '710 Pallet fork-1__Imported2', mat: 'Acier trempé poli', teeth: '—', lube: 'À sec (pivots & cornes)', note: 'Distribue l’énergie au balancier à 18’000 A/h ; dard de sécurité contre le renversement.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '710-3', name: 'Ancre suisse — Palette rubis de sortie (TAC)', obj: '710 Pallet fork-1__Imported3', mat: 'Rubis synthétique poli', teeth: 'Levée 44°', lube: 'Moebius 9415 (plan d’impulsion)', note: 'Reçoit l’impulsion du dent de roue d’échappement sur la phase TAC.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-1', name: 'Balancier — Double plateau et cheville rubis', obj: '721 Balance-1__Imported1', mat: 'Acier poli & rubis', teeth: '—', lube: 'À sec (jamais d’huile)', note: 'L’ellipse rubis entre dans la fourchette d’ancre au point mort pour déclencher TIC/TAC.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-2', name: 'Balancier — Axe de balancier', obj: '721 Balance-1__Imported2', mat: 'Acier trempé poli', teeth: 'Pivots coniques', lube: 'Moebius 9010 (via Incabloc)', note: 'Pivots fins logés dans les pierres percées amorties Incabloc.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-3', name: 'Balancier — Virole et spiral plat', obj: '721 Balance-1__Imported3', mat: 'Alliage Nivarox auto-compensateur', teeth: '2,5 Hz (18’000 A/h)', lube: 'À sec (dégraissé)', note: 'Assure le couple de rappel isochrone ; sa longueur active règle la marche.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-4', name: 'Balancier — Assiette / Serre-virole', obj: '721 Balance-1__Imported4', mat: 'Laiton / maillechort', teeth: '—', lube: 'À sec', note: 'Liaison chassée solidarisant la serre du balancier sur son axe.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-5', name: 'Balancier — Serre annulaire (à vis/masses)', obj: '721 Balance-1__Imported5', mat: 'Glucydur / laiton doré', teeth: '—', lube: 'À sec', note: 'Organe inertiel grand diamètre (inertie élevée, excellente stabilité chronométrique).' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '303-1', name: 'Raquetterie ETACHRON — Index / Flèche', obj: '303 Two–piece regulator with pointer-1__Imported1', mat: 'Acier poli', teeth: '—', lube: 'À sec', note: 'Indicateur de réglage fin avance (+) / retard (–) gradué sur le coq.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '303-2', name: 'Raquetterie ETACHRON — Porte-piton mobile', obj: '303 Two–piece regulator with pointer-1__Imported2', mat: 'Acier satiné', teeth: '—', lube: 'À sec', note: 'Permet la mise au repère (symétrie exacte entre TIC et TAC).' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '303-3', name: 'Raquetterie ETACHRON — Raquette et goupilles', obj: '303 Two–piece regulator with pointer-1__Imported3', mat: 'Acier satiné', teeth: '—', lube: 'À sec', note: 'La rotation de la clé modifie l’écartement des goupilles autour du spiral.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '303-4', name: 'Raquetterie ETACHRON — Bague supérieure', obj: '303 Two–piece regulator with pointer-1__Imported4', mat: 'Acier trempé', teeth: '—', lube: 'À sec', note: 'Assure la friction calibrée de la raquette autour du bloc Incabloc.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '303-5', name: 'Raquetterie ETACHRON — Piton mobile', obj: '303 Two–piece regulator with pointer-1__Imported5', mat: 'Acier poli', teeth: '—', lube: 'À sec', note: 'Maintient l’extrémité extérieure du spiral.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: 'INC-S1', name: 'Incabloc supérieur — Contre-pivot rubis', obj: 'Incabloc over-1__Imported1', mat: 'Acier doré & rubis bombé', teeth: '—', lube: 'Moebius 9010 (goutte centrale)', note: 'Limite l’ébat axial du balancier en position horizontale.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: 'INC-S2', name: 'Incabloc supérieur — Pierre percée et chaton', obj: 'Incabloc over-1__Imported2', mat: 'Laiton doré & rubis conique', teeth: '—', lube: 'Moebius 9010 (capillarité)', note: 'Chaton auto-centreur glissant sur les cônes du bloc en cas de choc.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: 'INC-S3', name: 'Incabloc supérieur — Bloc / Siège externe', obj: 'Incabloc over-1__Imported3', mat: 'Acier / laiton doré', teeth: '—', lube: 'À sec', note: 'Châssis chassé dans le coq de balancier (121).' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: 'INC-S4', name: 'Incabloc supérieur — Ressort lyre', obj: 'Incabloc over-1__Imported4', mat: 'Bronze / acier ressort doré', teeth: '—', lube: 'À sec', note: 'Ressort en forme de lyre recentrant immédiatement le chaton après un choc.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: 'INC-I1', name: 'Incabloc inférieur — Bloc / Siège externe', obj: 'Incabloc under-1__Imported1', mat: 'Acier / laiton doré', teeth: '—', lube: 'À sec', note: 'Châssis inférieur chassé dans la platine principale (100).' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: 'INC-I2', name: 'Incabloc inférieur — Ressort lyre', obj: 'Incabloc under-1__Imported2', mat: 'Bronze / acier ressort doré', teeth: '—', lube: 'À sec', note: 'Maintient élastiquement l’ensemble chaton/contre-pivot côté cadran.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: 'INC-I3', name: 'Incabloc inférieur — Pierre percée et chaton', obj: 'Incabloc under-1__Imported3', mat: 'Laiton doré & rubis conique', teeth: '—', lube: 'Moebius 9010 (capillarité)', note: 'Coussinet inférieur protégeant le pivot contre les chocs axiaux et latéraux.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: 'INC-I4', name: 'Incabloc inférieur — Contre-pivot rubis', obj: 'Incabloc under-1__Imported4', mat: 'Acier doré & rubis bombé', teeth: '—', lube: 'Moebius 9010 (goutte centrale)', note: 'Reçoit la réserve d’huile en contact avec l’extrémité du pivot inférieur.' }
   ];
 
-  // Lookup helpers: both by Object3D name AND by geometry/mesh name
   const catalogByObj = new Map(PARTS_CATALOG.map(p => [p.obj, p]));
-  const catalogByMesh = new Map(PARTS_CATALOG.map(p => [p.mesh, p]));
-
-  const INCABLOC_EXPLODE_OFFSETS = {
-    'Incabloc over-1__Imported4': 0.55,
-    'Incabloc over-1__Imported1': 0.38,
-    'Incabloc over-1__Imported2': 0.22,
-    'Incabloc over-1__Imported3': 0.08,
-    'Incabloc under-1__Imported3': -0.08,
-    'Incabloc under-1__Imported2': -0.22,
-    'Incabloc under-1__Imported4': -0.38,
-    'Incabloc under-1__Imported1': -0.55
-  };
 
   // THREE.JS SETUP
   const container = document.getElementById('canvas-atlas');
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, container.clientWidth / container.clientHeight, 0.01, 200);
-  const initialCamPos = new THREE.Vector3(0, 2.4, 3.6);
+  const initialCamPos = new THREE.Vector3(0, 2.5, 3.6);
   camera.position.copy(initialCamPos);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setSize(container.clientWidth, container.clientHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.3;
+  renderer.toneMappingExposure = 1.32;
   container.appendChild(renderer.domElement);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-  const dirLight1 = new THREE.DirectionalLight(0xffffff, 2.0);
+  const dirLight1 = new THREE.DirectionalLight(0xffffff, 2.1);
   dirLight1.position.set(4, 7, 5);
   scene.add(dirLight1);
 
-  const dirLight2 = new THREE.DirectionalLight(0x9ec5ff, 1.1);
+  const dirLight2 = new THREE.DirectionalLight(0x9ec5ff, 1.15);
   dirLight2.position.set(-5, -3, -4);
   scene.add(dirLight2);
 
@@ -609,46 +720,62 @@
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
   controls.autoRotate = true;
-  controls.autoRotateSpeed = 1.1;
+  controls.autoRotateSpeed = 1.0;
 
-  // MAPS & STATE (support Multi-Primitive meshes sharing the same catalog obj name)
+  // SCENE & KINEMATIC STATE
+  const movementGroup = new THREE.Group();
+  scene.add(movementGroup);
+
   const meshesByCatalogObj = new Map();
-  const meshBasePos = new WeakMap();
+  const meshBaseWorldPos = new WeakMap();
+  const meshBaseLocalPos = new WeakMap();
   const meshOrigMat = new WeakMap();
   const pickableMeshes = [];
+
   let selectedObjName = null;
   let isolatedObjName = null;
-  let animPlaying = false;
-  let activeAxis = 'y';
+  let activeGroupIsolation = null;
 
+  let animRunning = false;
+  let windRunning = false;
+  let slowFactor = 12; // 1 = real time (18'000 A/h), 12 = 1/12x slow-motion
+  let realtimeBurstTimer = null;
+  let simTime = 0; // accumulated slowed seconds
+
+  // Calibration of movement plane normal (auto-detected from Main Plate bounding box)
+  let movementNormal = new THREE.Vector3(0, 1, 0);
+
+  // Kinematic pivots
   let balancePivot = null;
   let palletPivot = null;
   let escapePivot = null;
   let secondPivot = null;
-  let centrePivot = null;
   let thirdPivot = null;
+  let centrePivot = null;
   let barrelPivot = null;
+  let ratchetPivot = null;
+  let crownWheelPivot = null;
+  let windingPinionPivot = null;
+  let slidingPinionPivot = null;
+  let windingStemPivot = null;
+  let clickFlexPivot = null;
+  let yokeSpringFlexPivot = null;
+  let jumperFlexPivot = null;
 
   function resolveCatalogKey(meshObj) {
-    // 1. Check mesh name and parent hierarchy against catalog 'obj'
     let cur = meshObj;
     while (cur) {
       if (cur.name && catalogByObj.has(cur.name)) return cur.name;
-      // glTF exporter sometimes replaces spaces with underscores
       const normalized = cur.name ? cur.name.replace(/_/g, ' ').replace(/--/g, '–') : '';
       if (normalized && catalogByObj.has(normalized)) return normalized;
       cur = cur.parent;
     }
-    // 2. Check geometry name or mesh name against catalog 'mesh' (e.g. mesh4017_mesh)
-    const geomName = meshObj.geometry?.name || '';
-    if (geomName && catalogByMesh.has(geomName)) return catalogByMesh.get(geomName).obj;
-    if (meshObj.name && catalogByMesh.has(meshObj.name)) return catalogByMesh.get(meshObj.name).obj;
-    // 3. Prefix fallback (e.g. "721 Balance-1__Imported1_1" -> "721 Balance-1__Imported1")
     cur = meshObj;
     while (cur) {
       if (cur.name) {
+        const norm = cur.name.replace(/_/g, ' ').replace(/--/g, '–');
         for (const key of catalogByObj.keys()) {
-          if (cur.name.startsWith(key)) return key;
+          if (norm.startsWith(key)) return key;
         }
       }
       cur = cur.parent;
@@ -656,35 +783,61 @@
     return meshObj.name || meshObj.parent?.name || '';
   }
 
-  function buildPivotAroundGroup(objNames) {
-    const meshes = [];
+  function getMeshesForObjNames(objNames) {
+    const out = [];
     objNames.forEach(n => {
       const list = meshesByCatalogObj.get(n) || meshesByCatalogObj.get(n.replace(/ /g, '_'));
-      if (list) meshes.push(...list);
+      if (list) out.push(...list);
     });
+    return out;
+  }
+
+  function buildPivotAroundGroup(objNames, customAnchorWorld = null) {
+    const meshes = getMeshesForObjNames(objNames);
     if (meshes.length === 0) return null;
 
     const box = new THREE.Box3();
     meshes.forEach(m => box.expandByObject(m));
-    const center = box.getCenter(new THREE.Vector3());
+    const center = customAnchorWorld ? customAnchorWorld.clone() : box.getCenter(new THREE.Vector3());
 
     const pivot = new THREE.Group();
     pivot.position.copy(center);
-    scene.add(pivot);
+    movementGroup.add(pivot);
     meshes.forEach(m => {
       pivot.attach(m);
-      meshBasePos.set(m, m.position.clone());
+      meshBaseLocalPos.set(m, m.position.clone());
     });
     return pivot;
   }
 
-  // UI RENDERING
+  // Build flex pivot anchored at the screw / fixed end (farthest from working tip)
+  function buildFlexPivot(springObjNames, anchorScrewObjNames) {
+    const springMeshes = getMeshesForObjNames(springObjNames);
+    if (springMeshes.length === 0) return null;
+    const screwMeshes = getMeshesForObjNames(anchorScrewObjNames);
+    let anchor = null;
+    if (screwMeshes.length > 0) {
+      const sBox = new THREE.Box3();
+      screwMeshes.forEach(m => sBox.expandByObject(m));
+      anchor = sBox.getCenter(new THREE.Vector3());
+    }
+    return buildPivotAroundGroup(springObjNames, anchor);
+  }
+
+  // UI ELEMENTS
   const partsListEl = document.getElementById('parts-list');
   const searchInput = document.getElementById('part-search');
   const groupFilter = document.getElementById('group-filter');
   const visibleCountEl = document.getElementById('visible-count');
   const diagStatusEl = document.getElementById('diag-status');
-  const axisSelectEl = document.getElementById('axis-select');
+  const tictacHudEl = document.getElementById('tictac-hud');
+  const lampTicEl = document.getElementById('lamp-tic');
+  const lampTacEl = document.getElementById('lamp-tac');
+  const tictacDetailEl = document.getElementById('tictac-detail');
+  const speedSliderEl = document.getElementById('speed-slider');
+  const speedLabelEl = document.getElementById('speed-label');
+  const explodeSliderEl = document.getElementById('explode-slider');
+  const explodePhaseLabelEl = document.getElementById('explode-phase-label');
 
   function renderSidebar() {
     const q = searchInput.value.trim().toLowerCase();
@@ -695,9 +848,11 @@
       if (!q) return true;
       return (
         p.name.toLowerCase().includes(q) ||
-        p.obj.toLowerCase().includes(q) ||
-        p.mesh.toLowerCase().includes(q) ||
+        p.code.toLowerCase().includes(q) ||
         p.mat.toLowerCase().includes(q) ||
+        p.lube.toLowerCase().includes(q) ||
+        p.teeth.toLowerCase().includes(q) ||
+        p.note.toLowerCase().includes(q) ||
         p.groupLabel.toLowerCase().includes(q)
       );
     });
@@ -709,44 +864,80 @@
     filtered.forEach(part => {
       if (part.group !== currentGroup) {
         currentGroup = part.group;
+        const isGroupIso = activeGroupIsolation === part.group;
         const gh = document.createElement('div');
-        gh.className = 'group-header';
-        gh.innerHTML = `<span>${part.groupLabel}</span><span>Isoler groupe</span>`;
-        gh.addEventListener('click', () => isolateByGroup(part.group));
+        gh.className = 'group-header' + (isGroupIso ? ' active-group' : '');
+        gh.innerHTML = `<span>${part.groupLabel}</span><span class="group-badge-action">${isGroupIso ? '✓ Isolé' : 'Isoler secteur'}</span>`;
+        gh.addEventListener('click', () => toggleGroupIsolation(part.group));
         partsListEl.appendChild(gh);
       }
 
-      const codeMatch = part.obj.match(/^([0-9A-Za-z]+)/);
-      const code = codeMatch ? codeMatch[1] : '•';
+      const isSelected = selectedObjName === part.obj;
+      const isDry = part.lube.toLowerCase().startsWith('à sec');
+      const shortLube = isDry ? 'À sec' : part.lube.split('(')[0].trim();
 
       const item = document.createElement('div');
-      item.className = 'part-item' + (selectedObjName === part.obj ? ' selected' : '');
+      item.className = 'part-item' + (isSelected ? ' selected' : '');
       item.dataset.obj = part.obj;
       item.innerHTML = `
         <div class="part-item-top">
           <span>${part.name}</span>
-          <span class="part-code">${code}</span>
+          <span class="part-code">${part.code}</span>
         </div>
         <div class="part-item-sub">
-          <span>${part.mesh}</span>
-          <span>${part.mat.includes('Rubino') ? '🔴 Rubis' : part.mat.replace(/MAT_/g, '')}</span>
+          <span>${part.teeth !== '—' ? part.teeth : part.mat.split(',')[0]}</span>
+          <span class="lube-pill-mini ${isDry ? 'dry' : ''}">${shortLube}</span>
+        </div>
+        <div class="part-tech-sheet">
+          <div class="tech-grid">
+            <span class="tech-k">Réf. ETA :</span><span class="tech-v">${part.code}</span>
+            <span class="tech-k">Matériau :</span><span class="tech-v">${part.mat}</span>
+            <span class="tech-k">Denture / Cote :</span><span class="tech-v teeth">${part.teeth}</span>
+            <span class="tech-k">Lubrification :</span><span class="tech-v lube">${part.lube}</span>
+          </div>
+          <div class="tech-note">${part.note}</div>
+          <div class="tech-actions">
+            <button type="button" class="btn-top btn-inline-isolate">${isolatedObjName === part.obj ? '👁️ Tout réafficher' : '🎯 Isoler cette pièce'}</button>
+            <button type="button" class="btn-top btn-inline-zoom">🔍 Centrer sur la pièce</button>
+          </div>
         </div>
       `;
-      item.addEventListener('click', () => selectPart(part.obj, true));
+
+      item.addEventListener('click', (e) => {
+        if (e.target.closest('.btn-inline-isolate')) {
+          e.stopPropagation();
+          isolatedObjName = isolatedObjName === part.obj ? null : part.obj;
+          activeGroupIsolation = null;
+          renderSidebar();
+          applyVisibilityAndHighlight();
+          return;
+        }
+        if (e.target.closest('.btn-inline-zoom')) {
+          e.stopPropagation();
+          focusOnCatalogObj(part.obj);
+          return;
+        }
+        if (e.target.closest('.part-tech-sheet')) return;
+        selectPart(part.obj, false);
+      });
+
       partsListEl.appendChild(item);
     });
   }
 
   function applyVisibilityAndHighlight() {
-    const activeGroup = groupFilter.value;
-    const allowedInGroup = activeGroup === 'ALL'
-      ? null
-      : new Set(PARTS_CATALOG.filter(p => p.group === activeGroup).map(p => p.obj));
+    const activeGrp = activeGroupIsolation || (groupFilter.value !== 'ALL' ? groupFilter.value : null);
+    const allowedInGroup = activeGrp
+      ? new Set(PARTS_CATALOG.filter(p => p.group === activeGrp).map(p => p.obj))
+      : null;
 
     meshesByCatalogObj.forEach((meshList, objName) => {
       let dimmed = false;
       if (isolatedObjName) {
         dimmed = objName !== isolatedObjName;
+      } else if (selectedObjName && !allowedInGroup) {
+        // Highlight selected part while making all others translucent glass
+        dimmed = objName !== selectedObjName;
       } else if (allowedInGroup) {
         dimmed = !allowedInGroup.has(objName);
       }
@@ -759,7 +950,7 @@
           mesh.material = orig.clone();
           if ('emissive' in mesh.material) {
             mesh.material.emissive.setHex(0xd4af37);
-            mesh.material.emissiveIntensity = 0.65;
+            mesh.material.emissiveIntensity = 0.62;
           }
         } else if (dimmed) {
           const ghost = orig.clone();
@@ -772,6 +963,18 @@
         }
       });
     });
+
+    updateTicTacHudVisibility();
+  }
+
+  function updateTicTacHudVisibility() {
+    const isEscapementSelected = selectedObjName && (
+      selectedObjName.startsWith('710 Pallet fork') ||
+      selectedObjName.startsWith('705 Escape wheel') ||
+      selectedObjName.startsWith('721 Balance')
+    );
+    const isReadableSlowMo = animRunning && slowFactor >= 4;
+    tictacHudEl.classList.toggle('visible', Boolean(isEscapementSelected && isReadableSlowMo));
   }
 
   function focusOnCatalogObj(objName) {
@@ -784,29 +987,13 @@
     const maxDim = Math.max(size.x, size.y, size.z, 0.25);
     const dir = camera.position.clone().sub(controls.target).normalize();
     controls.target.copy(center);
-    camera.position.copy(center).addScaledVector(dir, Math.max(maxDim * 2.6, 0.9));
+    camera.position.copy(center).addScaledVector(dir, Math.max(maxDim * 2.5, 0.9));
     controls.update();
   }
 
   function selectPart(objName, shouldFocus = false) {
     selectedObjName = objName;
-    const info = catalogByObj.get(objName) || {
-      groupLabel: 'Composant ETA 6498-1',
-      name: objName,
-      obj: objName,
-      mesh: '—',
-      mat: '—',
-      note: 'Composant mécanique du calibre ETA 6498-1.'
-    };
-
-    document.getElementById('spec-group').textContent = info.groupLabel;
-    document.getElementById('spec-title').textContent = info.name;
-    document.getElementById('spec-obj').textContent = info.obj;
-    document.getElementById('spec-mesh').textContent = info.mesh;
-    document.getElementById('spec-mat').textContent = info.mat;
-    document.getElementById('spec-desc').textContent = info.note;
-    document.getElementById('spec-overlay').classList.add('visible');
-
+    isolatedObjName = null;
     renderSidebar();
     applyVisibilityAndHighlight();
 
@@ -816,11 +1003,149 @@
     if (shouldFocus) focusOnCatalogObj(objName);
   }
 
-  function isolateByGroup(grp) {
+  function toggleGroupIsolation(grp) {
     isolatedObjName = null;
-    groupFilter.value = grp;
+    selectedObjName = null;
+    activeGroupIsolation = activeGroupIsolation === grp ? null : grp;
     renderSidebar();
     applyVisibilityAndHighlight();
+  }
+
+  // SEQUENTIAL 3-STAGE EXPLODED VIEW (0-25% SCREWS UNSCREW IN PLACE, 25-50% SCREWS LIFT OUT, 50-100% BIDIRECTIONAL PARTS)
+  const SCREW_SEQUENCE = [
+    { obj: '5121 Screw for balance bridge-1__Imported1', delay: 0.00, lift: 1.18, dir: 1 },
+    { obj: '5125 Screw for pallet bridge-1-1__Imported1', delay: 0.08, lift: 1.05, dir: 1 },
+    { obj: '5125 Screw for pallet bridge-1__Imported1', delay: 0.14, lift: 1.05, dir: 1 },
+    { obj: '5110 Screw for train wheel bridge-1__Imported1', delay: 0.20, lift: 1.12, dir: 1 },
+    { obj: '5105 Screw for barrel bridge-1-1__Imported1', delay: 0.26, lift: 1.15, dir: 1 },
+    { obj: '5105 Screw for barrel bridge-1__Imported1', delay: 0.32, lift: 1.15, dir: 1 },
+    { obj: '5105 Screw for barrel bridge-2-1__Imported1', delay: 0.38, lift: 1.15, dir: 1 },
+    { obj: '5415 Screw for ratchet wheel-1__Imported1', delay: 0.44, lift: 1.24, dir: 1 },
+    { obj: '5420 Screw for crown wheel-1__Imported1', delay: 0.50, lift: 1.24, dir: 1 },
+    { obj: '5425 Screw for click-1__Imported1', delay: 0.56, lift: 1.22, dir: 1 },
+    { obj: '5445 Screw for combined setting lever-1__Imported1', delay: 0.62, lift: 1.16, dir: 1 },
+    { obj: '5443 Screw for setting lever-1__Imported1', delay: 0.68, lift: -0.92, dir: -1 }
+  ];
+
+  // Bidirectional offsets along movementNormal (+ = bridge side UP, - = dial/winding side DOWN without crossing plate)
+  const LAYER_OFFSETS = {
+    // Upper bridges & regulator (+UP)
+    '303 Two–piece regulator with pointer-1__Imported1': 0.96,
+    '303 Two–piece regulator with pointer-1__Imported2': 0.96,
+    '303 Two–piece regulator with pointer-1__Imported3': 0.96,
+    '303 Two–piece regulator with pointer-1__Imported4': 0.96,
+    '303 Two–piece regulator with pointer-1__Imported5': 0.96,
+    'Incabloc over-1__Imported1': 0.92,
+    'Incabloc over-1__Imported2': 0.92,
+    'Incabloc over-1__Imported3': 0.92,
+    'Incabloc over-1__Imported4': 0.92,
+    '121 Balancing bridge-1__Imported1': 0.84,
+    '721 Balance-1__Imported1': 0.62,
+    '721 Balance-1__Imported2': 0.62,
+    '721 Balance-1__Imported3': 0.62,
+    '721 Balance-1__Imported4': 0.62,
+    '721 Balance-1__Imported5': 0.62,
+    '125 Pallet bridge-1__Imported1': 0.72,
+    '125 Pallet bridge-1__Imported2': 0.72,
+    '710 Pallet fork-1__Imported1': 0.48,
+    '710 Pallet fork-1__Imported2': 0.48,
+    '710 Pallet fork-1__Imported3': 0.48,
+
+    // Barrel bridge & ratchet/crown (+UP)
+    '415 Ratchet wheel-1__Imported1': 0.94,
+    '420 Crown wheel-1__Imported1': 0.94,
+    '422 Crown wheel ring-1__Imported1': 0.90,
+    '425 Click-1__Imported1': 0.88,
+    '105M Barrel bridge-1__Imported1': 0.76,
+    '105M Barrel bridge-1__Imported2': 0.76,
+    '105M Barrel bridge-1__Imported3': 0.76,
+
+    // Train bridge & gear train (+UP)
+    '110 Train wheel bridge-1__Imported1': 0.76,
+    '110 Train wheel bridge-1__Imported2': 0.76,
+    '110 Train wheel bridge-1__Imported3': 0.76,
+    '110 Train wheel bridge-1__Imported4': 0.76,
+    '705 Escape wheel-1__Imported1': 0.46,
+    '220 Second wheel-1__Imported1': 0.44,
+    '220 Second wheel-1__Imported2': 0.44,
+    '220 Second wheel-1__Imported3': 0.44,
+    '220 Second wheel-1__Imported4': 0.44,
+    '210 Third wheel-1__Imported1': 0.40,
+    '210 Third wheel-1__Imported2': 0.40,
+    '210 Third wheel-1__Imported3': 0.40,
+    '201 Centre wheel-1__Imported1': 0.34,
+    '201 Centre wheel-1__Imported2': 0.34,
+    '201 Centre wheel-1__Imported3': 0.34,
+    '201 Centre wheel-1__Imported4': 0.34,
+    '180 Movement barrel complete-1__Imported1': 0.36,
+    '180 Movement barrel complete-1__Imported2': 0.36,
+    '180 Movement barrel complete-1__Imported3': 0.36,
+    '180 Movement barrel complete-1__Imported4': 0.36,
+
+    // Winding & setting train + motion works (-DOWN below Main Plate, NEVER crossing the plate!)
+    '407 Winding pinion-1__Imported1': -0.32,
+    '410 Sliding pinion-1__Imported1': -0.32,
+    '435 Yoke-1__Imported1': -0.44,
+    '440 Yoke Spring Compressed-1__Imported1': -0.44,
+    '443M Setting Lever-1__Imported1': -0.52,
+    '445M Setting Lever Jumper-1__Imported1': -0.48,
+    '450 Setting Wheel-1__Imported1': -0.46,
+    '453 Intermediate Setting Wheel-1__Imported1': -0.46,
+    '240 Driver Cannon Pinion-1__Imported1': -0.42,
+    '260 Minute wheel-1__Imported1': -0.56,
+    '250 Hour Wheel-1__Imported1': -0.74,
+    'Incabloc under-1__Imported1': -0.34,
+    'Incabloc under-1__Imported2': -0.34,
+    'Incabloc under-1__Imported3': -0.34,
+    'Incabloc under-1__Imported4': -0.34
+  };
+
+  function applySequentialExplosion(rawPct) {
+    const t = rawPct / 100; // 0..1
+    if (rawPct === 0) {
+      explodePhaseLabelEl.textContent = 'Assemblé (0%)';
+    } else if (rawPct <= 25) {
+      explodePhaseLabelEl.textContent = `1. Dévissage vis (${rawPct}%)`;
+    } else if (rawPct <= 50) {
+      explodePhaseLabelEl.textContent = `2. Extraction vis (${rawPct}%)`;
+    } else {
+      explodePhaseLabelEl.textContent = `3. Éclaté complet (${rawPct}%)`;
+    }
+
+    // Stage 1 (0..0.25): screws rotate in place (unscrewing & glinting)
+    // Stage 2 (0.25..0.55): screws lift out staggered
+    SCREW_SEQUENCE.forEach(s => {
+      const list = meshesByCatalogObj.get(s.obj);
+      if (!list) return;
+
+      // Local stagger within stage 1 & 2
+      const spinProgress = Math.min(Math.max((t - s.delay * 0.18) / 0.28, 0), 1);
+      const liftProgress = Math.min(Math.max((t - (0.22 + s.delay * 0.18)) / 0.35, 0), 1);
+      const smoothLift = liftProgress * liftProgress * (3 - 2 * liftProgress);
+
+      list.forEach(m => {
+        const basePos = meshBaseLocalPos.get(m);
+        if (!basePos) return;
+        m.position.copy(basePos).addScaledVector(movementNormal, s.lift * smoothLift);
+        // Unscrew rotation (2.5 full turns) around movement normal
+        const turns = spinProgress * Math.PI * 5 * (s.obj.startsWith('5420') ? -1 : 1);
+        m.setRotationFromAxisAngle(movementNormal, turns);
+      });
+    });
+
+    // Stage 3 (0.45..1.0): bridges & wheels move UP, winding/setting/motion works move DOWN
+    const bodyProgress = Math.min(Math.max((t - 0.42) / 0.58, 0), 1);
+    const smoothBody = bodyProgress * bodyProgress * (3 - 2 * bodyProgress);
+
+    Object.entries(LAYER_OFFSETS).forEach(([objName, offset]) => {
+      const list = meshesByCatalogObj.get(objName);
+      if (!list) return;
+      list.forEach(m => {
+        const basePos = meshBaseLocalPos.get(m);
+        if (!basePos) return;
+        m.position.copy(basePos).addScaledVector(movementNormal, offset * smoothBody);
+      });
+    });
   }
 
   // LOAD GLB
@@ -841,25 +1166,37 @@
       box.setFromObject(root);
       box.getCenter(center);
       root.position.sub(center);
-      scene.add(root);
+      movementGroup.add(root);
 
-      const rawNodeNames = [];
       root.traverse((child) => {
         if (!child.isMesh) return;
-        rawNodeNames.push(`${child.name} (parent: ${child.parent?.name || '-'}, geom: ${child.geometry?.name || '-'})`);
         const key = resolveCatalogKey(child);
         child.userData.catalogObj = key;
         if (!meshesByCatalogObj.has(key)) meshesByCatalogObj.set(key, []);
         meshesByCatalogObj.get(key).push(child);
-        meshBasePos.set(child, child.position.clone());
         meshOrigMat.set(child, child.material);
         pickableMeshes.push(child);
       });
 
-      console.log('ETA 6498-1 — Nœuds mesh chargés:', rawNodeNames.length, rawNodeNames.slice(0, 20));
-      console.log('ETA 6498-1 — Composants mappés:', meshesByCatalogObj.size);
+      // Auto-detect thinnest axis of Main Plate (100) as exact movement normal (dial <-> bridges)
+      const plateMeshes = getMeshesForObjNames(['100 Main Plate-1__Imported1']);
+      if (plateMeshes.length > 0) {
+        const pBox = new THREE.Box3();
+        plateMeshes.forEach(m => pBox.expandByObject(m));
+        const pSize = pBox.getSize(new THREE.Vector3());
+        if (pSize.z < pSize.x && pSize.z < pSize.y) {
+          movementNormal.set(0, 0, 1);
+          initialCamPos.set(0, -1.8, 3.8);
+          camera.position.copy(initialCamPos);
+          controls.update();
+        } else if (pSize.x < pSize.y && pSize.x < pSize.z) {
+          movementNormal.set(1, 0, 0);
+        } else {
+          movementNormal.set(0, 1, 0);
+        }
+      }
 
-      // Build kinematic pivots
+      // Build kinematic pivots for running escapement & gear train
       balancePivot = buildPivotAroundGroup([
         '721 Balance-1__Imported1',
         '721 Balance-1__Imported2',
@@ -897,8 +1234,26 @@
         '180 Movement barrel complete-1__Imported4'
       ]);
 
-      const activePivots = [balancePivot, palletPivot, escapePivot, secondPivot].filter(Boolean).length;
-      diagStatusEl.innerHTML = `<strong>${meshesByCatalogObj.size}</strong> composants liés · <strong>${activePivots}/4</strong> organes cinématiques prêts`;
+      // Winding train pivots & flexible springs (click & jumpers flex instead of spinning)
+      ratchetPivot = buildPivotAroundGroup(['415 Ratchet wheel-1__Imported1']);
+      crownWheelPivot = buildPivotAroundGroup(['420 Crown wheel-1__Imported1']);
+      windingPinionPivot = buildPivotAroundGroup(['407 Winding pinion-1__Imported1']);
+      slidingPinionPivot = buildPivotAroundGroup(['410 Sliding pinion-1__Imported1']);
+      windingStemPivot = buildPivotAroundGroup(['401 Winding stem-1__Imported1']);
+
+      clickFlexPivot = buildFlexPivot(['425 Click-1__Imported1'], ['5425 Screw for click-1__Imported1']);
+      jumperFlexPivot = buildFlexPivot(['445M Setting Lever Jumper-1__Imported1'], ['5445 Screw for combined setting lever-1__Imported1']);
+      yokeSpringFlexPivot = buildFlexPivot(['440 Yoke Spring Compressed-1__Imported1'], ['435 Yoke-1__Imported1']);
+
+      // Store base local positions for every mesh after pivot attachment
+      pickableMeshes.forEach(m => {
+        if (!meshBaseLocalPos.has(m)) {
+          meshBaseLocalPos.set(m, m.position.clone());
+        }
+      });
+
+      const activeOrgans = [balancePivot, palletPivot, escapePivot, secondPivot].filter(Boolean).length;
+      diagStatusEl.innerHTML = `<strong>81 composants</strong> · <strong>${activeOrgans}/4</strong> organes réglants actifs`;
 
       loaderEl.style.opacity = '0';
       setTimeout(() => loaderEl.remove(), 350);
@@ -910,11 +1265,11 @@
     },
     (err) => {
       console.error(err);
-      loaderText.textContent = 'Erreur : vérifiez le nom du fichier GLB dans MODEL_URL.';
+      loaderText.textContent = 'Erreur : vérifiez la présence de ETA_6498-1_Movement_parts.glb.';
     }
   );
 
-  // RAYCASTER CLICK
+  // RAYCASTER CLICK (highlights item in left sidebar, no 3D popup)
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   let downPos = { x: 0, y: 0 };
@@ -939,6 +1294,8 @@
   searchInput.addEventListener('input', renderSidebar);
   groupFilter.addEventListener('change', () => {
     isolatedObjName = null;
+    selectedObjName = null;
+    activeGroupIsolation = groupFilter.value !== 'ALL' ? groupFilter.value : null;
     renderSidebar();
     applyVisibilityAndHighlight();
   });
@@ -946,60 +1303,102 @@
   document.getElementById('btn-show-all').addEventListener('click', () => {
     isolatedObjName = null;
     selectedObjName = null;
+    activeGroupIsolation = null;
     groupFilter.value = 'ALL';
     searchInput.value = '';
-    document.getElementById('spec-overlay').classList.remove('visible');
     renderSidebar();
     applyVisibilityAndHighlight();
   });
 
-  document.getElementById('spec-close').addEventListener('click', () => {
-    document.getElementById('spec-overlay').classList.remove('visible');
+  // EXPLODE SLIDER
+  explodeSliderEl.addEventListener('input', (e) => {
+    const val = Number(e.target.value);
+    if (val > 0 && (animRunning || windRunning)) {
+      animRunning = false;
+      windRunning = false;
+      animBtn.classList.remove('mode-active');
+      animBtn.textContent = '▶ Marche (Échappement)';
+      windBtn.classList.remove('mode-active');
+      windBtn.textContent = '🔑 Remontage';
+      updateTicTacHudVisibility();
+    }
+    applySequentialExplosion(val);
   });
 
-  document.getElementById('btn-isolate-part').addEventListener('click', () => {
-    if (!selectedObjName) return;
-    isolatedObjName = isolatedObjName === selectedObjName ? null : selectedObjName;
-    applyVisibilityAndHighlight();
+  // SPEED SLIDER & REALTIME 15s BURST
+  function updateSpeedUI() {
+    if (slowFactor === 1) {
+      speedLabelEl.textContent = '1× (Temps réel)';
+    } else {
+      speedLabelEl.textContent = `1/${slowFactor}× (Ralenti)`;
+    }
+    updateTicTacHudVisibility();
+  }
+
+  speedSliderEl.addEventListener('input', (e) => {
+    if (realtimeBurstTimer) {
+      clearTimeout(realtimeBurstTimer);
+      realtimeBurstTimer = null;
+      burstBtn.classList.remove('mode-active');
+    }
+    slowFactor = Number(e.target.value);
+    updateSpeedUI();
   });
 
-  document.getElementById('btn-focus-part').addEventListener('click', () => {
-    if (!selectedObjName) return;
-    focusOnCatalogObj(selectedObjName);
+  const burstBtn = document.getElementById('btn-realtime-burst');
+  burstBtn.addEventListener('click', () => {
+    const prevFactor = slowFactor > 1 ? slowFactor : 12;
+    slowFactor = 1;
+    speedSliderEl.value = '1';
+    updateSpeedUI();
+
+    if (!animRunning) {
+      animRunning = true;
+      animBtn.classList.add('mode-active');
+      animBtn.textContent = '⏸ Pause';
+      controls.autoRotate = false;
+      autoBtn.classList.remove('active');
+    }
+    burstBtn.classList.add('mode-active');
+
+    if (realtimeBurstTimer) clearTimeout(realtimeBurstTimer);
+    realtimeBurstTimer = setTimeout(() => {
+      slowFactor = prevFactor;
+      speedSliderEl.value = String(prevFactor);
+      burstBtn.classList.remove('mode-active');
+      updateSpeedUI();
+      realtimeBurstTimer = null;
+    }, 15000);
   });
 
-  // AXIS SELECTOR
-  axisSelectEl.addEventListener('change', () => {
-    [balancePivot, palletPivot, escapePivot, secondPivot, thirdPivot, centrePivot, barrelPivot].forEach(p => {
-      if (p) p.rotation.set(0, 0, 0);
-    });
-    activeAxis = axisSelectEl.value;
-    // Re-apply incabloc slider on new axis
-    document.getElementById('incabloc-slider').dispatchEvent(new Event('input'));
-  });
-
-  // INCABLOC SLIDER
-  document.getElementById('incabloc-slider').addEventListener('input', (e) => {
-    const t = Number(e.target.value) / 100;
-    Object.entries(INCABLOC_EXPLODE_OFFSETS).forEach(([objName, offset]) => {
-      const list = meshesByCatalogObj.get(objName) || meshesByCatalogObj.get(objName.replace(/ /g, '_'));
-      if (!list) return;
-      list.forEach(m => {
-        const base = meshBasePos.get(m);
-        if (!base) return;
-        m.position.copy(base);
-        m.position[activeAxis] = base[activeAxis] + offset * t;
-      });
-    });
-  });
-
-  // CINEMATIQUE TOGGLE
+  // MARCHE (ESCAPEMENT) TOGGLE
   const animBtn = document.getElementById('btn-anim-toggle');
   animBtn.addEventListener('click', () => {
-    animPlaying = !animPlaying;
-    animBtn.classList.toggle('active', animPlaying);
-    animBtn.textContent = animPlaying ? '⏸ Pause' : '▶ Cinématique';
-    if (animPlaying) {
+    if (Number(explodeSliderEl.value) > 0) {
+      explodeSliderEl.value = '0';
+      applySequentialExplosion(0);
+    }
+    animRunning = !animRunning;
+    animBtn.classList.toggle('mode-active', animRunning);
+    animBtn.textContent = animRunning ? '⏸ Pause' : '▶ Marche (Échappement)';
+    if (animRunning) {
+      controls.autoRotate = false;
+      autoBtn.classList.remove('active');
+    }
+    updateTicTacHudVisibility();
+  });
+
+  // REMONTAGE (WINDING) TOGGLE
+  const windBtn = document.getElementById('btn-wind-toggle');
+  windBtn.addEventListener('click', () => {
+    if (Number(explodeSliderEl.value) > 0) {
+      explodeSliderEl.value = '0';
+      applySequentialExplosion(0);
+    }
+    windRunning = !windRunning;
+    windBtn.classList.toggle('mode-active', windRunning);
+    windBtn.textContent = windRunning ? '⏸ Stop Remontage' : '🔑 Remontage';
+    if (windRunning) {
       controls.autoRotate = false;
       autoBtn.classList.remove('active');
     }
@@ -1035,26 +1434,84 @@
   });
 
   renderSidebar();
+  updateSpeedUI();
 
-  // ANIMATION LOOP (2.5 Hz = 18'000 A/h)
+  // KINEMATIC SIMULATION LOOP (18'000 A/h = 2.5 Hz = 5 beats/sec, step-wise escape wheel + TIC/TAC)
   const clock = new THREE.Clock();
+  const stemAxis = new THREE.Vector3(1, 0, 0); // horizontal winding stem axis
+
   function animate() {
     requestAnimationFrame(animate);
-    const dt = clock.getDelta();
-    const elapsed = clock.getElapsedTime();
+    const rawDt = Math.min(clock.getDelta(), 0.05);
 
-    if (animPlaying) {
-      const ax = activeAxis;
-      const omega = 2 * Math.PI * 2.5;
-      const swing = Math.sin(elapsed * omega);
+    if (animRunning) {
+      const dt = rawDt / slowFactor;
+      simTime += dt;
 
-      if (balancePivot) balancePivot.rotation[ax] = swing * 2.2;
-      if (palletPivot) palletPivot.rotation[ax] = Math.tanh(swing * 4.0) * 0.14;
-      if (escapePivot) escapePivot.rotation[ax] -= dt * (Math.PI * 2 / 6);
-      if (secondPivot) secondPivot.rotation[ax] -= dt * (Math.PI * 2 / 60);
-      if (thirdPivot) thirdPivot.rotation[ax] += dt * (Math.PI * 2 / 480);
-      if (centrePivot) centrePivot.rotation[ax] -= dt * (Math.PI * 2 / 3600);
-      if (barrelPivot) barrelPivot.rotation[ax] += dt * (Math.PI * 2 / 21600);
+      // 2.5 Hz full balance oscillation => 5 half-cycles (beats) per second
+      const freq = 2.5;
+      const phase = simTime * freq * Math.PI * 2;
+      const balanceAngle = Math.sin(phase) * 2.15; // ~246 deg total amplitude
+
+      // Beat index (each pi = 1 alternation: even = TIC, odd = TAC)
+      const halfCycles = simTime * freq * 2;
+      const beatIndex = Math.floor(halfCycles);
+      const beatFrac = halfCycles - beatIndex; // 0..1 within current half-oscillation
+
+      // Pallet fork snaps sharply near zero-crossing of balance (beatFrac ~ 0.45..0.55)
+      const snap = Math.tanh((beatFrac - 0.5) * 18.0); // -1 to +1
+      const isTac = (beatIndex % 2) === 1;
+      const palletAngle = (isTac ? -snap : snap) * 0.13;
+
+      // Escape wheel (15 teeth): steps by 12 deg (pi/15 rad) per beat with realistic impulse + lock rest
+      const stepProgress = Math.min(Math.max((beatFrac - 0.42) / 0.18, 0), 1);
+      const smoothStep = stepProgress * stepProgress * (3 - 2 * stepProgress);
+      const escapeAngle = -(beatIndex + smoothStep) * (Math.PI / 15);
+
+      // Update contextual TIC / TAC lamps when user inspects Ancre/Échappement in Slow-Motion
+      if (tictacHudEl.classList.contains('visible')) {
+        const impulseActive = beatFrac >= 0.35 && beatFrac <= 0.72;
+        lampTicEl.classList.toggle('tic-on', !isTac && impulseActive);
+        lampTacEl.classList.toggle('tac-on', isTac && impulseActive);
+        tictacDetailEl.textContent = isTac
+          ? 'TAC — Impulsion palette de sortie (12°)'
+          : 'TIC — Impulsion palette d’entrée (12°)';
+      }
+
+      // Apply rotations around exact movement plane normal
+      if (balancePivot) balancePivot.setRotationFromAxisAngle(movementNormal, balanceAngle);
+      if (palletPivot) palletPivot.setRotationFromAxisAngle(movementNormal, palletAngle);
+      if (escapePivot) escapePivot.setRotationFromAxisAngle(movementNormal, escapeAngle);
+
+      // Gear train ratios from escape wheel (15 teeth -> 60/6=10x second, 60/8=7.5x third, 64/8=8x centre)
+      if (secondPivot) secondPivot.setRotationFromAxisAngle(movementNormal, escapeAngle / 10);
+      if (thirdPivot) thirdPivot.setRotationFromAxisAngle(movementNormal, -escapeAngle / 75);
+      if (centrePivot) centrePivot.setRotationFromAxisAngle(movementNormal, escapeAngle / 600);
+      if (barrelPivot) barrelPivot.setRotationFromAxisAngle(movementNormal, -escapeAngle / 3600);
+    }
+
+    if (windRunning) {
+      const wDt = rawDt / Math.max(slowFactor * 0.35, 1);
+      const crownSpeed = 2.6 * wDt; // rad/s of crown wheel
+
+      // Rotate winding stem & pinions around stem axis
+      if (windingStemPivot) windingStemPivot.rotateOnAxis(stemAxis, crownSpeed * 2.4);
+      if (slidingPinionPivot) slidingPinionPivot.rotateOnAxis(stemAxis, crownSpeed * 2.4);
+      if (windingPinionPivot) windingPinionPivot.rotateOnAxis(stemAxis, crownSpeed * 2.4);
+
+      // Crown wheel (44 teeth) -> Ratchet wheel (62 teeth) -> Barrel arbor
+      if (crownWheelPivot) crownWheelPivot.rotateOnAxis(movementNormal, -crownSpeed);
+      if (ratchetPivot) ratchetPivot.rotateOnAxis(movementNormal, crownSpeed * (44 / 62));
+
+      // Click (425) & Jumper springs FLEX elastically per ratchet tooth (62 teeth) instead of spinning!
+      const toothPhase = ((performance.now() * 0.001) / Math.max(slowFactor * 0.35, 1)) * crownSpeed * (44 / 62) * 62;
+      const toothFrac = toothPhase - Math.floor(toothPhase);
+      // Sawtooth flex: gradual lift by tooth, instant snap back into tooth hollow
+      const flexAngle = (toothFrac < 0.82 ? (toothFrac / 0.82) : (1 - (toothFrac - 0.82) / 0.18)) * 0.065;
+
+      if (clickFlexPivot) clickFlexPivot.setRotationFromAxisAngle(movementNormal, flexAngle);
+      if (jumperFlexPivot) jumperFlexPivot.setRotationFromAxisAngle(movementNormal, flexAngle * 0.35);
+      if (yokeSpringFlexPivot) yokeSpringFlexPivot.setRotationFromAxisAngle(movementNormal, -flexAngle * 0.25);
     }
 
     controls.update();
