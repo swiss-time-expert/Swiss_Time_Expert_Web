@@ -635,7 +635,7 @@
     while (cur) {
       if (cur.name && catalogByObj.has(cur.name)) return cur.name;
       // glTF exporter sometimes replaces spaces with underscores
-      const normalized = cur.name ? cur.name.replace(/_/g, ' ') : '';
+      const normalized = cur.name ? cur.name.replace(/_/g, ' ').replace(/--/g, '–') : '';
       if (normalized && catalogByObj.has(normalized)) return normalized;
       cur = cur.parent;
     }
@@ -659,7 +659,7 @@
   function buildPivotAroundGroup(objNames) {
     const meshes = [];
     objNames.forEach(n => {
-      const list = meshesByCatalogObj.get(n);
+      const list = meshesByCatalogObj.get(n) || meshesByCatalogObj.get(n.replace(/ /g, '_'));
       if (list) meshes.push(...list);
     });
     if (meshes.length === 0) return null;
@@ -982,7 +982,7 @@
   document.getElementById('incabloc-slider').addEventListener('input', (e) => {
     const t = Number(e.target.value) / 100;
     Object.entries(INCABLOC_EXPLODE_OFFSETS).forEach(([objName, offset]) => {
-      const list = meshesByCatalogObj.get(objName);
+      const list = meshesByCatalogObj.get(objName) || meshesByCatalogObj.get(objName.replace(/ /g, '_'));
       if (!list) return;
       list.forEach(m => {
         const base = meshBasePos.get(m);
