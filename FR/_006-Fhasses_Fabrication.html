@@ -3,39 +3,183 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert - 6. Usinage Horloger Suisse, Finitions &amp; Décorations</title>
-  <meta name="description" content="Guide d'usinage horloger suisse : anglage, flancs, poli noir, trovalisation, roulage des pivots, UV-LIGA, RECONIT et décorations de surface.">
+  <title>Swiss Time Expert — 6. Usinage Horloger Suisse, Finitions &amp; Décorations</title>
+  <meta name="description" content="Guide complet d'usinage horloger suisse : flancs, anglage, coins rentrants, poli noir, roulage des pivots, décorations de surface, UV-LIGA et RECONIT.">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://swisstimeexpert.ch/FR/_006-Fhasses_Fabrication.html">
+  <link rel="alternate" hreflang="fr" href="https://swisstimeexpert.ch/FR/_006-Fhasses_Fabrication.html">
+  <link rel="alternate" hreflang="en" href="https://swisstimeexpert.ch/EN/_006-Fhasses_Fabrication.html">
+  <link rel="alternate" hreflang="de" href="https://swisstimeexpert.ch/DE/_006-Fhasses_Fabrication.html">
+  <link rel="alternate" hreflang="x-default" href="https://swisstimeexpert.ch/FR/_006-Fhasses_Fabrication.html">
 
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="shortcut icon" type="image/png" href="../favicon.png?v=2">
   <link rel="stylesheet" href="../_stile.css">
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "6. Usinage Horloger Suisse, Finitions & Décorations",
+    "description": "Guide d'usinage horloger suisse : anglage, flancs, poli noir, roulage des pivots, décorations de surface, UV-LIGA et RECONIT.",
+    "inLanguage": "fr",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Swiss Time Expert"
+    }
+  }
+  </script>
+
   <style>
-    .header-card, .notebook-container {
+    .header-card, .notebook-container, .btn-nav-row, footer {
       max-width: 1100px !important;
-      margin: 0 auto !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
       width: 100%;
       box-sizing: border-box;
     }
 
-    .lang-switcher { display: flex; gap: 8px; margin-right: 15px; }
+    .header-card {
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 24px !important;
+      padding: 20px 26px !important;
+      margin-bottom: 24px !important;
+    }
+    .header-left-block {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      text-align: left !important;
+    }
+    .header-left-block h1 {
+      font-size: 1.55rem !important;
+      line-height: 1.25 !important;
+      margin: 8px 0 6px 0 !important;
+    }
+    .header-left-block .subtitle {
+      margin: 0 !important;
+      font-size: 0.95rem !important;
+    }
+    .header-right-block {
+      flex: 0 0 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-end !important;
+      justify-content: center !important;
+      gap: 10px !important;
+    }
+    .header-right-block .header-logo-link img {
+      max-height: 54px !important;
+      width: auto !important;
+      display: block !important;
+    }
+    .header-controls {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      gap: 8px !important;
+    }
+    .header-controls .dropdown { margin-right: 0 !important; }
+    .header-controls .dropdown-content { left: auto !important; right: 0 !important; }
+    .header-controls .lang-switcher { margin-right: 0 !important; gap: 5px !important; }
+    .header-controls .lang-btn { padding: 5px 9px !important; font-size: 0.8rem !important; }
+    .header-controls .dropbtn,
+    .header-controls .theme-toggle-btn { padding: 5px 11px !important; font-size: 0.84rem !important; }
+
+    @media (max-width: 768px) {
+      .header-card {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 16px !important;
+        gap: 14px !important;
+      }
+      .header-right-block {
+        order: -1;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100% !important;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      }
+      .header-right-block .header-logo-link img { max-height: 40px !important; }
+      .header-controls { justify-content: flex-end !important; gap: 6px !important; }
+      .header-controls .dropdown-content { left: 0 !important; right: auto !important; min-width: 260px !important; }
+      .header-left-block h1 { font-size: 1.25rem !important; }
+    }
+
+    .lang-switcher { display: flex; gap: 8px; }
     .lang-btn { background: rgba(255,255,255,0.15); color: #fff; text-decoration: none; padding: 5px 12px; border-radius: 6px; font-weight: 700; font-size: 9pt; border: 1px solid rgba(255,255,255,0.3); transition: all 0.2s; }
     .lang-btn:hover { background: rgba(255,255,255,0.3); }
-    .lang-btn.active { background: #d9534f; border-color: #d9534f; box-shadow: 0 0 10px rgba(217, 83, 79, 0.5); pointer-events: none; }
+    .lang-btn.active { background: #d9534f; border-color: #d9534f; box-shadow: 0 0 10px rgba(217, 83, 79, 0.5); }
 
-    .dropdown { position: relative; display: inline-block; margin-right: 15px; }
+    .dropdown { position: relative; display: inline-block; }
     .dropbtn { background: rgba(255,255,255,0.15); color: #fff; text-decoration: none; padding: 6px 14px; border-radius: 6px; font-weight: 700; font-size: 10pt; border: 1px solid rgba(255,255,255,0.3); cursor: pointer; transition: all 0.2s; }
     .dropbtn:hover { background: rgba(255,255,255,0.3); }
-    .dropdown-content { display: none; position: absolute; background-color: #f9f9f9; min-width: 320px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); z-index: 10; border-radius: 6px; top: 100%; left: 0; margin-top: 5px; }
-    .dropdown-content a { color: #1a365d; padding: 12px 16px; text-decoration: none; display: block; font-size: 14px; border-bottom: 1px solid #eee; font-family: sans-serif; font-weight: bold; }
+    .dropdown-content { display: none; position: absolute; background-color: #0d131f; border: 1px solid #d4af37; min-width: 320px; box-shadow: 0px 10px 24px rgba(0,0,0,0.55); z-index: 50; border-radius: 8px; top: 100%; left: 0; margin-top: 5px; }
+    .dropdown-content a { color: #f8fafc; padding: 11px 16px; text-decoration: none; display: block; font-size: 13.5px; border-bottom: 1px solid rgba(148,163,184,0.18); font-family: 'Segoe UI', sans-serif; font-weight: 600; }
     .dropdown-content a:last-child { border-bottom: none; }
-    .dropdown-content a:hover { background-color: #e2e6ea; border-radius: 6px; color: #d9534f; }
-    .dropdown:hover .dropdown-content { display: block; }
+    .dropdown-content a:hover { background-color: #19253c; color: #ffd43b; }
+    .dropdown:hover .dropdown-content,
+    .dropdown:focus-within .dropdown-content { display: block; }
+    html[data-theme="light"] .dropdown-content { background-color: #f9f9f9; border-color: #cbd5e1; }
+    html[data-theme="light"] .dropdown-content a { color: #1a365d; border-bottom-color: #eee; }
+    html[data-theme="light"] .dropdown-content a:hover { background-color: #e2e6ea; color: #d9534f; }
+
+    .quick-section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      margin: 0 0 22px 0;
+      background: #0d131f;
+      border: 1px solid #263652;
+      border-left: 4px solid #d4af37;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+    .quick-section-label {
+      color: #ffd43b;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .quick-section-link {
+      color: #e2e8f0;
+      text-decoration: none;
+      background: #131c2e;
+      border: 1px solid #263652;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .quick-section-link:hover {
+      background: #19253c;
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    html[data-theme="light"] .quick-section-bar {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      border-left-color: #b8860b;
+    }
+    html[data-theme="light"] .quick-section-label { color: #132238; }
+    html[data-theme="light"] .quick-section-link {
+      background: #f8fafc;
+      color: #132238;
+      border-color: #cbd5e1;
+    }
 
     .toc-box {
-      background: #f4f7fb;
-      border: 1px solid #d5dfec;
-      border-left: 5px solid #1a365d;
+      background: #131c2e;
+      border: 1px solid #263652;
+      border-left: 5px solid #d4af37;
       border-radius: 8px;
       padding: 16px 20px;
       margin: 18px 0 28px 0;
@@ -45,7 +189,7 @@
       margin: 0 0 10px 0;
       font-size: 0.95rem;
       font-weight: 800;
-      color: #1a365d;
+      color: #ffd43b;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
@@ -59,40 +203,64 @@
       font-size: 0.88rem;
     }
     .toc-grid a {
-      color: #1a365d;
+      color: #e2e8f0;
       text-decoration: none;
       font-weight: 700;
     }
     .toc-grid a:hover {
-      color: #d9534f;
+      color: #ffd43b;
       text-decoration: underline;
+    }
+    html[data-theme="light"] .toc-box {
+      background: #f4f7fb;
+      border-color: #d5dfec;
+      border-left-color: #1a365d;
+    }
+    html[data-theme="light"] .toc-title,
+    html[data-theme="light"] .toc-grid a {
+      color: #1a365d;
+    }
+    html[data-theme="light"] .toc-grid a:hover {
+      color: #d9534f;
     }
 
     .tech-doc-box {
-      background: #f8f9fa;
-      border-left: 5px solid #b8860b;
+      background: #131c2e;
+      border: 1px solid #263652;
+      border-left: 5px solid #d4af37;
       padding: 18px 22px;
       margin: 18px 0 24px 0;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       font-size: 0.96em;
       line-height: 1.65;
-      color: #2c3e50;
-      border-radius: 6px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+      color: #e2e8f0;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
     }
     .tech-doc-box h3 {
-      color: #1a365d;
+      color: #ffd43b;
       margin-top: 0;
       margin-bottom: 10px;
       font-size: 1.06em;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
       padding-bottom: 5px;
     }
     .tech-doc-box h4 {
-      color: #1a365d;
+      color: #f3c64f;
       margin: 14px 0 6px 0;
       font-size: 0.98em;
     }
+    html[data-theme="light"] .tech-doc-box {
+      background: #f8f9fa;
+      border-color: #e2e8f0;
+      border-left-color: #b8860b;
+      color: #2c3e50;
+    }
+    html[data-theme="light"] .tech-doc-box h3,
+    html[data-theme="light"] .tech-doc-box h4 {
+      color: #1a365d;
+    }
+
     .tech-table {
       width: 100%;
       border-collapse: collapse;
@@ -101,17 +269,29 @@
       font-size: 0.9rem;
     }
     .tech-table th, .tech-table td {
-      border: 1px solid #d5dfec;
+      border: 1px solid #263652;
       padding: 10px 12px;
       text-align: left;
       vertical-align: top;
+      color: #e2e8f0;
     }
     .tech-table th {
-      background-color: #1a365d;
-      color: #ffffff;
+      background-color: #19253c;
+      color: #ffd43b;
       font-weight: 700;
     }
-    .tech-table tr:nth-child(even) {
+    .tech-table tr:nth-child(even) td {
+      background-color: #131c2e;
+    }
+    html[data-theme="light"] .tech-table th {
+      background-color: #1a365d;
+      color: #ffffff;
+    }
+    html[data-theme="light"] .tech-table td {
+      color: #1e293b;
+      border-color: #d5dfec;
+    }
+    html[data-theme="light"] .tech-table tr:nth-child(even) td {
       background-color: #f8fafc;
     }
 
@@ -126,7 +306,7 @@
       color: #f8fafc;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       box-sizing: border-box;
-      box-shadow: 0 10px 26px rgba(10, 18, 32, 0.2);
+      box-shadow: 0 10px 26px rgba(10, 18, 32, 0.25);
     }
     .blender-slot-top {
       display: flex;
@@ -168,6 +348,91 @@
       overflow: hidden;
       text-align: center;
       padding: 16px;
+      box-sizing: border-box;
+    }
+
+    /* Menu flottant à scomparsa in basso a destra */
+    .floating-mini-nav {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 950;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .floating-mini-nav.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .mini-nav-toggle {
+      background: #0d131f;
+      color: #ffd43b;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      width: 36px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      flex-shrink: 0;
+    }
+    .mini-nav-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+    .floating-mini-nav.collapsed .mini-nav-panel {
+      display: none;
+    }
+    .mini-nav-btn {
+      background: #131c2e;
+      color: #f8fafc;
+      border: 1px solid #263652;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .mini-nav-btn:hover {
+      background: #19253c;
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    .mini-nav-btn.home-btn {
+      color: #ffd43b;
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+    .mini-nav-sep {
+      height: 1px;
+      background: rgba(148, 163, 184, 0.22);
+      margin: 2px 0;
+    }
+    footer {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+    [id] {
+      scroll-margin-top: 24px;
     }
   </style>
 
@@ -187,11 +452,26 @@
       <div class="badge">Haute Horlogerie — Brevet Fédéral</div>
       <h1>6. Usinage Horloger Suisse, Finitions &amp; Décorations</h1>
       <p class="subtitle">Cours d'expertise horlogère — Usinage horloger suisse, terminaison artisanale, anglage, poli noir &amp; décoration</p>
+    </div>
+
+    <div class="header-right-block">
+      <a href="index.html" class="header-logo-link" title="Accueil Swiss Time Expert">
+        <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
+      </a>
 
       <div class="header-controls">
+        <div class="lang-switcher">
+          <a href="_006-Fhasses_Fabrication.html" class="lang-btn active">FR</a>
+          <a href="../EN/_006-Fhasses_Fabrication.html" class="lang-btn">EN</a>
+          <a href="../DE/_006-Fhasses_Fabrication.html" class="lang-btn">DE</a>
+        </div>
+
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Basculer entre thème sombre et clair">Light</button>
+
         <div class="dropdown">
-          <button class="dropbtn">☰ Menu Principal</button>
+          <button type="button" class="dropbtn">☰ Menu</button>
           <div class="dropdown-content">
+            <a href="index.html">🏠 Accueil — Swiss Time Expert</a>
             <a href="_001A-Mouvement_Manuel.html">1. Le Mouvement à Remontage Manuel</a>
             <a href="_002-la-montre-automatique.html">2. La Montre Automatique</a>
             <a href="_003-Horloge_Electronique.html">3. L'Horloge Électronique &amp; Quartz</a>
@@ -202,17 +482,7 @@
             <a href="_008-Histoire_Mesure_Temps.html">8. Histoire de la Mesure du Temps</a>
           </div>
         </div>
-
-        <div class="lang-switcher">
-          <a href="#" class="lang-btn active">FR</a>
-          <a href="../EN/_006-Fhasses_Fabrication.html" class="lang-btn">EN</a>
-          <a href="../DE/_006-Fhasses_Fabrication.html" class="lang-btn">DE</a>
-        </div>
       </div>
-    </div>
-
-    <div class="header-right-block">
-      <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
     </div>
   </div>
 
@@ -226,6 +496,14 @@
     </div>
 
     <div class="handwritten-body" id="course-content-area">
+
+      <nav class="quick-section-bar" aria-label="Navigation rapide du module">
+        <span class="quick-section-label">Repères :</span>
+        <a href="#sec1" class="quick-section-link">1. Ponts &amp; Anglage</a>
+        <a href="#sec2" class="quick-section-link">2. Mobiles &amp; Pivots</a>
+        <a href="#sec3" class="quick-section-link">3. Décorations</a>
+        <a href="#sec4" class="quick-section-link">4. Synthèse &amp; UV-LIGA</a>
+      </nav>
 
       <p>
         Dans l'<strong>usinage horloger suisse</strong>, la terminaison d'un calibre distingue clairement deux logiques complémentaires : la <strong>finition fonctionnelle</strong> — qui élimine les bavures, sécurise les jeux de fonctionnement et prépare les surfaces aux traitements galvaniques — et la <strong>finition / décoration esthétique</strong>, conçue pour contrôler les réflexions lumineuses sur chaque composant du mouvement.
@@ -597,6 +875,9 @@
         </ul>
 
         <h4>Cycle Industriel &amp; Micro-Fabrication Moderne</h4>
+        <p>
+          L'<strong>usinage des matériaux spéciaux en horlogerie</strong> permet d'allier hautes performances mécaniques, stabilité dimensionnelle et résistance aux champs magnétiques ou à l'usure.
+        </p>
         <ul>
           <li><strong>Trois étapes de fabrication :</strong> (1) Ébauche (laminage, étampage, découpage) • (2) Finition dimensionnelle (décolletage, fraisage, électroérosion à fil ou par enfonçage) • (3) Finitions esthétiques et traitements galvaniques (rhodiage, dorure, ruthénium, nickelage).</li>
           <li><strong>Procédés de pointe et matériaux spéciaux :</strong> Croissance galvanique <strong>UV-LIGA</strong> / <strong>Mimetal</strong> (utile pour des géométries fines, des angles vifs ou des fonctions intégrées comme des ressorts/dents élastiques difficiles par électroérosion à fil), alliages à haute densité type <strong>RECONIT</strong> (env. 16–18,1 g/cm³ pour masses oscillantes ou balourds), composants en <strong>silicium</strong> (DRIE, amagnétiques et sans lubrification) et usinage de précision des <strong>rubis synthétiques</strong> (découpe, perçage, olivage et polissage).</li>
@@ -606,11 +887,107 @@
     </div>
   </div>
 
+  <!-- Menu flottant à scomparsa en bas à droite -->
+  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation flottante">
+    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Réduire / Afficher le menu">▶</button>
+    <div class="mini-nav-panel" id="mini-nav-panel">
+      <a href="index.html" class="mini-nav-btn home-btn">🏠 Accueil</a>
+      <a href="#sec1" class="mini-nav-btn">1. Ponts &amp; Anglage</a>
+      <a href="#sec2" class="mini-nav-btn">2. Mobiles &amp; Pivots</a>
+      <a href="#sec3" class="mini-nav-btn">3. Décorations</a>
+      <a href="#sec4" class="mini-nav-btn">4. Synthèse &amp; UV-LIGA</a>
+      <div class="mini-nav-sep"></div>
+      <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Haut</button>
+    </div>
+  </nav>
+
   <div class="btn-nav-row" style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #b0c4de; justify-content: flex-end;">
     <a href="_007-Habillage.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Passer au Module 07 : L'Habillage ➔</a>
   </div>
 
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
+
+  <!-- Sélecteur de thème (Dark par défaut, bascule Light / Dark) -->
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ste_theme_mode';
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+
+      function applyTheme(mode) {
+        if (mode === 'light') {
+          root.setAttribute('data-theme', 'light');
+          if (btn) {
+            btn.textContent = 'Dark';
+            btn.setAttribute('aria-label', 'Passer au thème sombre');
+          }
+        } else {
+          root.removeAttribute('data-theme');
+          if (btn) {
+            btn.textContent = 'Light';
+            btn.setAttribute('aria-label', 'Passer au thème clair');
+          }
+        }
+      }
+
+      const savedMode = localStorage.getItem(STORAGE_KEY) || 'dark';
+      applyTheme(savedMode);
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const nextMode = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          localStorage.setItem(STORAGE_KEY, nextMode);
+          applyTheme(nextMode);
+        });
+      }
+    })();
+  </script>
+
+  <!-- Menu flottant à scomparsa -->
+  <script>
+    (function () {
+      const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
+      const miniNav = document.getElementById('floating-mini-nav');
+      const navToggleBtn = document.getElementById('mini-nav-toggle');
+      const headerEl = document.querySelector('.header-card');
+      const topBtn = document.getElementById('scroll-top-btn');
+
+      function setCollapsedState(collapsed) {
+        if (!miniNav || !navToggleBtn) return;
+        miniNav.classList.toggle('collapsed', collapsed);
+        navToggleBtn.textContent = collapsed ? '◀' : '▶';
+        navToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        navToggleBtn.setAttribute('aria-label', collapsed ? 'Afficher le menu flottant' : 'Réduire le menu flottant');
+      }
+
+      setCollapsedState(localStorage.getItem(NAV_STATE_KEY) === '1');
+
+      if (navToggleBtn) {
+        navToggleBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const nextCollapsed = !miniNav.classList.contains('collapsed');
+          localStorage.setItem(NAV_STATE_KEY, nextCollapsed ? '1' : '0');
+          setCollapsedState(nextCollapsed);
+        });
+      }
+
+      function updateMiniNav() {
+        if (!miniNav) return;
+        const threshold = headerEl ? headerEl.offsetHeight : 180;
+        miniNav.classList.toggle('visible', window.scrollY > threshold);
+      }
+
+      if (topBtn) {
+        topBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      window.addEventListener('scroll', updateMiniNav, { passive: true });
+      window.addEventListener('resize', updateMiniNav);
+      updateMiniNav();
+    })();
+  </script>
 
   <!-- Carica un .glb solo quando l'attributo data-glb di uno slot viene valorizzato -->
   <script type="module">
