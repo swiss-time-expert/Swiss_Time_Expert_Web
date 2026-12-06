@@ -75,7 +75,7 @@
       gap: 8px;
       flex-shrink: 0;
     }
-    .btn-top {
+    .btn-top, .select-hud {
       background: var(--card-dark);
       color: var(--text-light);
       border: 1px solid #2b3c59;
@@ -90,7 +90,7 @@
       gap: 5px;
       transition: all 0.15s;
     }
-    .btn-top:hover, .btn-top.active {
+    .btn-top:hover, .btn-top.active, .select-hud:hover {
       background: #1b2842;
       border-color: var(--border-gold);
       color: var(--text-gold);
@@ -290,6 +290,22 @@
       margin-top: 10px;
     }
 
+    /* DIAGNOSTIC BAR */
+    .diag-pill {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(13, 19, 31, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      z-index: 22;
+      max-width: 340px;
+    }
+    .diag-pill strong { color: var(--text-gold); }
+
     /* BOTTOM HUD CONTROLS */
     .hud-dock {
       position: absolute;
@@ -301,7 +317,7 @@
       justify-content: center;
       align-items: center;
       gap: 8px;
-      background: rgba(13, 19, 31, 0.9);
+      background: rgba(13, 19, 31, 0.92);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(212, 175, 55, 0.5);
       border-radius: 10px;
@@ -319,7 +335,7 @@
       color: var(--text-gold);
     }
     .hud-slider-wrap input[type="range"] {
-      width: 110px;
+      width: 105px;
       accent-color: var(--border-gold);
       cursor: pointer;
     }
@@ -384,11 +400,11 @@
         <option value="ALL">Tous les groupes (81 composants)</option>
         <option value="01_Platina">01 — Platina (6)</option>
         <option value="02_Ponti">02 — Ponts &amp; Viti Ponti (17)</option>
-        <option value="03_Bariletto_e_Carica">03 — Barillet, Carica &amp; Cricchetto (10)</option>
+        <option value="03_Bariletto_e_Carica">03 — Barillet, Carica &amp; Cricchetto (11)</option>
         <option value="04_Rimessa_e_Tiretto">04 — Rimessa &amp; Tiretto (9)</option>
         <option value="05_Treno_Ingranaggi">05 — Treno d'Ingranaggi (17)</option>
         <option value="06_Scappamento_Ancora">06 — Scappamento / Ancora (3)</option>
-        <option value="07_Bilanciere_e_Spirale">07 — Bilanciere, Spirale &amp; Incabloc (19)</option>
+        <option value="07_Bilanciere_e_Spirale">07 — Bilanciere, Spirale &amp; Incabloc (18)</option>
       </select>
       <div class="sidebar-stats">
         <span id="visible-count">81 composants affichés</span>
@@ -403,6 +419,8 @@
       <div class="spinner"></div>
       <div id="loader-text">Chargement du calibre ETA 6498-1 (81 composants)...</div>
     </div>
+
+    <div class="diag-pill" id="diag-status">Analyse des nœuds 3D en cours...</div>
 
     <div id="canvas-atlas"></div>
 
@@ -424,6 +442,11 @@
 
     <div class="hud-dock">
       <button type="button" class="btn-top" id="btn-anim-toggle">▶ Cinématique</button>
+      <select id="axis-select" class="select-hud" title="Axe de rotation / éclaté">
+        <option value="y" selected>Axe : Y (Vertical)</option>
+        <option value="z">Axe : Z</option>
+        <option value="x">Axe : X</option>
+      </select>
       <span class="hud-sep"></span>
       <div class="hud-slider-wrap">
         <label for="incabloc-slider">🛡️ Éclaté Incabloc :</label>
@@ -443,8 +466,8 @@
   import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-  // Percorso del modello GLB completo ETA 6498-1 (aggiorna se il file ha un nome diverso nella cartella superiore)
- const MODEL_URL = '../ETA_6498-1_Movement_parts.glb';
+  const MODEL_URL = '../ETA_6498-1_Movement_parts.glb';
+
   const PARTS_CATALOG = [
     // 01_Platina (6)
     { group: '01_Platina', groupLabel: '01 — Platina', name: 'Platine Principale (Corps & Logements)', obj: '100 Main Plate-1__Imported1', mesh: 'mesh2406_mesh', mat: 'MAT_Acciaio_Satinato, MAT_Rubino', note: 'Châssis principal du calibre portant les noyures et coussinets rubis.' },
@@ -454,7 +477,7 @@
     { group: '01_Platina', groupLabel: '01 — Platina', name: 'Platine Principale — Coussinet Rubis D', obj: '100 Main Plate-1__Imported5', mesh: 'mesh2426_mesh', mat: 'MAT_Acciaio_Satinato, MAT_Rubino', note: 'Logement et pierre percée de mobile.' },
     { group: '01_Platina', groupLabel: '01 — Platina', name: 'Platine Principale — Pilier / Tenon', obj: '100 Main Plate-1__Imported6', mesh: 'mesh2436_mesh', mat: 'MAT_Acciaio_Satinato', note: 'Élément structurel de positionnement sur la platine.' },
 
-    // 02_Ponti (10 ponts + 7 viti = 17)
+    // 02_Ponti (17)
     { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Pont de Barillet (105M) — Corps & Rubis', obj: '105M Barrel bridge-1__Imported1', mesh: 'mesh4494_mesh', mat: 'MAT_Acciaio_Satinato, MAT_Rubino', note: 'Maintient l’arbre de barillet, le rochet et la roue de couronne.' },
     { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Pont de Barillet (105M) — Pied / Bague 1', obj: '105M Barrel bridge-1__Imported2', mesh: 'mesh4384_mesh', mat: 'MAT_Acciaio_Satinato', note: 'Pied de positionnement du pont de barillet.' },
     { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Pont de Barillet (105M) — Pied / Bague 2', obj: '105M Barrel bridge-1__Imported3', mesh: 'mesh4398_mesh', mat: 'MAT_Acciaio_Satinato', note: 'Pied de positionnement du pont de barillet.' },
@@ -473,7 +496,7 @@
     { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Vis de Pont d’Ancre #1 (5125)', obj: '5125 Screw for pallet bridge-1-1__Imported1', mesh: 'mesh350_mesh', mat: 'MAT_Viti_Lucido', note: 'Fixation du pont d’ancre.' },
     { group: '02_Ponti', groupLabel: '02 — Ponts & Viti Ponti', name: 'Vis de Pont d’Ancre #2 (5125)', obj: '5125 Screw for pallet bridge-1__Imported1', mesh: 'mesh3923_mesh', mat: 'MAT_Viti_Lucido', note: 'Fixation du pont d’ancre.' },
 
-    // 03_Bariletto_e_Carica (10)
+    // 03_Bariletto_e_Carica (11)
     { group: '03_Bariletto_e_Carica', groupLabel: '03 — Barillet, Carica & Cricchetto', name: 'Barillet Complet (180) — Tambour Denté', obj: '180 Movement barrel complete-1__Imported1', mesh: 'mesh2829_mesh', mat: 'MAT_Ottone', note: 'Tambour denté engrenant avec le pignon de centre (réserve 46 h).' },
     { group: '03_Bariletto_e_Carica', groupLabel: '03 — Barillet, Carica & Cricchetto', name: 'Barillet Complet (180) — Ressort-Moteur', obj: '180 Movement barrel complete-1__Imported2', mesh: 'mesh3519_mesh', mat: 'MAT_Ottone', note: 'Accumulateur d’énergie élastique.' },
     { group: '03_Bariletto_e_Carica', groupLabel: '03 — Barillet, Carica & Cricchetto', name: 'Barillet Complet (180) — Arbre de Barillet', obj: '180 Movement barrel complete-1__Imported3', mesh: 'mesh3475_mesh', mat: 'MAT_Ottone', note: 'Arbre central solidaire du rochet.' },
@@ -521,7 +544,7 @@
     { group: '06_Scappamento_Ancora', groupLabel: '06 — Scappamento / Ancora', name: 'Ancre Suisse (710) — Corps, Fourchette & Tige', obj: '710 Pallet fork-1__Imported2', mesh: 'mesh1436_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Ancre à levée de 44° assurant le verrouillage et l’entretien.' },
     { group: '06_Scappamento_Ancora', groupLabel: '06 — Scappamento / Ancora', name: 'Ancre Suisse (710) — Palette Rubis Sortie', obj: '710 Pallet fork-1__Imported3', mesh: 'mesh1430_mesh', mat: 'MAT_Ottone, MAT_Rubino', note: 'Levée de sortie solidaire de l’ancre.' },
 
-    // 07_Bilanciere_e_Spirale (5 Balancier + 5 Raquetterie + 4 Incabloc Over + 4 Incabloc Under = 18 -> tot 81)
+    // 07_Bilanciere_e_Spirale (18)
     { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Balancier Complet (721) — Double Plateau & Cheville', obj: '721 Balance-1__Imported1', mesh: 'mesh4017_mesh', mat: 'MAT_Ottone, MAT_Rubino', note: 'Grand plateau avec ellipse en rubis et petit plateau de sécurité.' },
     { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Balancier Complet (721) — Axe de Balancier', obj: '721 Balance-1__Imported2', mesh: 'mesh3968_mesh', mat: 'MAT_Acciaio_Lucido', note: 'Pivots coniques logés dans les amortisseurs Incabloc.' },
     { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Balancier Complet (721) — Virole & Spiral', obj: '721 Balance-1__Imported3', mesh: 'mesh3953_mesh', mat: 'MAT_Ottone', note: 'Spiral plat assurant le couple de rappel isochrone (18’000 A/h).' },
@@ -542,7 +565,10 @@
     { group: '07_Bilanciere_e_Spirale', groupLabel: '07 — Bilanciere, Spirale & Incabloc', name: 'Incabloc Inférieur — Contre-Pivot Rubis', obj: 'Incabloc under-1__Imported4', mesh: 'mesh3862_mesh', mat: 'MAT_Acciaio_Lucido, MAT_Rubino', note: 'Pierre contre-pivot inférieure.' }
   ];
 
-  // Offsets d'explosion Incabloc (en unités de scène après normalisation)
+  // Lookup helpers: both by Object3D name AND by geometry/mesh name
+  const catalogByObj = new Map(PARTS_CATALOG.map(p => [p.obj, p]));
+  const catalogByMesh = new Map(PARTS_CATALOG.map(p => [p.mesh, p]));
+
   const INCABLOC_EXPLODE_OFFSETS = {
     'Incabloc over-1__Imported4': 0.55,
     'Incabloc over-1__Imported1': 0.38,
@@ -585,33 +611,69 @@
   controls.autoRotate = true;
   controls.autoRotateSpeed = 1.1;
 
-  // MAPS & STATE
-  const meshByObjName = new Map();
-  const meshBasePos = new Map();
-  const meshOrigMat = new Map();
+  // MAPS & STATE (support Multi-Primitive meshes sharing the same catalog obj name)
+  const meshesByCatalogObj = new Map();
+  const meshBasePos = new WeakMap();
+  const meshOrigMat = new WeakMap();
   const pickableMeshes = [];
   let selectedObjName = null;
   let isolatedObjName = null;
   let animPlaying = false;
+  let activeAxis = 'y';
 
-  // Dynamic pivots for kinematic simulation
   let balancePivot = null;
   let palletPivot = null;
   let escapePivot = null;
   let secondPivot = null;
+  let centrePivot = null;
+  let thirdPivot = null;
+  let barrelPivot = null;
+
+  function resolveCatalogKey(meshObj) {
+    // 1. Check mesh name and parent hierarchy against catalog 'obj'
+    let cur = meshObj;
+    while (cur) {
+      if (cur.name && catalogByObj.has(cur.name)) return cur.name;
+      // glTF exporter sometimes replaces spaces with underscores
+      const normalized = cur.name ? cur.name.replace(/_/g, ' ') : '';
+      if (normalized && catalogByObj.has(normalized)) return normalized;
+      cur = cur.parent;
+    }
+    // 2. Check geometry name or mesh name against catalog 'mesh' (e.g. mesh4017_mesh)
+    const geomName = meshObj.geometry?.name || '';
+    if (geomName && catalogByMesh.has(geomName)) return catalogByMesh.get(geomName).obj;
+    if (meshObj.name && catalogByMesh.has(meshObj.name)) return catalogByMesh.get(meshObj.name).obj;
+    // 3. Prefix fallback (e.g. "721 Balance-1__Imported1_1" -> "721 Balance-1__Imported1")
+    cur = meshObj;
+    while (cur) {
+      if (cur.name) {
+        for (const key of catalogByObj.keys()) {
+          if (cur.name.startsWith(key)) return key;
+        }
+      }
+      cur = cur.parent;
+    }
+    return meshObj.name || meshObj.parent?.name || '';
+  }
 
   function buildPivotAroundGroup(objNames) {
-    const meshes = objNames.map(n => meshByObjName.get(n)).filter(Boolean);
+    const meshes = [];
+    objNames.forEach(n => {
+      const list = meshesByCatalogObj.get(n);
+      if (list) meshes.push(...list);
+    });
     if (meshes.length === 0) return null;
+
     const box = new THREE.Box3();
     meshes.forEach(m => box.expandByObject(m));
     const center = box.getCenter(new THREE.Vector3());
+
     const pivot = new THREE.Group();
     pivot.position.copy(center);
-    meshes[0].parent.add(pivot);
+    scene.add(pivot);
     meshes.forEach(m => {
       pivot.attach(m);
-      meshBasePos.set(m.name, m.position.clone());
+      meshBasePos.set(m, m.position.clone());
     });
     return pivot;
   }
@@ -621,6 +683,8 @@
   const searchInput = document.getElementById('part-search');
   const groupFilter = document.getElementById('group-filter');
   const visibleCountEl = document.getElementById('visible-count');
+  const diagStatusEl = document.getElementById('diag-status');
+  const axisSelectEl = document.getElementById('axis-select');
 
   function renderSidebar() {
     const q = searchInput.value.trim().toLowerCase();
@@ -679,10 +743,7 @@
       ? null
       : new Set(PARTS_CATALOG.filter(p => p.group === activeGroup).map(p => p.obj));
 
-    meshByObjName.forEach((mesh, objName) => {
-      const orig = meshOrigMat.get(objName);
-      if (!orig) return;
-
+    meshesByCatalogObj.forEach((meshList, objName) => {
       let dimmed = false;
       if (isolatedObjName) {
         dimmed = objName !== isolatedObjName;
@@ -690,26 +751,34 @@
         dimmed = !allowedInGroup.has(objName);
       }
 
-      if (objName === selectedObjName) {
-        mesh.material = orig.clone();
-        if ('emissive' in mesh.material) {
-          mesh.material.emissive.setHex(0xd4af37);
-          mesh.material.emissiveIntensity = 0.65;
+      meshList.forEach(mesh => {
+        const orig = meshOrigMat.get(mesh);
+        if (!orig) return;
+
+        if (objName === selectedObjName) {
+          mesh.material = orig.clone();
+          if ('emissive' in mesh.material) {
+            mesh.material.emissive.setHex(0xd4af37);
+            mesh.material.emissiveIntensity = 0.65;
+          }
+        } else if (dimmed) {
+          const ghost = orig.clone();
+          ghost.transparent = true;
+          ghost.opacity = 0.14;
+          ghost.depthWrite = false;
+          mesh.material = ghost;
+        } else {
+          mesh.material = orig;
         }
-      } else if (dimmed) {
-        const ghost = orig.clone();
-        ghost.transparent = true;
-        ghost.opacity = 0.14;
-        ghost.depthWrite = false;
-        mesh.material = ghost;
-      } else {
-        mesh.material = orig;
-      }
+      });
     });
   }
 
-  function focusOnMesh(mesh) {
-    const box = new THREE.Box3().setFromObject(mesh);
+  function focusOnCatalogObj(objName) {
+    const meshList = meshesByCatalogObj.get(objName);
+    if (!meshList || meshList.length === 0) return;
+    const box = new THREE.Box3();
+    meshList.forEach(m => box.expandByObject(m));
     const center = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3());
     const maxDim = Math.max(size.x, size.y, size.z, 0.25);
@@ -721,7 +790,7 @@
 
   function selectPart(objName, shouldFocus = false) {
     selectedObjName = objName;
-    const info = PARTS_CATALOG.find(p => p.obj === objName) || {
+    const info = catalogByObj.get(objName) || {
       groupLabel: 'Composant ETA 6498-1',
       name: objName,
       obj: objName,
@@ -744,8 +813,7 @@
     const activeEl = partsListEl.querySelector(`.part-item[data-obj="${CSS.escape(objName)}"]`);
     if (activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 
-    const mesh = meshByObjName.get(objName);
-    if (mesh && shouldFocus) focusOnMesh(mesh);
+    if (shouldFocus) focusOnCatalogObj(objName);
   }
 
   function isolateByGroup(grp) {
@@ -775,16 +843,23 @@
       root.position.sub(center);
       scene.add(root);
 
+      const rawNodeNames = [];
       root.traverse((child) => {
         if (!child.isMesh) return;
-        const key = child.name || child.parent?.name || '';
-        meshByObjName.set(key, child);
-        meshBasePos.set(key, child.position.clone());
-        meshOrigMat.set(key, child.material);
+        rawNodeNames.push(`${child.name} (parent: ${child.parent?.name || '-'}, geom: ${child.geometry?.name || '-'})`);
+        const key = resolveCatalogKey(child);
+        child.userData.catalogObj = key;
+        if (!meshesByCatalogObj.has(key)) meshesByCatalogObj.set(key, []);
+        meshesByCatalogObj.get(key).push(child);
+        meshBasePos.set(child, child.position.clone());
+        meshOrigMat.set(child, child.material);
         pickableMeshes.push(child);
       });
 
-      // Build kinematic pivots for Balance, Pallet Fork, Escape Wheel & Second Wheel
+      console.log('ETA 6498-1 — Nœuds mesh chargés:', rawNodeNames.length, rawNodeNames.slice(0, 20));
+      console.log('ETA 6498-1 — Composants mappés:', meshesByCatalogObj.size);
+
+      // Build kinematic pivots
       balancePivot = buildPivotAroundGroup([
         '721 Balance-1__Imported1',
         '721 Balance-1__Imported2',
@@ -804,6 +879,26 @@
         '220 Second wheel-1__Imported3',
         '220 Second wheel-1__Imported4'
       ]);
+      thirdPivot = buildPivotAroundGroup([
+        '210 Third wheel-1__Imported1',
+        '210 Third wheel-1__Imported2',
+        '210 Third wheel-1__Imported3'
+      ]);
+      centrePivot = buildPivotAroundGroup([
+        '201 Centre wheel-1__Imported1',
+        '201 Centre wheel-1__Imported2',
+        '201 Centre wheel-1__Imported3',
+        '201 Centre wheel-1__Imported4'
+      ]);
+      barrelPivot = buildPivotAroundGroup([
+        '180 Movement barrel complete-1__Imported1',
+        '180 Movement barrel complete-1__Imported2',
+        '180 Movement barrel complete-1__Imported3',
+        '180 Movement barrel complete-1__Imported4'
+      ]);
+
+      const activePivots = [balancePivot, palletPivot, escapePivot, secondPivot].filter(Boolean).length;
+      diagStatusEl.innerHTML = `<strong>${meshesByCatalogObj.size}</strong> composants liés · <strong>${activePivots}/4</strong> organes cinématiques prêts`;
 
       loaderEl.style.opacity = '0';
       setTimeout(() => loaderEl.remove(), 350);
@@ -835,7 +930,7 @@
     raycaster.setFromCamera(pointer, camera);
     const hits = raycaster.intersectObjects(pickableMeshes, false);
     if (hits.length > 0) {
-      const hitName = hits[0].object.name || hits[0].object.parent?.name;
+      const hitName = hits[0].object.userData.catalogObj || hits[0].object.name;
       if (hitName) selectPart(hitName, false);
     }
   });
@@ -870,19 +965,31 @@
 
   document.getElementById('btn-focus-part').addEventListener('click', () => {
     if (!selectedObjName) return;
-    const m = meshByObjName.get(selectedObjName);
-    if (m) focusOnMesh(m);
+    focusOnCatalogObj(selectedObjName);
+  });
+
+  // AXIS SELECTOR
+  axisSelectEl.addEventListener('change', () => {
+    [balancePivot, palletPivot, escapePivot, secondPivot, thirdPivot, centrePivot, barrelPivot].forEach(p => {
+      if (p) p.rotation.set(0, 0, 0);
+    });
+    activeAxis = axisSelectEl.value;
+    // Re-apply incabloc slider on new axis
+    document.getElementById('incabloc-slider').dispatchEvent(new Event('input'));
   });
 
   // INCABLOC SLIDER
   document.getElementById('incabloc-slider').addEventListener('input', (e) => {
     const t = Number(e.target.value) / 100;
-    Object.entries(INCABLOC_EXPLODE_OFFSETS).forEach(([objName, offsetZ]) => {
-      const m = meshByObjName.get(objName);
-      const base = meshBasePos.get(objName);
-      if (m && base) {
-        m.position.set(base.x, base.y, base.z + offsetZ * t);
-      }
+    Object.entries(INCABLOC_EXPLODE_OFFSETS).forEach(([objName, offset]) => {
+      const list = meshesByCatalogObj.get(objName);
+      if (!list) return;
+      list.forEach(m => {
+        const base = meshBasePos.get(m);
+        if (!base) return;
+        m.position.copy(base);
+        m.position[activeAxis] = base[activeAxis] + offset * t;
+      });
     });
   });
 
@@ -892,6 +999,10 @@
     animPlaying = !animPlaying;
     animBtn.classList.toggle('active', animPlaying);
     animBtn.textContent = animPlaying ? '⏸ Pause' : '▶ Cinématique';
+    if (animPlaying) {
+      controls.autoRotate = false;
+      autoBtn.classList.remove('active');
+    }
   });
 
   // AUTOROTATE & CAMERA
@@ -925,7 +1036,7 @@
 
   renderSidebar();
 
-  // ANIMATION LOOP (2.5 Hz = 18'000 A/h -> omega = 2 * PI * 2.5)
+  // ANIMATION LOOP (2.5 Hz = 18'000 A/h)
   const clock = new THREE.Clock();
   function animate() {
     requestAnimationFrame(animate);
@@ -933,12 +1044,17 @@
     const elapsed = clock.getElapsedTime();
 
     if (animPlaying) {
+      const ax = activeAxis;
       const omega = 2 * Math.PI * 2.5;
       const swing = Math.sin(elapsed * omega);
-      if (balancePivot) balancePivot.rotation.z = swing * 2.2;
-      if (palletPivot) palletPivot.rotation.z = Math.tanh(swing * 4.0) * 0.14;
-      if (escapePivot) escapePivot.rotation.z -= dt * (Math.PI * 2 / 6);
-      if (secondPivot) secondPivot.rotation.z -= dt * (Math.PI * 2 / 60);
+
+      if (balancePivot) balancePivot.rotation[ax] = swing * 2.2;
+      if (palletPivot) palletPivot.rotation[ax] = Math.tanh(swing * 4.0) * 0.14;
+      if (escapePivot) escapePivot.rotation[ax] -= dt * (Math.PI * 2 / 6);
+      if (secondPivot) secondPivot.rotation[ax] -= dt * (Math.PI * 2 / 60);
+      if (thirdPivot) thirdPivot.rotation[ax] += dt * (Math.PI * 2 / 480);
+      if (centrePivot) centrePivot.rotation[ax] -= dt * (Math.PI * 2 / 3600);
+      if (barrelPivot) barrelPivot.rotation[ax] += dt * (Math.PI * 2 / 21600);
     }
 
     controls.update();
