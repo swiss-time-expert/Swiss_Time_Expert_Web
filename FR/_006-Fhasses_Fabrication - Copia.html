@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swiss Time Expert - 6. Usinage Horloger Suisse, Finitions &amp; Décorations</title>
+  <meta name="description" content="Guide d'usinage horloger suisse : anglage, flancs, poli noir, trovalisation, roulage des pivots, UV-LIGA, RECONIT et décorations de surface.">
+
+  <link rel="icon" type="image/png" href="../favicon.png?v=2">
+  <link rel="shortcut icon" type="image/png" href="../favicon.png?v=2">
+  <link rel="stylesheet" href="../_stile.css">
+
+  <style>
+    .header-card, .notebook-container {
+      max-width: 1100px !important;
+      margin: 0 auto !important;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .lang-switcher { display: flex; gap: 8px; margin-right: 15px; }
+    .lang-btn { background: rgba(255,255,255,0.15); color: #fff; text-decoration: none; padding: 5px 12px; border-radius: 6px; font-weight: 700; font-size: 9pt; border: 1px solid rgba(255,255,255,0.3); transition: all 0.2s; }
+    .lang-btn:hover { background: rgba(255,255,255,0.3); }
+    .lang-btn.active { background: #d9534f; border-color: #d9534f; box-shadow: 0 0 10px rgba(217, 83, 79, 0.5); pointer-events: none; }
+
+    .dropdown { position: relative; display: inline-block; margin-right: 15px; }
+    .dropbtn { background: rgba(255,255,255,0.15); color: #fff; text-decoration: none; padding: 6px 14px; border-radius: 6px; font-weight: 700; font-size: 10pt; border: 1px solid rgba(255,255,255,0.3); cursor: pointer; transition: all 0.2s; }
+    .dropbtn:hover { background: rgba(255,255,255,0.3); }
+    .dropdown-content { display: none; position: absolute; background-color: #f9f9f9; min-width: 320px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); z-index: 10; border-radius: 6px; top: 100%; left: 0; margin-top: 5px; }
+    .dropdown-content a { color: #1a365d; padding: 12px 16px; text-decoration: none; display: block; font-size: 14px; border-bottom: 1px solid #eee; font-family: sans-serif; font-weight: bold; }
+    .dropdown-content a:last-child { border-bottom: none; }
+    .dropdown-content a:hover { background-color: #e2e6ea; border-radius: 6px; color: #d9534f; }
+    .dropdown:hover .dropdown-content { display: block; }
+
+    .toc-box {
+      background: #f4f7fb;
+      border: 1px solid #d5dfec;
+      border-left: 5px solid #1a365d;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 18px 0 28px 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .toc-title {
+      margin: 0 0 10px 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #1a365d;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 8px 20px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.88rem;
+    }
+    .toc-grid a {
+      color: #1a365d;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .toc-grid a:hover {
+      color: #d9534f;
+      text-decoration: underline;
+    }
+
+    .tech-doc-box {
+      background: #f8f9fa;
+      border-left: 5px solid #b8860b;
+      padding: 18px 22px;
+      margin: 18px 0 24px 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 0.96em;
+      line-height: 1.65;
+      color: #2c3e50;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+    .tech-doc-box h3 {
+      color: #1a365d;
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.06em;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+    .tech-doc-box h4 {
+      color: #1a365d;
+      margin: 14px 0 6px 0;
+      font-size: 0.98em;
+    }
+    .tech-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 0.9rem;
+    }
+    .tech-table th, .tech-table td {
+      border: 1px solid #d5dfec;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .tech-table th {
+      background-color: #1a365d;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .tech-table tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .blender-slot-card {
+      width: 100%;
+      background: #0d131f;
+      border: 1px solid #24324a;
+      border-left: 5px solid #d4af37;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 18px 0 28px 0;
+      color: #f8fafc;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      box-sizing: border-box;
+      box-shadow: 0 10px 26px rgba(10, 18, 32, 0.2);
+    }
+    .blender-slot-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .blender-slot-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffd43b;
+    }
+    .blender-slot-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid #3b4c66;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .blender-slot-box {
+      width: 100%;
+      height: 360px;
+      border-radius: 8px;
+      border: 1px dashed #3b4c66;
+      background: radial-gradient(circle at center, #1b263b 0%, #090d16 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #94a3b8;
+      font-size: 0.88rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 16px;
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <div class="header-card">
+    <div class="header-left-block">
+      <div class="badge">Haute Horlogerie — Brevet Fédéral</div>
+      <h1>6. Usinage Horloger Suisse, Finitions &amp; Décorations</h1>
+      <p class="subtitle">Cours d'expertise horlogère — Usinage horloger suisse, terminaison artisanale, anglage, poli noir &amp; décoration</p>
+
+      <div class="header-controls">
+        <div class="dropdown">
+          <button class="dropbtn">☰ Menu Principal</button>
+          <div class="dropdown-content">
+            <a href="_001A-Mouvement_Manuel.html">1. Le Mouvement à Remontage Manuel</a>
+            <a href="_002-la-montre-automatique.html">2. La Montre Automatique</a>
+            <a href="_003-Horloge_Electronique.html">3. L'Horloge Électronique &amp; Quartz</a>
+            <a href="_004-Complications.html">4. Les Complications</a>
+            <a href="_005-Familles_Matieres.html">5. Les Familles de Matières</a>
+            <a href="_006-Fhasses_Fabrication.html">6. Usinage Horloger Suisse, Finitions &amp; Décorations</a>
+            <a href="_007-Habillage.html">7. L'Habillage de la Montre</a>
+            <a href="_008-Histoire_Mesure_Temps.html">8. Histoire de la Mesure du Temps</a>
+          </div>
+        </div>
+
+        <div class="lang-switcher">
+          <a href="#" class="lang-btn active">FR</a>
+          <a href="../EN/_006-Fhasses_Fabrication.html" class="lang-btn">EN</a>
+          <a href="../DE/_006-Fhasses_Fabrication.html" class="lang-btn">DE</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-right-block">
+      <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
+    </div>
+  </div>
+
+  <div class="notebook-container" id="notebook-main">
+
+    <div class="notebook-header">
+      <div class="notebook-title-cell">
+        <h2 class="handwritten-heading">Module 06 : Usinage Horloger Suisse, Finitions &amp; Décorations</h2>
+      </div>
+      <div class="tag-chic">⚙️ Usinage Horloger Suisse, Terminaison &amp; Micro-Usinage</div>
+    </div>
+
+    <div class="handwritten-body" id="course-content-area">
+
+      <p>
+        Dans l'<strong>usinage horloger suisse</strong>, la terminaison d'un calibre distingue clairement deux logiques complémentaires : la <strong>finition fonctionnelle</strong> — qui élimine les bavures, sécurise les jeux de fonctionnement et prépare les surfaces aux traitements galvaniques — et la <strong>finition / décoration esthétique</strong>, conçue pour contrôler les réflexions lumineuses sur chaque composant du mouvement.
+      </p>
+
+      <div class="toc-box">
+        <div class="toc-title">📑 Architecture du Module</div>
+        <ul class="toc-grid">
+          <li><a href="#sec1">1. Préparation &amp; Finition des Ponts : Flancs, Anglage, Poli Noir &amp; Perçages</a></li>
+          <li><a href="#sec2">2. Terminaison des Mobiles &amp; Fournitures : Roues, Pignons, Vis, Goupilles &amp; Pivots</a></li>
+          <li><a href="#sec3">3. Les Décorations de Surface</a></li>
+          <li><a href="#sec4">4. Synthèse d'Atelier, Lexique &amp; Micro-Fabrication Moderne</a></li>
+        </ul>
+      </div>
+
+      <!-- ===================================================================
+           1. PRÉPARATION & FINITION DES PONTS
+           =================================================================== -->
+      <h2 id="sec1">1. Préparation &amp; Finition des Ponts : Flancs, Anglage, Poli Noir &amp; Perçages</h2>
+      <p>
+        Sur la platine, les ponts, les bascules et les ressorts d'acier, les opérations suivent une progression rigoureuse : dresser d'abord les parois latérales (flancs), abattre ensuite les arêtes (anglage), réaliser les surfaces spéculaires planes (poli noir) et parachever chaque logement (perçages, noyures et huiliers).
+      </p>
+
+      <h3>1.1 Les Flancs (Dressage &amp; Satinage Latéral)</h3>
+      <p>
+        Les <strong>flancs</strong> forment les parois latérales d'un pont, d'une bascule ou d'un levier. Leur régularité conditionne directement la qualité de l'anglage : une paroi latérale ondulée ou marquée compromet la continuité du chanfrein.
+      </p>
+      <ul>
+        <li><strong>Exigence géométrique et fonctionnelle :</strong> Élimination complète des attaches de découpe, bavures et stries de fraisage ou d'électroérosion, tout en conservant des arêtes nettes avec les faces supérieure et inférieure.</li>
+        <li><strong>Typologie des coins de flancs :</strong> <em>Coin rentrant</em> (angle intérieur repris à la lime affûtée sur mesure, particulièrement critique sur des organes découpés complexes comme une crémaillère de répétition minutes), <em>coin saillant</em> (angle extérieur vif) et <em>coin arrondi</em>.</li>
+      </ul>
+      <div class="tech-doc-box">
+        <h3>Outillage d'Atelier, Limes &amp; Satinage</h3>
+        <ul>
+          <li><strong>Méthode industrielle (étampage / CNC) :</strong> Produit des flancs réguliers en série sans attache, mais demande une reprise manuelle pour atteindre un rendu haute horlogerie.</li>
+          <li><strong>Préparation manuelle à la lime :</strong> <em>Lime queue de rat</em> (section ronde pour petits rayons creux), <em>lime feuille de sauge</em> (profils concaves de plus grand rayon) et <em>lime plate</em> (surfaces droites ou légèrement bombées).</li>
+          <li><strong>Satinage et traitement en masse :</strong> Lissage des stries à la pierre synthétique ou au <em>cabron</em> (bâtonnet de bois garni d'abrasif, par exemple en granulométrie 20 à 30 µm selon l'état de surface et l'alliage, comme le laiton ou le maillechort), ou par <em>trovalisation</em> (burattage vibratoire avec médias céramiques ou CuBe et solution aqueuse, en adaptant la géométrie des chips et la durée à la dureté de la pièce).</li>
+        </ul>
+      </div>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 1.1 Les Flancs (Dressage &amp; Satinage Latéral)</div>
+          <span class="blender-slot-badge">Fenêtre 3D prête</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Emplacement 3D dédié aux Flancs</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-flancs.glb"</code> pour activer le rendu interactif</span>
+        </div>
+      </div>
+
+      <h3>1.2 L'Anglage (Chanfreins, Coins Rentrants &amp; Sortants)</h3>
+      <p>
+        Signature emblématique de la terminaison horlogère suisse, l'<strong>anglage</strong> consiste à abattre et polir l'arête vive à l'intersection de la face supérieure d'un composant et de son flanc afin d'obtenir un chanfrein régulier qui capte la lumière.
+      </p>
+      <ul>
+        <li><strong>Enjeu esthétique et fonctionnel :</strong> Souligne les contours du pont par un filet lumineux homogène, supprime les micro-bavures susceptibles de se détacher dans le rouage et limite les amorces de corrosion.</li>
+        <li><strong>Exécution artisanale :</strong> Ébauche à la lime à angler, <em>adoucissage</em> à la pierre synthétique et au cabron abrasif, puis <em>avivage</em> au bois de gentiane ou au buffle avec pâte diamantée.</li>
+      </ul>
+      <div class="tech-doc-box">
+        <h3>Le Test Absolu du Fait-Main : Coins Rentrants et Sortants</h3>
+        <ul>
+          <li><strong>Coins sortants :</strong> Intersection extérieure de deux chanfreins formant une arête vive et symétrique.</li>
+          <li><strong>Coins rentrants :</strong> Point de rencontre vers l'intérieur de deux chanfreins. Un outil rotatif laisse un rayon lié à sa géométrie ; seul le travail manuel permet d'obtenir un angle intérieur franc et propre.</li>
+          <li><strong>Anglage bercé (arrondi) :</strong> Chanfrein légèrement bombé offrant une diffusion douce et continue de la lumière sous différents angles.</li>
+        </ul>
+      </div>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 1.2 L'Anglage (Chanfreins, Coins Rentrants &amp; Sortants)</div>
+          <span class="blender-slot-badge">Fenêtre 3D prête</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Emplacement 3D dédié à l'Anglage</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-anglage.glb"</code> pour activer le rendu interactif</span>
+        </div>
+      </div>
+
+      <h3>1.3 Le Poli Noir (Polissage Miroir ou Blocage)</h3>
+      <p>
+        Également désigné comme <strong>polissage miroir</strong> ou <strong>blocage</strong>, le <strong>poli noir</strong> constitue l'un des niveaux d'exigence les plus élevés sur les composants d'acier plans (ponts de tourbillon, raquettes, marteaux de répétition, plaques contre-pivot).
+      </p>
+      <ul>
+        <li><strong>Principe optique :</strong> Une surface parfaitement plane et exempte de rayures réfléchit la lumière incidente dans une direction privilégiée : perpendiculaire au faisceau, elle paraît d'un noir profond, puis révèle un reflet argenté pur dès que l'angle d'observation change.</li>
+      </ul>
+      <div class="tech-doc-box">
+        <h3>Planéité Absolue &amp; Support de Polissage</h3>
+        <ul>
+          <li><strong>Préparation mécanique :</strong> Maintenue sur un support à trois appuis, la pièce est travaillée sur abrasif puis dressée par <em>rodage</em> sur lapidaire afin d'éviter tout <em>berçage</em> (arrondi involontaire des bords).</li>
+          <li><strong>Finition sur plaque de zinc :</strong> Polissage manuel à la pâte diamantée très fine sur une plaque en zinc rectifiée et parfaitement propre.</li>
+          <li><strong>Cas particuliers :</strong> Les alliages comme l'Arcap ou le maillechort ne se terminent pas sur plaque de zinc et sont travaillés sur supports d'oxyde d'alumine adaptés.</li>
+        </ul>
+      </div>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 1.3 Le Poli Noir (Réflexion Spéculaire &amp; Planéité Absolue)</div>
+          <span class="blender-slot-badge">Fenêtre 3D prête</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Emplacement 3D dédié au Poli Noir</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-poli-noir.glb"</code> pour activer le rendu interactif</span>
+        </div>
+      </div>
+
+      <h3>1.4 La Finition des Perçages (Moulures, Noyures &amp; Huiliers)</h3>
+      <p>
+        Chaque ouverture usinée dans une platine ou un pont fait l'objet d'une terminaison dédiée afin de supprimer les bavures d'alésage ou de fraisage et d'encadrer proprement les rubis et les vis.
+      </p>
+      <ul>
+        <li><strong>Moulures :</strong> Chanfrein circulaire poli entourant les logements de rubis et de vis, repris à la fraise diamantée ou au burin poli en haute horlogerie.</li>
+        <li><strong>Noyures :</strong> Chambrages cylindriques recevant les mobiles, le barillet ou les têtes de vis, dont le fond reçoit souvent un perlage ou un colimaçonnage et dont les bords sont ébavurés.</li>
+        <li><strong>Huiliers :</strong> Cuvette sphérique autour de l'orifice du rubis favorisant la rétention du lubrifiant par capillarité.</li>
+      </ul>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 1.4 Finition des Perçages (Moulures Diamantées &amp; Noyures)</div>
+          <span class="blender-slot-badge">Fenêtre 3D prête</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Emplacement 3D dédié à la Finition des Perçages</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-percages.glb"</code> pour activer le rendu interactif</span>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           2. TERMINAISON DES MOBILES & FOURNITURES
+           =================================================================== -->
+      <h2 id="sec2">2. Terminaison des Mobiles &amp; Fournitures : Roues, Pignons, Vis, Goupilles &amp; Pivots</h2>
+      <p>
+        Les organes mobiles du rouage et les petites fournitures d'assemblage concilient impératifs tribologiques (faible frottement, tenue de l'huile, résistance mécanique) et propreté géométrique jusque dans les plus petites dimensions.
+      </p>
+
+      <h3>2.1 Les Roues &amp; Pignons</h3>
+      <ul>
+        <li><strong>Planches, bras et serge des roues :</strong> Adoucissage circulaire (<em>cerclage</em>) ou soleillage sur les faces de roues en laiton doré ou rhodié ; anglage manuel et polissage des bras et de la serge sur les exécutions soignées.</li>
+        <li><strong>Denture des roues :</strong> Taillage épicycloïdal à la fraise-mère suivi d'un polissage des flancs de dents pour régulariser la transmission du couple.</li>
+        <li><strong>Ailes et faces des pignons :</strong> Polissage des ailes à la meule bois ou alliage chargée d'abrasif fin pour réduire les frottements contre les dents menantes, associé à un dressage plat soigné des faces.</li>
+      </ul>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 2.1 Roues &amp; Pignons (Cerclage, Anglage des Bras &amp; Ailes Polies)</div>
+          <span class="blender-slot-badge">Fenêtre 3D prête</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Emplacement 3D dédié aux Roues &amp; Pignons</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-roues-pignons.glb"</code> pour activer le rendu interactif</span>
+        </div>
+      </div>
+
+      <h3>2.2 Les Vis Horlogères &amp; le Bleui Thermique</h3>
+      <ul>
+        <li><strong>Tête et fente de vis :</strong> Dressage plan et poli noir de la tête, chanfrein périphérique régulier et anglage des arêtes de fente pour limiter le risque de bavure au montage et accrocher la lumière.</li>
+        <li><strong>Tige, filetage et bout :</strong> Décolletage précis, filetage roulé ou taillé et extrémité inférieure polie et raccordée sans arête agressive.</li>
+      </ul>
+      <div class="tech-doc-box">
+        <h3>Bleui Thermique Contrôlé (~290 °C)</h3>
+        <p>
+          Après un polissage soigné et un dégraissage complet, les vis en acier trempé sont chauffées progressivement vers <strong>290 – 295 °C</strong> : la mince couche d'oxyde formée en surface produit par interférence une coloration bleu soutenu tout en améliorant la tenue à la corrosion.
+        </p>
+      </div>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 2.2 Les Vis (Tête Poli Noir, Fente Anglée &amp; Bleui Thermique)</div>
+          <span class="blender-slot-badge">Fenêtre 3D prête</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Emplacement 3D dédié aux Vis Horlogères</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-vis.glb"</code> pour activer le rendu interactif</span>
+        </div>
+      </div>
+
+      <h3>2.3 Les Goupilles (Cylindriques &amp; Coniques 1:50)</h3>
+      <ul>
+        <li><strong>Goupilles cylindriques et coniques :</strong> Les <em>goupilles cylindriques</em> assurent un guidage ou un positionnement précis, tandis que les <em>goupilles coniques</em> (conicité normalisée <strong>1:50</strong>) offrent un ajustement progressif au chassage et un démontage propre.</li>
+        <li><strong>Terminaison :</strong> <em>Tonnellation</em> pour homogénéiser l'état de surface en série, complétée par un polissage manuel des extrémités visibles sur les ponts ou la raquette.</li>
+      </ul>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 2.3 Les Goupilles (Cylindriques, Coniques 1:50 &amp; Bouts Polis)</div>
+          <span class="blender-slot-badge">Fenêtre 3D prête</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Emplacement 3D dédié aux Goupilles</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-goupilles.glb"</code> pour activer le rendu interactif</span>
+        </div>
+      </div>
+
+      <h3>2.4 Les Pivots (Géométries, Roulage &amp; Poli Flash)</h3>
+      <ul>
+        <li><strong>Pivot cylindrique à portée :</strong> Tourne dans le trou de pierre tandis que sa portée (légèrement chanfreinée à ~30° pour retenir l'huile) contrôle le jeu axial ; courant du barillet jusqu'à la roue de seconde.</li>
+        <li><strong>Pivot sans portée :</strong> Raccordé à l'axe par un congé (<em>tigeron</em>) et prenant appui axial sur un contre-pivot ; utilisé notamment sur échappement et ancre pour réduire les frottements.</li>
+        <li><strong>Pivot conique :</strong> Extrémité tronconique engagée dans un coussinet ou contre-pivot (classique sur l'axe de balancier) pour renforcer la tenue mécanique.</li>
+      </ul>
+      <div class="tech-doc-box">
+        <h3>Décolletage, Roulage &amp; Poli Flash</h3>
+        <ul>
+          <li><strong>Usinage et trempe :</strong> Tournage / décolletage avec une surépaisseur de l'ordre de 0,5 à 0,8 µm avant trempe et revenu.</li>
+          <li><strong>Roulage et brunissage :</strong> Écrouissage à froid du pivot (notamment en tac ou sur tour à pivoter avec archet/broche) contre une mola ou une encoche en métal dur, afin de resserrer le grain de l'acier et calibrer le diamètre.</li>
+          <li><strong>Poli flash :</strong> Passe finale rapide qui efface les fines frisures du roulage et soigne l'extrémité du pivot (légèrement convexe et raccordée sans rayure) face au rubis synthétique.</li>
+        </ul>
+      </div>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 2.4 Les Pivots (À Portée, Sans Portée, Conique &amp; Roulage)</div>
+          <span class="blender-slot-badge">Fenêtre 3D prête</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Emplacement 3D dédié aux Pivots</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-pivots.glb"</code> pour activer le rendu interactif</span>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           3. LES DÉCORATIONS DE SURFACE
+           =================================================================== -->
+      <h2 id="sec3">3. Les Décorations de Surface</h2>
+      <p>
+        Une fois les surfaces préparées et les angles traités, les <strong>décorations de surface</strong> (et certains traitements de sablage ou d'état de surface) animent la lumière sur la platine, les ponts, les roues d'armage et la masse oscillante.
+      </p>
+
+      <h3>3.1 Perlage</h3>
+      <p>
+        Succession régulière de petits cercles qui se chevauchent partiellement, réalisée à l'aide d'un tampon abrasif rotatif sur la platine et le fond des noyures.
+      </p>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 3.1 Décoration : Perlage</div>
+          <span class="blender-slot-badge">Fenêtre 3D prête</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Emplacement 3D dédié au Perlage</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-perlage.glb"</code> pour activer le rendu interactif</span>
+        </div>
+      </div>
+
+      <h3>3.2 Côtes de Genève</h3>
+      <p>
+        Bandes parallèles (droites, circulaires ou rayonnantes) exécutées sur les ponts à l'aide d'une meule cylindrique ou d'un outil diamanté animé d'un mouvement combiné de translation et de rotation.
+      </p>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 3.2 Décoration : Côtes de Genève</div>
+          <span class="blender-slot-badge">Fenêtre 3D prête</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Emplacement 3D dédié aux Côtes de Genève</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-cotes-geneve.glb"</code> pour activer le rendu interactif</span>
+        </div>
+      </div>
+
+      <h3>3.3 Soleillage</h3>
+      <p>
+        Fines stries rectilignes partant du centre vers la périphérie d'un composant (rochet, roue de couronne, masse oscillante), produisant un reflet tournant net.
+      </p>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 3.3 Décoration : Soleillage</div>
+          <span class="blender-slot-badge">Fenêtre 3D prête</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Emplacement 3D dédié au Soleillage</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-soleillage.glb"</code> pour activer le rendu interactif</span>
+        </div>
+      </div>
+
+      <h3>3.4 Colimaçonnage</h3>
+      <p>
+        Sillons en spirale concentrique continue appliqués sur tambours, rochets ou noyures par avance radiale régulière sur une pièce en rotation.
+      </p>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 3.4 Décoration : Colimaçonnage</div>
+          <span class="blender-slot-badge">Fenêtre 3D prête</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Emplacement 3D dédié au Colimaçonnage</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-colimaconnage.glb"</code> pour activer le rendu interactif</span>
+        </div>
+      </div>
+
+      <h3>3.5 Guillochage, Trait Tiré &amp; Sablage</h3>
+      <ul>
+        <li><strong>Guillochage :</strong> Gravure géométrique répétitive (grain d'orge, clous de Paris, motifs rayonnants) exécutée au tour à guillocher sur cadrans, boîtiers ou masses oscillantes.</li>
+        <li><strong>Trait tiré et sablage :</strong> Le <em>trait tiré</em> crée un grain rectiligne unidirectionnel sur les faces planes d'acier (leviers, ressorts), tandis que le <em>sablage</em> projette un média abrasif calibré pour obtenir un aspect mat homogène.</li>
+      </ul>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">3D Blender — 3.5 Décoration : Guillochage, Trait Tiré &amp; Sablage</div>
+          <span class="blender-slot-badge">Fenêtre 3D prête</span>
+        </div>
+        <div class="blender-slot-box" data-glb="">
+          <strong>Emplacement 3D dédié au Guillochage</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-guillochage.glb"</code> pour activer le rendu interactif</span>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           4. SYNTHÈSE, LEXIQUE & MICRO-FABRICATION MODERNE
+           =================================================================== -->
+      <h2 id="sec4">4. Synthèse d'Atelier, Lexique &amp; Micro-Fabrication Moderne</h2>
+
+      <table class="tech-table">
+        <thead>
+          <tr>
+            <th>Domaine / Organe</th>
+            <th>Opérations de Préparation</th>
+            <th>Terminaison &amp; Critères d'Atelier</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Flancs</strong></td>
+            <td>Suppression des attaches, limes (plate, feuille de sauge, queue de rat)</td>
+            <td>Satinage au cabron ou trovalisation adaptée, planéité et arêtes nettes</td>
+          </tr>
+          <tr>
+            <td><strong>Anglage</strong></td>
+            <td>Lime à angler, pierre synthétique</td>
+            <td>Adoucissage, avivage au bois, coins rentrants et sortants réguliers</td>
+          </tr>
+          <tr>
+            <td><strong>Poli Noir</strong></td>
+            <td>Abrasifs sur support, rodage plan sur lapidaire</td>
+            <td>Polissage à la pâte diamantée sur plaque de zinc (sans berçage)</td>
+          </tr>
+          <tr>
+            <td><strong>Perçages</strong></td>
+            <td>Alésage, fraisage des noyures, usinage des huiliers</td>
+            <td>Moulures polies autour des rubis et vis, fonds de noyures décorés</td>
+          </tr>
+          <tr>
+            <td><strong>Roues &amp; Pignons</strong></td>
+            <td>Taillage épicycloïdal, découpe des croisillons</td>
+            <td>Cerclage des roues, anglage des bras, ailes de pignons polies</td>
+          </tr>
+          <tr>
+            <td><strong>Vis</strong></td>
+            <td>Décolletage, fente, filetage, dressage plat</td>
+            <td>Tête poli noir, arêtes de fente anglées, bleui thermique vers ~290 °C</td>
+          </tr>
+          <tr>
+            <td><strong>Goupilles</strong></td>
+            <td>Décolletage cylindrique ou conique (1:50)</td>
+            <td>Tonnellation et extrémités visibles polies</td>
+          </tr>
+          <tr>
+            <td><strong>Pivots</strong></td>
+            <td>Décolletage avec surépaisseur (~0,5–0,8 µm), trempe et revenu</td>
+            <td>Roulage, brunissage, poli flash, portée chanfreinée à ~30°</td>
+          </tr>
+          <tr>
+            <td><strong>Décorations</strong></td>
+            <td>Dressage plan et préparation de surface</td>
+            <td>Perlage, Côtes de Genève, soleillage, colimaçonnage, guillochage, trait tiré, sablage</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tech-doc-box">
+        <h3>Lexique Technique d'Atelier</h3>
+        <ul>
+          <li><strong>Adoucissage :</strong> Opération intermédiaire d'abrasion fine préparant une surface avant le polissage final.</li>
+          <li><strong>Avivage :</strong> Lustrage final au bois (gentiane, buis) ou au buffle chargé de pâte abrasive pour accentuer l'éclat.</li>
+          <li><strong>Berçage :</strong> Léger arrondi involontaire des bords d'une surface plane lors du polissage, à proscrire pour un vrai poli noir.</li>
+          <li><strong>Cabron :</strong> Bâtonnet de bois profilé garni d'abrasif ou de cuir pour le travail de précision.</li>
+          <li><strong>Épilamage :</strong> Traitement de surface fluoré réduisant l'étalement des huiles hors des zones de lubrification.</li>
+          <li><strong>Lapidaire :</strong> Plateau rotatif plan utilisé pour le rodage et le dressage des surfaces.</li>
+          <li><strong>Roulage :</strong> Écrouissage et calibrage de précision des pivots après traitement thermique.</li>
+          <li><strong>Tonnellation / Trovalisation :</strong> Finition en masse dans un tonneau ou vibrateur avec médias abrasifs ou polissants (en veillant à ne pas émousser les angles vifs par polissage électrolytique / Maret lorsque l'arête est fonctionnelle ou esthétique).</li>
+        </ul>
+
+        <h4>Cycle Industriel &amp; Micro-Fabrication Moderne</h4>
+        <ul>
+          <li><strong>Trois étapes de fabrication :</strong> (1) Ébauche (laminage, étampage, découpage) • (2) Finition dimensionnelle (décolletage, fraisage, électroérosion à fil ou par enfonçage) • (3) Finitions esthétiques et traitements galvaniques (rhodiage, dorure, ruthénium, nickelage).</li>
+          <li><strong>Procédés de pointe et matériaux spéciaux :</strong> Croissance galvanique <strong>UV-LIGA</strong> / <strong>Mimetal</strong> (utile pour des géométries fines, des angles vifs ou des fonctions intégrées comme des ressorts/dents élastiques difficiles par électroérosion à fil), alliages à haute densité type <strong>RECONIT</strong> (env. 16–18,1 g/cm³ pour masses oscillantes ou balourds), composants en <strong>silicium</strong> (DRIE, amagnétiques et sans lubrification) et usinage de précision des <strong>rubis synthétiques</strong> (découpe, perçage, olivage et polissage).</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="btn-nav-row" style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #b0c4de; justify-content: flex-end;">
+    <a href="_007-Habillage.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Passer au Module 07 : L'Habillage ➔</a>
+  </div>
+
+  <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
+
+  <!-- Carica un .glb solo quando l'attributo data-glb di uno slot viene valorizzato -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const slots = [...document.querySelectorAll('.blender-slot-box')].filter(
+      (el) => el.dataset.glb && el.dataset.glb.trim() !== ''
+    );
+
+    if (slots.length > 0) {
+      const loader = new GLTFLoader();
+      const entries = [];
+
+      slots.forEach((container) => {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(35, container.clientWidth / container.clientHeight, 0.01, 100);
+        camera.position.set(0, 1.5, 2.6);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.45;
+        container.innerHTML = '';
+        container.appendChild(renderer.domElement);
+
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x64748b, 1.45));
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.autoRotate = true;
+
+        loader.load(container.dataset.glb.trim(), (gltf) => {
+          const root = gltf.scene;
+          const box = new THREE.Box3().setFromObject(root);
+          const maxDim = Math.max(...box.getSize(new THREE.Vector3()).toArray()) || 1;
+          root.scale.setScalar(1.9 / maxDim);
+          const cBox = new THREE.Box3().setFromObject(root);
+          root.position.sub(cBox.getCenter(new THREE.Vector3()));
+          scene.add(root);
+        });
+
+        entries.push({ scene, camera, renderer, controls });
+      });
+
+      function loop() {
+        requestAnimationFrame(loop);
+        entries.forEach(({ scene, camera, renderer, controls }) => {
+          controls.update();
+          renderer.render(scene, camera);
+        });
+      }
+      loop();
+    }
+  </script>
+
+  <script src="../_ricerca.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>
