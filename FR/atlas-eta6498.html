@@ -632,7 +632,6 @@
 
   <!-- YOUTUBE-STYLE COMPACT BOTTOM PLAYER BAR -->
   <div class="yt-player-bar" id="yt-player-bar">
-    <!-- Left: Marche, Remontage (Pos. 0), Mise à l'heure (Pos. 1), Vitesse -->
     <div class="yt-group">
       <button type="button" class="yt-btn yt-icon-btn" id="btn-play-pause" title="Marche / Pause (Échappement & Spiral respirant)">▶</button>
       <button type="button" class="yt-btn desktop-only" id="btn-wind-toggle" title="Position 0 : Remontage manuel (armage ressort + flexion cliquet)">🔑 Remontage</button>
@@ -646,7 +645,6 @@
       </div>
     </div>
 
-    <!-- Center: Sequential Explosion Slider -->
     <div class="yt-group">
       <div class="yt-slider-box">
         <label for="explode-slider">💥 Éclaté</label>
@@ -655,11 +653,11 @@
       </div>
     </div>
 
-    <!-- Right: Zoom +/- , Hand Pan Tool, Fullscreen-extra camera shortcuts, Fullscreen -->
     <div class="yt-group desktop-only">
       <button type="button" class="yt-btn yt-icon-btn" id="btn-zoom-in" title="Zoom avant (+)">＋</button>
       <button type="button" class="yt-btn yt-icon-btn" id="btn-zoom-out" title="Zoom arrière (−)">－</button>
       <button type="button" class="yt-btn yt-icon-btn" id="btn-pan-mode" title="Mode Main : déplacer le mouvement à la souris / au pavé tactile">✋</button>
+      <button type="button" class="yt-btn yt-icon-btn active" id="btn-pivot-mode" title="Mode Pivot : faire pivoter / orbiter le mouvement">🔄</button>
       <button type="button" class="yt-btn fullscreen-extra" id="btn-view-bridges" title="Vue côté ponts">Ponts</button>
       <button type="button" class="yt-btn fullscreen-extra" id="btn-view-dial" title="Vue côté cadran (minuterie / tirette)">Cadran</button>
       <span class="yt-sep"></span>
@@ -675,6 +673,9 @@
   import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
   const MODEL_URL = '../ETA_6498-1_Movement_parts.glb';
+
+  // BLENDER RUBY PIVOT COORDINATES FOR PALLET FORK (125 Pallet bridge-1__Imported2 / mesh1804_mesh)
+  const PALLET_JEWEL_BLENDER_XYZ = { x: -0.007885, y: 0.0008, z: -0.007145 };
 
   // OFFICIAL ETA 6498-1 CATALOG WITH EXPLICIT GEAR RATIOS (81 COMPONENTS IN 6 SECTORS)
   const PARTS_CATALOG = [
@@ -696,7 +697,7 @@
     { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '110-S', name: 'Pont de rouage — Pierre de seconde', obj: '110 Train wheel bridge-1__Imported4', mat: 'Rubis synthétique serti', teeth: '—', ratio: '—', lube: 'Moebius 9010 (huilier fin)', note: 'Coussinet rubis supérieur de la roue de seconde (220).' },
     { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '121', name: 'Coq / Pont de balancier', obj: '121 Balancing bridge-1__Imported1', mat: 'Maillechort rhodié', teeth: '—', ratio: '—', lube: 'À sec (porte l’Incabloc)', note: 'Reçoit l’amortisseur Incabloc supérieur et l’ensemble de raquetterie ETACHRON.' },
     { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '125', name: 'Pont d’ancre — Corps', obj: '125 Pallet bridge-1__Imported1', mat: 'Maillechort rhodié', teeth: '—', ratio: '—', lube: 'À sec', note: 'Maintient le pivot supérieur de l’ancre avec un ébat axial contrôlé.' },
-    { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '125-R', name: 'Pont d’ancre — Pierre d’ancre supérieure', obj: '125 Pallet bridge-1__Imported2', mat: 'Rubis synthétique', teeth: '—', ratio: '—', lube: 'À sec (ne jamais huiler)', note: 'Coussinet supérieur d’ancre : toute huile freinerait les impulsions à 2,5 Hz.' },
+    { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '125-R', name: 'Pont d’ancre — Pierre d’ancre supérieure', obj: '125 Pallet bridge-1__Imported2', mat: 'Rubis synthétique', teeth: '—', ratio: '—', lube: 'À sec (ne jamais huiler)', note: 'Coussinet supérieur d’ancre (X=-0,007885, Y=0,0008, Z=-0,007145 m) : axe pivot de l’ancre.' },
     { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '5105-1', name: 'Vis de pont de barillet #1', obj: '5105 Screw for barrel bridge-1-1__Imported1', mat: 'Acier poli / bleui', teeth: 'Pas à droite', ratio: '—', lube: 'À sec (filet propre)', note: 'Fixation principale du pont de barillet (couple maîtrisé).' },
     { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '5105-2', name: 'Vis de pont de barillet #2', obj: '5105 Screw for barrel bridge-1__Imported1', mat: 'Acier poli / bleui', teeth: 'Pas à droite', ratio: '—', lube: 'À sec (filet propre)', note: 'Fixation latérale du pont de barillet.' },
     { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '5105-3', name: 'Vis de pont de barillet #3', obj: '5105 Screw for barrel bridge-2-1__Imported1', mat: 'Acier poli / bleui', teeth: 'Pas à droite', ratio: '—', lube: 'À sec (filet propre)', note: 'Troisième point d’ancrage du pont de barillet.' },
@@ -754,7 +755,7 @@
     { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '710-3', name: 'Ancre suisse — Palette rubis de sortie (TAC)', obj: '710 Pallet fork-1__Imported3', mat: 'Rubis synthétique poli', teeth: 'Levée 44°', ratio: '2,5 Hz (5 alt/s)', lube: 'Moebius 9415 (plan d’impulsion)', note: 'Reçoit l’impulsion de la dent de roue d’échappement sur la phase TAC.' },
     { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-1', name: 'Balancier — Double plateau et cheville rubis', obj: '721 Balance-1__Imported1', mat: 'Acier poli & rubis', teeth: '—', ratio: '—', lube: 'À sec (jamais d’huile)', note: 'L’ellipse rubis entre dans la fourchette d’ancre au point mort pour déclencher TIC/TAC.' },
     { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-2', name: 'Balancier — Axe de balancier', obj: '721 Balance-1__Imported2', mat: 'Acier trempé poli', teeth: 'Pivots coniques', ratio: '—', lube: 'Moebius 9010 (via Incabloc)', note: 'Pivots fins logés dans les pierres percées amorties Incabloc.' },
-    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-3', name: 'Balancier — Virole et spiral plat (respirant)', obj: '721 Balance-1__Imported3', mat: 'Alliage Nivarox auto-compensateur', teeth: '2,5 Hz (18’000 A/h)', ratio: 'T = 0,40 s / cycle', lube: 'À sec (dégraissé)', note: 'Se dilate et se contracte concentriquement (« respire ») à chaque alternance.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-3', name: 'Balancier — Virole et spiral plat (respirant)', obj: '721 Balance-1__Imported3', mat: 'Alliage Nivarox auto-compensateur', teeth: '2,5 Hz (18’000 A/h)', ratio: 'T = 0,40 s / cycle', lube: 'À sec (dégraissé)', note: 'Se dilate et se contracte concentriquement (« respire ») à chaque alternance, ancré au piton.' },
     { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-4', name: 'Balancier — Assiette / Serre-virole', obj: '721 Balance-1__Imported4', mat: 'Laiton / maillechort', teeth: '—', ratio: '—', lube: 'À sec', note: 'Liaison chassée solidarisant la serre du balancier sur son axe.' },
     { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-5', name: 'Balancier — Serre annulaire (à vis/masses)', obj: '721 Balance-1__Imported5', mat: 'Glucydur / laiton doré', teeth: '—', ratio: '—', lube: 'À sec', note: 'Organe inertiel grand diamètre (inertie élevée, excellente stabilité chronométrique).' },
     { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '303-1', name: 'Raquetterie ETACHRON — Index / Flèche', obj: '303 Two–piece regulator with pointer-1__Imported1', mat: 'Acier poli', teeth: '—', ratio: '—', lube: 'À sec', note: 'Indicateur de réglage fin avance (+) / retard (–) gradué sur le coq.' },
@@ -779,7 +780,6 @@
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, container.clientWidth / container.clientHeight, 0.01, 200);
 
-  // Angled 3D starting camera showing depth, bridges and dial-to-bridge relief
   const initialCamPos = new THREE.Vector3(1.15, 2.55, 2.75);
   camera.position.copy(initialCamPos);
 
@@ -787,7 +787,6 @@
   renderer.setSize(container.clientWidth, container.clientHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  // Anti-glare exposure (prevents blinding specular reflections on polished steel & screws)
   renderer.toneMappingExposure = 0.96;
   container.appendChild(renderer.domElement);
 
@@ -836,9 +835,7 @@
   let realtimeBurstTimer = null;
   let simTime = 0;
 
-  // Mainspring power reserve state (0.0 = unwound, 1.0 = fully wound)
   let mainspringReserve = 0.45;
-
   let movementNormal = new THREE.Vector3(0, 1, 0);
   let stemAxis = new THREE.Vector3(0, 0, -1);
 
@@ -861,8 +858,8 @@
   let windingPinionPivot = null;
   let slidingPinionPivot = null;
   let windingStemPivot = null;
-  let settingWheel1Pivot = null; // 450
-  let settingWheel2Pivot = null; // 453
+  let settingWheel1Pivot = null;
+  let settingWheel2Pivot = null;
 
   let clickFlexPivot = null;
   let yokePivot = null;
@@ -870,25 +867,27 @@
   let settingLeverPivot = null;
   let jumperFlexPivot = null;
 
-  // Base positions for crown pull (Position 0 -> Position 1)
   let stemBasePos = null;
   let slidingBasePos = null;
-  let settingLeverBasePos = null;
+
+  function normName(n) {
+    return (n || '').replace(/_/g, ' ').replace(/--/g, '–').trim();
+  }
 
   function resolveCatalogKey(meshObj) {
     let cur = meshObj;
     while (cur) {
       if (cur.name && catalogByObj.has(cur.name)) return cur.name;
-      const normalized = cur.name ? cur.name.replace(/_/g, ' ').replace(/--/g, '–') : '';
-      if (normalized && catalogByObj.has(normalized)) return normalized;
+      const n = normName(cur.name);
+      if (n && catalogByObj.has(n)) return n;
       cur = cur.parent;
     }
     cur = meshObj;
     while (cur) {
       if (cur.name) {
-        const norm = cur.name.replace(/_/g, ' ').replace(/--/g, '–');
+        const n = normName(cur.name);
         for (const key of catalogByObj.keys()) {
-          if (norm.startsWith(key)) return key;
+          if (n.startsWith(key)) return key;
         }
       }
       cur = cur.parent;
@@ -898,9 +897,20 @@
 
   function getMeshesForObjNames(objNames) {
     const out = [];
+    const seen = new Set();
     objNames.forEach(n => {
-      const list = meshesByCatalogObj.get(n) || meshesByCatalogObj.get(n.replace(/ /g, '_'));
-      if (list) out.push(...list);
+      const candidates = [n, n.replace(/ /g, '_'), normName(n)];
+      candidates.forEach(c => {
+        const list = meshesByCatalogObj.get(c);
+        if (list) {
+          list.forEach(m => {
+            if (!seen.has(m.uuid)) {
+              seen.add(m.uuid);
+              out.push(m);
+            }
+          });
+        }
+      });
     });
     return out;
   }
@@ -915,7 +925,7 @@
     return movementGroup.worldToLocal(worldCenter);
   }
 
-  function buildPivotWithJewelAnchor(partObjNames, jewelObjNames = []) {
+  function buildPivotAtLocalAnchor(partObjNames, localAnchorPoint) {
     const meshes = getMeshesForObjNames(partObjNames);
     if (meshes.length === 0) return null;
 
@@ -924,8 +934,7 @@
     meshes.forEach(m => partBox.expandByObject(m));
     const partLocalCenter = movementGroup.worldToLocal(partBox.getCenter(new THREE.Vector3()));
 
-    const jewelCenter = jewelObjNames.length > 0 ? getCenterOfObjects(jewelObjNames) : null;
-    const anchor = jewelCenter ? jewelCenter.clone() : partLocalCenter.clone();
+    const anchor = localAnchorPoint ? localAnchorPoint.clone() : partLocalCenter.clone();
     anchor.y = partLocalCenter.y;
 
     const pivot = new THREE.Group();
@@ -940,11 +949,16 @@
     return pivot;
   }
 
+  function buildPivotWithJewelAnchor(partObjNames, jewelObjNames = []) {
+    const jewelCenter = jewelObjNames.length > 0 ? getCenterOfObjects(jewelObjNames) : null;
+    return buildPivotAtLocalAnchor(partObjNames, jewelCenter);
+  }
+
   function buildFlexPivot(springObjNames, anchorScrewObjNames) {
     const springMeshes = getMeshesForObjNames(springObjNames);
     if (springMeshes.length === 0) return null;
     const screwCenter = getCenterOfObjects(anchorScrewObjNames);
-    return buildPivotWithJewelAnchor(springObjNames, screwCenter ? anchorScrewObjNames : []);
+    return buildPivotAtLocalAnchor(springObjNames, screwCenter);
   }
 
   // UI ELEMENTS
@@ -972,7 +986,7 @@
   document.getElementById('btn-toggle-drawer').addEventListener('click', toggleDrawer);
   document.getElementById('drawer-tab').addEventListener('click', toggleDrawer);
 
-  // X-RAY PLATINES ONLY (MAKES ONLY MAIN PLATE TRANSPARENT SO INTERNAL GEARS CAN BE CLICKED EASILY)
+  // X-RAY PLATINES ONLY (INDEPENDENT LAYER, NEVER CONFLICTS WITH LEFT MENU SELECTION)
   xrayBtn.addEventListener('click', () => {
     xrayPlatesActive = !xrayPlatesActive;
     xrayBtn.classList.toggle('xray-on', xrayPlatesActive);
@@ -1075,14 +1089,14 @@
 
     meshesByCatalogObj.forEach((meshList, objName) => {
       const isMainPlateBody = objName === '100 Main Plate-1__Imported1';
+      const isXrayOnPlate = Boolean(xrayPlatesActive && isMainPlateBody && selectedObjName !== objName);
 
       let dimmed = false;
       if (isolatedObjName) {
         dimmed = objName !== isolatedObjName;
       } else if (allowedInGroup) {
         dimmed = !allowedInGroup.has(objName);
-      } else if (xrayPlatesActive && isMainPlateBody && selectedObjName !== objName) {
-        // X-Ray button makes ONLY the Main Plate transparent
+      } else if (isXrayOnPlate) {
         dimmed = true;
       }
 
@@ -1090,8 +1104,7 @@
         const orig = meshOrigMat.get(mesh);
         if (!orig) return;
 
-        // Allow raycaster to pass right through X-Ray plate so internal gears are directly clickable
-        mesh.userData.xrayGhost = Boolean(xrayPlatesActive && isMainPlateBody && selectedObjName !== objName);
+        mesh.userData.xrayGhost = isXrayOnPlate;
 
         if (objName === selectedObjName) {
           mesh.material = orig.clone();
@@ -1102,7 +1115,7 @@
         } else if (dimmed) {
           const ghost = orig.clone();
           ghost.transparent = true;
-          ghost.opacity = isMainPlateBody && xrayPlatesActive ? 0.14 : 0.16;
+          ghost.opacity = isXrayOnPlate ? 0.14 : 0.16;
           ghost.depthWrite = false;
           mesh.material = ghost;
         } else {
@@ -1136,8 +1149,8 @@
   }
 
   function focusOnCatalogObj(objName) {
-    const meshList = meshesByCatalogObj.get(objName);
-    if (!meshList || meshList.length === 0) return;
+    const meshList = getMeshesForObjNames([objName]);
+    if (meshList.length === 0) return;
     const box = new THREE.Box3();
     meshList.forEach(m => box.expandByObject(m));
     const center = box.getCenter(new THREE.Vector3());
@@ -1239,22 +1252,22 @@
     '180 Movement barrel complete-1__Imported3': 0.36,
     '180 Movement barrel complete-1__Imported4': 0.36,
 
-    // Dial / winding / setting works (-Y downward, never crossing Main Plate)
-    '407 Winding pinion-1__Imported1': -0.32,
-    '410 Sliding pinion-1__Imported1': -0.32,
-    '435 Yoke-1__Imported1': -0.44,
-    '440 Yoke Spring Compressed-1__Imported1': -0.44,
-    '443M Setting Lever-1__Imported1': -0.52,
-    '445M Setting Lever Jumper-1__Imported1': -0.48,
-    '450 Setting Wheel-1__Imported1': -0.46,
-    '453 Intermediate Setting Wheel-1__Imported1': -0.46,
-    '240 Driver Cannon Pinion-1__Imported1': -0.42,
-    '260 Minute wheel-1__Imported1': -0.56,
-    '250 Hour Wheel-1__Imported1': -0.74,
-    'Incabloc under-1__Imported1': -0.34,
-    'Incabloc under-1__Imported2': -0.34,
-    'Incabloc under-1__Imported3': -0.34,
-    'Incabloc under-1__Imported4': -0.34
+    // Dial / winding / setting works (-Y downward without passing through Main Plate)
+    '407 Winding pinion-1__Imported1': -0.26,
+    '410 Sliding pinion-1__Imported1': -0.26,
+    '435 Yoke-1__Imported1': -0.34,
+    '440 Yoke Spring Compressed-1__Imported1': -0.34,
+    '443M Setting Lever-1__Imported1': -0.40,
+    '445M Setting Lever Jumper-1__Imported1': -0.38,
+    '450 Setting Wheel-1__Imported1': -0.36,
+    '453 Intermediate Setting Wheel-1__Imported1': -0.36,
+    '240 Driver Cannon Pinion-1__Imported1': -0.34,
+    '260 Minute wheel-1__Imported1': -0.46,
+    '250 Hour Wheel-1__Imported1': -0.58,
+    'Incabloc under-1__Imported1': -0.28,
+    'Incabloc under-1__Imported2': -0.28,
+    'Incabloc under-1__Imported3': -0.28,
+    'Incabloc under-1__Imported4': -0.28
   };
 
   function applySequentialExplosion(rawPct) {
@@ -1270,8 +1283,8 @@
     }
 
     SCREW_SEQUENCE.forEach(s => {
-      const list = meshesByCatalogObj.get(s.obj);
-      if (!list) return;
+      const list = getMeshesForObjNames([s.obj]);
+      if (!list.length) return;
 
       const spinProgress = Math.min(Math.max((t - s.delay * 0.18) / 0.28, 0), 1);
       const liftProgress = Math.min(Math.max((t - (0.22 + s.delay * 0.18)) / 0.35, 0), 1);
@@ -1290,8 +1303,8 @@
     const smoothBody = bodyProgress * bodyProgress * (3 - 2 * bodyProgress);
 
     Object.entries(LAYER_OFFSETS).forEach(([objName, offset]) => {
-      const list = meshesByCatalogObj.get(objName);
-      if (!list) return;
+      const list = getMeshesForObjNames([objName]);
+      if (!list.length) return;
       list.forEach(m => {
         const basePos = meshBaseLocalPos.get(m);
         if (!basePos) return;
@@ -1300,9 +1313,7 @@
     });
   }
 
-  // LOAD GLB & ALIGN MOVEMENT:
-  // 1) Main Plate plane horizontal (normal = +Y, bridges facing UP)
-  // 2) Winding stem (401) pointing directly to 12 o'clock (-Z in camera view)
+  // LOAD GLB & ALIGN MOVEMENT
   const loader = new GLTFLoader();
   const loaderEl = document.getElementById('atlas-loader');
   const loaderText = document.getElementById('loader-text');
@@ -1311,6 +1322,7 @@
     MODEL_URL,
     (gltf) => {
       const root = gltf.scene;
+
       const box = new THREE.Box3().setFromObject(root);
       const center = box.getCenter(new THREE.Vector3());
       const size = box.getSize(new THREE.Vector3());
@@ -1328,6 +1340,11 @@
         child.userData.catalogObj = key;
         if (!meshesByCatalogObj.has(key)) meshesByCatalogObj.set(key, []);
         meshesByCatalogObj.get(key).push(child);
+        const normKey = normName(key);
+        if (normKey && normKey !== key) {
+          if (!meshesByCatalogObj.has(normKey)) meshesByCatalogObj.set(normKey, []);
+          meshesByCatalogObj.get(normKey).push(child);
+        }
         meshOrigMat.set(child, child.material);
         pickableMeshes.push(child);
       });
@@ -1387,33 +1404,43 @@
         stemAxis.set(0, 0, -1);
       }
 
-      // BUILD KINEMATIC PIVOTS WITH ALL PINIONS + JEWEL-ANCHORED CENTERS
+      // Convert Blender (X, Y, Z) ruby coordinate into glTF/root local space then movementGroup space
+      root.updateMatrixWorld(true);
+      const blenderRubyInRoot = new THREE.Vector3(
+        PALLET_JEWEL_BLENDER_XYZ.x,
+        PALLET_JEWEL_BLENDER_XYZ.z,
+        -PALLET_JEWEL_BLENDER_XYZ.y
+      );
+      const rubyWorld = blenderRubyInRoot.clone().applyMatrix4(root.matrixWorld);
+      const rubyLocalAnchor = movementGroup.worldToLocal(rubyWorld);
+
+      // 1. Balance wheel + double plateau + balance staff + collet + rim (WITHOUT dragging hairspring 721-3)
       balancePivot = buildPivotWithJewelAnchor(
         [
           '721 Balance-1__Imported1',
           '721 Balance-1__Imported2',
-          '721 Balance-1__Imported3',
           '721 Balance-1__Imported4',
           '721 Balance-1__Imported5'
         ],
         ['Incabloc over-1__Imported2', 'Incabloc under-1__Imported3']
       );
 
-      // Keep direct reference to hairspring mesh (721-3) for concentric "breathing" radial pulse
+      // Hairspring (721-3) stays anchored at stud/balance center and breathes concentrically without spinning around cock
       const hairspringList = getMeshesForObjNames(['721 Balance-1__Imported3']);
       if (hairspringList.length > 0) {
         hairspringMesh = hairspringList[0];
         meshBaseScale.set(hairspringMesh, hairspringMesh.scale.clone());
+        meshBaseLocalPos.set(hairspringMesh, hairspringMesh.position.clone());
       }
 
-      // Anchor pallet fork strictly on pallet staff jewel center (125-R / 100-D)
-      palletPivot = buildPivotWithJewelAnchor(
+      // 2. Pallet fork (710-1, 710-2, 710-3) pivoted strictly on Blender ruby coordinates (-0.007885, 0.0008, -0.007145)
+      palletPivot = buildPivotAtLocalAnchor(
         [
           '710 Pallet fork-1__Imported1',
           '710 Pallet fork-1__Imported2',
           '710 Pallet fork-1__Imported3'
         ],
-        ['125 Pallet bridge-1__Imported2', '100 Main Plate-1__Imported5']
+        rubyLocalAnchor
       );
 
       escapePivot = buildPivotWithJewelAnchor(['705 Escape wheel-1__Imported1']);
@@ -1473,7 +1500,6 @@
 
       if (windingStemPivot) stemBasePos = windingStemPivot.position.clone();
       if (slidingPinionPivot) slidingBasePos = slidingPinionPivot.position.clone();
-      if (settingLeverPivot) settingLeverBasePos = settingLeverPivot.position.clone();
 
       pickableMeshes.forEach(m => {
         if (!meshBaseLocalPos.has(m)) {
@@ -1546,7 +1572,6 @@
       windingStemPivot.position.copy(stemBasePos).addScaledVector(stemAxis, pullDist);
     }
     if (slidingPinionPivot && slidingBasePos) {
-      // Sliding pinion shifts toward dial/setting wheels (opposite to crown pull)
       slidingPinionPivot.position.copy(slidingBasePos).addScaledVector(stemAxis, -pullDist * 0.72);
     }
     if (settingLeverPivot) {
@@ -1660,7 +1685,7 @@
     updateContextHudsVisibility();
   });
 
-  // MISE A L'HEURE (POSITION 1: CROWN & TIRETTE PULLED OUTWARD, DRIVING SETTING WHEELS & MOTION WORKS)
+  // MISE A L'HEURE (POSITION 1)
   const setBtn = document.getElementById('btn-set-toggle');
   setBtn.addEventListener('click', () => {
     if (Number(explodeSliderEl.value) > 0) {
@@ -1682,7 +1707,7 @@
     updateContextHudsVisibility();
   });
 
-  // ZOOM +/- & HAND PAN MODE
+  // ZOOM +/- , HAND PAN MODE & PIVOT ORBIT MODE
   function zoomByFactor(factor) {
     const offset = camera.position.clone().sub(controls.target);
     offset.multiplyScalar(factor);
@@ -1694,10 +1719,13 @@
   document.getElementById('btn-zoom-out').addEventListener('click', () => zoomByFactor(1.25));
 
   const panBtn = document.getElementById('btn-pan-mode');
-  panBtn.addEventListener('click', () => {
-    panModeActive = !panModeActive;
-    panBtn.classList.toggle('active', panModeActive);
-    if (panModeActive) {
+  const pivotBtn = document.getElementById('btn-pivot-mode');
+
+  function setInteractionMode(isPan) {
+    panModeActive = isPan;
+    panBtn.classList.toggle('active', isPan);
+    pivotBtn.classList.toggle('active', !isPan);
+    if (isPan) {
       controls.mouseButtons.LEFT = THREE.MOUSE.PAN;
       controls.touches.ONE = THREE.TOUCH.PAN;
       renderer.domElement.style.cursor = 'grab';
@@ -1706,7 +1734,9 @@
       controls.touches.ONE = THREE.TOUCH.ROTATE;
       renderer.domElement.style.cursor = 'default';
     }
-  });
+  }
+  panBtn.addEventListener('click', () => setInteractionMode(true));
+  pivotBtn.addEventListener('click', () => setInteractionMode(false));
 
   // FULLSCREEN & EXTRA FULLSCREEN CAMERA PRESETS
   const fsBtn = document.getElementById('btn-fullscreen');
@@ -1746,7 +1776,7 @@
   renderSidebar();
   updateSpeedUI();
 
-  // KINEMATIC SIMULATION LOOP (18'000 A/h = 2.5 Hz = 5 beats/sec + Breathing Hairspring + Winding + Hand-Setting)
+  // KINEMATIC SIMULATION LOOP
   const clock = new THREE.Clock();
 
   function animate() {
@@ -1757,7 +1787,6 @@
       const dt = rawDt / slowFactor;
       simTime += dt;
 
-      // Discharge mainspring gradually during running
       mainspringReserve = Math.max(0.0, mainspringReserve - dt * 0.0025);
       if (barrelHudEl.classList.contains('visible')) updateReserveUI();
 
@@ -1766,7 +1795,7 @@
       const swingNorm = Math.sin(phase);
       const balanceAngle = swingNorm * 2.15;
 
-      // Breathing hairspring (radial expansion & contraction in XZ plane synchronized with balance oscillation)
+      // Hairspring (721-3) breathes concentrically while staying anchored at stud/collet center
       if (hairspringMesh) {
         const bs = meshBaseScale.get(hairspringMesh);
         if (bs) {
@@ -1817,12 +1846,10 @@
       if (hourWheelPivot) hourWheelPivot.setRotationFromAxisAngle(movementNormal, hourAngle);
     }
 
-    // POSITION 0: REMONTAGE (WINDING)
     if (windRunning) {
       const wDt = rawDt / Math.max(slowFactor * 0.35, 1);
       const crownSpeed = 2.6 * wDt;
 
-      // Increase mainspring reserve while winding
       mainspringReserve = Math.min(1.0, mainspringReserve + wDt * 0.085);
       if (barrelHudEl.classList.contains('visible')) updateReserveUI();
 
@@ -1836,7 +1863,6 @@
       if (ratchetPivot) ratchetPivot.rotateOnAxis(movementNormal, ratchetStep);
       if (barrelArborMesh) barrelArborMesh.rotateOnAxis(movementNormal, ratchetStep);
 
-      // Click (425) flexes tooth-by-tooth on the 62-tooth ratchet
       const toothPhase = ((performance.now() * 0.001) / Math.max(slowFactor * 0.35, 1)) * ratchetStep * 62;
       const toothFrac = toothPhase - Math.floor(toothPhase);
       const flexAngle = (toothFrac < 0.82 ? (toothFrac / 0.82) : (1 - (toothFrac - 0.82) / 0.18)) * 0.065;
@@ -1845,7 +1871,6 @@
       if (yokeSpringFlexPivot) yokeSpringFlexPivot.setRotationFromAxisAngle(movementNormal, -flexAngle * 0.25);
     }
 
-    // POSITION 1: MISE A L'HEURE (HAND-SETTING: STEM & SLIDING PINION DRIVE SETTING WHEELS & MOTION WORKS)
     if (setTimeRunning) {
       const sDt = rawDt / Math.max(slowFactor * 0.35, 1);
       const stemSetSpeed = 4.2 * sDt;
@@ -1853,7 +1878,6 @@
       if (windingStemPivot) windingStemPivot.rotateOnAxis(stemAxis, stemSetSpeed);
       if (slidingPinionPivot) slidingPinionPivot.rotateOnAxis(stemAxis, stemSetSpeed);
 
-      // Sliding pinion (z=16) -> Setting wheel 450 (Z=20) -> Intermediate 453 (Z=20) -> Minute wheel 260 (Z=42/z=12) -> Cannon 240 (z=14) & Hour 250 (Z=48)
       const sw1Step = stemSetSpeed * (16 / 20);
       const sw2Step = -sw1Step;
       const minStep = -sw2Step * (20 / 42);
