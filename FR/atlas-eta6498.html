@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert — Atlas Interactif 3D Calibre ETA 6498-1 (81 Composants)</title>
+  <title>Swiss Time Expert — Atlas Expo 3D Calibre ETA 6498-1 (81 Composants)</title>
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <style>
     :root {
@@ -37,7 +37,7 @@
       width: 100vw;
       height: 100vh;
       overflow: hidden;
-      background: radial-gradient(circle at 55% 46%, #1d2940 0%, #090d16 100%);
+      background: radial-gradient(circle at 55% 46%, #182236 0%, #090d16 100%);
     }
 
     /* COMPACT TOPBAR (DESKTOP) */
@@ -47,7 +47,7 @@
       left: 0;
       right: 0;
       height: 52px;
-      background: rgba(13, 19, 31, 0.88);
+      background: rgba(13, 19, 31, 0.9);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(212, 175, 55, 0.45);
       display: flex;
@@ -118,6 +118,12 @@
       color: var(--text-gold);
       box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
     }
+    .yt-btn.xray-on {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.32);
+    }
     .yt-icon-btn {
       width: 34px;
       height: 32px;
@@ -125,7 +131,7 @@
       font-size: 0.95rem;
     }
 
-    /* ADAPTIVE LEFT DRAWER (265px STANDARD, EXPANDS TO 360px IN FULLSCREEN) */
+    /* ADAPTIVE LEFT DRAWER (268px STANDARD, EXPANDS TO 365px IN FULLSCREEN) */
     .atlas-drawer {
       position: absolute;
       top: 52px;
@@ -382,11 +388,19 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* CONTEXTUAL TIC / TAC HUD */
-    .tictac-hud {
+    /* CONTEXTUAL TIC / TAC HUD & BARREL CHARGE INDICATOR */
+    .status-hud-stack {
       position: absolute;
       top: 66px;
       right: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      z-index: 24;
+      pointer-events: none;
+    }
+    .tictac-hud, .barrel-hud {
       background: rgba(13, 19, 31, 0.9);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border-gold);
@@ -396,10 +410,9 @@
       flex-direction: column;
       align-items: center;
       gap: 5px;
-      z-index: 24;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
     }
-    .tictac-hud.visible { display: flex; }
+    .tictac-hud.visible, .barrel-hud.visible { display: flex; }
     .tictac-label {
       font-size: 0.65rem;
       text-transform: uppercase;
@@ -441,6 +454,20 @@
       font-size: 0.68rem;
       color: #cbd5e1;
     }
+    .charge-bar-bg {
+      width: 150px;
+      height: 8px;
+      background: #131c2e;
+      border: 1px solid #2c3e5e;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .charge-bar-fill {
+      height: 100%;
+      width: 45%;
+      background: linear-gradient(90deg, #38bdf8, #34d399, #ffd43b);
+      transition: width 0.08s linear;
+    }
 
     /* YOUTUBE-STYLE SLEEK BOTTOM PLAYER BAR */
     .yt-player-bar {
@@ -456,14 +483,14 @@
       align-items: center;
       justify-content: space-between;
       padding: 6px 14px;
-      gap: 10px;
+      gap: 8px;
       z-index: 30;
       transition: opacity 0.25s ease;
     }
     .yt-group {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-wrap: wrap;
     }
     .yt-slider-box {
@@ -476,10 +503,10 @@
       background: rgba(19, 28, 46, 0.72);
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 7px;
-      padding: 4px 9px;
+      padding: 4px 8px;
     }
     .yt-slider-box input[type="range"] {
-      width: 96px;
+      width: 92px;
       accent-color: var(--border-gold);
       cursor: pointer;
     }
@@ -487,7 +514,7 @@
       font-size: 0.7rem;
       font-weight: 700;
       color: var(--accent-cyan);
-      min-width: 68px;
+      min-width: 62px;
       text-align: right;
     }
     .yt-sep {
@@ -496,11 +523,20 @@
       background: rgba(148, 163, 184, 0.24);
     }
 
+    /* EXTRA FULLSCREEN-ONLY CONTROLS */
+    .fullscreen-extra {
+      display: none;
+    }
+    .atlas-shell:fullscreen .fullscreen-extra,
+    .atlas-shell.is-fullscreen .fullscreen-extra {
+      display: inline-flex;
+    }
+
     /* SMARTPHONE PURE TOUCH MODE */
     @media (max-width: 767px) {
       .atlas-topbar,
       .atlas-drawer,
-      .tictac-hud,
+      .status-hud-stack,
       .desktop-only {
         display: none !important;
       }
@@ -533,11 +569,12 @@
     <a href="index.html" class="atlas-brand" title="Retour à l'accueil Swiss Time Expert">
       <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert">
       <div>
-        <div class="atlas-title">Atlas 3D — Calibre ETA 6498-1 (81 Composants)</div>
-        <div class="atlas-subtitle">Tige à 12 h · Lubrification Moebius · Rapports d’engrenages &amp; Éclaté séquentiel</div>
+        <div class="atlas-title">Atlas Expo 3D — Calibre ETA 6498-1 (81 Composants)</div>
+        <div class="atlas-subtitle">Tige à 12 h · Rayons X platines · Lubrification Moebius · Éclaté séquentiel &amp; Cinématique</div>
       </div>
     </a>
     <div class="atlas-top-actions">
+      <button type="button" class="yt-btn" id="btn-xray" title="Rendre uniquement les platines transparentes pour inspecter les rouages internes">🩻 X-Ray Platines</button>
       <button type="button" class="yt-btn" id="btn-toggle-drawer">☰ Composants</button>
       <button type="button" class="yt-btn" id="btn-show-all">👁️ Tout afficher</button>
       <a href="index.html" class="yt-btn">⌂ Accueil</a>
@@ -569,17 +606,25 @@
   <!-- LOADER -->
   <div id="atlas-loader">
     <div class="spinner"></div>
-    <div id="loader-text">Chargement du calibre ETA 6498-1...</div>
+    <div id="loader-text">Chargement d’Atlas Expo — ETA 6498-1...</div>
   </div>
 
-  <!-- CONTEXTUAL TIC/TAC INDICATOR -->
-  <div class="tictac-hud" id="tictac-hud" aria-live="polite">
-    <div class="tictac-label">Échappement à ancre (15 dents · 44°)</div>
-    <div class="tictac-lamps">
-      <div class="lamp-box" id="lamp-tic">TIC</div>
-      <div class="lamp-box" id="lamp-tac">TAC</div>
+  <!-- RIGHT STATUS HUDS (TIC/TAC & MAINSPRING RESERVE) -->
+  <div class="status-hud-stack">
+    <div class="tictac-hud" id="tictac-hud" aria-live="polite">
+      <div class="tictac-label">Échappement à ancre (15 dents · 44°)</div>
+      <div class="tictac-lamps">
+        <div class="lamp-box" id="lamp-tic">TIC</div>
+        <div class="lamp-box" id="lamp-tac">TAC</div>
+      </div>
+      <div class="tictac-sub" id="tictac-detail">Palette d’entrée · 12° / alternance</div>
     </div>
-    <div class="tictac-sub" id="tictac-detail">Palette d’entrée · 12° / alternance</div>
+
+    <div class="barrel-hud" id="barrel-hud" aria-live="polite">
+      <div class="tictac-label">Réserve de marche (Ressort-moteur)</div>
+      <div class="charge-bar-bg"><div class="charge-bar-fill" id="charge-bar-fill"></div></div>
+      <div class="tictac-sub" id="charge-detail">45% (~21 h / 46 h)</div>
+    </div>
   </div>
 
   <!-- 3D CANVAS -->
@@ -587,18 +632,21 @@
 
   <!-- YOUTUBE-STYLE COMPACT BOTTOM PLAYER BAR -->
   <div class="yt-player-bar" id="yt-player-bar">
+    <!-- Left: Marche, Remontage (Pos. 0), Mise à l'heure (Pos. 1), Vitesse -->
     <div class="yt-group">
-      <button type="button" class="yt-btn yt-icon-btn" id="btn-play-pause" title="Marche / Pause">▶</button>
-      <button type="button" class="yt-btn desktop-only" id="btn-wind-toggle" title="Simuler le remontage manuel">🔑 Remontage</button>
+      <button type="button" class="yt-btn yt-icon-btn" id="btn-play-pause" title="Marche / Pause (Échappement & Spiral respirant)">▶</button>
+      <button type="button" class="yt-btn desktop-only" id="btn-wind-toggle" title="Position 0 : Remontage manuel (armage ressort + flexion cliquet)">🔑 Remontage</button>
+      <button type="button" class="yt-btn desktop-only" id="btn-set-toggle" title="Position 1 : Mise à l’heure (traction tige/tirette + minuterie)">🕒 Mise à l’heure</button>
 
       <div class="yt-slider-box desktop-only">
         <label for="speed-slider">Vitesse</label>
         <input type="range" id="speed-slider" min="1" max="20" value="12">
         <span class="yt-readout" id="speed-label">1/12×</span>
-        <button type="button" class="yt-btn" id="btn-realtime-burst" style="padding:2px 6px;font-size:0.7rem;" title="Vitesse réelle 18'000 A/h pendant 15 s">1× (15s)</button>
+        <button type="button" class="yt-btn fullscreen-extra" id="btn-realtime-burst" style="padding:2px 6px;font-size:0.7rem;" title="Vitesse réelle 18'000 A/h pendant 15 s">1× (15s)</button>
       </div>
     </div>
 
+    <!-- Center: Sequential Explosion Slider -->
     <div class="yt-group">
       <div class="yt-slider-box">
         <label for="explode-slider">💥 Éclaté</label>
@@ -607,10 +655,13 @@
       </div>
     </div>
 
+    <!-- Right: Zoom +/- , Hand Pan Tool, Fullscreen-extra camera shortcuts, Fullscreen -->
     <div class="yt-group desktop-only">
       <button type="button" class="yt-btn yt-icon-btn" id="btn-zoom-in" title="Zoom avant (+)">＋</button>
       <button type="button" class="yt-btn yt-icon-btn" id="btn-zoom-out" title="Zoom arrière (−)">－</button>
       <button type="button" class="yt-btn yt-icon-btn" id="btn-pan-mode" title="Mode Main : déplacer le mouvement à la souris / au pavé tactile">✋</button>
+      <button type="button" class="yt-btn fullscreen-extra" id="btn-view-bridges" title="Vue côté ponts">Ponts</button>
+      <button type="button" class="yt-btn fullscreen-extra" id="btn-view-dial" title="Vue côté cadran (minuterie / tirette)">Cadran</button>
       <span class="yt-sep"></span>
       <button type="button" class="yt-btn" id="btn-fullscreen" title="Plein écran / Quitter plein écran">⛶ Plein écran</button>
     </div>
@@ -698,12 +749,12 @@
 
     // 06_Regulateur (22)
     { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '705', name: 'Roue d’échappement', obj: '705 Escape wheel-1__Imported1', mat: 'Acier trempé poli', teeth: 'Z = 15 dents / z = 6', ratio: '600 : 1 (vs centre · 1 tr/6 s)', lube: 'Moebius 9010 (pivots uniquement)', note: 'Avance de 12° (½ dent) à chaque alternance TIC/TAC (30 pas = 1 tour en 6 s).' },
-    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '710-1', name: 'Ancre suisse — Palette rubis d’entrée (TIC)', obj: '710 Pallet fork-1__Imported1', mat: 'Rubis synthétique poli', teeth: 'Levée 44°', ratio: '2,5 Hz (5 alt/s)', lube: 'Moebius 9415 (plan d’impulsion)', note: 'Reçoit l’impulsion du dent de roue d’échappement sur la phase TIC.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '710-1', name: 'Ancre suisse — Palette rubis d’entrée (TIC)', obj: '710 Pallet fork-1__Imported1', mat: 'Rubis synthétique poli', teeth: 'Levée 44°', ratio: '2,5 Hz (5 alt/s)', lube: 'Moebius 9415 (plan d’impulsion)', note: 'Reçoit l’impulsion de la dent de roue d’échappement sur la phase TIC.' },
     { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '710-2', name: 'Ancre suisse — Corps, fourchette et dard', obj: '710 Pallet fork-1__Imported2', mat: 'Acier trempé poli', teeth: '—', ratio: '18’000 A/h', lube: 'À sec (pivots & cornes)', note: 'Distribue l’énergie au balancier ; dard de sécurité contre le renversement.' },
-    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '710-3', name: 'Ancre suisse — Palette rubis de sortie (TAC)', obj: '710 Pallet fork-1__Imported3', mat: 'Rubis synthétique poli', teeth: 'Levée 44°', ratio: '2,5 Hz (5 alt/s)', lube: 'Moebius 9415 (plan d’impulsion)', note: 'Reçoit l’impulsion du dent de roue d’échappement sur la phase TAC.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '710-3', name: 'Ancre suisse — Palette rubis de sortie (TAC)', obj: '710 Pallet fork-1__Imported3', mat: 'Rubis synthétique poli', teeth: 'Levée 44°', ratio: '2,5 Hz (5 alt/s)', lube: 'Moebius 9415 (plan d’impulsion)', note: 'Reçoit l’impulsion de la dent de roue d’échappement sur la phase TAC.' },
     { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-1', name: 'Balancier — Double plateau et cheville rubis', obj: '721 Balance-1__Imported1', mat: 'Acier poli & rubis', teeth: '—', ratio: '—', lube: 'À sec (jamais d’huile)', note: 'L’ellipse rubis entre dans la fourchette d’ancre au point mort pour déclencher TIC/TAC.' },
     { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-2', name: 'Balancier — Axe de balancier', obj: '721 Balance-1__Imported2', mat: 'Acier trempé poli', teeth: 'Pivots coniques', ratio: '—', lube: 'Moebius 9010 (via Incabloc)', note: 'Pivots fins logés dans les pierres percées amorties Incabloc.' },
-    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-3', name: 'Balancier — Virole et spiral plat', obj: '721 Balance-1__Imported3', mat: 'Alliage Nivarox auto-compensateur', teeth: '2,5 Hz (18’000 A/h)', ratio: 'T = 0,40 s / cycle', lube: 'À sec (dégraissé)', note: 'Assure le couple de rappel isochrone ; sa longueur active règle la marche.' },
+    { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-3', name: 'Balancier — Virole et spiral plat (respirant)', obj: '721 Balance-1__Imported3', mat: 'Alliage Nivarox auto-compensateur', teeth: '2,5 Hz (18’000 A/h)', ratio: 'T = 0,40 s / cycle', lube: 'À sec (dégraissé)', note: 'Se dilate et se contracte concentriquement (« respire ») à chaque alternance.' },
     { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-4', name: 'Balancier — Assiette / Serre-virole', obj: '721 Balance-1__Imported4', mat: 'Laiton / maillechort', teeth: '—', ratio: '—', lube: 'À sec', note: 'Liaison chassée solidarisant la serre du balancier sur son axe.' },
     { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-5', name: 'Balancier — Serre annulaire (à vis/masses)', obj: '721 Balance-1__Imported5', mat: 'Glucydur / laiton doré', teeth: '—', ratio: '—', lube: 'À sec', note: 'Organe inertiel grand diamètre (inertie élevée, excellente stabilité chronométrique).' },
     { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '303-1', name: 'Raquetterie ETACHRON — Index / Flèche', obj: '303 Two–piece regulator with pointer-1__Imported1', mat: 'Acier poli', teeth: '—', ratio: '—', lube: 'À sec', note: 'Indicateur de réglage fin avance (+) / retard (–) gradué sur le coq.' },
@@ -723,7 +774,7 @@
 
   const catalogByObj = new Map(PARTS_CATALOG.map(p => [p.obj, p]));
 
-  // THREE.JS SETUP
+  // THREE.JS SETUP WITH ANTI-GLARE CALIBRATED LIGHTING
   const container = document.getElementById('canvas-atlas');
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, container.clientWidth / container.clientHeight, 0.01, 200);
@@ -736,17 +787,23 @@
   renderer.setSize(container.clientWidth, container.clientHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.32;
+  // Anti-glare exposure (prevents blinding specular reflections on polished steel & screws)
+  renderer.toneMappingExposure = 0.96;
   container.appendChild(renderer.domElement);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environment = envTex;
+  scene.environmentIntensity = 0.55;
 
-  const dirLight1 = new THREE.DirectionalLight(0xffffff, 2.15);
+  const hemiLight = new THREE.HemisphereLight(0xe2e8f0, 0x1e293b, 0.85);
+  scene.add(hemiLight);
+
+  const dirLight1 = new THREE.DirectionalLight(0xfffaf0, 1.15);
   dirLight1.position.set(4, 7, 5);
   scene.add(dirLight1);
 
-  const dirLight2 = new THREE.DirectionalLight(0x9ec5ff, 1.15);
+  const dirLight2 = new THREE.DirectionalLight(0x9ec5ff, 0.65);
   dirLight2.position.set(-5, -3, -4);
   scene.add(dirLight2);
 
@@ -762,31 +819,39 @@
 
   const meshesByCatalogObj = new Map();
   const meshBaseLocalPos = new WeakMap();
+  const meshBaseScale = new WeakMap();
   const meshOrigMat = new WeakMap();
   const pickableMeshes = [];
 
   let selectedObjName = null;
   let isolatedObjName = null;
   let activeGroupIsolation = null;
+  let xrayPlatesActive = false;
 
   let animRunning = false;
   let windRunning = false;
+  let setTimeRunning = false;
   let panModeActive = false;
   let slowFactor = 12;
   let realtimeBurstTimer = null;
   let simTime = 0;
 
+  // Mainspring power reserve state (0.0 = unwound, 1.0 = fully wound)
+  let mainspringReserve = 0.45;
+
   let movementNormal = new THREE.Vector3(0, 1, 0);
   let stemAxis = new THREE.Vector3(0, 0, -1);
 
-  // Kinematic pivots (wheels + pinions grouped on jewel-anchored centers)
+  // Kinematic pivots
   let balancePivot = null;
+  let hairspringMesh = null;
   let palletPivot = null;
   let escapePivot = null;
   let secondPivot = null;
   let thirdPivot = null;
   let centrePivot = null;
   let barrelPivot = null;
+  let barrelArborMesh = null;
   let cannonPinionPivot = null;
   let minuteWheelPivot = null;
   let hourWheelPivot = null;
@@ -796,10 +861,19 @@
   let windingPinionPivot = null;
   let slidingPinionPivot = null;
   let windingStemPivot = null;
+  let settingWheel1Pivot = null; // 450
+  let settingWheel2Pivot = null; // 453
 
   let clickFlexPivot = null;
+  let yokePivot = null;
   let yokeSpringFlexPivot = null;
+  let settingLeverPivot = null;
   let jumperFlexPivot = null;
+
+  // Base positions for crown pull (Position 0 -> Position 1)
+  let stemBasePos = null;
+  let slidingBasePos = null;
+  let settingLeverBasePos = null;
 
   function resolveCatalogKey(meshObj) {
     let cur = meshObj;
@@ -882,17 +956,28 @@
   const lampTicEl = document.getElementById('lamp-tic');
   const lampTacEl = document.getElementById('lamp-tac');
   const tictacDetailEl = document.getElementById('tictac-detail');
+  const barrelHudEl = document.getElementById('barrel-hud');
+  const chargeBarFillEl = document.getElementById('charge-bar-fill');
+  const chargeDetailEl = document.getElementById('charge-detail');
   const speedSliderEl = document.getElementById('speed-slider');
   const speedLabelEl = document.getElementById('speed-label');
   const explodeSliderEl = document.getElementById('explode-slider');
   const explodePhaseLabelEl = document.getElementById('explode-phase-label');
   const drawerEl = document.getElementById('atlas-drawer');
+  const xrayBtn = document.getElementById('btn-xray');
 
   function toggleDrawer() {
     drawerEl.classList.toggle('collapsed');
   }
   document.getElementById('btn-toggle-drawer').addEventListener('click', toggleDrawer);
   document.getElementById('drawer-tab').addEventListener('click', toggleDrawer);
+
+  // X-RAY PLATINES ONLY (MAKES ONLY MAIN PLATE TRANSPARENT SO INTERNAL GEARS CAN BE CLICKED EASILY)
+  xrayBtn.addEventListener('click', () => {
+    xrayPlatesActive = !xrayPlatesActive;
+    xrayBtn.classList.toggle('xray-on', xrayPlatesActive);
+    applyVisibilityAndHighlight();
+  });
 
   function renderSidebar() {
     const q = searchInput.value.trim().toLowerCase();
@@ -989,29 +1074,35 @@
       : null;
 
     meshesByCatalogObj.forEach((meshList, objName) => {
+      const isMainPlateBody = objName === '100 Main Plate-1__Imported1';
+
       let dimmed = false;
       if (isolatedObjName) {
         dimmed = objName !== isolatedObjName;
-      } else if (selectedObjName && !allowedInGroup) {
-        dimmed = objName !== selectedObjName;
       } else if (allowedInGroup) {
         dimmed = !allowedInGroup.has(objName);
+      } else if (xrayPlatesActive && isMainPlateBody && selectedObjName !== objName) {
+        // X-Ray button makes ONLY the Main Plate transparent
+        dimmed = true;
       }
 
       meshList.forEach(mesh => {
         const orig = meshOrigMat.get(mesh);
         if (!orig) return;
 
+        // Allow raycaster to pass right through X-Ray plate so internal gears are directly clickable
+        mesh.userData.xrayGhost = Boolean(xrayPlatesActive && isMainPlateBody && selectedObjName !== objName);
+
         if (objName === selectedObjName) {
           mesh.material = orig.clone();
           if ('emissive' in mesh.material) {
             mesh.material.emissive.setHex(0xd4af37);
-            mesh.material.emissiveIntensity = 0.62;
+            mesh.material.emissiveIntensity = 0.65;
           }
         } else if (dimmed) {
           const ghost = orig.clone();
           ghost.transparent = true;
-          ghost.opacity = 0.14;
+          ghost.opacity = isMainPlateBody && xrayPlatesActive ? 0.14 : 0.16;
           ghost.depthWrite = false;
           mesh.material = ghost;
         } else {
@@ -1020,10 +1111,10 @@
       });
     });
 
-    updateTicTacHudVisibility();
+    updateContextHudsVisibility();
   }
 
-  function updateTicTacHudVisibility() {
+  function updateContextHudsVisibility() {
     const isEscapementSelected = selectedObjName && (
       selectedObjName.startsWith('710 Pallet fork') ||
       selectedObjName.startsWith('705 Escape wheel') ||
@@ -1031,6 +1122,17 @@
     );
     const isReadableSlowMo = animRunning && slowFactor >= 4;
     tictacHudEl.classList.toggle('visible', Boolean(isEscapementSelected && isReadableSlowMo));
+
+    const isBarrelSelected = selectedObjName && selectedObjName.startsWith('180 Movement barrel');
+    barrelHudEl.classList.toggle('visible', Boolean(windRunning || isBarrelSelected));
+    updateReserveUI();
+  }
+
+  function updateReserveUI() {
+    const pct = Math.round(mainspringReserve * 100);
+    const hours = (mainspringReserve * 46).toFixed(1).replace('.', ',');
+    chargeBarFillEl.style.width = `${pct}%`;
+    chargeDetailEl.textContent = `${pct}% (~${hours} h / 46 h)`;
   }
 
   function focusOnCatalogObj(objName) {
@@ -1276,7 +1378,7 @@
       root.position.sub(alignedCenter);
       movementGroup.updateMatrixWorld(true);
 
-      // Compute exact stem vector in movementGroup local space for winding animation
+      // Compute exact stem vector in movementGroup local space
       const stemTipLocal = getCenterOfObjects(['401 Winding stem-1__Imported1']);
       const slidingLocal = getCenterOfObjects(['410 Sliding pinion-1__Imported1']);
       if (stemTipLocal && slidingLocal) {
@@ -1297,6 +1399,14 @@
         ['Incabloc over-1__Imported2', 'Incabloc under-1__Imported3']
       );
 
+      // Keep direct reference to hairspring mesh (721-3) for concentric "breathing" radial pulse
+      const hairspringList = getMeshesForObjNames(['721 Balance-1__Imported3']);
+      if (hairspringList.length > 0) {
+        hairspringMesh = hairspringList[0];
+        meshBaseScale.set(hairspringMesh, hairspringMesh.scale.clone());
+      }
+
+      // Anchor pallet fork strictly on pallet staff jewel center (125-R / 100-D)
       palletPivot = buildPivotWithJewelAnchor(
         [
           '710 Pallet fork-1__Imported1',
@@ -1340,6 +1450,8 @@
         '180 Movement barrel complete-1__Imported3',
         '180 Movement barrel complete-1__Imported4'
       ]);
+      const arborList = getMeshesForObjNames(['180 Movement barrel complete-1__Imported3']);
+      if (arborList.length > 0) barrelArborMesh = arborList[0];
 
       cannonPinionPivot = buildPivotWithJewelAnchor(['240 Driver Cannon Pinion-1__Imported1']);
       minuteWheelPivot = buildPivotWithJewelAnchor(['260 Minute wheel-1__Imported1']);
@@ -1350,10 +1462,18 @@
       windingPinionPivot = buildPivotWithJewelAnchor(['407 Winding pinion-1__Imported1']);
       slidingPinionPivot = buildPivotWithJewelAnchor(['410 Sliding pinion-1__Imported1']);
       windingStemPivot = buildPivotWithJewelAnchor(['401 Winding stem-1__Imported1']);
+      settingWheel1Pivot = buildPivotWithJewelAnchor(['450 Setting Wheel-1__Imported1']);
+      settingWheel2Pivot = buildPivotWithJewelAnchor(['453 Intermediate Setting Wheel-1__Imported1']);
 
       clickFlexPivot = buildFlexPivot(['425 Click-1__Imported1'], ['5425 Screw for click-1__Imported1']);
-      jumperFlexPivot = buildFlexPivot(['445M Setting Lever Jumper-1__Imported1'], ['5445 Screw for combined setting lever-1__Imported1']);
+      yokePivot = buildFlexPivot(['435 Yoke-1__Imported1'], ['440 Yoke Spring Compressed-1__Imported1']);
       yokeSpringFlexPivot = buildFlexPivot(['440 Yoke Spring Compressed-1__Imported1'], ['435 Yoke-1__Imported1']);
+      settingLeverPivot = buildFlexPivot(['443M Setting Lever-1__Imported1'], ['5443 Screw for setting lever-1__Imported1']);
+      jumperFlexPivot = buildFlexPivot(['445M Setting Lever Jumper-1__Imported1'], ['5445 Screw for combined setting lever-1__Imported1']);
+
+      if (windingStemPivot) stemBasePos = windingStemPivot.position.clone();
+      if (slidingPinionPivot) slidingBasePos = slidingPinionPivot.position.clone();
+      if (settingLeverPivot) settingLeverBasePos = settingLeverPivot.position.clone();
 
       pickableMeshes.forEach(m => {
         if (!meshBaseLocalPos.has(m)) {
@@ -1366,7 +1486,7 @@
     },
     (xhr) => {
       if (xhr.total > 0) {
-        loaderText.textContent = `Chargement ETA 6498-1 : ${Math.round((xhr.loaded / xhr.total) * 100)}%`;
+        loaderText.textContent = `Chargement Atlas Expo : ${Math.round((xhr.loaded / xhr.total) * 100)}%`;
       }
     },
     (err) => {
@@ -1375,7 +1495,7 @@
     }
   );
 
-  // RAYCASTER CLICK
+  // RAYCASTER CLICK (SKIPS X-RAY GHOST PLATE SO INTERNAL PARTS ARE CLICKABLE DIRECTLY)
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   let downPos = { x: 0, y: 0 };
@@ -1390,8 +1510,9 @@
     pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     raycaster.setFromCamera(pointer, camera);
     const hits = raycaster.intersectObjects(pickableMeshes, false);
-    if (hits.length > 0) {
-      const hitName = hits[0].object.userData.catalogObj || hits[0].object.name;
+    const validHit = hits.find(h => !h.object.userData.xrayGhost);
+    if (validHit) {
+      const hitName = validHit.object.userData.catalogObj || validHit.object.name;
       if (hitName) selectPart(hitName, false);
     }
   });
@@ -1410,22 +1531,52 @@
     isolatedObjName = null;
     selectedObjName = null;
     activeGroupIsolation = null;
+    xrayPlatesActive = false;
+    xrayBtn.classList.remove('xray-on');
     groupFilter.value = 'ALL';
     searchInput.value = '';
     renderSidebar();
     applyVisibilityAndHighlight();
   });
 
+  // CROWN & TIRETTE POSITION HELPER (Pos 0 = Winding, Pos 1 = Hand-setting pulled outward)
+  function setKeylessWorksPosition(isSettingPos1) {
+    const pullDist = isSettingPos1 ? 0.14 : 0.0;
+    if (windingStemPivot && stemBasePos) {
+      windingStemPivot.position.copy(stemBasePos).addScaledVector(stemAxis, pullDist);
+    }
+    if (slidingPinionPivot && slidingBasePos) {
+      // Sliding pinion shifts toward dial/setting wheels (opposite to crown pull)
+      slidingPinionPivot.position.copy(slidingBasePos).addScaledVector(stemAxis, -pullDist * 0.72);
+    }
+    if (settingLeverPivot) {
+      settingLeverPivot.setRotationFromAxisAngle(movementNormal, isSettingPos1 ? 0.11 : 0);
+    }
+    if (yokePivot) {
+      yokePivot.setRotationFromAxisAngle(movementNormal, isSettingPos1 ? -0.10 : 0);
+    }
+    if (jumperFlexPivot) {
+      jumperFlexPivot.setRotationFromAxisAngle(movementNormal, isSettingPos1 ? 0.05 : 0);
+    }
+  }
+
+  function stopAllModes() {
+    animRunning = false;
+    windRunning = false;
+    setTimeRunning = false;
+    playPauseBtn.classList.remove('active');
+    playPauseBtn.textContent = '▶';
+    windBtn.classList.remove('active');
+    setBtn.classList.remove('active');
+    setKeylessWorksPosition(false);
+    updateContextHudsVisibility();
+  }
+
   // EXPLODE SLIDER
   explodeSliderEl.addEventListener('input', (e) => {
     const val = Number(e.target.value);
-    if (val > 0 && (animRunning || windRunning)) {
-      animRunning = false;
-      windRunning = false;
-      playPauseBtn.classList.remove('active');
-      playPauseBtn.textContent = '▶';
-      windBtn.classList.remove('active');
-      updateTicTacHudVisibility();
+    if (val > 0 && (animRunning || windRunning || setTimeRunning)) {
+      stopAllModes();
     }
     applySequentialExplosion(val);
   });
@@ -1433,7 +1584,7 @@
   // SPEED SLIDER & 15s REALTIME BURST
   function updateSpeedUI() {
     speedLabelEl.textContent = slowFactor === 1 ? '1× Réel' : `1/${slowFactor}×`;
-    updateTicTacHudVisibility();
+    updateContextHudsVisibility();
   }
 
   speedSliderEl.addEventListener('input', (e) => {
@@ -1454,6 +1605,10 @@
     updateSpeedUI();
 
     if (!animRunning) {
+      if (Number(explodeSliderEl.value) > 0) {
+        explodeSliderEl.value = '0';
+        applySequentialExplosion(0);
+      }
       animRunning = true;
       playPauseBtn.classList.add('active');
       playPauseBtn.textContent = '⏸';
@@ -1470,28 +1625,61 @@
     }, 15000);
   });
 
-  // PLAY / PAUSE
+  // PLAY / PAUSE (MARCHE)
   const playPauseBtn = document.getElementById('btn-play-pause');
   playPauseBtn.addEventListener('click', () => {
     if (Number(explodeSliderEl.value) > 0) {
       explodeSliderEl.value = '0';
       applySequentialExplosion(0);
     }
+    if (setTimeRunning) {
+      setTimeRunning = false;
+      setBtn.classList.remove('active');
+      setKeylessWorksPosition(false);
+    }
     animRunning = !animRunning;
     playPauseBtn.classList.toggle('active', animRunning);
     playPauseBtn.textContent = animRunning ? '⏸' : '▶';
-    updateTicTacHudVisibility();
+    updateContextHudsVisibility();
   });
 
-  // REMONTAGE
+  // REMONTAGE (POSITION 0: WINDING)
   const windBtn = document.getElementById('btn-wind-toggle');
   windBtn.addEventListener('click', () => {
     if (Number(explodeSliderEl.value) > 0) {
       explodeSliderEl.value = '0';
       applySequentialExplosion(0);
     }
+    if (setTimeRunning) {
+      setTimeRunning = false;
+      setBtn.classList.remove('active');
+    }
     windRunning = !windRunning;
     windBtn.classList.toggle('active', windRunning);
+    setKeylessWorksPosition(false);
+    updateContextHudsVisibility();
+  });
+
+  // MISE A L'HEURE (POSITION 1: CROWN & TIRETTE PULLED OUTWARD, DRIVING SETTING WHEELS & MOTION WORKS)
+  const setBtn = document.getElementById('btn-set-toggle');
+  setBtn.addEventListener('click', () => {
+    if (Number(explodeSliderEl.value) > 0) {
+      explodeSliderEl.value = '0';
+      applySequentialExplosion(0);
+    }
+    if (windRunning) {
+      windRunning = false;
+      windBtn.classList.remove('active');
+    }
+    if (animRunning) {
+      animRunning = false;
+      playPauseBtn.classList.remove('active');
+      playPauseBtn.textContent = '▶';
+    }
+    setTimeRunning = !setTimeRunning;
+    setBtn.classList.toggle('active', setTimeRunning);
+    setKeylessWorksPosition(setTimeRunning);
+    updateContextHudsVisibility();
   });
 
   // ZOOM +/- & HAND PAN MODE
@@ -1520,7 +1708,7 @@
     }
   });
 
-  // FULLSCREEN & EXIT FULLSCREEN (ALSO EXPANDS LEFT DRAWER AUTOMATICALLY)
+  // FULLSCREEN & EXTRA FULLSCREEN CAMERA PRESETS
   const fsBtn = document.getElementById('btn-fullscreen');
   const shellEl = document.getElementById('atlas-shell');
   function syncFullscreenButton() {
@@ -1538,6 +1726,17 @@
   });
   document.addEventListener('fullscreenchange', syncFullscreenButton);
 
+  document.getElementById('btn-view-bridges').addEventListener('click', () => {
+    controls.target.set(0, 0, 0);
+    camera.position.set(0.95, 2.75, 2.55);
+    controls.update();
+  });
+  document.getElementById('btn-view-dial').addEventListener('click', () => {
+    controls.target.set(0, 0, 0);
+    camera.position.set(-0.95, -2.75, 2.55);
+    controls.update();
+  });
+
   window.addEventListener('resize', () => {
     camera.aspect = container.clientWidth / container.clientHeight;
     camera.updateProjectionMatrix();
@@ -1547,7 +1746,7 @@
   renderSidebar();
   updateSpeedUI();
 
-  // KINEMATIC SIMULATION LOOP (18'000 A/h = 2.5 Hz = 5 beats/sec)
+  // KINEMATIC SIMULATION LOOP (18'000 A/h = 2.5 Hz = 5 beats/sec + Breathing Hairspring + Winding + Hand-Setting)
   const clock = new THREE.Clock();
 
   function animate() {
@@ -1558,9 +1757,23 @@
       const dt = rawDt / slowFactor;
       simTime += dt;
 
+      // Discharge mainspring gradually during running
+      mainspringReserve = Math.max(0.0, mainspringReserve - dt * 0.0025);
+      if (barrelHudEl.classList.contains('visible')) updateReserveUI();
+
       const freq = 2.5;
       const phase = simTime * freq * Math.PI * 2;
-      const balanceAngle = Math.sin(phase) * 2.15;
+      const swingNorm = Math.sin(phase);
+      const balanceAngle = swingNorm * 2.15;
+
+      // Breathing hairspring (radial expansion & contraction in XZ plane synchronized with balance oscillation)
+      if (hairspringMesh) {
+        const bs = meshBaseScale.get(hairspringMesh);
+        if (bs) {
+          const breath = 1.0 + swingNorm * 0.065;
+          hairspringMesh.scale.set(bs.x * breath, bs.y, bs.z * breath);
+        }
+      }
 
       const halfCycles = simTime * freq * 2;
       const beatIndex = Math.floor(halfCycles);
@@ -1604,9 +1817,14 @@
       if (hourWheelPivot) hourWheelPivot.setRotationFromAxisAngle(movementNormal, hourAngle);
     }
 
+    // POSITION 0: REMONTAGE (WINDING)
     if (windRunning) {
       const wDt = rawDt / Math.max(slowFactor * 0.35, 1);
       const crownSpeed = 2.6 * wDt;
+
+      // Increase mainspring reserve while winding
+      mainspringReserve = Math.min(1.0, mainspringReserve + wDt * 0.085);
+      if (barrelHudEl.classList.contains('visible')) updateReserveUI();
 
       const stemStep = crownSpeed * (44 / 18);
       if (windingStemPivot) windingStemPivot.rotateOnAxis(stemAxis, stemStep);
@@ -1614,15 +1832,39 @@
       if (windingPinionPivot) windingPinionPivot.rotateOnAxis(stemAxis, stemStep);
 
       if (crownWheelPivot) crownWheelPivot.rotateOnAxis(movementNormal, -crownSpeed);
-      if (ratchetPivot) ratchetPivot.rotateOnAxis(movementNormal, crownSpeed * (44 / 62));
+      const ratchetStep = crownSpeed * (44 / 62);
+      if (ratchetPivot) ratchetPivot.rotateOnAxis(movementNormal, ratchetStep);
+      if (barrelArborMesh) barrelArborMesh.rotateOnAxis(movementNormal, ratchetStep);
 
-      const toothPhase = ((performance.now() * 0.001) / Math.max(slowFactor * 0.35, 1)) * crownSpeed * (44 / 62) * 62;
+      // Click (425) flexes tooth-by-tooth on the 62-tooth ratchet
+      const toothPhase = ((performance.now() * 0.001) / Math.max(slowFactor * 0.35, 1)) * ratchetStep * 62;
       const toothFrac = toothPhase - Math.floor(toothPhase);
       const flexAngle = (toothFrac < 0.82 ? (toothFrac / 0.82) : (1 - (toothFrac - 0.82) / 0.18)) * 0.065;
 
       if (clickFlexPivot) clickFlexPivot.setRotationFromAxisAngle(movementNormal, flexAngle);
-      if (jumperFlexPivot) jumperFlexPivot.setRotationFromAxisAngle(movementNormal, flexAngle * 0.35);
       if (yokeSpringFlexPivot) yokeSpringFlexPivot.setRotationFromAxisAngle(movementNormal, -flexAngle * 0.25);
+    }
+
+    // POSITION 1: MISE A L'HEURE (HAND-SETTING: STEM & SLIDING PINION DRIVE SETTING WHEELS & MOTION WORKS)
+    if (setTimeRunning) {
+      const sDt = rawDt / Math.max(slowFactor * 0.35, 1);
+      const stemSetSpeed = 4.2 * sDt;
+
+      if (windingStemPivot) windingStemPivot.rotateOnAxis(stemAxis, stemSetSpeed);
+      if (slidingPinionPivot) slidingPinionPivot.rotateOnAxis(stemAxis, stemSetSpeed);
+
+      // Sliding pinion (z=16) -> Setting wheel 450 (Z=20) -> Intermediate 453 (Z=20) -> Minute wheel 260 (Z=42/z=12) -> Cannon 240 (z=14) & Hour 250 (Z=48)
+      const sw1Step = stemSetSpeed * (16 / 20);
+      const sw2Step = -sw1Step;
+      const minStep = -sw2Step * (20 / 42);
+      const cannonStep = -minStep * (42 / 14);
+      const hourStep = -minStep * (12 / 48);
+
+      if (settingWheel1Pivot) settingWheel1Pivot.rotateOnAxis(movementNormal, sw1Step);
+      if (settingWheel2Pivot) settingWheel2Pivot.rotateOnAxis(movementNormal, sw2Step);
+      if (minuteWheelPivot) minuteWheelPivot.rotateOnAxis(movementNormal, minStep);
+      if (cannonPinionPivot) cannonPinionPivot.rotateOnAxis(movementNormal, cannonStep);
+      if (hourWheelPivot) hourWheelPivot.rotateOnAxis(movementNormal, hourStep);
     }
 
     controls.update();
