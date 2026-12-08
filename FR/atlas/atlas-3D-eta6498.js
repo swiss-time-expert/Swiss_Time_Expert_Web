@@ -10,7 +10,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { PARTS_CATALOG } from './atlas-tabella81-eta6498.js';
 
 const MODEL_URL = '../../ETA_6498-1_Movement_parts.glb';
-const LOADER_CIRCUMFERENCE = 2 * Math.PI * 52; // r = 52 -> ~326.73
+const LOADER_CIRCUMFERENCE = 2 * Math.PI * 52;
 
 // BLENDER RUBY PIVOT COORDINATES FOR PALLET FORK (125 Pallet bridge-1__Imported2 / mesh1804_mesh)
 const PALLET_JEWEL_BLENDER_XYZ = { x: -0.007885, y: 0.0008, z: -0.007145 };
@@ -45,7 +45,12 @@ const loaderText = document.getElementById('loader-text');
 
 // THREE.JS SETUP WITH ANTI-GLARE CALIBRATED LIGHTING
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(35, Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight), 0.01, 200);
+const camera = new THREE.PerspectiveCamera(
+  35,
+  Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight),
+  0.01,
+  200
+);
 
 const initialCamPos = new THREE.Vector3(1.15, 2.55, 2.75);
 camera.position.copy(initialCamPos);
@@ -231,19 +236,20 @@ function buildFlexPivot(springObjNames, anchorScrewObjNames) {
 
 // DRAWER TOGGLE
 function toggleDrawer() {
-  drawerEl.classList.toggle('collapsed');
+  drawerEl?.classList.toggle('collapsed');
 }
-document.getElementById('btn-toggle-drawer').addEventListener('click', toggleDrawer);
-document.getElementById('drawer-tab').addEventListener('click', toggleDrawer);
+document.getElementById('btn-toggle-drawer')?.addEventListener('click', toggleDrawer);
+document.getElementById('drawer-tab')?.addEventListener('click', toggleDrawer);
 
 // X-RAY PLATINES ONLY
-xrayBtn.addEventListener('click', () => {
+xrayBtn?.addEventListener('click', () => {
   xrayPlatesActive = !xrayPlatesActive;
   xrayBtn.classList.toggle('xray-on', xrayPlatesActive);
   applyVisibilityAndHighlight();
 });
 
 function renderSidebar() {
+  if (!partsListEl || !searchInput || !groupFilter || !visibleCountEl) return;
   const q = searchInput.value.trim().toLowerCase();
   const grp = groupFilter.value;
 
@@ -332,7 +338,7 @@ function renderSidebar() {
 }
 
 function applyVisibilityAndHighlight() {
-  if (!isModelReady) return;
+  if (!isModelReady || !groupFilter) return;
   const activeGrp = activeGroupIsolation || (groupFilter.value !== 'ALL' ? groupFilter.value : null);
   const allowedInGroup = activeGrp
     ? new Set(PARTS_CATALOG.filter(p => p.group === activeGrp).map(p => p.obj))
@@ -385,18 +391,18 @@ function updateContextHudsVisibility() {
     selectedObjName.startsWith('721 Balance')
   );
   const isReadableSlowMo = animRunning && slowFactor >= 4;
-  tictacHudEl.classList.toggle('visible', Boolean(isEscapementSelected && isReadableSlowMo));
+  tictacHudEl?.classList.toggle('visible', Boolean(isEscapementSelected && isReadableSlowMo));
 
   const isBarrelSelected = selectedObjName && selectedObjName.startsWith('180 Movement barrel');
-  barrelHudEl.classList.toggle('visible', Boolean(windRunning || isBarrelSelected));
+  barrelHudEl?.classList.toggle('visible', Boolean(windRunning || isBarrelSelected));
   updateReserveUI();
 }
 
 function updateReserveUI() {
   const pct = Math.round(mainspringReserve * 100);
   const hours = (mainspringReserve * 46).toFixed(1).replace('.', ',');
-  chargeBarFillEl.style.width = `${pct}%`;
-  chargeDetailEl.textContent = `${pct}% (~${hours} h / 46 h)`;
+  if (chargeBarFillEl) chargeBarFillEl.style.width = `${pct}%`;
+  if (chargeDetailEl) chargeDetailEl.textContent = `${pct}% (~${hours} h / 46 h)`;
 }
 
 function focusOnCatalogObj(objName) {
@@ -418,12 +424,12 @@ function selectPart(objName, shouldFocus = false) {
   selectedObjName = objName;
   isolatedObjName = null;
   if (window.innerWidth >= 768) {
-    drawerEl.classList.remove('collapsed');
+    drawerEl?.classList.remove('collapsed');
   }
   renderSidebar();
   applyVisibilityAndHighlight();
 
-  const activeEl = partsListEl.querySelector(`.part-item[data-obj="${CSS.escape(objName)}"]`);
+  const activeEl = partsListEl?.querySelector(`.part-item[data-obj="${CSS.escape(objName)}"]`);
   if (activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 
   if (shouldFocus) focusOnCatalogObj(objName);
@@ -474,7 +480,6 @@ const LAYER_OFFSETS = {
   '710 Pallet fork-1__Imported1': 0.48,
   '710 Pallet fork-1__Imported2': 0.48,
   '710 Pallet fork-1__Imported3': 0.48,
-
   '415 Ratchet wheel-1__Imported1': 0.94,
   '420 Crown wheel-1__Imported1': 0.94,
   '422 Crown wheel ring-1__Imported1': 0.90,
@@ -482,7 +487,6 @@ const LAYER_OFFSETS = {
   '105M Barrel bridge-1__Imported1': 0.76,
   '105M Barrel bridge-1__Imported2': 0.76,
   '105M Barrel bridge-1__Imported3': 0.76,
-
   '110 Train wheel bridge-1__Imported1': 0.76,
   '110 Train wheel bridge-1__Imported2': 0.76,
   '110 Train wheel bridge-1__Imported3': 0.76,
@@ -503,8 +507,6 @@ const LAYER_OFFSETS = {
   '180 Movement barrel complete-1__Imported2': 0.36,
   '180 Movement barrel complete-1__Imported3': 0.36,
   '180 Movement barrel complete-1__Imported4': 0.36,
-
-  // Dial / winding / setting works (-Y downward without passing through Main Plate)
   '407 Winding pinion-1__Imported1': -0.26,
   '410 Sliding pinion-1__Imported1': -0.26,
   '435 Yoke-1__Imported1': -0.34,
@@ -524,14 +526,16 @@ const LAYER_OFFSETS = {
 
 function applySequentialExplosion(rawPct) {
   const t = rawPct / 100;
-  if (rawPct === 0) {
-    explodePhaseLabelEl.textContent = '0%';
-  } else if (rawPct <= 25) {
-    explodePhaseLabelEl.textContent = `Vis ${rawPct}%`;
-  } else if (rawPct <= 50) {
-    explodePhaseLabelEl.textContent = `Sortie ${rawPct}%`;
-  } else {
-    explodePhaseLabelEl.textContent = `Éclaté ${rawPct}%`;
+  if (explodePhaseLabelEl) {
+    if (rawPct === 0) {
+      explodePhaseLabelEl.textContent = '0%';
+    } else if (rawPct <= 25) {
+      explodePhaseLabelEl.textContent = `Vis ${rawPct}%`;
+    } else if (rawPct <= 50) {
+      explodePhaseLabelEl.textContent = `Sortie ${rawPct}%`;
+    } else {
+      explodePhaseLabelEl.textContent = `Éclaté ${rawPct}%`;
+    }
   }
 
   if (!isModelReady) return;
@@ -567,7 +571,6 @@ function applySequentialExplosion(rawPct) {
   });
 }
 
-// CROWN & TIRETTE POSITION HELPER
 function setKeylessWorksPosition(isSettingPos1) {
   const pullDist = isSettingPos1 ? 0.14 : 0.0;
   if (windingStemPivot && stemBasePos) {
@@ -587,19 +590,23 @@ function setKeylessWorksPosition(isSettingPos1) {
   }
 }
 
+const playPauseBtn = document.getElementById('btn-play-pause');
+const windBtn = document.getElementById('btn-wind-toggle');
+const setBtn = document.getElementById('btn-set-toggle');
+const burstBtn = document.getElementById('btn-realtime-burst');
+
 function stopAllModes() {
   animRunning = false;
   windRunning = false;
   setTimeRunning = false;
-  playPauseBtn.classList.remove('active');
-  playPauseBtn.textContent = '▶';
-  windBtn.classList.remove('active');
-  setBtn.classList.remove('active');
+  playPauseBtn?.classList.remove('active');
+  if (playPauseBtn) playPauseBtn.textContent = '▶';
+  windBtn?.classList.remove('active');
+  setBtn?.classList.remove('active');
   setKeylessWorksPosition(false);
   updateContextHudsVisibility();
 }
 
-// INITIALISATION THREE.JS AU CLIC (CLICK-TO-LOAD)
 function initRendererAndLights() {
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setSize(Math.max(1, container.clientWidth), Math.max(1, container.clientHeight));
@@ -631,7 +638,6 @@ function initRendererAndLights() {
   controls.autoRotate = false;
   controls.screenSpacePanning = true;
 
-  // RAYCASTER CLICK (SKIPS X-RAY GHOST PLATE)
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   let downPos = { x: 0, y: 0 };
@@ -689,7 +695,6 @@ function loadMovementGLB() {
         pickableMeshes.push(child);
       });
 
-      // Step A: Orient Main Plate (100) flat on XZ plane so bridges face UP (+Y)
       const plateMeshes = getMeshesForObjNames(['100 Main Plate-1__Imported1']);
       const barrelBridgeMeshes = getMeshesForObjNames(['105M Barrel bridge-1__Imported1']);
       if (plateMeshes.length > 0) {
@@ -715,7 +720,6 @@ function loadMovementGLB() {
         }
       }
 
-      // Step B: Rotate around Y so Winding Stem (401) points strictly to 12 o'clock (-Z)
       const plateCenter = getCenterOfObjects(['100 Main Plate-1__Imported1']) || new THREE.Vector3();
       const stemCenter = getCenterOfObjects(['401 Winding stem-1__Imported1']);
       if (stemCenter) {
@@ -729,13 +733,11 @@ function loadMovementGLB() {
         }
       }
 
-      // Re-center movementGroup at world origin (0, 0, 0)
       const alignedBox = new THREE.Box3().setFromObject(movementGroup);
       const alignedCenter = alignedBox.getCenter(new THREE.Vector3());
       root.position.sub(alignedCenter);
       movementGroup.updateMatrixWorld(true);
 
-      // Compute exact stem vector in movementGroup local space
       const stemTipLocal = getCenterOfObjects(['401 Winding stem-1__Imported1']);
       const slidingLocal = getCenterOfObjects(['410 Sliding pinion-1__Imported1']);
       if (stemTipLocal && slidingLocal) {
@@ -744,7 +746,6 @@ function loadMovementGLB() {
         stemAxis.set(0, 0, -1);
       }
 
-      // Convert Blender (X, Y, Z) ruby coordinate into glTF/root local space then movementGroup space
       root.updateMatrixWorld(true);
       const blenderRubyInRoot = new THREE.Vector3(
         PALLET_JEWEL_BLENDER_XYZ.x,
@@ -819,3 +820,390 @@ function loadMovementGLB() {
 
       cannonPinionPivot = buildPivotWithJewelAnchor(['240 Driver Cannon Pinion-1__Imported1']);
       minuteWheelPivot = buildPivotWithJewelAnchor(['260 Minute wheel-1__Imported1']);
+      hourWheelPivot = buildPivotWithJewelAnchor(['250 Hour Wheel-1__Imported1']);
+
+      ratchetPivot = buildPivotWithJewelAnchor(['415 Ratchet wheel-1__Imported1']);
+      crownWheelPivot = buildPivotWithJewelAnchor(['420 Crown wheel-1__Imported1'], ['422 Crown wheel ring-1__Imported1']);
+      windingPinionPivot = buildPivotWithJewelAnchor(['407 Winding pinion-1__Imported1']);
+      slidingPinionPivot = buildPivotWithJewelAnchor(['410 Sliding pinion-1__Imported1']);
+      windingStemPivot = buildPivotWithJewelAnchor(['401 Winding stem-1__Imported1']);
+      settingWheel1Pivot = buildPivotWithJewelAnchor(['450 Setting Wheel-1__Imported1']);
+      settingWheel2Pivot = buildPivotWithJewelAnchor(['453 Intermediate Setting Wheel-1__Imported1']);
+
+      clickFlexPivot = buildFlexPivot(['425 Click-1__Imported1'], ['5425 Screw for click-1__Imported1']);
+      yokePivot = buildFlexPivot(['435 Yoke-1__Imported1'], ['440 Yoke Spring Compressed-1__Imported1']);
+      yokeSpringFlexPivot = buildFlexPivot(['440 Yoke Spring Compressed-1__Imported1'], ['435 Yoke-1__Imported1']);
+      settingLeverPivot = buildFlexPivot(['443M Setting Lever-1__Imported1'], ['5443 Screw for setting lever-1__Imported1']);
+      jumperFlexPivot = buildFlexPivot(['445M Setting Lever Jumper-1__Imported1'], ['5445 Screw for combined setting lever-1__Imported1']);
+
+      if (windingStemPivot) stemBasePos = windingStemPivot.position.clone();
+      if (slidingPinionPivot) slidingBasePos = slidingPinionPivot.position.clone();
+
+      pickableMeshes.forEach(m => {
+        if (!meshBaseLocalPos.has(m)) {
+          meshBaseLocalPos.set(m, m.position.clone());
+        }
+      });
+
+      isModelReady = true;
+      applyVisibilityAndHighlight();
+      if (explodeSliderEl && Number(explodeSliderEl.value) > 0) {
+        applySequentialExplosion(Number(explodeSliderEl.value));
+      }
+
+      setCircularProgress(100, 'Modèle prêt');
+      if (loaderEl) {
+        loaderEl.style.opacity = '0';
+        setTimeout(() => loaderEl.classList.add('is-hidden'), 350);
+      }
+    },
+    (xhr) => {
+      if (xhr && xhr.lengthComputable && xhr.total > 0) {
+        const pct = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
+        setCircularProgress(pct, `Chargement Atlas Expo : ${pct}%`);
+      } else if (xhr && xhr.loaded > 0) {
+        const est = Math.min(95, Math.round(xhr.loaded / 250000));
+        setCircularProgress(est, `Chargement Atlas Expo : ${est}%`);
+      }
+    },
+    (err) => {
+      console.error(err);
+      setCircularProgress(0, 'Erreur : vérifiez la présence de ETA_6498-1_Movement_parts.glb.');
+    }
+  );
+}
+
+function start3D() {
+  if (is3DStarted) return;
+  is3DStarted = true;
+  clickToLoadEl?.classList.add('is-hidden');
+  loaderEl?.classList.remove('is-hidden');
+  if (loaderEl) loaderEl.style.opacity = '1';
+  initRendererAndLights();
+  loadMovementGLB();
+  requestAnimationFrame(animate);
+}
+
+start3DBtn?.addEventListener('click', start3D);
+
+// UI EVENTS
+searchInput?.addEventListener('input', renderSidebar);
+groupFilter?.addEventListener('change', () => {
+  isolatedObjName = null;
+  selectedObjName = null;
+  activeGroupIsolation = groupFilter.value !== 'ALL' ? groupFilter.value : null;
+  renderSidebar();
+  applyVisibilityAndHighlight();
+});
+
+document.getElementById('btn-show-all')?.addEventListener('click', () => {
+  isolatedObjName = null;
+  selectedObjName = null;
+  activeGroupIsolation = null;
+  xrayPlatesActive = false;
+  xrayBtn?.classList.remove('xray-on');
+  if (groupFilter) groupFilter.value = 'ALL';
+  if (searchInput) searchInput.value = '';
+  renderSidebar();
+  applyVisibilityAndHighlight();
+});
+
+explodeSliderEl?.addEventListener('input', (e) => {
+  const val = Number(e.target.value);
+  if (val > 0 && (animRunning || windRunning || setTimeRunning)) {
+    stopAllModes();
+  }
+  applySequentialExplosion(val);
+});
+
+function updateSpeedUI() {
+  if (speedLabelEl) {
+    speedLabelEl.textContent = slowFactor === 1 ? '1× Réel' : `1/${slowFactor}×`;
+  }
+  updateContextHudsVisibility();
+}
+
+speedSliderEl?.addEventListener('input', (e) => {
+  if (realtimeBurstTimer) {
+    clearTimeout(realtimeBurstTimer);
+    realtimeBurstTimer = null;
+    burstBtn?.classList.remove('active');
+  }
+  slowFactor = Number(e.target.value);
+  updateSpeedUI();
+});
+
+burstBtn?.addEventListener('click', () => {
+  const prevFactor = slowFactor > 1 ? slowFactor : 12;
+  slowFactor = 1;
+  if (speedSliderEl) speedSliderEl.value = '1';
+  updateSpeedUI();
+
+  if (!animRunning) {
+    if (explodeSliderEl && Number(explodeSliderEl.value) > 0) {
+      explodeSliderEl.value = '0';
+      applySequentialExplosion(0);
+    }
+    animRunning = true;
+    playPauseBtn?.classList.add('active');
+    if (playPauseBtn) playPauseBtn.textContent = '⏸';
+  }
+  burstBtn.classList.add('active');
+
+  if (realtimeBurstTimer) clearTimeout(realtimeBurstTimer);
+  realtimeBurstTimer = setTimeout(() => {
+    slowFactor = prevFactor;
+    if (speedSliderEl) speedSliderEl.value = String(prevFactor);
+    burstBtn.classList.remove('active');
+    updateSpeedUI();
+    realtimeBurstTimer = null;
+  }, 15000);
+});
+
+playPauseBtn?.addEventListener('click', () => {
+  if (explodeSliderEl && Number(explodeSliderEl.value) > 0) {
+    explodeSliderEl.value = '0';
+    applySequentialExplosion(0);
+  }
+  if (setTimeRunning) {
+    setTimeRunning = false;
+    setBtn?.classList.remove('active');
+    setKeylessWorksPosition(false);
+  }
+  animRunning = !animRunning;
+  playPauseBtn.classList.toggle('active', animRunning);
+  playPauseBtn.textContent = animRunning ? '⏸' : '▶';
+  updateContextHudsVisibility();
+});
+
+windBtn?.addEventListener('click', () => {
+  if (explodeSliderEl && Number(explodeSliderEl.value) > 0) {
+    explodeSliderEl.value = '0';
+    applySequentialExplosion(0);
+  }
+  if (setTimeRunning) {
+    setTimeRunning = false;
+    setBtn?.classList.remove('active');
+  }
+  windRunning = !windRunning;
+  windBtn.classList.toggle('active', windRunning);
+  setKeylessWorksPosition(false);
+  updateContextHudsVisibility();
+});
+
+setBtn?.addEventListener('click', () => {
+  if (explodeSliderEl && Number(explodeSliderEl.value) > 0) {
+    explodeSliderEl.value = '0';
+    applySequentialExplosion(0);
+  }
+  if (windRunning) {
+    windRunning = false;
+    windBtn?.classList.remove('active');
+  }
+  if (animRunning) {
+    animRunning = false;
+    playPauseBtn?.classList.remove('active');
+    if (playPauseBtn) playPauseBtn.textContent = '▶';
+  }
+  setTimeRunning = !setTimeRunning;
+  setBtn.classList.toggle('active', setTimeRunning);
+  setKeylessWorksPosition(setTimeRunning);
+  updateContextHudsVisibility();
+});
+
+function zoomByFactor(factor) {
+  if (!controls) return;
+  const offset = camera.position.clone().sub(controls.target);
+  offset.multiplyScalar(factor);
+  offset.clampLength(0.45, 14.0);
+  camera.position.copy(controls.target).add(offset);
+  controls.update();
+}
+document.getElementById('btn-zoom-in')?.addEventListener('click', () => zoomByFactor(0.8));
+document.getElementById('btn-zoom-out')?.addEventListener('click', () => zoomByFactor(1.25));
+
+const panBtn = document.getElementById('btn-pan-mode');
+const pivotBtn = document.getElementById('btn-pivot-mode');
+
+function setInteractionMode(isPan) {
+  panModeActive = isPan;
+  panBtn?.classList.toggle('active', isPan);
+  pivotBtn?.classList.toggle('active', !isPan);
+  if (!controls || !renderer) return;
+  if (isPan) {
+    controls.mouseButtons.LEFT = THREE.MOUSE.PAN;
+    controls.touches.ONE = THREE.TOUCH.PAN;
+    renderer.domElement.style.cursor = 'grab';
+  } else {
+    controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
+    controls.touches.ONE = THREE.TOUCH.ROTATE;
+    renderer.domElement.style.cursor = 'default';
+  }
+}
+panBtn?.addEventListener('click', () => setInteractionMode(true));
+pivotBtn?.addEventListener('click', () => setInteractionMode(false));
+
+const fsBtn = document.getElementById('btn-fullscreen');
+const shellEl = document.getElementById('atlas-shell');
+function syncFullscreenButton() {
+  const isFs = Boolean(document.fullscreenElement);
+  shellEl?.classList.toggle('is-fullscreen', isFs);
+  fsBtn?.classList.toggle('active', isFs);
+  if (fsBtn) fsBtn.textContent = isFs ? '🡼 Quitter plein écran' : '⛶ Plein écran';
+}
+fsBtn?.addEventListener('click', () => {
+  if (!document.fullscreenElement) {
+    shellEl?.requestFullscreen?.();
+  } else {
+    document.exitFullscreen?.();
+  }
+});
+document.addEventListener('fullscreenchange', syncFullscreenButton);
+
+document.getElementById('btn-view-bridges')?.addEventListener('click', () => {
+  if (!controls) return;
+  controls.target.set(0, 0, 0);
+  camera.position.set(0.95, 2.75, 2.55);
+  controls.update();
+});
+document.getElementById('btn-view-dial')?.addEventListener('click', () => {
+  if (!controls) return;
+  controls.target.set(0, 0, 0);
+  camera.position.set(-0.95, -2.75, 2.55);
+  controls.update();
+});
+
+window.addEventListener('resize', () => {
+  if (!container) return;
+  const w = Math.max(1, container.clientWidth);
+  const h = Math.max(1, container.clientHeight);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  if (renderer) {
+    renderer.setSize(w, h);
+  }
+});
+
+renderSidebar();
+updateSpeedUI();
+
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const rawDt = Math.min(clock.getDelta(), 0.05);
+
+  if (isModelReady) {
+    if (animRunning) {
+      const dt = rawDt / slowFactor;
+      simTime += dt;
+
+      mainspringReserve = Math.max(0.0, mainspringReserve - dt * 0.0025);
+      if (barrelHudEl?.classList.contains('visible')) updateReserveUI();
+
+      const freq = 2.5;
+      const phase = simTime * freq * Math.PI * 2;
+      const swingNorm = Math.sin(phase);
+      const balanceAngle = swingNorm * 2.15;
+
+      if (hairspringMesh) {
+        const bs = meshBaseScale.get(hairspringMesh);
+        if (bs) {
+          const breath = 1.0 + swingNorm * 0.065;
+          hairspringMesh.scale.set(bs.x * breath, bs.y, bs.z * breath);
+        }
+      }
+
+      const halfCycles = simTime * freq * 2;
+      const beatIndex = Math.floor(halfCycles);
+      const beatFrac = halfCycles - beatIndex;
+
+      const snap = Math.tanh((beatFrac - 0.5) * 18.0);
+      const isTac = (beatIndex % 2) === 1;
+      const palletAngle = (isTac ? -snap : snap) * 0.13;
+
+      const stepProgress = Math.min(Math.max((beatFrac - 0.42) / 0.18, 0), 1);
+      const smoothStep = stepProgress * stepProgress * (3 - 2 * stepProgress);
+      const escapeAngle = -(beatIndex + smoothStep) * (Math.PI / 15);
+
+      if (tictacHudEl?.classList.contains('visible')) {
+        const impulseActive = beatFrac >= 0.35 && beatFrac <= 0.72;
+        lampTicEl?.classList.toggle('tic-on', !isTac && impulseActive);
+        lampTacEl?.classList.toggle('tac-on', isTac && impulseActive);
+        if (tictacDetailEl) {
+          tictacDetailEl.textContent = isTac
+            ? 'TAC — Impulsion palette de sortie (12°)'
+            : 'TIC — Impulsion palette d’entrée (12°)';
+        }
+      }
+
+      const secondAngle = -escapeAngle / 10;
+      const thirdAngle  = -secondAngle / 7.5;
+      const centreAngle = -thirdAngle / 8;
+      const barrelAngle = -centreAngle / 6;
+
+      const cannonAngle = centreAngle;
+      const minuteAngle = -cannonAngle / 3;
+      const hourAngle   = -minuteAngle / 4;
+
+      if (balancePivot) balancePivot.setRotationFromAxisAngle(movementNormal, balanceAngle);
+      if (palletPivot) palletPivot.setRotationFromAxisAngle(movementNormal, palletAngle);
+      if (escapePivot) escapePivot.setRotationFromAxisAngle(movementNormal, escapeAngle);
+      if (secondPivot) secondPivot.setRotationFromAxisAngle(movementNormal, secondAngle);
+      if (thirdPivot) thirdPivot.setRotationFromAxisAngle(movementNormal, thirdAngle);
+      if (centrePivot) centrePivot.setRotationFromAxisAngle(movementNormal, centreAngle);
+      if (barrelPivot) barrelPivot.setRotationFromAxisAngle(movementNormal, barrelAngle);
+      if (cannonPinionPivot) cannonPinionPivot.setRotationFromAxisAngle(movementNormal, cannonAngle);
+      if (minuteWheelPivot) minuteWheelPivot.setRotationFromAxisAngle(movementNormal, minuteAngle);
+      if (hourWheelPivot) hourWheelPivot.setRotationFromAxisAngle(movementNormal, hourAngle);
+    }
+
+    if (windRunning) {
+      const wDt = rawDt / Math.max(slowFactor * 0.35, 1);
+      const crownSpeed = 2.6 * wDt;
+
+      mainspringReserve = Math.min(1.0, mainspringReserve + wDt * 0.085);
+      if (barrelHudEl?.classList.contains('visible')) updateReserveUI();
+
+      const stemStep = crownSpeed * (44 / 18);
+      if (windingStemPivot) windingStemPivot.rotateOnAxis(stemAxis, stemStep);
+      if (slidingPinionPivot) slidingPinionPivot.rotateOnAxis(stemAxis, stemStep);
+      if (windingPinionPivot) windingPinionPivot.rotateOnAxis(stemAxis, stemStep);
+
+      if (crownWheelPivot) crownWheelPivot.rotateOnAxis(movementNormal, -crownSpeed);
+      const ratchetStep = crownSpeed * (44 / 62);
+      if (ratchetPivot) ratchetPivot.rotateOnAxis(movementNormal, ratchetStep);
+      if (barrelArborMesh) barrelArborMesh.rotateOnAxis(movementNormal, ratchetStep);
+
+      const toothPhase = ((performance.now() * 0.001) / Math.max(slowFactor * 0.35, 1)) * ratchetStep * 62;
+      const toothFrac = toothPhase - Math.floor(toothPhase);
+      const flexAngle = (toothFrac < 0.82 ? (toothFrac / 0.82) : (1 - (toothFrac - 0.82) / 0.18)) * 0.065;
+
+      if (clickFlexPivot) clickFlexPivot.setRotationFromAxisAngle(movementNormal, flexAngle);
+      if (yokeSpringFlexPivot) yokeSpringFlexPivot.setRotationFromAxisAngle(movementNormal, -flexAngle * 0.25);
+    }
+
+    if (setTimeRunning) {
+      const sDt = rawDt / Math.max(slowFactor * 0.35, 1);
+      const stemSetSpeed = 4.2 * sDt;
+
+      if (windingStemPivot) windingStemPivot.rotateOnAxis(stemAxis, stemSetSpeed);
+      if (slidingPinionPivot) slidingPinionPivot.rotateOnAxis(stemAxis, stemSetSpeed);
+
+      const sw1Step = stemSetSpeed * (16 / 20);
+      const sw2Step = -sw1Step;
+      const minStep = -sw2Step * (20 / 42);
+      const cannonStep = -minStep * (42 / 14);
+      const hourStep = -minStep * (12 / 48);
+
+      if (settingWheel1Pivot) settingWheel1Pivot.rotateOnAxis(movementNormal, sw1Step);
+      if (settingWheel2Pivot) settingWheel2Pivot.rotateOnAxis(movementNormal, sw2Step);
+      if (minuteWheelPivot) minuteWheelPivot.rotateOnAxis(movementNormal, minStep);
+      if (cannonPinionPivot) cannonPinionPivot.rotateOnAxis(movementNormal, cannonStep);
+      if (hourWheelPivot) hourWheelPivot.rotateOnAxis(movementNormal, hourStep);
+    }
+  }
+
+  if (controls) controls.update();
+  if (renderer) renderer.render(scene, camera);
+}
