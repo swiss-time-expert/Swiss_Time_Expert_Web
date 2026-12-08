@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Expo 3D — Calibre ETA 6498-1 | Swiss Time Expert</title>
+  <link rel="stylesheet" href="./atlas-style-eta6498.css" />
+
+  <!-- Import Map Three.js (r164) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="atlas-app" class="atlas-shell">
+
+    <!-- TOPBAR -->
+    <header class="atlas-topbar">
+      <div class="topbar-brand">
+        <a href="../index.html" class="brand-link" title="Retour à l'accueil">
+          <img src="../../Swiss_Time_Expert_Logo.png" alt="Swiss Time Expert" class="brand-logo" />
+        </a>
+        <div class="brand-titles">
+          <span class="brand-kicker">SWISS TIME EXPERT · ATLAS EXPO 3D</span>
+          <h1 class="brand-heading">Calibre Unitas / ETA 6498-1 <small>(81 composants)</small></h1>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-toggle-sidebar" class="btn-atlas" type="button" title="Afficher / Masquer le catalogue">
+          ☰ Catalogue (81)
+        </button>
+        <button id="btn-reset-camera" class="btn-atlas" type="button" title="Recentrer la vue">
+          ⌖ Vue Ponts
+        </button>
+        <button id="btn-fullscreen" class="btn-atlas" type="button" title="Plein écran">
+          ⛶ Plein écran
+        </button>
+        <a href="../index.html" class="btn-atlas btn-atlas-ghost">← Retour</a>
+      </div>
+    </header>
+
+    <!-- ZONE CENTRALE : SCENE 3D + TIROIR LATÉRAL -->
+    <main class="atlas-workspace">
+
+      <!-- CONTENEUR 3D -->
+      <section class="atlas-viewport" id="atlas-viewport">
+        <canvas id="canvas-atlas"></canvas>
+
+        <!-- ÉCRAN CLICK-TO-LOAD (Économie GPU/RAM au chargement) -->
+        <div id="atlas-click-to-load" class="atlas-overlay-card">
+          <div class="ctl-badge">MODÈLE CAO INTERACTIF · 81 PIÈCES</div>
+          <h2>Explorer le Calibre ETA 6498-1 en 3D</h2>
+          <p>
+            Le moteur 3D se charge uniquement à la demande afin de préserver les performances de votre ordinateur.
+          </p>
+          <button id="btn-start-3d" class="btn-atlas-primary" type="button">
+            ▶ Charger la vue 3D interactive
+          </button>
+        </div>
+
+        <!-- LOADER CIRCULAIRE BORNÉ À 100 % -->
+        <div id="atlas-loader" class="atlas-overlay-card is-hidden" aria-live="polite">
+          <div class="circular-loader" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <svg viewBox="0 0 120 120" class="loader-svg">
+              <circle class="loader-track" cx="60" cy="60" r="52"></circle>
+              <circle id="loader-ring-progress" class="loader-progress" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <span id="loader-percent" class="loader-text">0%</span>
+          </div>
+          <p id="loader-status" class="loader-caption">Initialisation de la scène horlogère…</p>
+        </div>
+
+        <!-- HUD : TIC / TAC & RÉSERVE DE MARCHE -->
+        <div id="atlas-hud" class="atlas-hud is-hidden">
+          <div class="hud-pill">
+            <span id="hud-beat-dot" class="beat-dot"></span>
+            <span class="hud-label">Échappement :</span>
+            <strong id="hud-beat-text">18'000 A/h (2.5 Hz)</strong>
+          </div>
+          <div class="hud-pill">
+            <span class="hud-label">Réserve de marche :</span>
+            <div class="rdm-bar-wrap">
+              <div id="hud-rdm-fill" class="rdm-bar-fill" style="width: 75%;"></div>
+            </div>
+            <strong id="hud-rdm-text">36 h / 46 h</strong>
+          </div>
+          <div class="hud-pill hud-mode">
+            <span class="hud-label">État tige :</span>
+            <strong id="hud-mode-text">Position 0 · Marche</strong>
+          </div>
+        </div>
+
+        <!-- INFO-BULLE PIÈCE SÉLECTIONNÉE -->
+        <div id="atlas-selection-badge" class="selection-badge is-hidden">
+          <span id="sel-code" class="sel-code">100</span>
+          <span id="sel-name" class="sel-name">Platine</span>
+          <button id="btn-clear-selection" type="button" title="Désélectionner">✕</button>
+        </div>
+      </section>
+
+      <!-- TIROIR LATÉRAL : CATALOGUE 81 PIÈCES + FICHE TECHNIQUE -->
+      <aside id="atlas-sidebar" class="atlas-sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-tabs">
+            <button id="tab-list" class="tab-btn is-active" type="button">Composants (81)</button>
+            <button id="tab-specs" class="tab-btn" type="button">Fiche Technique</button>
+          </div>
+          <div class="sidebar-search-wrap">
+            <input
+              type="search"
+              id="catalog-search"
+              class="catalog-search"
+              placeholder="Rechercher code ETA, nom, rubis…"
+              autocomplete="off"
+            />
+            <select id="catalog-group-filter" class="catalog-filter" aria-label="Filtrer par ensemble">
+              <option value="all">Tous les sous-ensembles</option>
+              <option value="bati">100 · Bâti & Ponts</option>
+              <option value="barillet">180 · Barillet & Rouage</option>
+              <option value="remontoir">400 · Remontoir & Mise à l'heure</option>
+              <option value="echappement">700 · Échappement & Balancier</option>
+              <option value="visserie">5000 · Visserie & Goupilles</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ONGLET 1 : LISTE DES 81 PIÈCES -->
+        <div id="panel-list" class="sidebar-panel is-active">
+          <ul id="parts-list-container" class="parts-list"></ul>
+        </div>
+
+        <!-- ONGLET 2 : FICHE TECHNIQUE DÉTAILLÉE -->
+        <div id="panel-specs" class="sidebar-panel">
+          <div id="part-detail-card" class="part-detail-card">
+            <p class="empty-spec-msg">
+              Sélectionnez un composant dans la liste ou cliquez directement sur une pièce du mouvement 3D.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- BARRE PLAYER CINÉMATIQUE EN BAS -->
+    <footer class="atlas-playerbar">
+      <div class="player-modes" role="group" aria-label="Modes cinématiques">
+        <button id="mode-marche" class="mode-btn is-active" data-mode="marche" type="button">
+          ▶ Marche
+        </button>
+        <button id="mode-remontage" class="mode-btn" data-mode="remontage" type="button">
+          ↻ Remontage
+        </button>
+        <button id="mode-mise-heure" class="mode-btn" data-mode="mise_heure" type="button">
+          ⚙ Mise à l'heure
+        </button>
+        <button id="mode-pause" class="mode-btn" data-mode="pause" type="button">
+          ❚❚ Pause
+        </button>
+      </div>
+
+      <div class="player-exploded">
+        <label for="exploded-slider" class="exploded-label">
+          Vue éclatée : <strong id="exploded-value">0%</strong>
+        </label>
+        <input
+          type="range"
+          id="exploded-slider"
+          min="0"
+          max="100"
+          value="0"
+          step="1"
+        />
+      </div>
+
+      <div class="player-toggles">
+        <button id="btn-xray" class="toggle-btn" type="button" aria-pressed="false">
+          ◈ X-Ray Platines
+        </button>
+        <button id="btn-auto-rotate" class="toggle-btn" type="button" aria-pressed="false">
+          ⟳ Rotation auto
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- SCRIPT PRINCIPAL EN MODULE ES -->
+  <script type="module" src="./atlas-3D-eta6498.js"></script>
+</body>
+</html>

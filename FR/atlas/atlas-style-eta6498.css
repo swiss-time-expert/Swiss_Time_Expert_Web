@@ -1,0 +1,641 @@
+/* ==========================================================================
+   ATLAS EXPO 3D — CALIBRE ETA 6498-1 (FR/atlas/atlas-style-eta6498.css)
+   ========================================================================== */
+
+:root {
+  --bg-void: #070a10;
+  --bg-panel: #0d131d;
+  --bg-elevated: #141d2b;
+  --bg-hover: #1b273a;
+  --border-subtle: rgba(212, 175, 55, 0.18);
+  --border-strong: rgba(212, 175, 55, 0.45);
+
+  --text-primary: #eef2f7;
+  --text-secondary: #a3b1c6;
+  --text-muted: #6c7a91;
+
+  --accent-gold: #d4af37;
+  --accent-gold-soft: rgba(212, 175, 55, 0.16);
+  --accent-brass: #b88a2d;
+  --accent-blender: #ff8c1a;
+  --accent-emerald: #2ecc71;
+
+  --topbar-h: 56px;
+  --playerbar-h: 64px;
+  --sidebar-w: 360px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   STRUTTURA PRINCIPALE
+   ========================================================================== */
+
+.atlas-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  background: radial-gradient(circle at 35% 40%, #121b29 0%, var(--bg-void) 75%);
+}
+
+/* TOPBAR */
+.atlas-topbar {
+  height: var(--topbar-h);
+  min-height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid var(--border-subtle);
+  z-index: 20;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.brand-heading {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-heading small {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* PULSANTI */
+.btn-atlas,
+.btn-atlas-primary,
+.mode-btn,
+.toggle-btn,
+.tab-btn {
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 6px 11px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.btn-atlas:hover,
+.mode-btn:hover,
+.toggle-btn:hover,
+.tab-btn:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.btn-atlas:active,
+.mode-btn:active,
+.toggle-btn:active {
+  transform: scale(0.98);
+}
+
+.btn-atlas-ghost {
+  color: var(--text-secondary);
+  background-color: transparent;
+}
+
+.btn-atlas-primary {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 20px;
+  border-radius: var(--radius-md);
+  color: #101318;
+  background: linear-gradient(135deg, #e5c354 0%, var(--accent-brass) 100%);
+  border: 1px solid rgba(255, 232, 150, 0.5);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
+}
+
+.btn-atlas-primary:hover {
+  filter: brightness(1.06);
+}
+
+/* ==========================================================================
+   AREA CENTRALE: VIEWPORT 3D + CATALOGO LATERALE
+   ========================================================================== */
+
+.atlas-workspace {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.atlas-viewport {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+#canvas-atlas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+}
+
+/* CLICK-TO-LOAD & LOADER CIRCULAIRE */
+.atlas-overlay-card {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(440px, calc(100% - 32px));
+  height: fit-content;
+  max-height: calc(100% - 32px);
+  padding: 28px 24px;
+  text-align: center;
+  background: rgba(13, 19, 29, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  z-index: 15;
+}
+
+.ctl-badge {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-gold);
+  background-color: var(--accent-gold-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin-bottom: 12px;
+}
+
+.atlas-overlay-card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.atlas-overlay-card p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+}
+
+/* ANELLO CIRCOLARE (0% - 100%) */
+.circular-loader {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+}
+
+.loader-svg {
+  width: 112px;
+  height: 112px;
+  transform: rotate(-90deg);
+}
+
+.loader-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.09);
+  stroke-width: 8;
+}
+
+.loader-progress {
+  fill: none;
+  stroke: var(--accent-gold);
+  stroke-width: 8;
+  stroke-linecap: round;
+  /* Circonférence r = 52 -> 2 * pi * 52 ≈ 326.73 */
+  stroke-dasharray: 326.73;
+  stroke-dashoffset: 326.73;
+  transition: stroke-dashoffset 0.14s linear;
+}
+
+.loader-text {
+  position: absolute;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.loader-caption {
+  margin-bottom: 0 !important;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+/* HUD IN ALTO A SINISTRA NEL VIEWPORT */
+.atlas-hud {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  font-size: 12px;
+  background: rgba(13, 19, 29, 0.82);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+}
+
+.hud-label {
+  color: var(--text-secondary);
+}
+
+.beat-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--accent-emerald);
+  box-shadow: 0 0 8px var(--accent-emerald);
+  transition: transform 0.08s ease;
+}
+
+.beat-dot.is-pulse {
+  transform: scale(1.4);
+}
+
+.rdm-bar-wrap {
+  width: 64px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.rdm-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-brass), var(--accent-gold));
+  transition: width 0.2s ease;
+}
+
+/* BADGE PIÈCE SÉLECTIONNÉE */
+.selection-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(13, 19, 29, 0.9);
+  border: 1px solid var(--accent-blender);
+  border-radius: var(--radius-md);
+  z-index: 10;
+}
+
+.sel-code {
+  font-weight: 700;
+  color: var(--accent-blender);
+}
+
+.selection-badge button {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 0 2px;
+}
+
+.selection-badge button:hover {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   TIROIR LATÉRAL (CATALOGUE 81 PIÈCES + FICHE TECHNIQUE)
+   ========================================================================== */
+
+.atlas-sidebar {
+  width: var(--sidebar-w);
+  max-width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-panel);
+  border-left: 1px solid var(--border-subtle);
+  z-index: 12;
+  transition: width 0.2s ease, opacity 0.2s ease;
+}
+
+.atlas-sidebar.is-collapsed {
+  width: 0;
+  border-left-width: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.sidebar-header {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.tab-btn {
+  justify-content: center;
+}
+
+.tab-btn.is-active {
+  background-color: var(--accent-gold-soft);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+.sidebar-search-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.catalog-search,
+.catalog-filter {
+  width: 100%;
+  padding: 7px 10px;
+  font-size: 12.5px;
+  font-family: inherit;
+  color: var(--text-primary);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  outline: none;
+}
+
+.catalog-search:focus,
+.catalog-filter:focus {
+  border-color: var(--accent-gold);
+}
+
+.sidebar-panel {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sidebar-panel.is-active {
+  display: block;
+}
+
+.parts-list {
+  list-style: none;
+  padding: 6px;
+}
+
+.part-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: 1px solid transparent;
+  margin-bottom: 3px;
+}
+
+.part-item:hover {
+  background-color: var(--bg-hover);
+}
+
+.part-item.is-selected {
+  background-color: rgba(255, 140, 26, 0.14);
+  border-color: var(--accent-blender);
+}
+
+.part-item-code {
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--accent-gold);
+  min-width: 44px;
+}
+
+.part-item-name {
+  flex: 1;
+  font-size: 12.5px;
+  color: var(--text-primary);
+}
+
+/* FICHE TECHNIQUE */
+.part-detail-card {
+  padding: 14px;
+}
+
+.empty-spec-msg {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 12.5px;
+}
+
+.spec-row span:first-child {
+  color: var(--text-secondary);
+}
+
+.spec-row strong {
+  text-align: right;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   BARRE PLAYER EN BAS
+   ========================================================================== */
+
+.atlas-playerbar {
+  height: var(--playerbar-h);
+  min-height: var(--playerbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 16px;
+  background-color: var(--bg-panel);
+  border-top: 1px solid var(--border-subtle);
+  z-index: 20;
+}
+
+.player-modes,
+.player-toggles {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.mode-btn.is-active,
+.toggle-btn[aria-pressed="true"] {
+  background-color: var(--accent-gold-soft);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+.player-exploded {
+  flex: 1;
+  max-width: 340px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.exploded-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.exploded-label strong {
+  color: var(--text-primary);
+}
+
+#exploded-slider {
+  flex: 1;
+  accent-color: var(--accent-gold);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .atlas-workspace {
+    flex-direction: column;
+  }
+
+  .atlas-viewport {
+    height: 55%;
+    flex: none;
+  }
+
+  .atlas-sidebar {
+    width: 100%;
+    height: 45%;
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .atlas-playerbar {
+    height: auto;
+    min-height: var(--playerbar-h);
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .player-exploded {
+    max-width: none;
+    width: 100%;
+    order: 3;
+  }
+}
