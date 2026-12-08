@@ -1,351 +1,99 @@
 /* ==========================================================================
-   ATLAS EXPO 3D — CATALOGUE 81 COMPOSANTS ETA 6498-1
+   ATLAS EXPO 3D — CATALOGUE 81 COMPOSANTS ETA 6498-1 (6 SECTEURS)
    Fichier : FR/atlas/atlas-tabella81-eta6498.js
    ========================================================================== */
 
-/**
- * Chaque entrée contient :
- * - id           : identifiant unique de la pièce
- * - code         : référence fournisseur ETA 6498-1
- * - group        : 'bati' | 'barillet' | 'remontoir' | 'echappement' | 'visserie'
- * - name         : nom de la pièce (FR)
- * - role         : rôle mécanique dans le calibre
- * - material     : matière / finition typique
- * - lubrication  : huile ou graisse Moebius de référence
- * - explodedDir  : vecteur [x, y, z] d'éclatement relatif
- * - pivotBlender : coordonnées [x, y, z] de l'axe en scène Blender (à renseigner)
- * - meshNames    : noms d'objets / meshes correspondants dans le .glb
- * - meshIds      : identifiants de mesh GLB correspondants (si connus)
- */
 export const PARTS_CATALOG = [
-  /* ------------------------------------------------------------------------
-     100 · BÂTI & PONTS
-     ------------------------------------------------------------------------ */
-  {
-    id: 'part-100',
-    code: '100',
-    group: 'bati',
-    name: 'Platine',
-    role: 'Châssis principal recevant les axes, mobiles, ponts et organes de commande',
-    material: 'Laiton nickelé / rhodié',
-    lubrication: '—',
-    explodedDir: [0, 0, 0],
-    pivotBlender: null,
-    meshNames: ['100 Main Plate', 'Main Plate'],
-    meshIds: []
-  },
-  {
-    id: 'part-110',
-    code: '110',
-    group: 'bati',
-    name: 'Pont de rouage',
-    role: 'Maintient et guide les pivots supérieurs des mobiles du train de marche',
-    material: 'Laiton rhodié',
-    lubrication: '—',
-    explodedDir: [0, 0, 1.35],
-    pivotBlender: null,
-    meshNames: ['110 Train wheel bridge', 'Train wheel bridge'],
-    meshIds: []
-  },
-  {
-    id: 'part-120',
-    code: '120',
-    group: 'bati',
-    name: 'Pont de barillet',
-    role: 'Maintient l’arbre de barillet et l’ensemble du tambour de réserve de marche',
-    material: 'Laiton rhodié',
-    lubrication: '—',
-    explodedDir: [0, 0, 1.55],
-    pivotBlender: null,
-    meshNames: ['120 Barrel bridge', 'Barrel bridge'],
-    meshIds: []
-  },
-  {
-    id: 'part-125',
-    code: '125',
-    group: 'bati',
-    name: 'Pont d’ancre',
-    role: 'Supporte le pivot supérieur de l’ancre et assure son jeu axial',
-    material: 'Laiton rhodié',
-    lubrication: 'Moebius 9415 / 9010 (selon conception)',
-    explodedDir: [0, 0, 1.45],
-    pivotBlender: null,
-    meshNames: ['125 Pallet bridge', 'Pallet bridge'],
-    meshIds: []
-  },
-  {
-    id: 'part-130',
-    code: '130',
-    group: 'bati',
-    name: 'Coq (Pont de balancier)',
-    role: 'Fixe le système antichoc supérieur de l’axe de balancier',
-    material: 'Laiton rhodié',
-    lubrication: 'Moebius 9010 (pivots balancier)',
-    explodedDir: [0, 0, 1.75],
-    pivotBlender: null,
-    meshNames: ['130 Balance cock', 'Balance cock'],
-    meshIds: []
-  },
+  // 01_Platine (6)
+  { group: '01_Platine', groupLabel: '01 — Platine Principale', code: '100', name: 'Platine principale (corps et logements)', obj: '100 Main Plate-1__Imported1', mat: 'Laiton maillechort rhodié / perlé', teeth: '—', ratio: '—', lube: 'À sec (châssis)', note: 'Châssis structurel Ø 36,60 mm (16½’’’) recevant les ponts, les noyures et les coussinets.' },
+  { group: '01_Platine', groupLabel: '01 — Platine Principale', code: '100-A', name: 'Platine — Coussinet rubis de rouage A', obj: '100 Main Plate-1__Imported2', mat: 'Rubis synthétique (corindon)', teeth: '—', ratio: '—', lube: 'Moebius 9010 (huilier fin)', note: 'Pierre percée chassée côté cadran guidant le pivot inférieur du train de finissage.' },
+  { group: '01_Platine', groupLabel: '01 — Platine Principale', code: '100-B', name: 'Platine — Coussinet rubis de rouage B', obj: '100 Main Plate-1__Imported3', mat: 'Rubis synthétique (corindon)', teeth: '—', ratio: '—', lube: 'Moebius 9010 (huilier fin)', note: 'Pierre percée de mobile intermédiaire limitant le coefficient de frottement.' },
+  { group: '01_Platine', groupLabel: '01 — Platine Principale', code: '100-C', name: 'Platine — Coussinet rubis de seconde C', obj: '100 Main Plate-1__Imported4', mat: 'Rubis synthétique (corindon)', teeth: '—', ratio: '—', lube: 'Moebius 9010 (huilier fin)', note: 'Pierre percée à 6 h traversée par le pivot prolongé de petite seconde.' },
+  { group: '01_Platine', groupLabel: '01 — Platine Principale', code: '100-D', name: 'Platine — Coussinet rubis d’ancre D', obj: '100 Main Plate-1__Imported5', mat: 'Rubis synthétique (corindon)', teeth: '—', ratio: '—', lube: 'À sec (pivot d’ancre)', note: 'Pierre percée inférieure de la tige d’ancre (jamais huilée sur ETA 6498-1).' },
+  { group: '01_Platine', groupLabel: '01 — Platine Principale', code: '100-P', name: 'Platine — Tenon / Pilier de positionnement', obj: '100 Main Plate-1__Imported6', mat: 'Acier trempé satiné', teeth: '—', ratio: '—', lube: 'À sec', note: 'Plot de référence assurant l’alignement axial avec les ponts supérieurs.' },
 
-  /* ------------------------------------------------------------------------
-     180 · BARILLET & ROUAGE
-     ------------------------------------------------------------------------ */
-  {
-    id: 'part-180',
-    code: '180',
-    group: 'barillet',
-    name: 'Barillet complet',
-    role: 'Renferme le ressort moteur et transmet le couple au train d’engrenages',
-    material: 'Laiton / acier trempé',
-    lubrication: 'Moebius 8200 / Kluber P125',
-    explodedDir: [0, 0, 0.85],
-    pivotBlender: null,
-    meshNames: ['180 Barrel', 'Barrel'],
-    meshIds: []
-  },
-  {
-    id: 'part-200',
-    code: '200',
-    group: 'barillet',
-    name: 'Grande moyenne (Roue de centre)',
-    role: 'Reçoit l’énergie du barillet et entraîne la minuterie ainsi que la roue moyenne',
-    material: 'Laiton doré / acier',
-    lubrication: 'Moebius 9010',
-    explodedDir: [0, 0, 0.65],
-    pivotBlender: null,
-    meshNames: ['200 Center wheel', 'Center wheel'],
-    meshIds: []
-  },
-  {
-    id: 'part-210',
-    code: '210',
-    group: 'barillet',
-    name: 'Mobile de moyenne',
-    role: 'Multiplie la vitesse de rotation et transmet le mouvement à la roue des secondes',
-    material: 'Laiton doré / acier',
-    lubrication: 'Moebius 9010',
-    explodedDir: [0, 0, 0.72],
-    pivotBlender: null,
-    meshNames: ['210 Third wheel', 'Third wheel'],
-    meshIds: []
-  },
-  {
-    id: 'part-225',
-    code: '225',
-    group: 'barillet',
-    name: 'Mobile de petite moyenne (Seconde)',
-    role: 'Entraîne la roue d’échappement et porte l’aiguille de petite seconde (à 6h)',
-    material: 'Laiton doré / acier',
-    lubrication: 'Moebius 9010',
-    explodedDir: [0, 0, 0.8],
-    pivotBlender: null,
-    meshNames: ['225 Fourth wheel', 'Fourth wheel'],
-    meshIds: []
-  },
+  // 02_Ponts (17)
+  { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '105M', name: 'Pont de barillet — Corps et palier', obj: '105M Barrel bridge-1__Imported1', mat: 'Maillechort rhodié, Côtes de Genève', teeth: '—', ratio: '—', lube: 'Moebius HP 1300 (palier d’arbre)', note: 'Maintient l’arbre de barillet, le rochet (415) et la roue de couronne (420).' },
+  { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '105M-1', name: 'Pont de barillet — Pied de positionnement 1', obj: '105M Barrel bridge-1__Imported2', mat: 'Acier trempé', teeth: '—', ratio: '—', lube: 'À sec', note: 'Pied ajusté garantissant l’entraxe exact entre barillet et roue de centre.' },
+  { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '105M-2', name: 'Pont de barillet — Pied de positionnement 2', obj: '105M Barrel bridge-1__Imported3', mat: 'Acier trempé', teeth: '—', ratio: '—', lube: 'À sec', note: 'Second pied de centrage du pont de barillet sur la platine.' },
+  { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '110', name: 'Pont de rouage — Corps et pierre de centre', obj: '110 Train wheel bridge-1__Imported1', mat: 'Maillechort rhodié & rubis', teeth: '—', ratio: '—', lube: 'Moebius HP 1300 (centre) / 9010', note: 'Supporte les pivots supérieurs du train de finissage (centre, moyenne, seconde).' },
+  { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '110-P', name: 'Pont de rouage — Pied de centrage', obj: '110 Train wheel bridge-1__Imported2', mat: 'Acier trempé', teeth: '—', ratio: '—', lube: 'À sec', note: 'Assure le parallélisme rigoureux des axes de rouage.' },
+  { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '110-M', name: 'Pont de rouage — Pierre de petite moyenne', obj: '110 Train wheel bridge-1__Imported3', mat: 'Rubis synthétique serti', teeth: '—', ratio: '—', lube: 'Moebius 9010 (huilier fin)', note: 'Coussinet rubis supérieur de la roue de troisième (210).' },
+  { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '110-S', name: 'Pont de rouage — Pierre de seconde', obj: '110 Train wheel bridge-1__Imported4', mat: 'Rubis synthétique serti', teeth: '—', ratio: '—', lube: 'Moebius 9010 (huilier fin)', note: 'Coussinet rubis supérieur de la roue de seconde (220).' },
+  { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '121', name: 'Coq / Pont de balancier', obj: '121 Balancing bridge-1__Imported1', mat: 'Maillechort rhodié', teeth: '—', ratio: '—', lube: 'À sec (porte l’Incabloc)', note: 'Reçoit l’amortisseur Incabloc supérieur et l’ensemble de raquetterie ETACHRON.' },
+  { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '125', name: 'Pont d’ancre — Corps', obj: '125 Pallet bridge-1__Imported1', mat: 'Maillechort rhodié', teeth: '—', ratio: '—', lube: 'À sec', note: 'Maintient le pivot supérieur de l’ancre avec un ébat axial contrôlé.' },
+  { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '125-R', name: 'Pont d’ancre — Pierre d’ancre supérieure', obj: '125 Pallet bridge-1__Imported2', mat: 'Rubis synthétique', teeth: '—', ratio: '—', lube: 'À sec (ne jamais huiler)', note: 'Coussinet supérieur d’ancre (X=-0,007885, Y=0,0008, Z=-0,007145 m) : axe pivot de l’ancre.' },
+  { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '5105-1', name: 'Vis de pont de barillet #1', obj: '5105 Screw for barrel bridge-1-1__Imported1', mat: 'Acier poli / bleui', teeth: 'Pas à droite', ratio: '—', lube: 'À sec (filet propre)', note: 'Fixation principale du pont de barillet (couple maîtrisé).' },
+  { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '5105-2', name: 'Vis de pont de barillet #2', obj: '5105 Screw for barrel bridge-1__Imported1', mat: 'Acier poli / bleui', teeth: 'Pas à droite', ratio: '—', lube: 'À sec (filet propre)', note: 'Fixation latérale du pont de barillet.' },
+  { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '5105-3', name: 'Vis de pont de barillet #3', obj: '5105 Screw for barrel bridge-2-1__Imported1', mat: 'Acier poli / bleui', teeth: 'Pas à droite', ratio: '—', lube: 'À sec (filet propre)', note: 'Troisième point d’ancrage du pont de barillet.' },
+  { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '5110', name: 'Vis de pont de rouage', obj: '5110 Screw for train wheel bridge-1__Imported1', mat: 'Acier poli / bleui', teeth: 'Pas à droite', ratio: '—', lube: 'À sec (filet propre)', note: 'Fixe le pont de rouage (110) sur la platine.' },
+  { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '5121', name: 'Vis de coq de balancier', obj: '5121 Screw for balance bridge-1__Imported1', mat: 'Acier poli / bleui', teeth: 'Pas à droite', ratio: '—', lube: 'À sec (filet propre)', note: 'Maintient le coq (121) en garantissant le repère et la hauteur de balancier.' },
+  { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '5125-1', name: 'Vis de pont d’ancre #1', obj: '5125 Screw for pallet bridge-1-1__Imported1', mat: 'Acier poli', teeth: 'Pas à droite', ratio: '—', lube: 'À sec', note: 'Fixation du pont d’ancre.' },
+  { group: '02_Ponts', groupLabel: '02 — Ponts & Vis de Ponts', code: '5125-2', name: 'Vis de pont d’ancre #2', obj: '5125 Screw for pallet bridge-1__Imported1', mat: 'Acier poli', teeth: 'Pas à droite', ratio: '—', lube: 'À sec', note: 'Fixation symétrique du pont d’ancre.' },
 
-  /* ------------------------------------------------------------------------
-     400 · REMONTOIR & MISE À L'HEURE
-     ------------------------------------------------------------------------ */
-  {
-    id: 'part-401',
-    code: '401',
-    group: 'remontoir',
-    name: 'Tige de remontoir',
-    role: 'Transmet la rotation de la couronne vers le remontoir ou la mise à l’heure',
-    material: 'Acier inoxydable / trempé',
-    lubrication: 'Moebius 9501 (portées / rainure)',
-    explodedDir: [1.8, 0, 0.2],
-    pivotBlender: null,
-    meshNames: ['401 Winding stem', 'Winding stem'],
-    meshIds: []
-  },
-  {
-    id: 'part-407',
-    code: '407',
-    group: 'remontoir',
-    name: 'Pignon coulant',
-    role: 'Coulisse sur le carré de la tige pour commuter entre remontage et mise à l’heure',
-    material: 'Acier trempé',
-    lubrication: 'Moebius 9501 / graisse fine',
-    explodedDir: [1.35, 0, 0.25],
-    pivotBlender: null,
-    meshNames: ['407 Sliding pinion', 'Sliding pinion'],
-    meshIds: []
-  },
-  {
-    id: 'part-410',
-    code: '410',
-    group: 'remontoir',
-    name: 'Roue de couronne',
-    role: 'Transmet le couple de remontage du pignon coulant vers le rochet',
-    material: 'Acier / laiton',
-    lubrication: 'Moebius 9501',
-    explodedDir: [0.9, 0.5, 0.55],
-    pivotBlender: null,
-    meshNames: ['410 Crown wheel', 'Crown wheel'],
-    meshIds: []
-  },
-  {
-    id: 'part-415',
-    code: '415',
-    group: 'remontoir',
-    name: 'Rochet',
-    role: 'Arme l’arbre de barillet et empêche le retour en arrière grâce au cliquet',
-    material: 'Acier trempé',
-    lubrication: 'Moebius 9501 / 8200',
-    explodedDir: [0, 0, 1.15],
-    pivotBlender: null,
-    meshNames: ['415 Ratchet wheel', 'Ratchet wheel'],
-    meshIds: []
-  },
-  {
-    id: 'part-420',
-    code: '420',
-    group: 'remontoir',
-    name: 'Cliquet',
-    role: 'Verrouille les dents du rochet pour maintenir la tension du ressort moteur',
-    material: 'Acier trempé',
-    lubrication: 'Moebius 9501',
-    explodedDir: [0.4, -0.5, 1.15],
-    pivotBlender: null,
-    meshNames: ['420 Click', 'Click'],
-    meshIds: []
-  },
-  {
-    id: 'part-443',
-    code: '443',
-    group: 'remontoir',
-    name: 'Tirette',
-    role: 'Verrouille la tige et commande le déplacement du pignon coulant',
-    material: 'Acier trempé',
-    lubrication: 'Moebius 9501',
-    explodedDir: [1.1, -0.4, -0.2],
-    pivotBlender: null,
-    meshNames: ['443 Setting lever', 'Setting lever'],
-    meshIds: []
-  },
+  // 03_Barillet (11)
+  { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '180-1', name: 'Barillet complet — Tambour denté', obj: '180 Movement barrel complete-1__Imported1', mat: 'Laiton doré / rhodié', teeth: 'Z = 72 dents', ratio: '6 : 1 (→ pignon 201 z=12)', lube: 'Klüber P125 (paroi interne)', note: '1 tour de barillet = 6 tours de roue de centre (6 h) ; réserve de marche ≥ 46 h (≈ 7,7 tours).' },
+  { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '180-2', name: 'Barillet complet — Ressort-moteur', obj: '180 Movement barrel complete-1__Imported2', mat: 'Alliage Nivaflex inoxydable', teeth: 'Bride fixe (manuel)', ratio: '—', lube: 'Moebius 8200 / HP 1300 (spires)', note: 'Ressort à bride fixe (remontage manuel) restituant un couple régulier.' },
+  { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '180-3', name: 'Barillet complet — Arbre de barillet', obj: '180 Movement barrel complete-1__Imported3', mat: 'Acier trempé poli', teeth: 'Carré d’armage', ratio: '1 : 1 avec rochet 415', lube: 'Moebius HP 1300 (portées)', note: 'Porte le crochet interne du ressort et reçoit le rochet (415) sur son carré.' },
+  { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '180-4', name: 'Barillet complet — Couvercle', obj: '180 Movement barrel complete-1__Imported4', mat: 'Laiton rhodié', teeth: '—', ratio: '—', lube: 'Moebius HP 1300 (trou d’arbre)', note: 'Referme le tambour en maintenant l’ébat axial du ressort.' },
+  { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '415', name: 'Rochet', obj: '415 Ratchet wheel-1__Imported1', mat: 'Acier soleillé / poli', teeth: 'Z = 62 dents', ratio: '0,71 : 1 (← couronne Z=44)', lube: 'À sec sur la denture', note: 'Solidaire de l’arbre de barillet ; retenu dent par dent par le cliquet (425).' },
+  { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '420', name: 'Roue de couronne', obj: '420 Crown wheel-1__Imported1', mat: 'Acier soleillé', teeth: 'Z = 44 dents', ratio: '1 : 2,44 (← pignon 407 z=18)', lube: 'Moebius 9501 (portée bague)', note: 'Renvoie le couple du pignon de remontoir (407) vers le rochet (415).' },
+  { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '422', name: 'Bague de roue de couronne', obj: '422 Crown wheel ring-1__Imported1', mat: 'Acier trempé', teeth: '—', ratio: '—', lube: 'Moebius 9501 (pourtour)', note: 'Portée centrale de centrage de la roue de couronne sur le pont de barillet.' },
+  { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '425', name: 'Cliquet (avec ressort intégré)', obj: '425 Click-1__Imported1', mat: 'Acier ressort trempé', teeth: 'Bec d’arrêt', ratio: '62 clics / tour rochet', lube: 'Moebius 9501 (bec & portée)', note: 'Fléchit élastiquement à chaque dent du rochet lors du remontage et bloque le retour.' },
+  { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '5415', name: 'Vis de rochet', obj: '5415 Screw for ratchet wheel-1__Imported1', mat: 'Acier poli', teeth: 'Pas à droite', ratio: '—', lube: 'À sec', note: 'Verrouille le rochet sur le carré supérieur de l’arbre de barillet.' },
+  { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '5420', name: 'Vis de roue de couronne', obj: '5420 Screw for crown wheel-1__Imported1', mat: 'Acier poli (3 fentes)', teeth: 'Pas à gauche (inversé)', ratio: '—', lube: 'À sec', note: 'Filetage à gauche (repéré par triple fente) pour éviter tout desserrage à l’armage.' },
+  { group: '03_Barillet', groupLabel: '03 — Barillet, Armage & Encliquetage', code: '5425', name: 'Vis de cliquet', obj: '5425 Screw for click-1__Imported1', mat: 'Acier poli à portée', teeth: 'Pas à droite', ratio: '—', lube: 'Moebius HP 1300 (portée)', note: 'Vis à portée permettant le pivotement libre et la flexion du cliquet.' },
 
-  /* ------------------------------------------------------------------------
-     700 · ÉCHAPPEMENT & BALANCIER
-     ------------------------------------------------------------------------ */
-  {
-    id: 'part-705',
-    code: '705',
-    group: 'echappement',
-    name: 'Roue d’échappement',
-    role: 'Distribue les impulsions à l’ancre à chaque alternance du régulateur',
-    material: 'Acier / laiton',
-    lubrication: 'Moebius 9415 (dents / levées)',
-    explodedDir: [-0.45, 0.35, 0.78],
-    pivotBlender: null,
-    meshNames: ['705 Escape wheel', '705 Escape wheel-1__Imported1', 'Escape wheel'],
-    meshIds: ['mesh4212_mesh']
-  },
-  {
-    id: 'part-710',
-    code: '710',
-    group: 'echappement',
-    name: 'Ancre',
-    role: 'Oscille entre les butées et transfère l’énergie de la roue d’échappement au balancier',
-    material: 'Acier / rubis synthétiques',
-    lubrication: 'Moebius 9415 / 9010',
-    explodedDir: [-0.65, -0.25, 0.92],
-    pivotBlender: null,
-    meshNames: ['710 Pallet fork', 'Pallet fork'],
-    meshIds: []
-  },
-  {
-    id: 'part-721',
-    code: '721',
-    group: 'echappement',
-    name: 'Balancier avec spiral',
-    role: 'Organe régulateur oscillant à 18 000 A/h (2,5 Hz) sous l’action du spiral',
-    material: 'Glucydur / Nivarox / rubis',
-    lubrication: 'Moebius 9010 (pivots)',
-    explodedDir: [-0.95, 0.55, 1.25],
-    pivotBlender: null,
-    meshNames: ['721 Balance', '721-3 Hairspring', 'Balance'],
-    meshIds: []
-  },
+  // 04_Remontoir (11)
+  { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '401', name: 'Tige de remontoir', obj: '401 Winding stem-1__Imported1', mat: 'Acier trempé haute résistance', teeth: 'Carré + gorge tirette', ratio: '1 : 3,44 (→ rochet 415)', lube: 'Moebius 9501 (portées & carré)', note: 'Positionnée à 12 h : 3,44 tours de couronne arment 1 tour complet d’arbre de barillet.' },
+  { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '407', name: 'Pignon de remontoir', obj: '407 Winding pinion-1__Imported1', mat: 'Acier trempé', teeth: 'z = 18 dents (Breguet)', ratio: '18 : 44 (→ couronne 420)', lube: 'Moebius HP 1300 (alésage)', note: 'Fou sur la tige ; entraîné par la denture Breguet du pignon coulant en pos. 0.' },
+  { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '410', name: 'Pignon coulant', obj: '410 Sliding pinion-1__Imported1', mat: 'Acier trempé', teeth: 'z = 16 dents (double)', ratio: '1 : 1 avec tige 401', lube: 'Moebius 9501 (gorge bascule)', note: 'Coulisse sur le carré de tige : embraye le remontage (pos. 0) ou la mise à l’heure (pos. 1).' },
+  { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '435', name: 'Bascule', obj: '435 Yoke-1__Imported1', mat: 'Acier étampé trempé', teeth: '—', ratio: '—', lube: 'Moebius 9501 (bec & pivot)', note: 'Guide le pignon coulant dans sa gorge et assure le retour en position armage.' },
+  { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '440', name: 'Ressort de bascule', obj: '440 Yoke Spring Compressed-1__Imported1', mat: 'Acier ressort trempé', teeth: '—', ratio: '—', lube: 'Moebius 9501 (point d’appui)', note: 'Exerce une pression élastique constante sur la bascule vers le pignon de remontoir.' },
+  { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '443M', name: 'Tirette', obj: '443M Setting Lever-1__Imported1', mat: 'Acier trempé', teeth: 'Tenon de gorge', ratio: '—', lube: 'Moebius 9501 (tenon & plot)', note: 'Engagée dans la gorge de tige ; commande la bascule lorsqu’on tire la couronne.' },
+  { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '445M', name: 'Sautoir de tirette', obj: '445M Setting Lever Jumper-1__Imported1', mat: 'Acier ressort poli', teeth: '2 crans d’indexage', ratio: '—', lube: 'Moebius 9501 (crans)', note: 'Fléchit pour verrouiller nettement les positions 0 et 1 de la tirette.' },
+  { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '450', name: 'Renvoi de mise à l’heure', obj: '450 Setting Wheel-1__Imported1', mat: 'Acier trempé', teeth: 'Z = 20 dents', ratio: '16 : 20 (← pignon 410)', lube: 'Moebius HP 1300 (tenon)', note: 'Reçoit la rotation du pignon coulant en position tirée (pos. 1).' },
+  { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '453', name: 'Renvoi intermédiaire de mise à l’heure', obj: '453 Intermediate Setting Wheel-1__Imported1', mat: 'Acier trempé', teeth: 'Z = 20 dents', ratio: '1 : 1 (→ minuterie 260)', lube: 'Moebius HP 1300 (tenon)', note: 'Transmet le mouvement du renvoi (450) à la roue de minuterie (260).' },
+  { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '5443', name: 'Vis de tirette', obj: '5443 Screw for setting lever-1__Imported1', mat: 'Acier poli', teeth: 'Pas à droite', ratio: '—', lube: 'À sec', note: 'Desserrer de 1,5 tour maximum pour libérer la tige de remontoir sans déboîter la tirette.' },
+  { group: '04_Remontoir', groupLabel: '04 — Remontoir, Mise à l’Heure & Tirette', code: '5445', name: 'Vis de sautoir de tirette', obj: '5445 Screw for combined setting lever-1__Imported1', mat: 'Acier poli', teeth: 'Pas à droite', ratio: '—', lube: 'À sec', note: 'Fixe le sautoir de tirette (445M) côté ponts.' },
 
-  /* ------------------------------------------------------------------------
-     5000 · VISSERIE, GOUPILES & ÉLÉMENTS COMPLÉMENTAIRES (19 -> 81)
-     ------------------------------------------------------------------------ */
-  ...Array.from({ length: 63 }, (_, idx) => {
-    const num = idx + 19;
-    const code = String(5000 + idx);
-    return {
-      id: `part-${code}-${num}`,
-      code,
-      group: 'visserie',
-      name: `Composant ETA 6498-1 #${num} (${code})`,
-      role: 'Élément de fixation, goupille, ressort ou pignon de la nomenclature 81 pièces',
-      material: 'Acier / laiton',
-      lubrication: 'Selon fonction (9010 / 9501)',
-      explodedDir: [
-        ((idx % 5) - 2) * 0.25,
-        ((Math.floor(idx / 5) % 5) - 2) * 0.25,
-        0.5 + (idx % 4) * 0.2
-      ],
-      pivotBlender: null,
-      meshNames: [`${code}`],
-      meshIds: []
-    };
-  })
+  // 05_Rouage (14)
+  { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '201-1', name: 'Roue de centre — Axe / Tigette', obj: '201 Centre wheel-1__Imported1', mat: 'Acier trempé poli', teeth: '1 tour / heure', ratio: '1 : 1 avec chaussée 240', lube: 'Moebius HP 1300 (portées)', note: 'Mobile central portant la chaussée à frottement gras côté cadran.' },
+  { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '201-2', name: 'Roue de centre — Planche et pignon', obj: '201 Centre wheel-1__Imported2', mat: 'Laiton doré & acier', teeth: 'Z = 64 / z = 12', ratio: '8 : 1 (→ pignon 210 z=8)', lube: 'À sec sur les dentures', note: 'Menée par le barillet (72/12 = 6×) ; entraîne le pignon de troisième (64/8 = 8×).' },
+  { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '201-3', name: 'Roue de centre — Portée supérieure', obj: '201 Centre wheel-1__Imported3', mat: 'Acier poli', teeth: '—', ratio: '—', lube: 'Moebius HP 1300', note: 'Portée de pivotement sous le pont de rouage (110).' },
+  { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '201-4', name: 'Roue de centre — Pivot inférieur', obj: '201 Centre wheel-1__Imported4', mat: 'Acier poli', teeth: '—', ratio: '—', lube: 'Moebius HP 1300', note: 'Guidage inférieur côté platine / chaussée.' },
+  { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '210-1', name: 'Roue de troisième (petite moyenne) — Pignon', obj: '210 Third wheel-1__Imported1', mat: 'Acier trempé poli', teeth: 'z = 8 ailes', ratio: '1 : 8 (← roue centre Z=64)', lube: 'À sec sur les ailes', note: 'Pignon mené par la roue de centre (8 tours / heure).' },
+  { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '210-2', name: 'Roue de troisième — Planche laiton', obj: '210 Third wheel-1__Imported2', mat: 'Laiton doré', teeth: 'Z = 60 dents', ratio: '7,5 : 1 (→ pignon 220 z=8)', lube: 'À sec sur les dents', note: 'Multiplie la vitesse angulaire vers le pignon de seconde (60/8 = 7,5× → 60 tr/h).' },
+  { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '210-3', name: 'Roue de troisième — Pivot', obj: '210 Third wheel-1__Imported3', mat: 'Acier poli roulé', teeth: '—', ratio: '8 tours / heure', lube: 'Moebius 9010 (rubis)', note: 'Pivot roulé guidé par les rubis 100-B et 110-M.' },
+  { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '220-1', name: 'Roue de seconde — Pivot petite seconde (6 h)', obj: '220 Second wheel-1__Imported1', mat: 'Acier poli roulé', teeth: '1 tour / minute', ratio: '60 : 1 (vs centre)', lube: 'Moebius 9010 (rubis)', note: 'Pivot prolongé traversant la platine à 6 h pour l’aiguille de petite seconde.' },
+  { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '220-2', name: 'Roue de seconde — Planche et pignon', obj: '220 Second wheel-1__Imported2', mat: 'Laiton doré & acier', teeth: 'Z = 60 / z = 8', ratio: '10 : 1 (→ pignon 705 z=6)', lube: 'À sec sur les dentures', note: 'Entraîne le pignon d’échappement (60/6 = 10× → 10 tr/min = 1 tr/6 s).' },
+  { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '220-3', name: 'Roue de seconde — Axe supérieur', obj: '220 Second wheel-1__Imported3', mat: 'Acier poli', teeth: '—', ratio: '—', lube: 'Moebius 9010', note: 'Pivotage supérieur dans le pont de rouage (110-S).' },
+  { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '220-4', name: 'Roue de seconde — Portée', obj: '220 Second wheel-1__Imported4', mat: 'Acier poli', teeth: '—', ratio: '—', lube: 'À sec', note: 'Épaulement de positionnement axial de la planche.' },
+  { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '240', name: 'Chaussée', obj: '240 Driver Cannon Pinion-1__Imported1', mat: 'Acier trempé', teeth: 'z = 14 ailes', ratio: '1 : 3 (→ minuterie Z=42)', lube: 'Moebius HP 1300 (lanterne)', note: 'Ajustée à frottement gras sur l’axe de centre (1 tr/h) ; porte l’aiguille des minutes.' },
+  { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '260', name: 'Roue de minuterie', obj: '260 Minute wheel-1__Imported1', mat: 'Acier / laiton', teeth: 'Z = 42 / z = 12', ratio: '1 : 4 (→ heures Z=48)', lube: 'Moebius HP 1300 (tenon)', note: 'Réduction intermédiaire 1:3 (42/14) puis 1:4 (48/12) vers la roue des heures.' },
+  { group: '05_Rouage', groupLabel: '05 — Train de Finissage & Minuterie', code: '250', name: 'Roue des heures', obj: '250 Hour Wheel-1__Imported1', mat: 'Laiton rhodié / acier', teeth: 'Z = 48 dents', ratio: '1 : 12 (vs chaussée 240)', lube: 'Moebius HP 1300 (canon)', note: 'Démultiplication totale 1:12 (1 tour / 12 h) ; porte l’aiguille des heures.' },
+
+  // 06_Regulateur (22)
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '705', name: 'Roue d’échappement', obj: '705 Escape wheel-1__Imported1', mat: 'Acier trempé poli', teeth: 'Z = 15 dents / z = 6', ratio: '600 : 1 (vs centre · 1 tr/6 s)', lube: 'Moebius 9010 (pivots uniquement)', note: 'Avance de 12° (½ dent) à chaque alternance TIC/TAC (30 pas = 1 tour en 6 s).' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '710-1', name: 'Ancre suisse — Palette rubis d’entrée (TIC)', obj: '710 Pallet fork-1__Imported1', mat: 'Rubis synthétique poli', teeth: 'Levée 44°', ratio: '2,5 Hz (5 alt/s)', lube: 'Moebius 9415 (plan d’impulsion)', note: 'Reçoit l’impulsion de la dent de roue d’échappement sur la phase TIC.' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '710-2', name: 'Ancre suisse — Corps, fourchette et dard', obj: '710 Pallet fork-1__Imported2', mat: 'Acier trempé poli', teeth: '—', ratio: '18’000 A/h', lube: 'À sec (pivots & cornes)', note: 'Distribue l’énergie au balancier ; dard de sécurité contre le renversement.' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '710-3', name: 'Ancre suisse — Palette rubis de sortie (TAC)', obj: '710 Pallet fork-1__Imported3', mat: 'Rubis synthétique poli', teeth: 'Levée 44°', ratio: '2,5 Hz (5 alt/s)', lube: 'Moebius 9415 (plan d’impulsion)', note: 'Reçoit l’impulsion de la dent de roue d’échappement sur la phase TAC.' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-1', name: 'Balancier — Double plateau et cheville rubis', obj: '721 Balance-1__Imported1', mat: 'Acier poli & rubis', teeth: '—', ratio: '—', lube: 'À sec (jamais d’huile)', note: 'L’ellipse rubis entre dans la fourchette d’ancre au point mort pour déclencher TIC/TAC.' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-2', name: 'Balancier — Axe de balancier', obj: '721 Balance-1__Imported2', mat: 'Acier trempé poli', teeth: 'Pivots coniques', ratio: '—', lube: 'Moebius 9010 (via Incabloc)', note: 'Pivots fins logés dans les pierres percées amorties Incabloc.' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-3', name: 'Balancier — Virole et spiral plat (respirant)', obj: '721 Balance-1__Imported3', mat: 'Alliage Nivarox auto-compensateur', teeth: '2,5 Hz (18’000 A/h)', ratio: 'T = 0,40 s / cycle', lube: 'À sec (dégraissé)', note: 'Se dilate et se contracte concentriquement (« respire ») à chaque alternance, ancré au piton.' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-4', name: 'Balancier — Assiette / Serre-virole', obj: '721 Balance-1__Imported4', mat: 'Laiton / maillechort', teeth: '—', ratio: '—', lube: 'À sec', note: 'Liaison chassée solidarisant la serre du balancier sur son axe.' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '721-5', name: 'Balancier — Serre annulaire (à vis/masses)', obj: '721 Balance-1__Imported5', mat: 'Glucydur / laiton doré', teeth: '—', ratio: '—', lube: 'À sec', note: 'Organe inertiel grand diamètre (inertie élevée, excellente stabilité chronométrique).' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '303-1', name: 'Raquetterie ETACHRON — Index / Flèche', obj: '303 Two–piece regulator with pointer-1__Imported1', mat: 'Acier poli', teeth: '—', ratio: '—', lube: 'À sec', note: 'Indicateur de réglage fin avance (+) / retard (–) gradué sur le coq.' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '303-2', name: 'Raquetterie ETACHRON — Porte-piton mobile', obj: '303 Two–piece regulator with pointer-1__Imported2', mat: 'Acier satiné', teeth: '—', ratio: '—', lube: 'À sec', note: 'Permet la mise au repère (symétrie exacte entre TIC et TAC).' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '303-3', name: 'Raquetterie ETACHRON — Raquette et goupilles', obj: '303 Two–piece regulator with pointer-1__Imported3', mat: 'Acier satiné', teeth: '—', ratio: '—', lube: 'À sec', note: 'La rotation de la clé modifie l’écartement des goupilles autour du spiral.' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '303-4', name: 'Raquetterie ETACHRON — Bague supérieure', obj: '303 Two–piece regulator with pointer-1__Imported4', mat: 'Acier trempé', teeth: '—', ratio: '—', lube: 'À sec', note: 'Assure la friction calibrée de la raquette autour du bloc Incabloc.' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: '303-5', name: 'Raquetterie ETACHRON — Piton mobile', obj: '303 Two–piece regulator with pointer-1__Imported5', mat: 'Acier poli', teeth: '—', ratio: '—', lube: 'À sec', note: 'Maintient l’extrémité extérieure du spiral.' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: 'INC-S1', name: 'Incabloc supérieur — Contre-pivot rubis', obj: 'Incabloc over-1__Imported1', mat: 'Acier doré & rubis bombé', teeth: '—', ratio: '—', lube: 'Moebius 9010 (goutte centrale)', note: 'Limite l’ébat axial du balancier en position horizontale.' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: 'INC-S2', name: 'Incabloc supérieur — Pierre percée et chaton', obj: 'Incabloc over-1__Imported2', mat: 'Laiton doré & rubis conique', teeth: '—', ratio: '—', lube: 'Moebius 9010 (capillarité)', note: 'Chaton auto-centreur glissant sur les cônes du bloc en cas de choc.' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: 'INC-S3', name: 'Incabloc supérieur — Bloc / Siège externe', obj: 'Incabloc over-1__Imported3', mat: 'Acier / laiton doré', teeth: '—', ratio: '—', lube: 'À sec', note: 'Châssis chassé dans le coq de balancier (121).' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: 'INC-S4', name: 'Incabloc supérieur — Ressort lyre', obj: 'Incabloc over-1__Imported4', mat: 'Bronze / acier ressort doré', teeth: '—', ratio: '—', lube: 'À sec', note: 'Ressort en forme de lyre recentrant immédiatement le chaton après un choc.' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: 'INC-I1', name: 'Incabloc inférieur — Bloc / Siège externe', obj: 'Incabloc under-1__Imported1', mat: 'Acier / laiton doré', teeth: '—', ratio: '—', lube: 'À sec', note: 'Châssis inférieur chassé dans la platine principale (100).' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: 'INC-I2', name: 'Incabloc inférieur — Ressort lyre', obj: 'Incabloc under-1__Imported2', mat: 'Bronze / acier ressort doré', teeth: '—', ratio: '—', lube: 'À sec', note: 'Maintient élastiquement l’ensemble chaton/contre-pivot côté cadran.' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: 'INC-I3', name: 'Incabloc inférieur — Pierre percée et chaton', obj: 'Incabloc under-1__Imported3', mat: 'Laiton doré & rubis conique', teeth: '—', ratio: '—', lube: 'Moebius 9010 (capillarité)', note: 'Coussinet inférieur protégeant le pivot contre les chocs axiaux et latéraux.' },
+  { group: '06_Regulateur', groupLabel: '06 — Échappement & Organe Régulateur', code: 'INC-I4', name: 'Incabloc inférieur — Contre-pivot rubis', obj: 'Incabloc under-1__Imported4', mat: 'Acier doré & rubis bombé', teeth: '—', ratio: '—', lube: 'Moebius 9010 (goutte centrale)', note: 'Reçoit la réserve d’huile en contact avec l’extrémité du pivot inférieur.' }
 ];
-
-/**
- * Filtre le catalogue selon le texte saisi et le sous-ensemble sélectionné.
- */
-export function filterCatalogParts(query = '', group = 'all') {
-  const q = query.trim().toLowerCase();
-  return PARTS_CATALOG.filter((part) => {
-    const matchesGroup = group === 'all' || part.group === group;
-    if (!matchesGroup) return false;
-    if (!q) return true;
-    return (
-      part.code.toLowerCase().includes(q) ||
-      part.name.toLowerCase().includes(q) ||
-      part.role.toLowerCase().includes(q) ||
-      part.material.toLowerCase().includes(q)
-    );
-  });
-}
-
-/**
- * Trouve une pièce du catalogue à partir de son id, son code, un nom de mesh ou un meshId.
- */
-export function findCatalogPart({ id, code, objectName, meshId } = {}) {
-  if (id) {
-    const byId = PARTS_CATALOG.find((p) => p.id === id);
-    if (byId) return byId;
-  }
-  if (meshId) {
-    const byMeshId = PARTS_CATALOG.find(
-      (p) => Array.isArray(p.meshIds) && p.meshIds.includes(meshId)
-    );
-    if (byMeshId) return byMeshId;
-  }
-  if (objectName) {
-    const cleanName = objectName.toLowerCase();
-    const exact = PARTS_CATALOG.find(
-      (p) =>
-        p.name.toLowerCase() === cleanName ||
-        (Array.isArray(p.meshNames) &&
-          p.meshNames.some((mn) => mn.toLowerCase() === cleanName))
-    );
-    if (exact) return exact;
-
-    const partial = PARTS_CATALOG.find(
-      (p) =>
-        Array.isArray(p.meshNames) &&
-        p.meshNames.some((mn) => cleanName.includes(mn.toLowerCase()))
-    );
-    if (partial) return partial;
-  }
-  if (code) {
-    const byCode = PARTS_CATALOG.find((p) => p.code === String(code));
-    if (byCode) return byCode;
-  }
-  return null;
-}

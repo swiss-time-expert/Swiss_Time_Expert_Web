@@ -1,351 +1,821 @@
 /* ==========================================================================
-   ATLAS EXPO 3D — CATALOGUE 81 COMPOSANTS ETA 6498-1
-   Fichier : FR/atlas/atlas-tabella81-eta6498.js
+   ATLAS EXPO 3D — MOTEUR THREE.JS & CINÉMATIQUE ETA 6498-1
+   Fichier : FR/atlas/atlas-3D-eta6498.js
    ========================================================================== */
 
-/**
- * Chaque entrée contient :
- * - id           : identifiant unique de la pièce
- * - code         : référence fournisseur ETA 6498-1
- * - group        : 'bati' | 'barillet' | 'remontoir' | 'echappement' | 'visserie'
- * - name         : nom de la pièce (FR)
- * - role         : rôle mécanique dans le calibre
- * - material     : matière / finition typique
- * - lubrication  : huile ou graisse Moebius de référence
- * - explodedDir  : vecteur [x, y, z] d'éclatement relatif
- * - pivotBlender : coordonnées [x, y, z] de l'axe en scène Blender (à renseigner)
- * - meshNames    : noms d'objets / meshes correspondants dans le .glb
- * - meshIds      : identifiants de mesh GLB correspondants (si connus)
- */
-export const PARTS_CATALOG = [
-  /* ------------------------------------------------------------------------
-     100 · BÂTI & PONTS
-     ------------------------------------------------------------------------ */
-  {
-    id: 'part-100',
-    code: '100',
-    group: 'bati',
-    name: 'Platine',
-    role: 'Châssis principal recevant les axes, mobiles, ponts et organes de commande',
-    material: 'Laiton nickelé / rhodié',
-    lubrication: '—',
-    explodedDir: [0, 0, 0],
-    pivotBlender: null,
-    meshNames: ['100 Main Plate', 'Main Plate'],
-    meshIds: []
-  },
-  {
-    id: 'part-110',
-    code: '110',
-    group: 'bati',
-    name: 'Pont de rouage',
-    role: 'Maintient et guide les pivots supérieurs des mobiles du train de marche',
-    material: 'Laiton rhodié',
-    lubrication: '—',
-    explodedDir: [0, 0, 1.35],
-    pivotBlender: null,
-    meshNames: ['110 Train wheel bridge', 'Train wheel bridge'],
-    meshIds: []
-  },
-  {
-    id: 'part-120',
-    code: '120',
-    group: 'bati',
-    name: 'Pont de barillet',
-    role: 'Maintient l’arbre de barillet et l’ensemble du tambour de réserve de marche',
-    material: 'Laiton rhodié',
-    lubrication: '—',
-    explodedDir: [0, 0, 1.55],
-    pivotBlender: null,
-    meshNames: ['120 Barrel bridge', 'Barrel bridge'],
-    meshIds: []
-  },
-  {
-    id: 'part-125',
-    code: '125',
-    group: 'bati',
-    name: 'Pont d’ancre',
-    role: 'Supporte le pivot supérieur de l’ancre et assure son jeu axial',
-    material: 'Laiton rhodié',
-    lubrication: 'Moebius 9415 / 9010 (selon conception)',
-    explodedDir: [0, 0, 1.45],
-    pivotBlender: null,
-    meshNames: ['125 Pallet bridge', 'Pallet bridge'],
-    meshIds: []
-  },
-  {
-    id: 'part-130',
-    code: '130',
-    group: 'bati',
-    name: 'Coq (Pont de balancier)',
-    role: 'Fixe le système antichoc supérieur de l’axe de balancier',
-    material: 'Laiton rhodié',
-    lubrication: 'Moebius 9010 (pivots balancier)',
-    explodedDir: [0, 0, 1.75],
-    pivotBlender: null,
-    meshNames: ['130 Balance cock', 'Balance cock'],
-    meshIds: []
-  },
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { PARTS_CATALOG } from './atlas-tabella81-eta6498.js';
 
-  /* ------------------------------------------------------------------------
-     180 · BARILLET & ROUAGE
-     ------------------------------------------------------------------------ */
-  {
-    id: 'part-180',
-    code: '180',
-    group: 'barillet',
-    name: 'Barillet complet',
-    role: 'Renferme le ressort moteur et transmet le couple au train d’engrenages',
-    material: 'Laiton / acier trempé',
-    lubrication: 'Moebius 8200 / Kluber P125',
-    explodedDir: [0, 0, 0.85],
-    pivotBlender: null,
-    meshNames: ['180 Barrel', 'Barrel'],
-    meshIds: []
-  },
-  {
-    id: 'part-200',
-    code: '200',
-    group: 'barillet',
-    name: 'Grande moyenne (Roue de centre)',
-    role: 'Reçoit l’énergie du barillet et entraîne la minuterie ainsi que la roue moyenne',
-    material: 'Laiton doré / acier',
-    lubrication: 'Moebius 9010',
-    explodedDir: [0, 0, 0.65],
-    pivotBlender: null,
-    meshNames: ['200 Center wheel', 'Center wheel'],
-    meshIds: []
-  },
-  {
-    id: 'part-210',
-    code: '210',
-    group: 'barillet',
-    name: 'Mobile de moyenne',
-    role: 'Multiplie la vitesse de rotation et transmet le mouvement à la roue des secondes',
-    material: 'Laiton doré / acier',
-    lubrication: 'Moebius 9010',
-    explodedDir: [0, 0, 0.72],
-    pivotBlender: null,
-    meshNames: ['210 Third wheel', 'Third wheel'],
-    meshIds: []
-  },
-  {
-    id: 'part-225',
-    code: '225',
-    group: 'barillet',
-    name: 'Mobile de petite moyenne (Seconde)',
-    role: 'Entraîne la roue d’échappement et porte l’aiguille de petite seconde (à 6h)',
-    material: 'Laiton doré / acier',
-    lubrication: 'Moebius 9010',
-    explodedDir: [0, 0, 0.8],
-    pivotBlender: null,
-    meshNames: ['225 Fourth wheel', 'Fourth wheel'],
-    meshIds: []
-  },
+const MODEL_URL = '../../ETA_6498-1_Movement_parts.glb';
+const LOADER_CIRCUMFERENCE = 2 * Math.PI * 52; // r = 52 -> ~326.73
 
-  /* ------------------------------------------------------------------------
-     400 · REMONTOIR & MISE À L'HEURE
-     ------------------------------------------------------------------------ */
-  {
-    id: 'part-401',
-    code: '401',
-    group: 'remontoir',
-    name: 'Tige de remontoir',
-    role: 'Transmet la rotation de la couronne vers le remontoir ou la mise à l’heure',
-    material: 'Acier inoxydable / trempé',
-    lubrication: 'Moebius 9501 (portées / rainure)',
-    explodedDir: [1.8, 0, 0.2],
-    pivotBlender: null,
-    meshNames: ['401 Winding stem', 'Winding stem'],
-    meshIds: []
-  },
-  {
-    id: 'part-407',
-    code: '407',
-    group: 'remontoir',
-    name: 'Pignon coulant',
-    role: 'Coulisse sur le carré de la tige pour commuter entre remontage et mise à l’heure',
-    material: 'Acier trempé',
-    lubrication: 'Moebius 9501 / graisse fine',
-    explodedDir: [1.35, 0, 0.25],
-    pivotBlender: null,
-    meshNames: ['407 Sliding pinion', 'Sliding pinion'],
-    meshIds: []
-  },
-  {
-    id: 'part-410',
-    code: '410',
-    group: 'remontoir',
-    name: 'Roue de couronne',
-    role: 'Transmet le couple de remontage du pignon coulant vers le rochet',
-    material: 'Acier / laiton',
-    lubrication: 'Moebius 9501',
-    explodedDir: [0.9, 0.5, 0.55],
-    pivotBlender: null,
-    meshNames: ['410 Crown wheel', 'Crown wheel'],
-    meshIds: []
-  },
-  {
-    id: 'part-415',
-    code: '415',
-    group: 'remontoir',
-    name: 'Rochet',
-    role: 'Arme l’arbre de barillet et empêche le retour en arrière grâce au cliquet',
-    material: 'Acier trempé',
-    lubrication: 'Moebius 9501 / 8200',
-    explodedDir: [0, 0, 1.15],
-    pivotBlender: null,
-    meshNames: ['415 Ratchet wheel', 'Ratchet wheel'],
-    meshIds: []
-  },
-  {
-    id: 'part-420',
-    code: '420',
-    group: 'remontoir',
-    name: 'Cliquet',
-    role: 'Verrouille les dents du rochet pour maintenir la tension du ressort moteur',
-    material: 'Acier trempé',
-    lubrication: 'Moebius 9501',
-    explodedDir: [0.4, -0.5, 1.15],
-    pivotBlender: null,
-    meshNames: ['420 Click', 'Click'],
-    meshIds: []
-  },
-  {
-    id: 'part-443',
-    code: '443',
-    group: 'remontoir',
-    name: 'Tirette',
-    role: 'Verrouille la tige et commande le déplacement du pignon coulant',
-    material: 'Acier trempé',
-    lubrication: 'Moebius 9501',
-    explodedDir: [1.1, -0.4, -0.2],
-    pivotBlender: null,
-    meshNames: ['443 Setting lever', 'Setting lever'],
-    meshIds: []
-  },
+// BLENDER RUBY PIVOT COORDINATES FOR PALLET FORK (125 Pallet bridge-1__Imported2 / mesh1804_mesh)
+const PALLET_JEWEL_BLENDER_XYZ = { x: -0.007885, y: 0.0008, z: -0.007145 };
 
-  /* ------------------------------------------------------------------------
-     700 · ÉCHAPPEMENT & BALANCIER
-     ------------------------------------------------------------------------ */
-  {
-    id: 'part-705',
-    code: '705',
-    group: 'echappement',
-    name: 'Roue d’échappement',
-    role: 'Distribue les impulsions à l’ancre à chaque alternance du régulateur',
-    material: 'Acier / laiton',
-    lubrication: 'Moebius 9415 (dents / levées)',
-    explodedDir: [-0.45, 0.35, 0.78],
-    pivotBlender: null,
-    meshNames: ['705 Escape wheel', '705 Escape wheel-1__Imported1', 'Escape wheel'],
-    meshIds: ['mesh4212_mesh']
-  },
-  {
-    id: 'part-710',
-    code: '710',
-    group: 'echappement',
-    name: 'Ancre',
-    role: 'Oscille entre les butées et transfère l’énergie de la roue d’échappement au balancier',
-    material: 'Acier / rubis synthétiques',
-    lubrication: 'Moebius 9415 / 9010',
-    explodedDir: [-0.65, -0.25, 0.92],
-    pivotBlender: null,
-    meshNames: ['710 Pallet fork', 'Pallet fork'],
-    meshIds: []
-  },
-  {
-    id: 'part-721',
-    code: '721',
-    group: 'echappement',
-    name: 'Balancier avec spiral',
-    role: 'Organe régulateur oscillant à 18 000 A/h (2,5 Hz) sous l’action du spiral',
-    material: 'Glucydur / Nivarox / rubis',
-    lubrication: 'Moebius 9010 (pivots)',
-    explodedDir: [-0.95, 0.55, 1.25],
-    pivotBlender: null,
-    meshNames: ['721 Balance', '721-3 Hairspring', 'Balance'],
-    meshIds: []
-  },
+const catalogByObj = new Map(PARTS_CATALOG.map(p => [p.obj, p]));
 
-  /* ------------------------------------------------------------------------
-     5000 · VISSERIE, GOUPILES & ÉLÉMENTS COMPLÉMENTAIRES (19 -> 81)
-     ------------------------------------------------------------------------ */
-  ...Array.from({ length: 63 }, (_, idx) => {
-    const num = idx + 19;
-    const code = String(5000 + idx);
-    return {
-      id: `part-${code}-${num}`,
-      code,
-      group: 'visserie',
-      name: `Composant ETA 6498-1 #${num} (${code})`,
-      role: 'Élément de fixation, goupille, ressort ou pignon de la nomenclature 81 pièces',
-      material: 'Acier / laiton',
-      lubrication: 'Selon fonction (9010 / 9501)',
-      explodedDir: [
-        ((idx % 5) - 2) * 0.25,
-        ((Math.floor(idx / 5) % 5) - 2) * 0.25,
-        0.5 + (idx % 4) * 0.2
-      ],
-      pivotBlender: null,
-      meshNames: [`${code}`],
-      meshIds: []
-    };
-  })
-];
+// UI ELEMENTS
+const container = document.getElementById('canvas-atlas');
+const partsListEl = document.getElementById('parts-list');
+const searchInput = document.getElementById('part-search');
+const groupFilter = document.getElementById('group-filter');
+const visibleCountEl = document.getElementById('visible-count');
+const tictacHudEl = document.getElementById('tictac-hud');
+const lampTicEl = document.getElementById('lamp-tic');
+const lampTacEl = document.getElementById('lamp-tac');
+const tictacDetailEl = document.getElementById('tictac-detail');
+const barrelHudEl = document.getElementById('barrel-hud');
+const chargeBarFillEl = document.getElementById('charge-bar-fill');
+const chargeDetailEl = document.getElementById('charge-detail');
+const speedSliderEl = document.getElementById('speed-slider');
+const speedLabelEl = document.getElementById('speed-label');
+const explodeSliderEl = document.getElementById('explode-slider');
+const explodePhaseLabelEl = document.getElementById('explode-phase-label');
+const drawerEl = document.getElementById('atlas-drawer');
+const xrayBtn = document.getElementById('btn-xray');
+const clickToLoadEl = document.getElementById('atlas-click-to-load');
+const start3DBtn = document.getElementById('btn-start-3d');
+const loaderEl = document.getElementById('atlas-loader');
+const loaderRingEl = document.getElementById('loader-ring-progress');
+const loaderPercentEl = document.getElementById('loader-percent');
+const loaderText = document.getElementById('loader-text');
 
-/**
- * Filtre le catalogue selon le texte saisi et le sous-ensemble sélectionné.
- */
-export function filterCatalogParts(query = '', group = 'all') {
-  const q = query.trim().toLowerCase();
-  return PARTS_CATALOG.filter((part) => {
-    const matchesGroup = group === 'all' || part.group === group;
-    if (!matchesGroup) return false;
+// THREE.JS SETUP WITH ANTI-GLARE CALIBRATED LIGHTING
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight), 0.01, 200);
+
+const initialCamPos = new THREE.Vector3(1.15, 2.55, 2.75);
+camera.position.copy(initialCamPos);
+
+let renderer = null;
+let controls = null;
+let envTex = null;
+
+// SCENE & KINEMATIC STATE
+const movementGroup = new THREE.Group();
+scene.add(movementGroup);
+
+const meshesByCatalogObj = new Map();
+const meshBaseLocalPos = new WeakMap();
+const meshBaseScale = new WeakMap();
+const meshOrigMat = new WeakMap();
+const pickableMeshes = [];
+
+let is3DStarted = false;
+let isModelReady = false;
+let selectedObjName = null;
+let isolatedObjName = null;
+let activeGroupIsolation = null;
+let xrayPlatesActive = false;
+
+let animRunning = false;
+let windRunning = false;
+let setTimeRunning = false;
+let panModeActive = false;
+let slowFactor = 12;
+let realtimeBurstTimer = null;
+let simTime = 0;
+
+let mainspringReserve = 0.45;
+let movementNormal = new THREE.Vector3(0, 1, 0);
+let stemAxis = new THREE.Vector3(0, 0, -1);
+
+// Kinematic pivots
+let balancePivot = null;
+let hairspringMesh = null;
+let palletPivot = null;
+let escapePivot = null;
+let secondPivot = null;
+let thirdPivot = null;
+let centrePivot = null;
+let barrelPivot = null;
+let barrelArborMesh = null;
+let cannonPinionPivot = null;
+let minuteWheelPivot = null;
+let hourWheelPivot = null;
+
+let ratchetPivot = null;
+let crownWheelPivot = null;
+let windingPinionPivot = null;
+let slidingPinionPivot = null;
+let windingStemPivot = null;
+let settingWheel1Pivot = null;
+let settingWheel2Pivot = null;
+
+let clickFlexPivot = null;
+let yokePivot = null;
+let yokeSpringFlexPivot = null;
+let settingLeverPivot = null;
+let jumperFlexPivot = null;
+
+let stemBasePos = null;
+let slidingBasePos = null;
+
+// CIRCULAR LOADER (0% - 100%)
+if (loaderRingEl) {
+  loaderRingEl.style.strokeDasharray = String(LOADER_CIRCUMFERENCE.toFixed(2));
+  loaderRingEl.style.strokeDashoffset = String(LOADER_CIRCUMFERENCE.toFixed(2));
+}
+
+function setCircularProgress(rawPercent, statusLabel = '') {
+  const clamped = Math.max(0, Math.min(100, Math.round(Number(rawPercent) || 0)));
+  const offset = LOADER_CIRCUMFERENCE * (1 - clamped / 100);
+  if (loaderRingEl) {
+    loaderRingEl.style.strokeDashoffset = String(offset.toFixed(2));
+  }
+  if (loaderPercentEl) {
+    loaderPercentEl.textContent = `${clamped}%`;
+  }
+  const progressbar = loaderEl?.querySelector('[role="progressbar"]');
+  if (progressbar) {
+    progressbar.setAttribute('aria-valuenow', String(clamped));
+  }
+  if (statusLabel && loaderText) {
+    loaderText.textContent = statusLabel;
+  }
+}
+
+function normName(n) {
+  return (n || '').replace(/_/g, ' ').replace(/--/g, '–').trim();
+}
+
+function resolveCatalogKey(meshObj) {
+  let cur = meshObj;
+  while (cur) {
+    if (cur.name && catalogByObj.has(cur.name)) return cur.name;
+    const n = normName(cur.name);
+    if (n && catalogByObj.has(n)) return n;
+    cur = cur.parent;
+  }
+  cur = meshObj;
+  while (cur) {
+    if (cur.name) {
+      const n = normName(cur.name);
+      for (const key of catalogByObj.keys()) {
+        if (n.startsWith(key)) return key;
+      }
+    }
+    cur = cur.parent;
+  }
+  return meshObj.name || meshObj.parent?.name || '';
+}
+
+function getMeshesForObjNames(objNames) {
+  const out = [];
+  const seen = new Set();
+  objNames.forEach(n => {
+    const candidates = [n, n.replace(/ /g, '_'), normName(n)];
+    candidates.forEach(c => {
+      const list = meshesByCatalogObj.get(c);
+      if (list) {
+        list.forEach(m => {
+          if (!seen.has(m.uuid)) {
+            seen.add(m.uuid);
+            out.push(m);
+          }
+        });
+      }
+    });
+  });
+  return out;
+}
+
+function getCenterOfObjects(objNames) {
+  const meshes = getMeshesForObjNames(objNames);
+  if (meshes.length === 0) return null;
+  movementGroup.updateMatrixWorld(true);
+  const box = new THREE.Box3();
+  meshes.forEach(m => box.expandByObject(m));
+  const worldCenter = box.getCenter(new THREE.Vector3());
+  return movementGroup.worldToLocal(worldCenter);
+}
+
+function buildPivotAtLocalAnchor(partObjNames, localAnchorPoint) {
+  const meshes = getMeshesForObjNames(partObjNames);
+  if (meshes.length === 0) return null;
+
+  movementGroup.updateMatrixWorld(true);
+  const partBox = new THREE.Box3();
+  meshes.forEach(m => partBox.expandByObject(m));
+  const partLocalCenter = movementGroup.worldToLocal(partBox.getCenter(new THREE.Vector3()));
+
+  const anchor = localAnchorPoint ? localAnchorPoint.clone() : partLocalCenter.clone();
+  anchor.y = partLocalCenter.y;
+
+  const pivot = new THREE.Group();
+  pivot.position.copy(anchor);
+  movementGroup.add(pivot);
+  pivot.updateMatrixWorld(true);
+
+  meshes.forEach(m => {
+    pivot.attach(m);
+    meshBaseLocalPos.set(m, m.position.clone());
+  });
+  return pivot;
+}
+
+function buildPivotWithJewelAnchor(partObjNames, jewelObjNames = []) {
+  const jewelCenter = jewelObjNames.length > 0 ? getCenterOfObjects(jewelObjNames) : null;
+  return buildPivotAtLocalAnchor(partObjNames, jewelCenter);
+}
+
+function buildFlexPivot(springObjNames, anchorScrewObjNames) {
+  const springMeshes = getMeshesForObjNames(springObjNames);
+  if (springMeshes.length === 0) return null;
+  const screwCenter = getCenterOfObjects(anchorScrewObjNames);
+  return buildPivotAtLocalAnchor(springObjNames, screwCenter);
+}
+
+// DRAWER TOGGLE
+function toggleDrawer() {
+  drawerEl.classList.toggle('collapsed');
+}
+document.getElementById('btn-toggle-drawer').addEventListener('click', toggleDrawer);
+document.getElementById('drawer-tab').addEventListener('click', toggleDrawer);
+
+// X-RAY PLATINES ONLY
+xrayBtn.addEventListener('click', () => {
+  xrayPlatesActive = !xrayPlatesActive;
+  xrayBtn.classList.toggle('xray-on', xrayPlatesActive);
+  applyVisibilityAndHighlight();
+});
+
+function renderSidebar() {
+  const q = searchInput.value.trim().toLowerCase();
+  const grp = groupFilter.value;
+
+  const filtered = PARTS_CATALOG.filter(p => {
+    if (grp !== 'ALL' && p.group !== grp) return false;
     if (!q) return true;
     return (
-      part.code.toLowerCase().includes(q) ||
-      part.name.toLowerCase().includes(q) ||
-      part.role.toLowerCase().includes(q) ||
-      part.material.toLowerCase().includes(q)
+      p.name.toLowerCase().includes(q) ||
+      p.code.toLowerCase().includes(q) ||
+      p.mat.toLowerCase().includes(q) ||
+      p.lube.toLowerCase().includes(q) ||
+      p.teeth.toLowerCase().includes(q) ||
+      p.ratio.toLowerCase().includes(q) ||
+      p.note.toLowerCase().includes(q) ||
+      p.groupLabel.toLowerCase().includes(q)
     );
+  });
+
+  visibleCountEl.textContent = `${filtered.length} composant${filtered.length > 1 ? 's' : ''} affiché${filtered.length > 1 ? 's' : ''}`;
+  partsListEl.innerHTML = '';
+
+  let currentGroup = '';
+  filtered.forEach(part => {
+    if (part.group !== currentGroup) {
+      currentGroup = part.group;
+      const isGroupIso = activeGroupIsolation === part.group;
+      const gh = document.createElement('div');
+      gh.className = 'group-header' + (isGroupIso ? ' active-group' : '');
+      gh.innerHTML = `<span>${part.groupLabel}</span><span class="group-badge-action">${isGroupIso ? '✓ Isolé' : 'Isoler'}</span>`;
+      gh.addEventListener('click', () => toggleGroupIsolation(part.group));
+      partsListEl.appendChild(gh);
+    }
+
+    const isSelected = selectedObjName === part.obj;
+    const isDry = part.lube.toLowerCase().startsWith('à sec');
+    const shortLube = isDry ? 'À sec' : part.lube.split('(')[0].trim();
+
+    const item = document.createElement('div');
+    item.className = 'part-item' + (isSelected ? ' selected' : '');
+    item.dataset.obj = part.obj;
+    item.innerHTML = `
+      <div class="part-item-top">
+        <span>${part.name}</span>
+        <span class="part-code">${part.code}</span>
+      </div>
+      <div class="part-item-sub">
+        <span>${part.teeth !== '—' ? part.teeth : part.mat.split(',')[0]}</span>
+        <span class="lube-pill-mini ${isDry ? 'dry' : ''}">${shortLube}</span>
+      </div>
+      <div class="part-tech-sheet">
+        <div class="tech-grid">
+          <span class="tech-k">Réf. ETA :</span><span class="tech-v">${part.code}</span>
+          <span class="tech-k">Matériau :</span><span class="tech-v">${part.mat}</span>
+          <span class="tech-k">Denture / Cote :</span><span class="tech-v teeth">${part.teeth}</span>
+          <span class="tech-k">Rapport :</span><span class="tech-v ratio">${part.ratio}</span>
+          <span class="tech-k">Lubrification :</span><span class="tech-v lube">${part.lube}</span>
+        </div>
+        <div class="tech-note">${part.note}</div>
+        <div class="tech-actions">
+          <button type="button" class="yt-btn btn-inline-isolate">${isolatedObjName === part.obj ? '👁️ Tout réafficher' : '🎯 Isoler cette pièce'}</button>
+          <button type="button" class="yt-btn btn-inline-zoom">🔍 Centrer</button>
+        </div>
+      </div>
+    `;
+
+    item.addEventListener('click', (e) => {
+      if (e.target.closest('.btn-inline-isolate')) {
+        e.stopPropagation();
+        isolatedObjName = isolatedObjName === part.obj ? null : part.obj;
+        activeGroupIsolation = null;
+        renderSidebar();
+        applyVisibilityAndHighlight();
+        return;
+      }
+      if (e.target.closest('.btn-inline-zoom')) {
+        e.stopPropagation();
+        focusOnCatalogObj(part.obj);
+        return;
+      }
+      if (e.target.closest('.part-tech-sheet')) return;
+      selectPart(part.obj, false);
+    });
+
+    partsListEl.appendChild(item);
   });
 }
 
-/**
- * Trouve une pièce du catalogue à partir de son id, son code, un nom de mesh ou un meshId.
- */
-export function findCatalogPart({ id, code, objectName, meshId } = {}) {
-  if (id) {
-    const byId = PARTS_CATALOG.find((p) => p.id === id);
-    if (byId) return byId;
-  }
-  if (meshId) {
-    const byMeshId = PARTS_CATALOG.find(
-      (p) => Array.isArray(p.meshIds) && p.meshIds.includes(meshId)
-    );
-    if (byMeshId) return byMeshId;
-  }
-  if (objectName) {
-    const cleanName = objectName.toLowerCase();
-    const exact = PARTS_CATALOG.find(
-      (p) =>
-        p.name.toLowerCase() === cleanName ||
-        (Array.isArray(p.meshNames) &&
-          p.meshNames.some((mn) => mn.toLowerCase() === cleanName))
-    );
-    if (exact) return exact;
+function applyVisibilityAndHighlight() {
+  if (!isModelReady) return;
+  const activeGrp = activeGroupIsolation || (groupFilter.value !== 'ALL' ? groupFilter.value : null);
+  const allowedInGroup = activeGrp
+    ? new Set(PARTS_CATALOG.filter(p => p.group === activeGrp).map(p => p.obj))
+    : null;
 
-    const partial = PARTS_CATALOG.find(
-      (p) =>
-        Array.isArray(p.meshNames) &&
-        p.meshNames.some((mn) => cleanName.includes(mn.toLowerCase()))
-    );
-    if (partial) return partial;
-  }
-  if (code) {
-    const byCode = PARTS_CATALOG.find((p) => p.code === String(code));
-    if (byCode) return byCode;
-  }
-  return null;
+  meshesByCatalogObj.forEach((meshList, objName) => {
+    const isMainPlateBody = objName === '100 Main Plate-1__Imported1';
+    const isXrayOnPlate = Boolean(xrayPlatesActive && isMainPlateBody && selectedObjName !== objName);
+
+    let dimmed = false;
+    if (isolatedObjName) {
+      dimmed = objName !== isolatedObjName;
+    } else if (allowedInGroup) {
+      dimmed = !allowedInGroup.has(objName);
+    } else if (isXrayOnPlate) {
+      dimmed = true;
+    }
+
+    meshList.forEach(mesh => {
+      const orig = meshOrigMat.get(mesh);
+      if (!orig) return;
+
+      mesh.userData.xrayGhost = isXrayOnPlate;
+
+      if (objName === selectedObjName) {
+        mesh.material = orig.clone();
+        if ('emissive' in mesh.material) {
+          mesh.material.emissive.setHex(0xd4af37);
+          mesh.material.emissiveIntensity = 0.65;
+        }
+      } else if (dimmed) {
+        const ghost = orig.clone();
+        ghost.transparent = true;
+        ghost.opacity = isXrayOnPlate ? 0.14 : 0.16;
+        ghost.depthWrite = false;
+        mesh.material = ghost;
+      } else {
+        mesh.material = orig;
+      }
+    });
+  });
+
+  updateContextHudsVisibility();
 }
+
+function updateContextHudsVisibility() {
+  const isEscapementSelected = selectedObjName && (
+    selectedObjName.startsWith('710 Pallet fork') ||
+    selectedObjName.startsWith('705 Escape wheel') ||
+    selectedObjName.startsWith('721 Balance')
+  );
+  const isReadableSlowMo = animRunning && slowFactor >= 4;
+  tictacHudEl.classList.toggle('visible', Boolean(isEscapementSelected && isReadableSlowMo));
+
+  const isBarrelSelected = selectedObjName && selectedObjName.startsWith('180 Movement barrel');
+  barrelHudEl.classList.toggle('visible', Boolean(windRunning || isBarrelSelected));
+  updateReserveUI();
+}
+
+function updateReserveUI() {
+  const pct = Math.round(mainspringReserve * 100);
+  const hours = (mainspringReserve * 46).toFixed(1).replace('.', ',');
+  chargeBarFillEl.style.width = `${pct}%`;
+  chargeDetailEl.textContent = `${pct}% (~${hours} h / 46 h)`;
+}
+
+function focusOnCatalogObj(objName) {
+  if (!isModelReady || !controls) return;
+  const meshList = getMeshesForObjNames([objName]);
+  if (meshList.length === 0) return;
+  const box = new THREE.Box3();
+  meshList.forEach(m => box.expandByObject(m));
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  const maxDim = Math.max(size.x, size.y, size.z, 0.25);
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  controls.target.copy(center);
+  camera.position.copy(center).addScaledVector(dir, Math.max(maxDim * 2.5, 0.9));
+  controls.update();
+}
+
+function selectPart(objName, shouldFocus = false) {
+  selectedObjName = objName;
+  isolatedObjName = null;
+  if (window.innerWidth >= 768) {
+    drawerEl.classList.remove('collapsed');
+  }
+  renderSidebar();
+  applyVisibilityAndHighlight();
+
+  const activeEl = partsListEl.querySelector(`.part-item[data-obj="${CSS.escape(objName)}"]`);
+  if (activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+
+  if (shouldFocus) focusOnCatalogObj(objName);
+}
+
+function toggleGroupIsolation(grp) {
+  isolatedObjName = null;
+  selectedObjName = null;
+  activeGroupIsolation = activeGroupIsolation === grp ? null : grp;
+  renderSidebar();
+  applyVisibilityAndHighlight();
+}
+
+// SEQUENTIAL 3-STAGE EXPLODED VIEW
+const SCREW_SEQUENCE = [
+  { obj: '5121 Screw for balance bridge-1__Imported1', delay: 0.00, lift: 1.18 },
+  { obj: '5125 Screw for pallet bridge-1-1__Imported1', delay: 0.08, lift: 1.05 },
+  { obj: '5125 Screw for pallet bridge-1__Imported1', delay: 0.14, lift: 1.05 },
+  { obj: '5110 Screw for train wheel bridge-1__Imported1', delay: 0.20, lift: 1.12 },
+  { obj: '5105 Screw for barrel bridge-1-1__Imported1', delay: 0.26, lift: 1.15 },
+  { obj: '5105 Screw for barrel bridge-1__Imported1', delay: 0.32, lift: 1.15 },
+  { obj: '5105 Screw for barrel bridge-2-1__Imported1', delay: 0.38, lift: 1.15 },
+  { obj: '5415 Screw for ratchet wheel-1__Imported1', delay: 0.44, lift: 1.24 },
+  { obj: '5420 Screw for crown wheel-1__Imported1', delay: 0.50, lift: 1.24 },
+  { obj: '5425 Screw for click-1__Imported1', delay: 0.56, lift: 1.22 },
+  { obj: '5445 Screw for combined setting lever-1__Imported1', delay: 0.62, lift: 1.16 },
+  { obj: '5443 Screw for setting lever-1__Imported1', delay: 0.68, lift: -0.92 }
+];
+
+const LAYER_OFFSETS = {
+  '303 Two–piece regulator with pointer-1__Imported1': 0.96,
+  '303 Two–piece regulator with pointer-1__Imported2': 0.96,
+  '303 Two–piece regulator with pointer-1__Imported3': 0.96,
+  '303 Two–piece regulator with pointer-1__Imported4': 0.96,
+  '303 Two–piece regulator with pointer-1__Imported5': 0.96,
+  'Incabloc over-1__Imported1': 0.92,
+  'Incabloc over-1__Imported2': 0.92,
+  'Incabloc over-1__Imported3': 0.92,
+  'Incabloc over-1__Imported4': 0.92,
+  '121 Balancing bridge-1__Imported1': 0.84,
+  '721 Balance-1__Imported1': 0.62,
+  '721 Balance-1__Imported2': 0.62,
+  '721 Balance-1__Imported3': 0.62,
+  '721 Balance-1__Imported4': 0.62,
+  '721 Balance-1__Imported5': 0.62,
+  '125 Pallet bridge-1__Imported1': 0.72,
+  '125 Pallet bridge-1__Imported2': 0.72,
+  '710 Pallet fork-1__Imported1': 0.48,
+  '710 Pallet fork-1__Imported2': 0.48,
+  '710 Pallet fork-1__Imported3': 0.48,
+
+  '415 Ratchet wheel-1__Imported1': 0.94,
+  '420 Crown wheel-1__Imported1': 0.94,
+  '422 Crown wheel ring-1__Imported1': 0.90,
+  '425 Click-1__Imported1': 0.88,
+  '105M Barrel bridge-1__Imported1': 0.76,
+  '105M Barrel bridge-1__Imported2': 0.76,
+  '105M Barrel bridge-1__Imported3': 0.76,
+
+  '110 Train wheel bridge-1__Imported1': 0.76,
+  '110 Train wheel bridge-1__Imported2': 0.76,
+  '110 Train wheel bridge-1__Imported3': 0.76,
+  '110 Train wheel bridge-1__Imported4': 0.76,
+  '705 Escape wheel-1__Imported1': 0.46,
+  '220 Second wheel-1__Imported1': 0.44,
+  '220 Second wheel-1__Imported2': 0.44,
+  '220 Second wheel-1__Imported3': 0.44,
+  '220 Second wheel-1__Imported4': 0.44,
+  '210 Third wheel-1__Imported1': 0.40,
+  '210 Third wheel-1__Imported2': 0.40,
+  '210 Third wheel-1__Imported3': 0.40,
+  '201 Centre wheel-1__Imported1': 0.34,
+  '201 Centre wheel-1__Imported2': 0.34,
+  '201 Centre wheel-1__Imported3': 0.34,
+  '201 Centre wheel-1__Imported4': 0.34,
+  '180 Movement barrel complete-1__Imported1': 0.36,
+  '180 Movement barrel complete-1__Imported2': 0.36,
+  '180 Movement barrel complete-1__Imported3': 0.36,
+  '180 Movement barrel complete-1__Imported4': 0.36,
+
+  // Dial / winding / setting works (-Y downward without passing through Main Plate)
+  '407 Winding pinion-1__Imported1': -0.26,
+  '410 Sliding pinion-1__Imported1': -0.26,
+  '435 Yoke-1__Imported1': -0.34,
+  '440 Yoke Spring Compressed-1__Imported1': -0.34,
+  '443M Setting Lever-1__Imported1': -0.40,
+  '445M Setting Lever Jumper-1__Imported1': -0.38,
+  '450 Setting Wheel-1__Imported1': -0.36,
+  '453 Intermediate Setting Wheel-1__Imported1': -0.36,
+  '240 Driver Cannon Pinion-1__Imported1': -0.34,
+  '260 Minute wheel-1__Imported1': -0.46,
+  '250 Hour Wheel-1__Imported1': -0.58,
+  'Incabloc under-1__Imported1': -0.28,
+  'Incabloc under-1__Imported2': -0.28,
+  'Incabloc under-1__Imported3': -0.28,
+  'Incabloc under-1__Imported4': -0.28
+};
+
+function applySequentialExplosion(rawPct) {
+  const t = rawPct / 100;
+  if (rawPct === 0) {
+    explodePhaseLabelEl.textContent = '0%';
+  } else if (rawPct <= 25) {
+    explodePhaseLabelEl.textContent = `Vis ${rawPct}%`;
+  } else if (rawPct <= 50) {
+    explodePhaseLabelEl.textContent = `Sortie ${rawPct}%`;
+  } else {
+    explodePhaseLabelEl.textContent = `Éclaté ${rawPct}%`;
+  }
+
+  if (!isModelReady) return;
+
+  SCREW_SEQUENCE.forEach(s => {
+    const list = getMeshesForObjNames([s.obj]);
+    if (!list.length) return;
+
+    const spinProgress = Math.min(Math.max((t - s.delay * 0.18) / 0.28, 0), 1);
+    const liftProgress = Math.min(Math.max((t - (0.22 + s.delay * 0.18)) / 0.35, 0), 1);
+    const smoothLift = liftProgress * liftProgress * (3 - 2 * liftProgress);
+
+    list.forEach(m => {
+      const basePos = meshBaseLocalPos.get(m);
+      if (!basePos) return;
+      m.position.copy(basePos).addScaledVector(movementNormal, s.lift * smoothLift);
+      const turns = spinProgress * Math.PI * 5 * (s.obj.startsWith('5420') ? -1 : 1);
+      m.setRotationFromAxisAngle(movementNormal, turns);
+    });
+  });
+
+  const bodyProgress = Math.min(Math.max((t - 0.42) / 0.58, 0), 1);
+  const smoothBody = bodyProgress * bodyProgress * (3 - 2 * bodyProgress);
+
+  Object.entries(LAYER_OFFSETS).forEach(([objName, offset]) => {
+    const list = getMeshesForObjNames([objName]);
+    if (!list.length) return;
+    list.forEach(m => {
+      const basePos = meshBaseLocalPos.get(m);
+      if (!basePos) return;
+      m.position.copy(basePos).addScaledVector(movementNormal, offset * smoothBody);
+    });
+  });
+}
+
+// CROWN & TIRETTE POSITION HELPER
+function setKeylessWorksPosition(isSettingPos1) {
+  const pullDist = isSettingPos1 ? 0.14 : 0.0;
+  if (windingStemPivot && stemBasePos) {
+    windingStemPivot.position.copy(stemBasePos).addScaledVector(stemAxis, pullDist);
+  }
+  if (slidingPinionPivot && slidingBasePos) {
+    slidingPinionPivot.position.copy(slidingBasePos).addScaledVector(stemAxis, -pullDist * 0.72);
+  }
+  if (settingLeverPivot) {
+    settingLeverPivot.setRotationFromAxisAngle(movementNormal, isSettingPos1 ? 0.11 : 0);
+  }
+  if (yokePivot) {
+    yokePivot.setRotationFromAxisAngle(movementNormal, isSettingPos1 ? -0.10 : 0);
+  }
+  if (jumperFlexPivot) {
+    jumperFlexPivot.setRotationFromAxisAngle(movementNormal, isSettingPos1 ? 0.05 : 0);
+  }
+}
+
+function stopAllModes() {
+  animRunning = false;
+  windRunning = false;
+  setTimeRunning = false;
+  playPauseBtn.classList.remove('active');
+  playPauseBtn.textContent = '▶';
+  windBtn.classList.remove('active');
+  setBtn.classList.remove('active');
+  setKeylessWorksPosition(false);
+  updateContextHudsVisibility();
+}
+
+// INITIALISATION THREE.JS AU CLIC (CLICK-TO-LOAD)
+function initRendererAndLights() {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setSize(Math.max(1, container.clientWidth), Math.max(1, container.clientHeight));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.96;
+  container.appendChild(renderer.domElement);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  pmrem.dispose();
+  scene.environment = envTex;
+  scene.environmentIntensity = 0.55;
+
+  const hemiLight = new THREE.HemisphereLight(0xe2e8f0, 0x1e293b, 0.85);
+  scene.add(hemiLight);
+
+  const dirLight1 = new THREE.DirectionalLight(0xfffaf0, 1.15);
+  dirLight1.position.set(4, 7, 5);
+  scene.add(dirLight1);
+
+  const dirLight2 = new THREE.DirectionalLight(0x9ec5ff, 0.65);
+  dirLight2.position.set(-5, -3, -4);
+  scene.add(dirLight2);
+
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.06;
+  controls.autoRotate = false;
+  controls.screenSpacePanning = true;
+
+  // RAYCASTER CLICK (SKIPS X-RAY GHOST PLATE)
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  let downPos = { x: 0, y: 0 };
+
+  renderer.domElement.addEventListener('pointerdown', (e) => {
+    downPos = { x: e.clientX, y: e.clientY };
+  });
+  renderer.domElement.addEventListener('pointerup', (e) => {
+    if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 5) return;
+    const rect = renderer.domElement.getBoundingClientRect();
+    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const hits = raycaster.intersectObjects(pickableMeshes, false);
+    const validHit = hits.find(h => !h.object.userData.xrayGhost);
+    if (validHit) {
+      const hitName = validHit.object.userData.catalogObj || validHit.object.name;
+      if (hitName) selectPart(hitName, false);
+    }
+  });
+}
+
+function loadMovementGLB() {
+  setCircularProgress(0, 'Chargement d’Atlas Expo — ETA 6498-1...');
+  const gltfLoader = new GLTFLoader();
+
+  gltfLoader.load(
+    MODEL_URL,
+    (gltf) => {
+      const root = gltf.scene;
+
+      const box = new THREE.Box3().setFromObject(root);
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+      const maxDim = Math.max(size.x, size.y, size.z) || 1;
+      root.scale.setScalar(3.4 / maxDim);
+
+      box.setFromObject(root);
+      box.getCenter(center);
+      root.position.sub(center);
+      movementGroup.add(root);
+
+      root.traverse((child) => {
+        if (!child.isMesh) return;
+        const key = resolveCatalogKey(child);
+        child.userData.catalogObj = key;
+        if (!meshesByCatalogObj.has(key)) meshesByCatalogObj.set(key, []);
+        meshesByCatalogObj.get(key).push(child);
+        const normKey = normName(key);
+        if (normKey && normKey !== key) {
+          if (!meshesByCatalogObj.has(normKey)) meshesByCatalogObj.set(normKey, []);
+          meshesByCatalogObj.get(normKey).push(child);
+        }
+        meshOrigMat.set(child, child.material);
+        pickableMeshes.push(child);
+      });
+
+      // Step A: Orient Main Plate (100) flat on XZ plane so bridges face UP (+Y)
+      const plateMeshes = getMeshesForObjNames(['100 Main Plate-1__Imported1']);
+      const barrelBridgeMeshes = getMeshesForObjNames(['105M Barrel bridge-1__Imported1']);
+      if (plateMeshes.length > 0) {
+        movementGroup.updateMatrixWorld(true);
+        const pBox = new THREE.Box3();
+        plateMeshes.forEach(m => pBox.expandByObject(m));
+        const pSize = pBox.getSize(new THREE.Vector3());
+
+        if (pSize.z < pSize.x && pSize.z < pSize.y) {
+          root.rotation.x = -Math.PI / 2;
+        } else if (pSize.x < pSize.y && pSize.x < pSize.z) {
+          root.rotation.z = Math.PI / 2;
+        }
+        movementGroup.updateMatrixWorld(true);
+
+        if (barrelBridgeMeshes.length > 0) {
+          const pCenterY = getCenterOfObjects(['100 Main Plate-1__Imported1']).y;
+          const bCenterY = getCenterOfObjects(['105M Barrel bridge-1__Imported1']).y;
+          if (bCenterY < pCenterY) {
+            root.rotation.z += Math.PI;
+            movementGroup.updateMatrixWorld(true);
+          }
+        }
+      }
+
+      // Step B: Rotate around Y so Winding Stem (401) points strictly to 12 o'clock (-Z)
+      const plateCenter = getCenterOfObjects(['100 Main Plate-1__Imported1']) || new THREE.Vector3();
+      const stemCenter = getCenterOfObjects(['401 Winding stem-1__Imported1']);
+      if (stemCenter) {
+        const stemDir = new THREE.Vector3(stemCenter.x - plateCenter.x, 0, stemCenter.z - plateCenter.z);
+        if (stemDir.lengthSq() > 1e-6) {
+          stemDir.normalize();
+          const currentAngle = Math.atan2(stemDir.x, stemDir.z);
+          const targetAngle = Math.atan2(0, -1);
+          movementGroup.rotation.y = targetAngle - currentAngle;
+          movementGroup.updateMatrixWorld(true);
+        }
+      }
+
+      // Re-center movementGroup at world origin (0, 0, 0)
+      const alignedBox = new THREE.Box3().setFromObject(movementGroup);
+      const alignedCenter = alignedBox.getCenter(new THREE.Vector3());
+      root.position.sub(alignedCenter);
+      movementGroup.updateMatrixWorld(true);
+
+      // Compute exact stem vector in movementGroup local space
+      const stemTipLocal = getCenterOfObjects(['401 Winding stem-1__Imported1']);
+      const slidingLocal = getCenterOfObjects(['410 Sliding pinion-1__Imported1']);
+      if (stemTipLocal && slidingLocal) {
+        stemAxis.copy(stemTipLocal).sub(slidingLocal).normalize();
+      } else {
+        stemAxis.set(0, 0, -1);
+      }
+
+      // Convert Blender (X, Y, Z) ruby coordinate into glTF/root local space then movementGroup space
+      root.updateMatrixWorld(true);
+      const blenderRubyInRoot = new THREE.Vector3(
+        PALLET_JEWEL_BLENDER_XYZ.x,
+        PALLET_JEWEL_BLENDER_XYZ.z,
+        -PALLET_JEWEL_BLENDER_XYZ.y
+      );
+      const rubyWorld = blenderRubyInRoot.clone().applyMatrix4(root.matrixWorld);
+      const rubyLocalAnchor = movementGroup.worldToLocal(rubyWorld);
+
+      balancePivot = buildPivotWithJewelAnchor(
+        [
+          '721 Balance-1__Imported1',
+          '721 Balance-1__Imported2',
+          '721 Balance-1__Imported4',
+          '721 Balance-1__Imported5'
+        ],
+        ['Incabloc over-1__Imported2', 'Incabloc under-1__Imported3']
+      );
+
+      const hairspringList = getMeshesForObjNames(['721 Balance-1__Imported3']);
+      if (hairspringList.length > 0) {
+        hairspringMesh = hairspringList[0];
+        meshBaseScale.set(hairspringMesh, hairspringMesh.scale.clone());
+        meshBaseLocalPos.set(hairspringMesh, hairspringMesh.position.clone());
+      }
+
+      palletPivot = buildPivotAtLocalAnchor(
+        [
+          '710 Pallet fork-1__Imported1',
+          '710 Pallet fork-1__Imported2',
+          '710 Pallet fork-1__Imported3'
+        ],
+        rubyLocalAnchor
+      );
+
+      escapePivot = buildPivotWithJewelAnchor(['705 Escape wheel-1__Imported1']);
+
+      secondPivot = buildPivotWithJewelAnchor(
+        [
+          '220 Second wheel-1__Imported1',
+          '220 Second wheel-1__Imported2',
+          '220 Second wheel-1__Imported3',
+          '220 Second wheel-1__Imported4'
+        ],
+        ['110 Train wheel bridge-1__Imported4', '100 Main Plate-1__Imported4']
+      );
+
+      thirdPivot = buildPivotWithJewelAnchor(
+        [
+          '210 Third wheel-1__Imported1',
+          '210 Third wheel-1__Imported2',
+          '210 Third wheel-1__Imported3'
+        ],
+        ['110 Train wheel bridge-1__Imported3']
+      );
+
+      centrePivot = buildPivotWithJewelAnchor([
+        '201 Centre wheel-1__Imported1',
+        '201 Centre wheel-1__Imported2',
+        '201 Centre wheel-1__Imported3',
+        '201 Centre wheel-1__Imported4'
+      ]);
+
+      barrelPivot = buildPivotWithJewelAnchor([
+        '180 Movement barrel complete-1__Imported1',
+        '180 Movement barrel complete-1__Imported2',
+        '180 Movement barrel complete-1__Imported3',
+        '180 Movement barrel complete-1__Imported4'
+      ]);
+      const arborList = getMeshesForObjNames(['180 Movement barrel complete-1__Imported3']);
+      if (arborList.length > 0) barrelArborMesh = arborList[0];
+
+      cannonPinionPivot = buildPivotWithJewelAnchor(['240 Driver Cannon Pinion-1__Imported1']);
+      minuteWheelPivot = buildPivotWithJewelAnchor(['260 Minute wheel-1__Imported1']);
