@@ -113,7 +113,6 @@
     html[data-theme="light"] .tech-doc-box h3,
     html[data-theme="light"] .tech-doc-box h4 { color: #1a365d; }
 
-    /* Tableau chronologique : contraste élevé en thème Dark (par défaut) et Light */
     .timeline-table {
       width: 100%;
       border-collapse: collapse;
@@ -121,13 +120,24 @@
       font-size: 0.94em;
       background: #0d131f;
       color: #f1f5f9;
+      table-layout: fixed;
     }
     .timeline-table th, .timeline-table td {
       border: 1px solid #2a3b58;
-      padding: 12px 15px;
+      padding: 12px 14px;
       text-align: left;
       vertical-align: top;
       color: #f1f5f9;
+      overflow-wrap: break-word;
+    }
+    .timeline-table th.col-year,
+    .timeline-table td.year {
+      width: 110px;
+      text-align: center;
+    }
+    .timeline-table th.col-author,
+    .timeline-table td.col-author {
+      width: 24%;
     }
     .timeline-table th {
       background-color: #19253c;
@@ -147,8 +157,6 @@
     .timeline-table td.year {
       font-weight: bold;
       color: #facc15;
-      text-align: center;
-      white-space: nowrap;
     }
     .timeline-table a {
       color: #7dd3fc;
@@ -213,7 +221,6 @@
       border-color: #f59e0b;
     }
 
-    /* Visualizzatore 3D Avanzato Three.js */
     #tourbillon-wrapper {
       position: relative;
       width: 100%;
@@ -320,6 +327,14 @@
       pointer-events: none;
     }
 
+    .model-credit-note {
+      text-align: left;
+      margin-left: 0;
+      margin-top: 10px;
+      font-style: italic;
+      font-size: 13.5px;
+    }
+
     .challenge-card {
       background: #0d131f;
       border: 1px solid #2a3b58;
@@ -342,19 +357,168 @@
       color: #1a365d;
     }
 
+    /* Menu flottant à scomparsa */
+    .floating-mini-nav {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 950;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .floating-mini-nav.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .mini-nav-toggle {
+      background: #0d131f;
+      color: #ffd43b;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      width: 36px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      flex-shrink: 0;
+    }
+    .mini-nav-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      max-height: 65vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .floating-mini-nav.collapsed .mini-nav-panel {
+      display: none;
+    }
+    .mini-nav-btn {
+      background: #131c2e;
+      color: #f8fafc;
+      border: 1px solid #263652;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .mini-nav-btn:hover {
+      background: #19253c;
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    .mini-nav-btn.home-btn {
+      color: #ffd43b;
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+    .mini-nav-sep {
+      height: 1px;
+      background: rgba(148, 163, 184, 0.22);
+      margin: 2px 0;
+    }
+
+    [id] {
+      scroll-margin-top: 24px;
+    }
+
+    /* Ajustements UNIQUEMENT sur mobile */
     @media (max-width: 768px) {
-      .timeline-table th, .timeline-table td {
-        padding: 9px 10px;
-        font-size: 0.85em;
+      .header-card {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 16px !important;
+        gap: 12px !important;
       }
+      .header-right-block {
+        order: -1;
+        display: flex !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        width: 100% !important;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      }
+      .header-right-block img {
+        max-height: 38px !important;
+        width: auto !important;
+      }
+      .header-left-block h1 {
+        font-size: 1.25rem !important;
+        line-height: 1.25 !important;
+        margin: 6px 0 !important;
+        word-break: normal !important;
+        overflow-wrap: normal !important;
+      }
+      .header-left-block .subtitle {
+        font-size: 0.88rem !important;
+        line-height: 1.4 !important;
+      }
+      .header-controls {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        margin-top: 10px !important;
+      }
+      .dropdown,
+      .lang-switcher {
+        margin-right: 0 !important;
+      }
+
+      .timeline-table th.col-year,
+      .timeline-table td.year {
+        width: 74px !important;
+        padding: 8px 6px !important;
+        font-size: 0.78em !important;
+      }
+      .timeline-table th.col-author,
+      .timeline-table td.col-author {
+        width: 24% !important;
+        padding: 8px 6px !important;
+        font-size: 0.78em !important;
+      }
+      .timeline-table th,
+      .timeline-table td {
+        padding: 8px 8px !important;
+        font-size: 0.82em !important;
+      }
+
       #tourbillon-wrapper {
-        height: 380px;
+        height: 360px !important;
       }
       .controls-bar {
         flex-wrap: wrap;
         gap: 8px;
         padding: 8px 14px;
         border-radius: 16px;
+      }
+      .model-credit-note {
+        margin-top: 16px !important;
+        padding-top: 10px !important;
+        border-top: 1px dashed rgba(212, 175, 55, 0.35) !important;
+        font-size: 12.5px !important;
       }
     }
   </style>
@@ -406,7 +570,7 @@
 
     <div class="handwritten-body" id="course-content-area">
 
-      <h2>Introduction à l'Évolution Chronométrique</h2>
+      <h2 id="sec-intro">Introduction à l'Évolution Chronométrique</h2>
       <p>
         L'histoire de la mesure du temps est une quête incessante de précision, de miniaturisation, d'autonomie et de maîtrise des matériaux.
         Des premiers mécanismes en fer forgé sans aiguilles aux calibres modernes et aux régulateurs de haute horlogerie, les ruptures techniques, la métallurgie et l'unification du temps ont profondément transformé la chronométrie.
@@ -419,186 +583,186 @@
         <table class="timeline-table">
           <thead>
             <tr>
-              <th>Date / Période</th>
-              <th>Étape Technique, Matériau ou Évolution Chronométrique</th>
-              <th>Auteur / Contexte</th>
+              <th class="col-year">Date</th>
+              <th>Innovation / Évolution Technique</th>
+              <th class="col-author">Auteur / Contexte</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td class="year">~1000 / ~1175</td>
               <td><strong>Premiers mécanismes en fer forgé et 1re horloge monumentale (sans aiguilles)</strong> : Construction en fer forgé (poids lourds, ex. 300 à 600 kg ; légende de l'échappement). Les premiers instruments n'avaient pas d'aiguilles ; écarts journaliers importants (jusqu'à ~2 h/jour sur les premières horloges et écarts très marqués à l'origine). <a href="#wip-section" class="wip-tag">WIP</a></td>
-              <td>Forgerons médiévaux / 1re horloge monumentale (~1175)</td>
+              <td class="col-author">Forgerons médiévaux / 1re horloge monumentale (~1175)</td>
             </tr>
             <tr>
               <td class="year">~1450</td>
-              <td><strong>Moyen Âge tardif / Métallurgie &amp; hauts fourneaux</strong> : Évolution progressive de la métallurgie et des températures de fusion/traitement permettant des alliages plus homogènes et plus résistants.</td>
-              <td>Métallurgie &amp; hauts fourneaux</td>
+              <td><strong>Métallurgie &amp; hauts fourneaux</strong> : Évolution progressive de la métallurgie et des températures de fusion/traitement permettant des alliages plus homogènes et plus résistants.</td>
+              <td class="col-author">Métallurgie &amp; hauts fourneaux</td>
             </tr>
             <tr>
               <td class="year">~1450</td>
-              <td><strong>Moyen Âge tardif / Ressort moteur (barillet)</strong> : Invention du ressort moteur enroulé permettant d'accumuler l'énergie sans poids suspendus et ouvrant la voie aux instruments portatifs.</td>
-              <td>Horlogerie d'Europe Centrale</td>
+              <td><strong>Ressort moteur (barillet)</strong> : Invention du ressort moteur enroulé permettant d'accumuler l'énergie sans poids suspendus et ouvrant la voie aux instruments portatifs.</td>
+              <td class="col-author">Horlogerie d'Europe Centrale</td>
             </tr>
             <tr>
               <td class="year">~1480</td>
-              <td><strong>Renaissance / Fusée</strong> : Dispositif compensateur égalisant la force décroissante du ressort moteur au fil du désarmage.</td>
-              <td>Horlogerie de la Renaissance</td>
+              <td><strong>Fusée</strong> : Dispositif compensateur égalisant la force décroissante du ressort moteur au fil du désarmage.</td>
+              <td class="col-author">Horlogerie de la Renaissance</td>
             </tr>
             <tr>
               <td class="year">~1480</td>
-              <td><strong>Renaissance / Vis comme moyen de fixation</strong> : Introduction de la vis filetée comme élément de fixation mécanique démontable et précis en construction horlogère.</td>
-              <td>Maîtres horlogers de la Renaissance</td>
+              <td><a href="_005-Familles_Matieres.html#m1">Vis comme moyen de fixation</a> : Introduction de la vis filetée comme élément de fixation mécanique démontable et précis en construction horlogère.</td>
+              <td class="col-author">Maîtres horlogers de la Renaissance</td>
             </tr>
             <tr>
               <td class="year">~1540</td>
-              <td><strong>Renaissance / Apparition de la montre portative (aiguille des heures)</strong> : Premières montres portatives (tambour / monstrance) dotées principalement d'une aiguille des heures ; précision limitée (de l'ordre de ±30 min/jour à +2 h/jour selon les réalisations).</td>
-              <td>Horlogerie du XVIe siècle</td>
+              <td><strong>Apparition de la montre portative (aiguille des heures)</strong> : Premières montres portatives (tambour / monstrance) dotées principalement d'une aiguille des heures ; précision limitée (de l'ordre de ±30 min/jour à +2 h/jour selon les réalisations).</td>
+              <td class="col-author">Horlogerie du XVIe siècle</td>
             </tr>
             <tr>
               <td class="year">1657</td>
-              <td><strong>XVIIe siècle / Pendule pour horloge</strong> : Régulation par pendule augmentant nettement la précision (vers 30–40 min/jour selon les notes de cours) et accompagnée de l'arrivée de la grande aiguille des minutes sur les horloges. <a href="#wip-section" class="wip-tag">WIP</a></td>
-              <td>Christiaan Huygens</td>
+              <td><strong>Pendule pour horloge</strong> : Régulation par pendule augmentant nettement la précision (vers 30–40 min/jour selon les notes de cours) et accompagnée de l'arrivée de la grande aiguille des minutes sur les horloges. <a href="#wip-section" class="wip-tag">WIP</a></td>
+              <td class="col-author">Christiaan Huygens</td>
             </tr>
             <tr>
               <td class="year">1660–1675</td>
-              <td><strong>XVIIe siècle / Aiguille des minutes et balancier-spiral</strong> : Généralisation de l'aiguille des minutes (dès ~1660 sur horloges, dès ~1675 sur montres) et couplage du balancier au ressort spiral (1675) pour stabiliser la fréquence des montres.</td>
-              <td>Christiaan Huygens (balancier-spiral, 1675)</td>
+              <td><a href="_001C-Mouvement_Manuel.html#p8">Aiguille des minutes et balancier-spiral</a> : Généralisation de l'aiguille des minutes (dès ~1660 sur horloges, dès ~1675 sur montres) et couplage du balancier au ressort spiral (1675) pour stabiliser la fréquence des montres.</td>
+              <td class="col-author">Christiaan Huygens (balancier-spiral, 1675)</td>
             </tr>
             <tr>
               <td class="year">1704</td>
-              <td><strong>XVIIIe siècle / Rubis percé</strong> : Introduction du rubis percé comme coussinet de pivotement pour réduire l'usure et le frottement des axes.</td>
-              <td>Début XVIIIe siècle (1704)</td>
+              <td><strong>Rubis percé</strong> : Introduction du rubis percé comme coussinet de pivotement pour réduire l'usure et le frottement des axes.</td>
+              <td class="col-author">Début XVIIIe siècle (1704)</td>
             </tr>
             <tr>
-              <td class="year">1759 (période 1700–1830)</td>
-              <td><strong>XVIIIe siècle / Chronomètre de marine et navigation astronomique</strong> : Garde-temps de haute précision (écart réduit à quelques secondes par jour) embarqué sur les navires ; en comparant l'heure du méridien de référence à l'observation des astres/étoiles, les navigateurs pouvaient déterminer la longitude en mer. <a href="#wip-section" class="wip-tag">WIP</a></td>
-              <td>John Harrison</td>
+              <td class="year">1759 (1700–1830)</td>
+              <td><strong>Chronomètre de marine et navigation astronomique</strong> : Garde-temps de haute précision (écart réduit à quelques secondes par jour) embarqué sur les navires ; en comparant l'heure du méridien de référence à l'observation des astres/étoiles, les navigateurs pouvaient déterminer la longitude en mer. <a href="#wip-section" class="wip-tag">WIP</a></td>
+              <td class="col-author">John Harrison</td>
             </tr>
             <tr>
               <td class="year">~1770</td>
-              <td><strong>XVIIIe siècle / Aiguille des secondes et remontage automatique</strong> : Apparition de l'aiguille des secondes pour une lecture fine de la marche et développement des premiers mécanismes à remontage automatique (« à secousse »).</td>
-              <td>Abraham-Louis Perrelet (automatique) / XVIIIe siècle</td>
+              <td><a href="_002-la-montre-automatique.html#a1">Aiguille des secondes et remontage automatique</a> : Apparition de l'aiguille des secondes pour une lecture fine de la marche et développement des premiers mécanismes à remontage automatique (« à secousse »).</td>
+              <td class="col-author">Abraham-Louis Perrelet (automatique) / XVIIIe siècle</td>
             </tr>
             <tr>
               <td class="year">1770–1777</td>
-              <td><strong>Fin XVIIIe siècle / Mouvement Lépine à ponts &amp; 1re mécanisation de l'ébauche</strong> : Architecture à ponts favorisant l'organisation et l'entretien, suivie de la première mécanisation de la fabrication d'ébauches.</td>
-              <td>Jean-Antoine Lépine (1770) / Japy (1777)</td>
+              <td><strong>Mouvement Lépine à ponts &amp; 1re mécanisation de l'ébauche</strong> : Architecture à ponts favorisant l'organisation et l'entretien, suivie de la première mécanisation de la fabrication d'ébauches.</td>
+              <td class="col-author">Jean-Antoine Lépine (1770) / Japy (1777)</td>
             </tr>
             <tr>
               <td class="year" id="tourbillon">1801</td>
-              <td><strong>XIXe siècle / Tourbillon</strong> : Cage rotative portant l'organe réglant et l'échappement afin de moyenner les erreurs de marche liées à la position verticale.</td>
-              <td>Abraham-Louis Breguet</td>
+              <td><a href="#tourbillon-section">Tourbillon</a> : Cage rotative portant l'organe réglant et l'échappement afin de moyenner les erreurs de marche liées à la position verticale.</td>
+              <td class="col-author">Abraham-Louis Breguet</td>
             </tr>
             <tr>
               <td class="year">1822</td>
-              <td><strong>XIXe siècle / Chronographe</strong> : Instrument conçu pour mesurer des intervalles de temps intermédiaires (évoluant vers sa forme moderne autour de 1880).</td>
-              <td>Nicolas Rieussec</td>
+              <td><strong>Chronographe</strong> : Instrument conçu pour mesurer des intervalles de temps intermédiaires (évoluant vers sa forme moderne autour de 1880).</td>
+              <td class="col-author">Nicolas Rieussec</td>
             </tr>
             <tr>
               <td class="year">1840</td>
-              <td><strong>XIXe siècle / Horloge électrique</strong> : Introduction de l'énergie électrique dans la mesure et la distribution du temps.</td>
-              <td>Milieu du XIXe siècle (~1840)</td>
+              <td><strong>Horloge électrique</strong> : Introduction de l'énergie électrique dans la mesure et la distribution du temps.</td>
+              <td class="col-author">Milieu du XIXe siècle (~1840)</td>
             </tr>
             <tr>
               <td class="year">1845</td>
-              <td><strong>XIXe siècle / Remontage et mise à l'heure par la couronne</strong> : Brevet permettant de remonter le ressort moteur et de régler l'heure directement par la couronne, sans clé séparée.</td>
-              <td>Adrien Philippe</td>
+              <td><a href="_001D-Mouvement_Manuel.html#p12">Remontage et mise à l'heure par la couronne</a> : Brevet permettant de remonter le ressort moteur et de régler l'heure directement par la couronne, sans clé séparée.</td>
+              <td class="col-author">Adrien Philippe</td>
             </tr>
             <tr>
               <td class="year">1850</td>
-              <td><strong>XIXe siècle / 1re manufacture moderne (USA) &amp; échappement à ancre suisse</strong> : Production industrialisée avec interchangeabilité des pièces et diffusion de l'échappement à ancre suisse.</td>
-              <td>Waltham (USA, 1850) / Horlogerie suisse</td>
+              <td><strong>1re manufacture moderne (USA) &amp; échappement à ancre suisse</strong> : Production industrialisée avec interchangeabilité des pièces et diffusion de l'échappement à ancre suisse.</td>
+              <td class="col-author">Waltham (USA, 1850) / Horlogerie suisse</td>
             </tr>
             <tr>
               <td class="year">1868</td>
-              <td><strong>XIXe siècle / 1re manufacture moderne en Suisse</strong> : Implantation d'une fabrication horlogère industrialisée et rationalisée en Suisse.</td>
-              <td>IWC</td>
+              <td><strong>1re manufacture moderne en Suisse</strong> : Implantation d'une fabrication horlogère industrialisée et rationalisée en Suisse.</td>
+              <td class="col-author">IWC</td>
             </tr>
             <tr>
               <td class="year">1880–1884</td>
-              <td><strong>XIXe siècle / Chemins de fer, GMT et fuseaux horaires</strong> : Avec l'essor du train, les heures locales solaires (écart de près de 20 minutes entre Londres et Bristol) posent un problème aux horaires ferroviaires ; adoption du GMT (1880 en Angleterre), conférence de 1884 fixant le méridien de Greenwich et 24 fuseaux horaires (les particularités nationales seront abordées dans le chapitre des curiosités).</td>
-              <td>Chemins de fer / Conférence Internationale du Méridien (1884)</td>
+              <td><strong>Chemins de fer, GMT et fuseaux horaires</strong> : Avec l'essor du train, les heures locales solaires (écart de près de 20 minutes entre Londres et Bristol) posent un problème aux horaires ferroviaires ; adoption du GMT (1880 en Angleterre), conférence de 1884 fixant le méridien de Greenwich et 24 fuseaux horaires (les particularités nationales seront abordées dans le chapitre des curiosités).</td>
+              <td class="col-author">Chemins de fer / Conférence Internationale du Méridien (1884)</td>
             </tr>
             <tr>
               <td class="year">1902</td>
-              <td><strong>Début XXe siècle / Fabrication du rubino synthétique</strong> : Production artificielle de corindon/rubis synthétique assurant des pierres homogènes et reproductibles.</td>
-              <td>Début XXe siècle (1902)</td>
+              <td><strong>Fabrication du rubino synthétique</strong> : Production artificielle de corindon/rubis synthétique assurant des pierres homogènes et reproductibles.</td>
+              <td class="col-author">Début XXe siècle (1902)</td>
             </tr>
             <tr>
               <td class="year">1914</td>
-              <td><strong>XXe siècle / Généralisation de la montre-bracelet</strong> : Passage progressif du gousset au poignet pour des raisons pratiques et opérationnelles.</td>
-              <td>Usage militaire &amp; industriel</td>
+              <td><a href="_007-Habillage.html">Généralisation de la montre-bracelet</a> : Passage progressif du gousset au poignet pour des raisons pratiques et opérationnelles.</td>
+              <td class="col-author">Usage militaire &amp; industriel</td>
             </tr>
             <tr>
               <td class="year">1925</td>
-              <td><strong>XXe siècle / Montre-bracelet automatique</strong> : Première montre-bracelet à remontage automatique par masse oscillante.</td>
-              <td>John Harwood</td>
+              <td><a href="_002-la-montre-automatique.html">Montre-bracelet automatique</a> : Première montre-bracelet à remontage automatique par masse oscillante.</td>
+              <td class="col-author">John Harwood</td>
             </tr>
             <tr>
               <td class="year">1926–1927</td>
-              <td><strong>XXe siècle / Boîtiers étanches</strong> : Systèmes de joints et boîtiers vissés protégeant le mouvement contre l'eau, la poussière et l'humidité.</td>
-              <td>Industrie horlogère suisse</td>
+              <td><a href="_007-Habillage.html">Boîtiers étanches</a> : Systèmes de joints et boîtiers vissés protégeant le mouvement contre l'eau, la poussière et l'humidité.</td>
+              <td class="col-author">Industrie horlogère suisse</td>
             </tr>
             <tr>
               <td class="year">1928–1933</td>
-              <td><strong>XXe siècle / Système antichoc</strong> : Suspension élastique protégeant les fins pivots du balancier contre les chocs (breveté en 1933).</td>
-              <td>Porte &amp; Burger (Incabloc)</td>
+              <td><a href="_001C-Mouvement_Manuel.html#p9">Système antichoc</a> : Suspension élastique protégeant les fins pivots du balancier contre les chocs (breveté en 1933).</td>
+              <td class="col-author">Porte &amp; Burger (Incabloc)</td>
             </tr>
             <tr>
               <td class="year">1931</td>
-              <td><strong>XXe siècle / Boîtier réversible</strong> : Conception d'un boîtier pivotant/réversible protégeant la glace lors d'activités sportives.</td>
-              <td>Jaeger-LeCoultre</td>
+              <td><a href="_004-Complications.html">Boîtier réversible</a> : Conception d'un boîtier pivotant/réversible protégeant la glace lors d'activités sportives.</td>
+              <td class="col-author">Jaeger-LeCoultre</td>
             </tr>
             <tr>
               <td class="year">1958</td>
-              <td><strong>XXe siècle / Montre électromécanique</strong> : Association d'une pile électrique et d'un système mécanique/électromagnétique.</td>
-              <td>Hamilton (Ventura)</td>
+              <td><a href="_003-Horloge_Electronique.html#e1">Montre électromécanique</a> : Association d'une pile électrique et d'un système mécanique/électromagnétique.</td>
+              <td class="col-author">Hamilton (Ventura)</td>
             </tr>
             <tr>
               <td class="year">1960</td>
-              <td><strong>XXe siècle / Régulation par diapason</strong> : Résonateur à diapason vibrant à haute fréquence pour accroître la régularité de marche.</td>
-              <td>Bulova (Accutron)</td>
+              <td><a href="_003-Horloge_Electronique.html">Régulation par diapason</a> : Résonateur à diapason vibrant à haute fréquence pour accroître la régularité de marche.</td>
+              <td class="col-author">Bulova (Accutron)</td>
             </tr>
             <tr>
               <td class="year">1968–1970</td>
-              <td><strong>XXe siècle / Montre à quartz</strong> : Oscillation du cristal de quartz (ex. 32'768 Hz) offrant un saut majeur de précision (quelques secondes par mois ou par an).</td>
-              <td>CEH / Industrie horlogère (1968–1970)</td>
+              <td><a href="_003-Horloge_Electronique.html">Montre à quartz</a> : Oscillation du cristal de quartz (ex. 32'768 Hz) offrant un saut majeur de précision (quelques secondes par mois ou par an).</td>
+              <td class="col-author">CEH / Industrie horlogère (1968–1970)</td>
             </tr>
             <tr>
               <td class="year">1972</td>
-              <td><strong>XXe siècle / Acier en haute horlogerie &amp; sertissage sur acier</strong> : Valorisation de l'acier fini main au rang des métaux nobles en haute horlogerie, ouvrant la voie au sertissage de diamants ou pierres sur l'acier (plus dur et plus exigeant que l'or).</td>
-              <td>Audemars Piguet (Royal Oak) / Haute Horlogerie</td>
+              <td><strong>Acier en haute horlogerie &amp; sertissage sur acier</strong> : Valorisation de l'acier fini main au rang des métaux nobles en haute horlogerie, ouvrant la voie au sertissage de diamants ou pierres sur l'acier (plus dur et plus exigeant que l'or).</td>
+              <td class="col-author">Audemars Piguet (Royal Oak) / Haute Horlogerie</td>
             </tr>
             <tr>
               <td class="year">1973</td>
-              <td><strong>XXe siècle / Création du COSC</strong> : Mise en place d'un contrôle officiel et indépendant de la précision chronométrique.</td>
-              <td>COSC (Suisse)</td>
+              <td><strong>Création du COSC</strong> : Mise en place d'un contrôle officiel et indépendant de la précision chronométrique.</td>
+              <td class="col-author">COSC (Suisse)</td>
             </tr>
             <tr>
               <td class="year">1978</td>
-              <td><strong>XXe siècle / Architecture ultra-plate</strong> : Recherche de finesse extrême (0,98 mm d'épaisseur). <a href="#wip-section" class="wip-tag">WIP</a></td>
-              <td>Collection horlogère suisse</td>
+              <td><strong>Architecture ultra-plate</strong> : Recherche de finesse extrême (0,98 mm d'épaisseur). <a href="#wip-section" class="wip-tag">WIP</a></td>
+              <td class="col-author">Collection horlogère suisse</td>
             </tr>
             <tr>
               <td class="year">1980</td>
-              <td><strong>XXe siècle / Alliance or et caoutchouc / silicone</strong> : Association d'un boîtier en or avec un bracelet en caoutchouc/élastomère (préfigurant les bracelets silicone/caoutchouc et les mélanges de matières dans le haut de gamme).</td>
-              <td>Hublot (Carlo Crocco)</td>
+              <td><strong>Alliance or et caoutchouc / silicone</strong> : Association d'un boîtier en or avec un bracelet en caoutchouc/élastomère (préfigurant les bracelets silicone/caoutchouc et les mélanges de matières dans le haut de gamme).</td>
+              <td class="col-author">Hublot (Carlo Crocco)</td>
             </tr>
             <tr>
               <td class="year">1982 (1er janv.)</td>
-              <td><strong>XXe siècle / Adoption de l'UTC</strong> : Remplacement du GMT par l'UTC (<em>Universal Time Coordinated</em>), compromis entre le temps atomique stable (TAI) et le temps universel lié à la rotation terrestre (UT).</td>
-              <td>Union Internationale des Télécommunications (UIT)</td>
+              <td><strong>Adoption de l'UTC</strong> : Remplacement du GMT par l'UTC (<em>Universal Time Coordinated</em>), compromis entre le temps atomique stable (TAI) et le temps universel lié à la rotation terrestre (UT).</td>
+              <td class="col-author">Union Internationale des Télécommunications (UIT)</td>
             </tr>
             <tr>
               <td class="year">1983</td>
-              <td><strong>XXe siècle / Montre Swatch</strong> : Simplification des composants et industrialisation poussée permettant une montre fiable et accessible.</td>
-              <td>Swatch</td>
+              <td><strong>Montre Swatch</strong> : Simplification des composants et industrialisation poussée permettant une montre fiable et accessible.</td>
+              <td class="col-author">Swatch</td>
             </tr>
             <tr>
               <td class="year">2002–2020</td>
-              <td><strong>XXIe siècle / Silicium, nouveaux échappements, matériaux &amp; réserves &gt; 72 h</strong> : Utilisation du silicium (2002), nouveaux échappements/matériaux et techniques de production, et généralisation de réserves de marche supérieures à 72 heures (2020). <a href="#wip-section" class="wip-tag">WIP</a></td>
-              <td>Recherche &amp; Manufactures contemporaines</td>
+              <td><strong>Silicium, nouveaux échappements, matériaux &amp; réserves &gt; 72 h</strong> : Utilisation du silicium (2002), nouveaux échappements/matériaux et techniques de production, et généralisation de réserves de marche supérieures à 72 heures (2020). <a href="#wip-section" class="wip-tag">WIP</a></td>
+              <td class="col-author">Recherche &amp; Manufactures contemporaines</td>
             </tr>
           </tbody>
         </table>
@@ -639,7 +803,7 @@
           </div>
         </div>
 
-        <p style="text-align: left; margin-left: 0; margin-top: 10px; font-style: italic; font-size: 13.5px;">
+        <p class="model-credit-note">
           Modèle 3D : « Tourbillon » par banyuanxui via
           <a href="https://grabcad.com/library/tourbillon--1" target="_blank" rel="noopener noreferrer">GrabCAD</a>
           (Usage éducatif / non commercial).
@@ -660,13 +824,27 @@
         </p>
       </div>
 
-      <h2>Conclusion et Perspectives</h2>
+      <h2 id="sec-conclusion">Conclusion et Perspectives</h2>
       <p>
         L'histoire de la mesure du temps démontre que chaque rupture technologique n'a jamais fait disparaître l'art mécanique traditionnel ; au contraire, elle l'a élevé au rang de Haute Horlogerie d'exception.
       </p>
 
     </div>
   </div>
+
+  <!-- Menu flottant à scomparsa en bas à droite -->
+  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation flottante">
+    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Réduire / Afficher le menu">▶</button>
+    <div class="mini-nav-panel" id="mini-nav-panel">
+      <a href="index.html" class="mini-nav-btn home-btn">🏠 Accueil</a>
+      <a href="#sec-intro" class="mini-nav-btn">Introduction</a>
+      <a href="#chronologie" class="mini-nav-btn">Chronologie</a>
+      <a href="#tourbillon-section" class="mini-nav-btn">Tourbillon 3D</a>
+      <a href="#sec-conclusion" class="mini-nav-btn">Conclusion</a>
+      <div class="mini-nav-sep"></div>
+      <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Haut</button>
+    </div>
+  </nav>
 
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
 
@@ -698,6 +876,51 @@
           closeMenu();
         }
       });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
+      const miniNav = document.getElementById('floating-mini-nav');
+      const navToggleBtn = document.getElementById('mini-nav-toggle');
+      const headerEl = document.querySelector('.header-card');
+      const topBtn = document.getElementById('scroll-top-btn');
+
+      function setCollapsedState(collapsed) {
+        if (!miniNav || !navToggleBtn) return;
+        miniNav.classList.toggle('collapsed', collapsed);
+        navToggleBtn.textContent = collapsed ? '◀' : '▶';
+        navToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        navToggleBtn.setAttribute('aria-label', collapsed ? 'Afficher le menu flottant' : 'Réduire le menu flottant');
+      }
+
+      setCollapsedState(localStorage.getItem(NAV_STATE_KEY) === '1');
+
+      if (navToggleBtn) {
+        navToggleBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const nextCollapsed = !miniNav.classList.contains('collapsed');
+          localStorage.setItem(NAV_STATE_KEY, nextCollapsed ? '1' : '0');
+          setCollapsedState(nextCollapsed);
+        });
+      }
+
+      function updateMiniNav() {
+        if (!miniNav) return;
+        const threshold = headerEl ? headerEl.offsetHeight : 180;
+        miniNav.classList.toggle('visible', window.scrollY > threshold);
+      }
+
+      if (topBtn) {
+        topBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      window.addEventListener('scroll', updateMiniNav, { passive: true });
+      window.addEventListener('resize', updateMiniNav);
+      updateMiniNav();
     })();
   </script>
 
@@ -752,7 +975,6 @@
         const size = box.getSize(new THREE.Vector3());
         const maxDim = Math.max(size.x, size.y, size.z) || 1;
 
-        // Vue initiale en perspective angulée (3/4) pour mettre en valeur le relief et la profondeur
         camera.near = maxDim / 500;
         camera.far = maxDim * 100;
         camera.position.set(
