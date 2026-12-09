@@ -91,6 +91,13 @@
     .header-controls .theme-toggle-btn { padding: 5px 11px !important; font-size: 0.84rem !important; }
 
     @media (max-width: 768px) {
+      html, body {
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        height: auto !important;
+        max-height: none !important;
+      }
       .header-card {
         flex-direction: column !important;
         align-items: stretch !important;
@@ -109,8 +116,21 @@
       }
       .header-right-block .header-logo-link img { max-height: 40px !important; }
       .header-controls { justify-content: flex-end !important; gap: 6px !important; }
-      .header-controls .dropdown-content { left: 0 !important; right: auto !important; min-width: 260px !important; }
+      .header-controls .dropdown-content {
+        left: 0 !important;
+        right: auto !important;
+        min-width: 240px !important;
+        max-width: calc(100vw - 32px) !important;
+        max-height: 65vh !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
       .header-left-block h1 { font-size: 1.25rem !important; }
+      .floating-mini-nav .mini-nav-panel {
+        max-height: 65vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
     }
 
     .lang-switcher { display: flex; gap: 8px; }
@@ -126,7 +146,8 @@
     .dropdown-content a:last-child { border-bottom: none; }
     .dropdown-content a:hover { background-color: #19253c; color: #ffd43b; }
     .dropdown:hover .dropdown-content,
-    .dropdown:focus-within .dropdown-content { display: block; }
+    .dropdown:focus-within .dropdown-content,
+    .dropdown.is-open .dropdown-content { display: block; }
     html[data-theme="light"] .dropdown-content { background-color: #f9f9f9; border-color: #cbd5e1; }
     html[data-theme="light"] .dropdown-content a { color: #1a365d; border-bottom-color: #eee; }
     html[data-theme="light"] .dropdown-content a:hover { background-color: #e2e6ea; color: #d9534f; }
@@ -468,9 +489,9 @@
 
         <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Basculer entre thème sombre et clair">Light</button>
 
-        <div class="dropdown">
-          <button type="button" class="dropbtn">☰ Menu</button>
-          <div class="dropdown-content">
+        <div class="dropdown" id="main-dropdown">
+          <button type="button" class="dropbtn" id="main-dropbtn" aria-expanded="false" aria-controls="main-dropdown-content">☰ Menu</button>
+          <div class="dropdown-content" id="main-dropdown-content">
             <a href="index.html">🏠 Accueil — Swiss Time Expert</a>
             <a href="_001A-Mouvement_Manuel.html">1. Le Mouvement à Remontage Manuel</a>
             <a href="_002-la-montre-automatique.html">2. La Montre Automatique</a>
@@ -906,6 +927,40 @@
   </div>
 
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
+
+  <!-- Gestion fiable du menu déroulant sur tactile/mobile -->
+  <script>
+    (function () {
+      const dropdown = document.getElementById('main-dropdown');
+      const dropBtn = document.getElementById('main-dropbtn');
+      const menuContent = document.getElementById('main-dropdown-content');
+      if (!dropdown || !dropBtn || !menuContent) return;
+
+      function closeMenu() {
+        dropdown.classList.remove('is-open');
+        dropBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      dropBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const willOpen = !dropdown.classList.contains('is-open');
+        dropdown.classList.toggle('is-open', willOpen);
+        dropBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+
+      menuContent.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          closeMenu();
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!dropdown.contains(e.target)) {
+          closeMenu();
+        }
+      });
+    })();
+  </script>
 
   <!-- Sélecteur de thème (Dark par défaut, bascule Light / Dark) -->
   <script>
