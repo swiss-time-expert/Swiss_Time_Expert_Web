@@ -3,24 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert - 8. Geschichte der Zeitmessung &amp; 3D-Tourbillon</title>
+  <title>Swiss Time Expert - 8. Geschichte der Zeitmessung & 3D-Tourbillon</title>
   <meta name="description" content="Entdecken Sie die Geschichte der Zeitmessung und ein interaktives 3D-Modell des Tourbillons von Abraham-Louis Breguet mit Explosionsansicht entlang der Triebachse und Vollbildmodus.">
   <link rel="canonical" href="https://swiss-time-expert.ch/DE/_008-Histoire_Mesure_Temps.html">
   <link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_008-Histoire_Mesure_Temps.html">
   <link rel="alternate" hreflang="en" href="https://swiss-time-expert.ch/EN/_008-Histoire_Mesure_Temps.html">
   <link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/_008-Histoire_Mesure_Temps.html">
   <link rel="alternate" hreflang="x-default" href="https://swiss-time-expert.ch/FR/_008-Histoire_Mesure_Temps.html">
-  
+
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="stylesheet" href="../_stile.css">
 
-  <!-- Strukturierte JSON-LD-Daten für die Google-Indexierung -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "Das Tourbillon von Abraham-Louis Breguet — Interaktives 3D-Modell & Explosionsansicht",
-    "description": "Entdecken Sie ein interaktives 3D-Tourbillon der Haute Horlogerie mit Explosionsansicht entlang der Triebachse, Vollbildansicht, Drehgestell, Unruh-Spirale und Hemmung.",
+    "headline": "Das Tourbillon von Abraham-Louis Breguet — Interaktives 3D-Modell und Explosionsansicht",
+    "description": "Entdecken Sie ein interaktives 3D-Tourbillon der Haute Horlogerie mit Explosionsansicht entlang der Triebachse, Vollbildmodus, drehbarem Käfig, Unruh-Spirale und Hemmung.",
     "inLanguage": "de",
     "url": "https://swiss-time-expert.ch/DE/_008-Histoire_Mesure_Temps.html#tourbillon-section",
     "author": {
@@ -42,7 +41,6 @@
   }
   </script>
 
-  <!-- Import Map für Three.js (Interaktiver 3D-Viewer + Explosionsansicht) -->
   <script type="importmap">
     {
       "imports": {
@@ -51,8 +49,16 @@
       }
     }
   </script>
-  
+
   <style>
+    html, body {
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+      height: auto !important;
+      max-height: none !important;
+    }
+
     .header-card, .notebook-container {
       max-width: 1100px !important;
       margin: 0 auto !important;
@@ -68,48 +74,162 @@
     .dropdown { position: relative; display: inline-block; margin-right: 15px; }
     .dropbtn { background: rgba(255,255,255,0.15); color: #fff; text-decoration: none; padding: 6px 14px; border-radius: 6px; font-weight: 700; font-size: 10pt; border: 1px solid rgba(255,255,255,0.3); cursor: pointer; transition: all 0.2s; }
     .dropbtn:hover { background: rgba(255,255,255,0.3); }
-    .dropdown-content { display: none; position: absolute; background-color: #f9f9f9; min-width: 320px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); z-index: 10; border-radius: 6px; top: 100%; left: 0; margin-top: 5px; }
-    .dropdown-content a { color: #1a365d; padding: 12px 16px; text-decoration: none; display: block; font-size: 14px; border-bottom: 1px solid #eee; font-family: sans-serif; font-weight: bold; }
+    .dropdown-content { display: none; position: absolute; background-color: #0d131f; border: 1px solid #d4af37; min-width: 320px; max-width: calc(100vw - 24px); max-height: 70vh; overflow-y: auto; -webkit-overflow-scrolling: touch; box-shadow: 0px 10px 24px rgba(0,0,0,0.45); z-index: 60; border-radius: 8px; top: 100%; left: 0; margin-top: 5px; }
+    .dropdown-content a { color: #f8fafc; padding: 12px 16px; text-decoration: none; display: block; font-size: 14px; border-bottom: 1px solid rgba(148,163,184,0.18); font-family: sans-serif; font-weight: bold; }
     .dropdown-content a:last-child { border-bottom: none; }
-    .dropdown-content a:hover { background-color: #e2e6ea; border-radius: 6px; color: #d9534f; }
-    .dropdown:hover .dropdown-content { display: block; }
+    .dropdown-content a:hover { background-color: #19253c; border-radius: 6px; color: #ffd43b; }
+    .dropdown:hover .dropdown-content,
+    .dropdown:focus-within .dropdown-content,
+    .dropdown.is-open .dropdown-content { display: block; }
 
-    .tech-doc-box { 
-      background: #f8f9fa; 
-      border: 1px solid #e2e8f0;
-      padding: 20px 25px; 
-      margin: 25px 0; 
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-      font-size: 1em; 
-      line-height: 1.6; 
-      color: #2c3e50; 
-      border-radius: 6px;
+    html[data-theme="light"] .dropdown-content { background-color: #f9f9f9; border-color: #cbd5e1; }
+    html[data-theme="light"] .dropdown-content a { color: #1a365d; border-bottom-color: #eee; }
+    html[data-theme="light"] .dropdown-content a:hover { background-color: #e2e6ea; color: #d9534f; }
+
+    .tech-doc-box {
+      background: #131c2e;
+      border: 1px solid #263652;
+      border-left: 5px solid #d4af37;
+      padding: 20px 25px;
+      margin: 25px 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 1em;
+      line-height: 1.6;
+      color: #e2e8f0;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+    .tech-doc-box h3 { color: #ffd43b; margin-top: 20px; font-size: 1.15em; border-bottom: 1px solid rgba(212, 175, 55, 0.35); padding-bottom: 5px; }
+    .tech-doc-box h3:first-child { margin-top: 0; }
+    .tech-doc-box h4 { color: #f3c64f; }
+
+    html[data-theme="light"] .tech-doc-box {
+      background: #f8f9fa;
+      border-color: #e2e8f0;
+      border-left-color: #b8860b;
+      color: #2c3e50;
       box-shadow: 0 2px 5px rgba(0,0,0,0.02);
     }
-    .tech-doc-box h3 { color: #1a365d; margin-top: 20px; font-size: 1.15em; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
-    .tech-doc-box h3:first-child { margin-top: 0; }
-    
-    .timeline-table { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.95em; background: #fff; }
-    .timeline-table th, .timeline-table td { border: 1px solid #dcdcdc; padding: 12px 15px; text-align: left; }
-    .timeline-table th { background-color: #1a365d; color: white; text-align: center; }
-    .timeline-table td.year { font-weight: bold; color: #b8860b; text-align: center; white-space: nowrap; }
-    
-    .timeline-table a { color: #1a365d; text-decoration: none; font-weight: bold; }
-    .timeline-table a:hover { color: #d9534f; text-decoration: underline; }
-    
-    .wip-tag { display: inline-block; background: #fef3c7; color: #b45309; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; font-weight: bold; margin-left: 6px; text-decoration: none; }
-    .wip-tag:hover { background: #fde68a; color: #92400e; }
+    html[data-theme="light"] .tech-doc-box h3,
+    html[data-theme="light"] .tech-doc-box h4 { color: #1a365d; }
 
-    /* Erweiterter Three.js 3D-Viewer */
+    .timeline-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 25px 0;
+      font-size: 0.94em;
+      background: #0d131f;
+      color: #f1f5f9;
+      table-layout: fixed;
+    }
+    .timeline-table th, .timeline-table td {
+      border: 1px solid #2a3b58;
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+      color: #f1f5f9;
+      overflow-wrap: break-word;
+    }
+    .timeline-table th.col-year,
+    .timeline-table td.year {
+      width: 110px;
+      text-align: center;
+    }
+    .timeline-table th.col-author,
+    .timeline-table td.col-author {
+      width: 24%;
+    }
+    .timeline-table th {
+      background-color: #19253c;
+      color: #ffd43b;
+      text-align: center;
+      font-weight: 700;
+    }
+    .timeline-table tbody tr:nth-child(odd) td {
+      background-color: #0f1726;
+    }
+    .timeline-table tbody tr:nth-child(even) td {
+      background-color: #152034;
+    }
+    .timeline-table tbody tr:hover td {
+      background-color: #1e2d48;
+    }
+    .timeline-table td.year {
+      font-weight: bold;
+      color: #facc15;
+    }
+    .timeline-table a {
+      color: #7dd3fc;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .timeline-table a:hover {
+      color: #fde047;
+      text-decoration: underline;
+    }
+    .wip-tag {
+      display: inline-block;
+      background: #451a03;
+      color: #fde68a;
+      border: 1px solid #d97706;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.78em;
+      font-weight: bold;
+      margin-left: 6px;
+      text-decoration: none;
+    }
+    .wip-tag:hover {
+      background: #78350f;
+      color: #fffbeb;
+    }
+
+    html[data-theme="light"] .timeline-table {
+      background: #ffffff;
+      color: #1e293b;
+    }
+    html[data-theme="light"] .timeline-table th,
+    html[data-theme="light"] .timeline-table td {
+      border-color: #cbd5e1;
+      color: #1e293b;
+    }
+    html[data-theme="light"] .timeline-table th {
+      background-color: #1a365d;
+      color: #ffffff;
+    }
+    html[data-theme="light"] .timeline-table tbody tr:nth-child(odd) td {
+      background-color: #ffffff;
+    }
+    html[data-theme="light"] .timeline-table tbody tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+    html[data-theme="light"] .timeline-table tbody tr:hover td {
+      background-color: #eef2f6;
+    }
+    html[data-theme="light"] .timeline-table td.year {
+      color: #9a6700;
+    }
+    html[data-theme="light"] .timeline-table a {
+      color: #1a365d;
+    }
+    html[data-theme="light"] .timeline-table a:hover {
+      color: #d9534f;
+    }
+    html[data-theme="light"] .wip-tag {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
     #tourbillon-wrapper {
       position: relative;
       width: 100%;
-      height: 580px;
+      height: 560px;
       margin-top: 15px;
       background: radial-gradient(circle at center, #253446 0%, #111822 100%);
       border-radius: 10px;
       overflow: hidden;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
     }
 
     #tourbillon-wrapper:fullscreen {
@@ -122,6 +242,7 @@
       width: 100%;
       height: 100%;
       cursor: grab;
+      touch-action: pan-y pinch-zoom;
     }
 
     #canvas-container:active {
@@ -133,9 +254,9 @@
       top: 14px;
       right: 14px;
       z-index: 10;
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(15, 23, 42, 0.85);
       color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 8px;
       padding: 8px 14px;
       font-size: 13px;
@@ -163,13 +284,13 @@
       align-items: center;
       gap: 14px;
       width: min(92%, 560px);
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       color: #f8fafc;
       padding: 10px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(8px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     .controls-bar label {
@@ -205,27 +326,220 @@
       text-align: center;
       pointer-events: none;
     }
+
+    .model-credit-note {
+      text-align: left;
+      margin-left: 0;
+      margin-top: 10px;
+      font-style: italic;
+      font-size: 13.5px;
+    }
+
+    .challenge-card {
+      background: #0d131f;
+      border: 1px solid #2a3b58;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+      color: #f1f5f9;
+    }
+    .challenge-card h4 {
+      margin-top: 0;
+      color: #ffd43b;
+      font-size: 15px;
+    }
+    html[data-theme="light"] .challenge-card {
+      background: #ffffff;
+      border-color: #dcdcdc;
+      color: #2c3e50;
+    }
+    html[data-theme="light"] .challenge-card h4 {
+      color: #1a365d;
+    }
+
+    .floating-mini-nav {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 950;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .floating-mini-nav.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .mini-nav-toggle {
+      background: #0d131f;
+      color: #ffd43b;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      width: 36px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      flex-shrink: 0;
+    }
+    .mini-nav-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      max-height: 65vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .floating-mini-nav.collapsed .mini-nav-panel {
+      display: none;
+    }
+    .mini-nav-btn {
+      background: #131c2e;
+      color: #f8fafc;
+      border: 1px solid #263652;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .mini-nav-btn:hover {
+      background: #19253c;
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    .mini-nav-btn.home-btn {
+      color: #ffd43b;
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+    .mini-nav-sep {
+      height: 1px;
+      background: rgba(148, 163, 184, 0.22);
+      margin: 2px 0;
+    }
+
+    [id] {
+      scroll-margin-top: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .header-card {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 16px !important;
+        gap: 12px !important;
+      }
+      .header-right-block {
+        order: -1;
+        display: flex !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        width: 100% !important;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      }
+      .header-right-block img {
+        max-height: 38px !important;
+        width: auto !important;
+      }
+      .header-left-block h1 {
+        font-size: 1.25rem !important;
+        line-height: 1.25 !important;
+        margin: 6px 0 !important;
+        word-break: normal !important;
+        overflow-wrap: normal !important;
+      }
+      .header-left-block .subtitle {
+        font-size: 0.88rem !important;
+        line-height: 1.4 !important;
+      }
+      .header-controls {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        margin-top: 10px !important;
+      }
+      .dropdown,
+      .lang-switcher {
+        margin-right: 0 !important;
+      }
+
+      .timeline-table th.col-year,
+      .timeline-table td.year {
+        width: 74px !important;
+        padding: 8px 6px !important;
+        font-size: 0.78em !important;
+      }
+      .timeline-table th.col-author,
+      .timeline-table td.col-author {
+        width: 24% !important;
+        padding: 8px 6px !important;
+        font-size: 0.78em !important;
+      }
+      .timeline-table th,
+      .timeline-table td {
+        padding: 8px 8px !important;
+        font-size: 0.82em !important;
+      }
+
+      #tourbillon-wrapper {
+        height: 360px !important;
+      }
+      .controls-bar {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 16px;
+      }
+      .model-credit-note {
+        margin-top: 16px !important;
+        padding-top: 10px !important;
+        border-top: 1px dashed rgba(212, 175, 55, 0.35) !important;
+        font-size: 12.5px !important;
+      }
+    }
   </style>
 </head>
 <body>
 
   <div class="header-card">
     <div class="header-left-block">
-      <div class="badge">Haute Horlogerie — Eidgenössischer Fachausweis</div>
+      <div class="badge">Haute Horlogerie — Eidgenössisches Diplom</div>
       <h1 id="intro">8. Geschichte der Zeitmessung</h1>
-      <p class="subtitle">Fachkurs für Uhrmacherei — Chronometrie &amp; Historische Entwicklung</p>
-      
+      <p class="subtitle">Uhrmacherischer Fachkurs — Chronometrie &amp; Historische Entwicklung</p>
+
       <div class="header-controls">
-        <div class="dropdown">
-          <button class="dropbtn">☰ Hauptmenü</button>
-          <div class="dropdown-content">
+        <div class="dropdown" id="main-dropdown">
+          <button type="button" class="dropbtn" id="main-dropbtn" aria-expanded="false" aria-controls="main-dropdown-content">☰ Hauptmenü</button>
+          <div class="dropdown-content" id="main-dropdown-content">
             <a href="_001A-Mouvement_Manuel.html">1. Das Handaufzugswerk</a>
             <a href="_002-la-montre-automatique.html">2. Die Automatikuhr</a>
-            <a href="_003-Horloge_Electronique.html">3. Elektronische Uhr &amp; Quarz</a>
+            <a href="_003-Horloge_Electronique.html">3. Elektronische &amp; Quarzuhren</a>
             <a href="_004-Complications.html">4. Komplikationen</a>
             <a href="_005-Familles_Matieres.html">5. Werkstoffgruppen</a>
-            <a href="_006-Fhasses_Fabrication.html">6. Fertigungsphasen &amp; Technologien</a>
-            <a href="_007-Habillage.html">7. Die Uhrgehäuse-Ausstattung</a>
+            <a href="_006-Fhasses_Fabrication.html">6. Schweizer Uhrmacherbearbeitung, Finishes &amp; Dekorationen</a>
+            <a href="_007-Habillage.html">7. Gehäuse &amp; Äußeres (Habillage)</a>
             <a href="_008-Histoire_Mesure_Temps.html">8. Geschichte der Zeitmessung</a>
           </div>
         </div>
@@ -244,151 +558,235 @@
   </div>
 
   <div class="notebook-container" id="notebook-main">
-    
+
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Chronologische Zeitleiste: Von den Ursprüngen bis in die Moderne</h2>
+        <h2 class="handwritten-heading">Zeitleiste: Von den Anfängen bis zur Moderne</h2>
       </div>
-      <div class="tag-chic">📜 Historische Meilensteine &amp; Erfindungen</div>
+      <div class="tag-chic">📜 Historische Meilensteine, Werkstoffe &amp; Chronometrie</div>
     </div>
 
     <div class="handwritten-body" id="course-content-area">
 
-      <h2>Einführung in die chronometrische Entwicklung</h2>
+      <h2 id="sec-intro">Einführung in die chronometrische Entwicklung</h2>
       <p>
-        Die Geschichte der Zeitmessung ist ein unaufhörliches Streben nach Präzision, Miniaturisierung und Autonomie. 
-        Von imposanten mittelalterlichen Turmuhren bis hin zu zeitgenössischen ultraflachen Kalibern hat jede grosse technische Erfindung unser Verhältnis zur Zeit neu definiert und die Grenzen der Mikromechanik verschoben.
+        Die Geschichte der Zeitmessung ist ein fortlaufendes Streben nach Präzision, Miniaturisierung, Gangautonomie und Werkstoffbeherrschung.
+        Von frühen Mechanismen aus Schmiedeeisen ohne Zeiger bis hin zu modernen Kalibern und Regulierorganen der Haute Horlogerie haben technische Durchbrüche, Metallurgie und Zeitvereinheitlichung die Chronometrie tiefgreifend geprägt.
       </p>
 
       <div class="tech-doc-box" id="chronologie">
-        <h3>Grundlegende Chronologie der mechanischen und elektronischen Uhrmacherei</h3>
-        <p>Die folgende Tabelle listet die wichtigsten Meilensteine, bedeutenden Erfindungen und Pioniere auf, welche die Haute Horlogerie geprägt haben, direkt verknüpft mit den Fachkapiteln des Kurses:</p>
-        
+        <h3>Detaillierte Zeitleiste: Werkstoffe, Techniken, Zeiger, Gangabweichung &amp; Einheitszeit</h3>
+        <p>Jeder Meilenstein ist einzeln aufgeführt — mit Jahreszahl bzw. Zeitraum, technischer Neuerung oder Werkstoffentwicklung (mit Fokus auf Werkstoffe, Metallurgie, Zeigeranzeige, tägliche Gangabweichungen, Seefahrtsnavigation und Zeitvereinheitlichung) sowie Urheber oder Kontext:</p>
+
         <table class="timeline-table">
           <thead>
             <tr>
-              <th>Datum / Epoche</th>
-              <th>Innovation / Bedeutendes Ereignis &amp; Werkstatt-Bezug</th>
-              <th>Urheber / Kontext</th>
+              <th class="col-year">Datum</th>
+              <th>Technische Neuerung / Entwicklung</th>
+              <th class="col-author">Urheber / Kontext</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="year">Um 1000</td>
-              <td><strong>Erste Uhrwerksmechanismen</strong> : Bau der ersten schmiedeeisernen Mechanismen (Gewicht von 300 bis 600 kg) durch Schmiede ohne Verwendung von Schrauben. <a href="#wip-section" class="wip-tag">WIP</a></td>
-              <td>Mittelalterliche Schmiede</td>
+              <td class="year">~1000 / ~1175</td>
+              <td><strong>Frühe Schmiedeeisen-Mechanismen und 1. Monumentaluhr (ohne Zeiger)</strong>: Konstruktion aus Schmiedeeisen (schwere Gewichte, z. B. 300 bis 600 kg; Legende der Hemmung). Die frühesten Instrumente hatten keine Zeiger; erhebliche tägliche Gangabweichungen (bis ca. ~2 Std./Tag bei frühen Uhren und sehr große Abweichungen am Anfang). <a href="#wip-section" class="wip-tag">WIP</a></td>
+              <td class="col-author">Mittelalterliche Schmiede / 1. Monumentaluhr (~1175)</td>
             </tr>
             <tr>
-              <td class="year">~1500</td>
-              <td><a href="_001A-Mouvement_Manuel.html#p2">Federhaus und Zugfeder</a> : Die Erfindung von Federhaus und Zugfeder macht Antriebsgewichte überflüssig und ebnet den Weg für tragbare Uhren.</td>
-              <td>Mitteleuropäische Uhrmacherei</td>
+              <td class="year">~1450</td>
+              <td><strong>Metallurgie &amp; Hochöfen</strong>: Allmähliche Weiterentwicklung der Metallurgie sowie der Schmelz- und Wärmebehandlungstemperaturen für homogeneres und widerstandsfähigeres Metall.</td>
+              <td class="col-author">Metallurgie &amp; Hochöfen</td>
+            </tr>
+            <tr>
+              <td class="year">~1450</td>
+              <td><strong>Zugfeder (Federhaus)</strong>: Erfindung der aufgewickelten Zugfeder zur Energiespeicherung ohne Hängegewichte, wodurch tragbare Zeitmesser möglich wurden.</td>
+              <td class="col-author">Mitteleuropäische Uhrmacherei</td>
+            </tr>
+            <tr>
+              <td class="year">~1480</td>
+              <td><strong>Schnecke (Fusée)</strong>: Ausgleichsvorrichtung, die das abnehmende Drehmoment der ablaufenden Zugfeder vergleichmäßigt.</td>
+              <td class="col-author">Renaissance-Uhrmacherei</td>
+            </tr>
+            <tr>
+              <td class="year">~1480</td>
+              <td><a href="_005-Familles_Matieres.html#m1">Schraube als Befestigungsmittel</a>: Einführung der Gewindeschraube als lösbares, präzises Befestigungselement im Uhrenbau.</td>
+              <td class="col-author">Uhrmachermeister der Renaissance</td>
             </tr>
             <tr>
               <td class="year">~1540</td>
-              <td><a href="_005-Familles_Matieres.html#m1">Einführung der Schraube</a> : Schrauben werden erstmals als standardisierte Befestigungselemente im Uhrenbau eingesetzt.</td>
-              <td>Uhrmachermeister der Renaissance</td>
-            </tr>
-            <tr>
-              <td class="year">1580–1680</td>
-              <td><a href="_007-Habillage.html">Fioritura Estetica (Künstlerisches Goldenes Zeitalter)</a> : Entwicklung von Gehäusen in kunstvollen und skulpturalen Formen, getragen als Anhänger oder Schmuckstücke.</td>
-              <td>Kunstjuweliere &amp; Uhrmacher</td>
+              <td><strong>Aufkommen der tragbaren Uhr (Stundenzeiger)</strong>: Erste tragbare Uhren (Trommel- / Monstranzuhren) überwiegend mit Stundenzeiger; begrenzte Ganggenauigkeit (etwa ±30 Min./Tag bis +2 Std./Tag je nach Ausführung).</td>
+              <td class="col-author">Uhrmacherei des 16. Jahrhunderts</td>
             </tr>
             <tr>
               <td class="year">1657</td>
-              <td><strong>Das Pendel</strong> : Anwendung des Pendels auf Uhren, was die Ganggenauigkeit drastisch verbessert und zur Einführung des Sekundenzeigers führt. <a href="#wip-section" class="wip-tag">WIP</a></td>
-              <td>Christiaan Huygens</td>
+              <td><strong>Pendel für Uhren</strong>: Pendelregulierung mit deutlicher Steigerung der Ganggenauigkeit (ca. 30–40 Min./Tag gemäß Kursunterlagen) sowie Einführung des Minutenzeigers an Uhren. <a href="#wip-section" class="wip-tag">WIP</a></td>
+              <td class="col-author">Christiaan Huygens</td>
             </tr>
             <tr>
-              <td class="year">1675</td>
-              <td><a href="_001C-Mouvement_Manuel.html#p8">Unruh und Spiralfeder</a> : Erfindung der mit der Unruh gekoppelten Spiralfeder, die den Grundstein für die moderne Präzisionsuhr legt.</td>
-              <td>Christiaan Huygens</td>
+              <td class="year">1660–1675</td>
+              <td><a href="_001C-Mouvement_Manuel.html#p8">Minutenzeiger und Unruh-Spiralfeder</a>: Verbreitung des Minutenzeigers (ab ~1660 bei Stand-/Wanduhren, ab ~1675 bei Taschenuhren) und Kopplung der Unruh mit der Spiralfeder (1675) zur Stabilisierung der Schwingung.</td>
+              <td class="col-author">Christiaan Huygens (Unruh-Spirale, 1675)</td>
             </tr>
             <tr>
-              <td class="year">1770</td>
-              <td><a href="_002-la-montre-automatique.html#a1">Das erste Schüttel-Automatiksystem</a> : Erster automatischer Aufzugsmechanismus mit Schwungmasse für Taschenuhren.</td>
-              <td>Abraham-Louis Perrelet</td>
+              <td class="year">1704</td>
+              <td><strong>Durchbohrter Rubin (Lagerstein)</strong>: Einführung durchbohrter Rubinlager zur Reduzierung von Reibung und Verschleiß an den Zapfen.</td>
+              <td class="col-author">Frühes 18. Jahrhundert (1704)</td>
+            </tr>
+            <tr>
+              <td class="year">1759 (1700–1830)</td>
+              <td><strong>Schiffschronometer und astronomische Navigation</strong>: Hochpräziser Zeitmesser (Abweichung auf wenige Sekunden pro Tag reduziert) an Bord von Schiffen; durch Vergleich der Referenzmeridianzeit mit Gestirns-/Sternbeobachtungen ließ sich auf hoher See die geografische Länge bestimmen. <a href="#wip-section" class="wip-tag">WIP</a></td>
+              <td class="col-author">John Harrison</td>
+            </tr>
+            <tr>
+              <td class="year">~1770</td>
+              <td><a href="_002-la-montre-automatique.html#a1">Sekundenzeiger und automatischer Aufzug</a>: Einführung des Sekundenzeigers zur feineren Gangablesung sowie Entwicklung früher automatischer Aufzugsmechanismen („à secousse“).</td>
+              <td class="col-author">Abraham-Louis Perrelet (Automatik) / 18. Jahrhundert</td>
+            </tr>
+            <tr>
+              <td class="year">1770–1777</td>
+              <td><strong>Lépine-Brückenwerk &amp; 1. Mechanisierung des Rohwerks</strong>: Brückenaufbau zur besseren Strukturierung und Wartung sowie erste Mechanisierung der Rohwerkfertigung (Ébauche).</td>
+              <td class="col-author">Jean-Antoine Lépine (1770) / Japy (1777)</td>
             </tr>
             <tr>
               <td class="year" id="tourbillon">1801</td>
-              <td><a href="#tourbillon-section">Das Tourbillon</a> : Patentierung des Tourbillons zur Neutralisierung von Gangabweichungen durch die Erdanziehungskraft.</td>
-              <td>Abraham-Louis Breguet</td>
+              <td><a href="#tourbillon-section">Tourbillon</a>: Drehbarer Käfig mit Regulierorgan und Hemmung, der lageabhängige Gangfehler in vertikaler Position ausmittelt.</td>
+              <td class="col-author">Abraham-Louis Breguet</td>
+            </tr>
+            <tr>
+              <td class="year">1822</td>
+              <td><strong>Chronograf</strong>: Instrument zur Messung von Zwischen- und Zeitintervallen (Entwicklung zur modernen Bauform um 1880).</td>
+              <td class="col-author">Nicolas Rieussec</td>
+            </tr>
+            <tr>
+              <td class="year">1840</td>
+              <td><strong>Elektrische Uhr</strong>: Nutzung elektrischer Energie für Zeitmessung und Zeitsynchronisation.</td>
+              <td class="col-author">Mitte des 19. Jahrhunderts (~1840)</td>
             </tr>
             <tr>
               <td class="year">1845</td>
-              <td><a href="_001D-Mouvement_Manuel.html#p12">Aufzugs- und Zeigerstellkrone</a> : Revolutionäres Patent, das das Aufziehen der Zugfeder und das Stellen der Uhrzeit direkt über die Krone ohne Schlüssel ermöglicht.</td>
-              <td>Adrien Philippe (Patek Philippe)</td>
+              <td><a href="_001D-Mouvement_Manuel.html#p12">Aufzug und Zeigerstellung über die Krone</a>: Patent zum Aufziehen der Zugfeder und Einstellen der Zeit direkt über die Krone ohne separaten Schlüssel.</td>
+              <td class="col-author">Adrien Philippe</td>
+            </tr>
+            <tr>
+              <td class="year">1850</td>
+              <td><strong>1. moderne Manufaktur (USA) &amp; Schweizer Ankerhemmung</strong>: Industrialisierte Serienfertigung mit Austauschbarkeit der Teile und Verbreitung der Schweizer Ankerhemmung.</td>
+              <td class="col-author">Waltham (USA, 1850) / Schweizer Uhrmacherei</td>
+            </tr>
+            <tr>
+              <td class="year">1868</td>
+              <td><strong>1. moderne Manufaktur in der Schweiz</strong>: Aufbau einer industrialisierten, rationellen Uhrenfertigung in der Schweiz.</td>
+              <td class="col-author">IWC</td>
+            </tr>
+            <tr>
+              <td class="year">1880–1884</td>
+              <td><strong>Eisenbahn, GMT und Zeitzonen</strong>: Mit dem Ausbau der Eisenbahn führten lokale Sonnenzeiten (fast 20 Minuten Unterschied zwischen London und Bristol) zu Fahrplanproblemen; Einführung von GMT (1880 in Großbritannien), Konferenz von 1884 mit Greenwich als Nullmeridian und 24 Zeitzonen (nationale Besonderheiten folgen im Kuriositäten-Kapitel).</td>
+              <td class="col-author">Eisenbahnwesen / Internationale Meridiankonferenz (1884)</td>
+            </tr>
+            <tr>
+              <td class="year">1902</td>
+              <td><strong>Herstellung von synthetischem Rubin</strong>: Künstliche Erzeugung von synthetischem Korund/Rubin für gleichmäßige und reproduzierbare Lagersteine.</td>
+              <td class="col-author">Anfang 20. Jahrhundert (1902)</td>
             </tr>
             <tr>
               <td class="year">1914</td>
-              <td><a href="_007-Habillage.html">Geburtsstunde der Armbanduhr</a> : Anpassung von Taschenuhren mit angelöteten Bandanstössen zur Ausstattung von Offizieren an der Front.</td>
-              <td>Militärischer &amp; industrieller Einsatz</td>
+              <td><a href="_007-Habillage.html">Verbreitung der Armbanduhr</a>: Zunehmender Wechsel von der Taschenuhr ans Handgelenk aus praktischen und einsatzbezogenen Gründen.</td>
+              <td class="col-author">Militärische &amp; industrielle Nutzung</td>
             </tr>
             <tr>
               <td class="year">1925</td>
-              <td><a href="_002-la-montre-automatique.html">Erste automatische Armbanduhr</a> : Kommerzialisierung des Systems mit schwingendem Werk (Zeigerstellung über die Lünette).</td>
-              <td>John Harwood</td>
+              <td><a href="_002-la-montre-automatique.html">Automatische Armbanduhr</a>: Erste Armbanduhr mit automatischem Aufzug über eine Schwungmasse.</td>
+              <td class="col-author">John Harwood</td>
             </tr>
             <tr>
               <td class="year">1926–1927</td>
-              <td><a href="_007-Habillage.html">Erste Wasserdichtheitssysteme</a> : Einführung von Dichtungen (ursprünglich Kork) und verschraubten Gehäusen zum Schutz der Werke vor Feuchtigkeit.</td>
-              <td>Schweizer Uhrenindustrie</td>
+              <td><a href="_007-Habillage.html">Wasserdichte Gehäuse</a>: Dichtungen und verschraubte Gehäuseböden zum Schutz des Werkes vor Wasser, Staub und Feuchtigkeit.</td>
+              <td class="col-author">Schweizer Uhrenindustrie</td>
             </tr>
             <tr>
-              <td class="year">1928 (Pat. 1933)</td>
-              <td><a href="_001C-Mouvement_Manuel.html#p9">Die Stosssicherung (Incabloc)</a> : Erfindung der elastischen Aufhängungsfeder zum Schutz der empfindlichen Unruhwellenzapfen.</td>
-              <td>Porte &amp; Burger (Incabloc)</td>
+              <td class="year">1928–1933</td>
+              <td><a href="_001C-Mouvement_Manuel.html#p9">Stoßsicherungssystem</a>: Elastische Lagerfederung zum Schutz der feinen Unruhzapfen bei Stößen (patentiert 1933).</td>
+              <td class="col-author">Porte &amp; Burger (Incabloc)</td>
             </tr>
             <tr>
               <td class="year">1931</td>
-              <td><a href="_004-Complications.html">Die Reverso</a> : Kreation des ikonischen Wendegehäuses zum Schutz des Uhrenglases bei Polospielen.</td>
-              <td>Jaeger-LeCoultre</td>
+              <td><a href="_004-Complications.html">Wendegehäuse</a>: Dreh- bzw. Wendegehäuse zum Schutz des Glases bei sportlicher Beanspruchung.</td>
+              <td class="col-author">Jaeger-LeCoultre</td>
             </tr>
             <tr>
               <td class="year">1958</td>
-              <td><a href="_003-Horloge_Electronique.html#e1">Die elektromechanische Ära</a> : Lancierung der Hamilton Ventura, die elektrische Energie (Batterie) und mechanischen Oszillator verbindet.</td>
-              <td>Hamilton</td>
+              <td><a href="_003-Horloge_Electronique.html#e1">Elektromechanische Uhr</a>: Kombination aus elektrischer Batterie und mechanisch-elektromagnetischem System.</td>
+              <td class="col-author">Hamilton (Ventura)</td>
             </tr>
             <tr>
               <td class="year">1960</td>
-              <td><a href="_003-Horloge_Electronique.html">Die Stimmgabel-Technologie</a> : Die Bulova Accutron schwingt mit 300 Hz und bietet eine für ihre Zeit unerreichte Präzision.</td>
-              <td>Bulova</td>
+              <td><a href="_003-Horloge_Electronique.html">Stimmgabel-Regulierung</a>: Hochfrequent schwingender Stimmgabelresonator für höhere Gangkonstanz.</td>
+              <td class="col-author">Bulova (Accutron)</td>
             </tr>
             <tr>
-              <td class="year">1968</td>
-              <td><a href="_003-Horloge_Electronique.html">Die Quarz-Herausforderung</a> : Entwicklung des Kalibers Beta 21 (32'768 Hz) durch ein Konsortium von 21 Schweizer Marken als Antwort auf die Quarztechnologie.</td>
-              <td>Centre Electronique Horloger (CEH)</td>
+              <td class="year">1968–1970</td>
+              <td><a href="_003-Horloge_Electronique.html">Quarzuhr</a>: Schwingung des Quarzkristalls (z. B. 32'768 Hz) mit großem Präzisionssprung (wenige Sekunden pro Monat oder Jahr).</td>
+              <td class="col-author">CEH / Uhrenindustrie (1968–1970)</td>
+            </tr>
+            <tr>
+              <td class="year">1972</td>
+              <td><strong>Edelstahl in der Haute Horlogerie &amp; Edelsteinbesatz auf Stahl</strong>: Aufwertung handveredelten Stahls auf das Niveau edler Werkstoffe in der Haute Horlogerie und Wegbereiter für das Fassen von Diamanten oder Steinen in Stahl (härter und anspruchsvoller als Gold).</td>
+              <td class="col-author">Audemars Piguet (Royal Oak) / Haute Horlogerie</td>
+            </tr>
+            <tr>
+              <td class="year">1973</td>
+              <td><strong>Gründung der COSC</strong>: Einrichtung einer offiziellen, unabhängigen Gangprüfung und Chronometerzertifizierung.</td>
+              <td class="col-author">COSC (Schweiz)</td>
             </tr>
             <tr>
               <td class="year">1978</td>
-              <td><strong>Ultraflache Ingenieurskunst</strong> : *La Délirium* verschiebt die Grenzen der Miniaturisierung und erreicht Rekordbauhöhen (2 mm, später 0,98 mm). <a href="#wip-section" class="wip-tag">WIP</a></td>
-              <td>Schweizer Uhrenkollektion</td>
+              <td><strong>Ultraflache Bauweise</strong>: Extrem geringe Bauhöhe (0,98 mm Dicke). <a href="#wip-section" class="wip-tag">WIP</a></td>
+              <td class="col-author">Schweizer Uhrenkollektion</td>
+            </tr>
+            <tr>
+              <td class="year">1980</td>
+              <td><strong>Kombination aus Gold und Kautschuk / Silikon</strong>: Verbindung eines Goldgehäuses mit einem Kautschuk-/Elastomerband (Vorläufer von Silikon-/Kautschukbändern und Materialmischungen im Luxussegment).</td>
+              <td class="col-author">Hublot (Carlo Crocco)</td>
+            </tr>
+            <tr>
+              <td class="year">1982 (1. Jan.)</td>
+              <td><strong>Einführung von UTC</strong>: Ablösung von GMT durch UTC (<em>Universal Time Coordinated</em>) als Kompromiss zwischen stabiler Atomzeit (TAI) und erdrotationsabhängiger Weltzeit (UT).</td>
+              <td class="col-author">Internationale Fernmeldeunion (ITU)</td>
+            </tr>
+            <tr>
+              <td class="year">1983</td>
+              <td><strong>Swatch-Uhr</strong>: Bauteilreduktion und hochgradig industrialisierte Fertigung für eine zuverlässige, preisgünstige Uhr.</td>
+              <td class="col-author">Swatch</td>
+            </tr>
+            <tr>
+              <td class="year">2002–2020</td>
+              <td><strong>Silizium, neue Hemmungen, Werkstoffe &amp; Gangreserven &gt; 72 Std.</strong>: Einsatz von Silizium (2002), neue Hemmungen/Werkstoffe und Fertigungsverfahren sowie verbreitete Gangreserven über 72 Stunden (2020). <a href="#wip-section" class="wip-tag">WIP</a></td>
+              <td class="col-author">Forschung &amp; zeitgenössische Manufakturen</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <!-- WERKSTATT-MASTERCLASS: DAS TOURBILLON (1801) + INTERAKTIVER 3D-VIEWER -->
+      <!-- WERKSTATT-FOKUS: DAS TOURBILLON (1801) + INTERAKTIVER 3D-VIEWER -->
       <div class="tech-doc-box" id="tourbillon-section">
         <h3>Werkstatt-Masterclass: Das Tourbillon von Abraham-Louis Breguet (1801)</h3>
         <p>
-          Am 26. Juni 1801 (7. Messidor des Jahres IX) patentiert, ist das Tourbillon das Meisterwerk von Abraham-Louis Breguet. Entgegen einer weit verbreiteten Meinung handelt es sich dabei nicht um eine Anzeigekomplikation (es fügt dem Zifferblatt keine Funktion hinzu), sondern um eine höchste <strong>Reguliervorrichtung</strong>.
+          Am 26. Juni 1801 (7. Messidor des Jahres IX) patentiert, ist das Tourbillon das Meisterwerk von Abraham-Louis Breguet. Anders als oft angenommen ist es keine Anzeigekomplikation (es fügt dem Zifferblatt keine Funktion hinzu), sondern ein herausragendes <strong>Regulierorgan</strong>.
         </p>
-        
+
         <h4>1. Das physikalische Problem: Die Schwerkraft</h4>
         <p>
-          Zu Breguets Zeiten waren getragene Uhren vorwiegend Taschenuhren. Senkrecht in einer Westentasche getragen, unterlag die Uhr der Erdanziehungskraft, was den Schwerpunkt der Unruh-Spirale-Einheit verlagerte und je nach Trageposition permanente Gangabweichungen verursachte.
+          Zu Breguets Zeit wurden Armbanduhren kaum getragen; üblich waren Taschenuhren. In der Westentasche vertikal ausgerichtet, wirkte die Erdanziehungskraft auf die Unruh-Spirale-Einheit, verlagerte den Schwerpunkt und verursachte je nach Lage dauerhafte Gangabweichungen.
         </p>
 
         <h4>2. Die mechanische Lösung: Der rotierende Käfig</h4>
         <p>
-          Breguet ersann die Lösung, das gesamte Regulierorgan (Hemmungsrad, Anker, Unruh und Spiralfeder) in einem <strong>beweglichen Käfig einzuschliessen, der sich einmal pro Minute um die eigene Achse dreht</strong>. 
-          Durch diese kontinuierliche Rotation um 360 Grad heben sich die Lagenfehler gegenseitig auf und mitteln sich aus, was unabhängig von der vertikalen Position der Uhr einen perfekten Isochronismus garantiert.
+          Breguet schloss das gesamte Regulierorgan (Hemmung, Anker, Unruh und Spirale) in einen <strong>beweglichen Käfig ein, der sich in einer Minute einmal vollständig dreht</strong>.
+          Durch die kontinuierliche 360-Grad-Drehung mitteln sich Lagefehler gegenseitig aus und fördern einen gleichmäßigen Isochronismus unabhängig von der Vertikallage.
         </p>
 
-        <!-- ERWEITERTER INTERAKTIVER 3D-VIEWER FÜR DAS .GLB-MODELL -->
-        <h4 style="margin-top: 25px; color: #1a365d;">🔍 Interaktives 3D-Modell: Das Tourbillon von Swiss Time Expert</h4>
+        <h4 style="margin-top: 25px;">🔍 Interaktives 3D-Modell: Das Tourbillon von Swiss Time Expert</h4>
         <p style="font-size: 14px;">
-          Erkunden Sie den montierten Tourbillon-Mechanismus von Abraham-Louis Breguet in 3D (Drehkäfig, Hemmungsrad, Anker, Triebe und Unruh-Spirale). Drehen, zoomen, in den Vollbildmodus wechseln oder die Explosionsansicht entlang der Triebachse nutzen, um den mikromechanischen Aufbau zu analysieren.
+          Erkunden Sie das montierte Werk des Tourbillons von Abraham-Louis Breguet in 3D (drehbarer Käfig, Hemmung, Anker, Triebe und Unruh-Spirale). Drehen, zoomen, in den Vollbildmodus wechseln oder die Explosionsansicht entlang der Triebachse nutzen, um die mikromechanische Architektur zu untersuchen.
         </p>
 
         <div id="tourbillon-wrapper">
@@ -403,43 +801,125 @@
           </div>
         </div>
 
-        <!-- OPEN-SOURCE-QUELLENANGABE -->
-        <p style="text-align: left !important; margin-left: 0 !important; margin-top: 10px; font-style: italic; font-size: 13.5px;">
+        <p class="model-credit-note">
           3D-Modell: „Tourbillon“ von banyuanxui über
           <a href="https://grabcad.com/library/tourbillon--1" target="_blank" rel="noopener noreferrer">GrabCAD</a>
           (Bildungs- / nicht-kommerzielle Nutzung).
         </p>
 
-        <div style="background: #fff; border: 1px solid #dcdcdc; padding: 15px; border-radius: 6px; margin-top: 15px;">
-          <h4 style="margin-top: 0; color: #1a365d; font-size: 15px;">⚙️ Die Herausforderung der Ausführung</h4>
+        <div class="challenge-card">
+          <h4>⚙️ Die fertigungstechnische Herausforderung</h4>
           <p style="font-size: 14px; margin-bottom: 0;">
-            Die Fertigung eines Tourbillons erfordert die Herstellung Dutzender mikroskopisch kleiner Bauteile, die in einem Käfig montiert werden, dessen Gesamtgewicht oft nur wenige Zehntelgramm beträgt, um das Trägheitsmoment des Werks nicht zu belasten. Deshalb gilt es als das absolute Symbol höchster Meisterschaft in der Haute Horlogerie.
+            Die Herstellung eines Tourbillons erfordert die Fertigung Dutzender mikroskopischer Teile innerhalb eines Käfigs, dessen Gesamtgewicht oft nur wenige Zehntelgramm beträgt, um das Trägheitsmoment des Werkes nicht zu belasten. Deshalb bleibt es ein Sinnbild für meisterhafte Haute Horlogerie.
           </p>
         </div>
       </div>
 
-      <!-- WORK IN PROGRESS BEREICH -->
-      <div class="tech-doc-box" id="wip-section" style="background: #fffbeb; border-color: #fcd34d;">
-        <h3 style="color: #92400e;">🚧 Kommende Masterclasses in Vorbereitung (Work in Progress)</h3>
-        <p style="font-size: 14px; color: #78350f; margin-bottom: 0;">
-          Die Kapitel über John Harrisons Marinechronometer, mittelalterliche Turmuhren und historische Quarzkaliber werden in Kürze in diese interaktive Zeitleiste integriert.
+      <div class="tech-doc-box" id="wip-section">
+        <h3>🚧 Kommende Masterclasses in Vorbereitung (Work in Progress)</h3>
+        <p style="font-size: 14px; margin-bottom: 0;">
+          Die Abschnitte zu John Harrisons Schiffschronometer, mittelalterlichen Turm-/Rathausuhren und historischen Quarzkalibern werden in dieser interaktiven Zeitleiste weiter ausgebaut.
         </p>
       </div>
 
-      <h2>Fazit und Ausblick</h2>
+      <h2 id="sec-conclusion">Fazit und Ausblick</h2>
       <p>
-        Die Geschichte der Zeitmessung zeigt, dass kein technologischer Umbruch die traditionelle mechanische Uhrmacherkunst je verdrängt hat – im Gegenteil, er hat sie in den Rang einer aussergewöhnlichen Haute Horlogerie erhoben.
+        Die Geschichte der Zeitmessung zeigt, dass jeder technologische Umbruch das traditionelle mechanische Handwerk nie verdrängt hat, sondern es auf das Niveau außergewöhnlicher Haute Horlogerie hob.
       </p>
 
     </div>
   </div>
 
-  <div class="notebook-container" style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #b0c4de; display: flex; justify-content: space-between; align-items: center;">
-    <a href="_007-Habillage.html" class="btn-nav" style="background-color: #5a6b7c; color: white; padding: 12px 24px; font-size: 11pt; text-decoration: none; border-radius: 6px;">⬅ Zurück zu Modul 07</a>
-    <a href="index.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt; text-decoration: none; border-radius: 6px;">📋 Zurück zum Hauptverzeichnis</a>
-  </div>
-  
+  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Schwebende Navigation">
+    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Schwebemenü ein- oder ausklappen" title="Menü ein- / ausklappen">▶</button>
+    <div class="mini-nav-panel" id="mini-nav-panel">
+      <a href="index.html" class="mini-nav-btn home-btn">🏠 Startseite</a>
+      <a href="#sec-intro" class="mini-nav-btn">Einführung</a>
+      <a href="#chronologie" class="mini-nav-btn">Zeitleiste</a>
+      <a href="#tourbillon-section" class="mini-nav-btn">3D-Tourbillon</a>
+      <a href="#sec-conclusion" class="mini-nav-btn">Fazit</a>
+      <div class="mini-nav-sep"></div>
+      <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Oben</button>
+    </div>
+  </nav>
+
   <footer>© 2026 Swiss Time Expert. Alle Rechte vorbehalten.</footer>
+
+  <script>
+    (function () {
+      const dropdown = document.getElementById('main-dropdown');
+      const dropBtn = document.getElementById('main-dropbtn');
+      const menuContent = document.getElementById('main-dropdown-content');
+      if (!dropdown || !dropBtn || !menuContent) return;
+
+      function closeMenu() {
+        dropdown.classList.remove('is-open');
+        dropBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      dropBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const willOpen = !dropdown.classList.contains('is-open');
+        dropdown.classList.toggle('is-open', willOpen);
+        dropBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+
+      menuContent.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!dropdown.contains(e.target)) {
+          closeMenu();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
+      const miniNav = document.getElementById('floating-mini-nav');
+      const navToggleBtn = document.getElementById('mini-nav-toggle');
+      const headerEl = document.querySelector('.header-card');
+      const topBtn = document.getElementById('scroll-top-btn');
+
+      function setCollapsedState(collapsed) {
+        if (!miniNav || !navToggleBtn) return;
+        miniNav.classList.toggle('collapsed', collapsed);
+        navToggleBtn.textContent = collapsed ? '◀' : '▶';
+        navToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        navToggleBtn.setAttribute('aria-label', collapsed ? 'Schwebemenü einblenden' : 'Schwebemenü einklappen');
+      }
+
+      setCollapsedState(localStorage.getItem(NAV_STATE_KEY) === '1');
+
+      if (navToggleBtn) {
+        navToggleBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const nextCollapsed = !miniNav.classList.contains('collapsed');
+          localStorage.setItem(NAV_STATE_KEY, nextCollapsed ? '1' : '0');
+          setCollapsedState(nextCollapsed);
+        });
+      }
+
+      function updateMiniNav() {
+        if (!miniNav) return;
+        const threshold = headerEl ? headerEl.offsetHeight : 180;
+        miniNav.classList.toggle('visible', window.scrollY > threshold);
+      }
+
+      if (topBtn) {
+        topBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      window.addEventListener('scroll', updateMiniNav, { passive: true });
+      window.addEventListener('resize', updateMiniNav);
+      updateMiniNav();
+    })();
+  </script>
 
   <script type="module">
     import * as THREE from 'three';
@@ -457,13 +937,13 @@
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
       40,
-      container.clientWidth / container.clientHeight,
+      Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight),
       0.001,
       1000
     );
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setSize(Math.max(1, container.clientWidth), Math.max(1, container.clientHeight));
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
@@ -494,7 +974,11 @@
 
         camera.near = maxDim / 500;
         camera.far = maxDim * 100;
-        camera.position.set(center.x, center.y, center.z + maxDim * 2.1);
+        camera.position.set(
+          center.x + maxDim * 1.15,
+          center.y + maxDim * 1.05,
+          center.z + maxDim * 1.65
+        );
         camera.updateProjectionMatrix();
 
         controls.target.copy(center);
@@ -517,7 +1001,7 @@
       },
       undefined,
       (error) => {
-        console.error('GLB-Ladefehler:', error);
+        console.error('Fehler beim Laden der GLB-Datei:', error);
         statusMsg.textContent = 'Fehler beim Laden von tourbillon_web.glb';
       }
     );
@@ -576,7 +1060,7 @@
     }
     animate();
   </script>
-  
+
   <script src="../_ricerca.js"></script>
   <script src="../script.js"></script>
 </body>
