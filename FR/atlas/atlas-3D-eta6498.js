@@ -15,7 +15,9 @@ const LOADER_CIRCUMFERENCE = 2 * Math.PI * 52;
 // BLENDER VERIFIED PIVOTS (meters, Blender Z-up -> converted to Three.js Y-up via root.matrixWorld)
 const BLENDER_PIVOTS = {
   balance_721: { x: -0.003905, y: 0.000124, z: -0.010363 },
-  pallet_710:  { x: -0.007773, y: 0.0003,   z: -0.00699  }
+  pallet_710:  { x: -0.007773, y: 0.0003,   z: -0.00699  },
+  escape_705:  { x: -0.01065,  y: -0.001887, z: -0.004747 },
+  second_220:  { x: -0.01025,  y: 0.0021,   z: 0.0       }
 };
 
 // Explosion reach multiplier so the slider gives wide, well-modulated separation
@@ -230,7 +232,7 @@ function getCenterOfObjects(objNames) {
   return movementGroup.worldToLocal(worldCenter);
 }
 
-function buildPivotAtLocalAnchor(partObjNames, localAnchorPoint, fallbackPrefix = '') {
+function buildPivotAtLocalAnchor(partObjNames, localAnchorPoint, fallbackPrefix = '', keepAnchorY = false) {
   let meshes = getMeshesForObjNames(partObjNames);
   if (meshes.length === 0 && fallbackPrefix) {
     meshes = getMeshesByPrefix(fallbackPrefix);
@@ -243,7 +245,9 @@ function buildPivotAtLocalAnchor(partObjNames, localAnchorPoint, fallbackPrefix 
   const partLocalCenter = movementGroup.worldToLocal(partBox.getCenter(new THREE.Vector3()));
 
   const anchor = localAnchorPoint ? localAnchorPoint.clone() : partLocalCenter.clone();
-  anchor.y = partLocalCenter.y;
+  if (!keepAnchorY) {
+    anchor.y = partLocalCenter.y;
+  }
 
   const pivot = new THREE.Group();
   pivot.position.copy(anchor);
@@ -893,6 +897,8 @@ function loadMovementGLB() {
 
       const balanceLocalAnchor = blenderXYZToMovementLocal(BLENDER_PIVOTS.balance_721);
       const palletLocalAnchor  = blenderXYZToMovementLocal(BLENDER_PIVOTS.pallet_710);
+      const escapeLocalAnchor  = blenderXYZToMovementLocal(BLENDER_PIVOTS.escape_705);
+      const secondLocalAnchor  = blenderXYZToMovementLocal(BLENDER_PIVOTS.second_220);
 
       // 1. Balance wheel + staff + collet + roller pivoted on exact Blender axis
       balancePivot = buildPivotAtLocalAnchor(
@@ -928,25 +934,29 @@ function loadMovementGLB() {
         palletLocalAnchor
       );
 
-      // 4. Escape wheel (705) with prefix fallback so all sub-meshes rotate reliably
-      escapePivot = buildPivotWithJewelAnchor(
+      // 4. Escape wheel (705) pivoted on Blender axis + prefix fallback
+      escapePivot = buildPivotAtLocalAnchor(
         [
           '705 Escape wheel-1__Imported1',
           '705 Escape wheel-1__Imported2',
           '705 Escape wheel-1__Imported3'
         ],
-        [],
-        '705 Escape wheel'
+        escapeLocalAnchor,
+        '705 Escape wheel',
+        true
       );
 
-      secondPivot = buildPivotWithJewelAnchor(
+      // 5. Second wheel (220) pivoted on Blender 3D Cursor axis (-0.01025, 0.0021, 0)
+      secondPivot = buildPivotAtLocalAnchor(
         [
           '220 Second wheel-1__Imported1',
           '220 Second wheel-1__Imported2',
           '220 Second wheel-1__Imported3',
           '220 Second wheel-1__Imported4'
         ],
-        ['110 Train wheel bridge-1__Imported4', '100 Main Plate-1__Imported4']
+        secondLocalAnchor,
+        '220 Second wheel',
+        true
       );
 
       thirdPivot = buildPivotWithJewelAnchor(
@@ -1336,12 +1346,21 @@ function animate() {
       if (ratchetPivot) ratchetPivot.rotateOnAxis(movementNormal, ratchetStep);
       if (barrelArborMesh) barrelArborMesh.rotateOnAxis(movementNormal, ratchetStep);
 
-      const toothPhase = ((performance.now() * 0.001) / Math.max(slowFactor * 0.35, 1)) * ratchetStep * 62;
-      const toothFrac = toothPhase - Math.floor(toothPhase);
-      const flexAngle = (toothFrac < 0.82 ? (toothFrac / 0.82) : (1 - (toothFrac - 0.82) / 0.18)) * 0.065;
+      // Natural click snap: gradual outward deflection while riding the ratchet tooth slope,
+      // followed by a brisk inward snap when the tooth tip clears the click beak
+      if (ratchetPivot) {
+        const ratchetAngle = ratchetPivot.rotation.y || 0;
+        const toothSpan = (Math.PI * 2) / 62;
+        const rawTooth = Math.abs(ratchetAngle) / toothSpan;
+        const u = rawTooth - Math.floor(rawTooth);
+        const rampOut = Math.pow(Math.min(u / 0.78, 1), 1.35);
+        const snapIn = u > 0.78 ? Math.pow((u - 0.78) / 0.22, 0.45) : 0;
+        const clickProfile = u <= 0.78 ? rampOut : (1.0 - snapIn);
+        const flexAngle = clickProfile * 0.11;
 
-      if (clickFlexPivot) clickFlexPivot.setRotationFromAxisAngle(movementNormal, flexAngle);
-      if (yokeSpringFlexPivot) yokeSpringFlexPivot.setRotationFromAxisAngle(movementNormal, -flexAngle * 0.25);
+        if (clickFlexPivot) clickFlexPivot.setRotationFromAxisAngle(movementNormal, flexAngle);
+        if (yokeSpringFlexPivot) yokeSpringFlexPivot.setRotationFromAxisAngle(movementNormal, -flexAngle * 0.3);
+      }
     }
 
     if (setTimeRunning) {

@@ -2,22 +2,86 @@
   "movement": "ETA 6498-1",
   "unit": "meters",
   "pivots": {
-    "721_balance_wheel": { "x": -0.003905, "y": 0.000124, "z": -0.010363 },
-    "710_pallet_fork_mesh1436": { "x": -0.007773, "y": 0.0003, "z": -0.00699 },
-    "705_escape_wheel_mesh4212": { "x": -0.01065, "y": -0.001887, "z": -0.004747 },
-    "220_224_second_wheel_mesh3815": { "x": -0.01025, "y": 0.0021, "z": 0.0 },
-    "210_third_wheel_mesh1057": { "x": -0.006074, "y": 0.001275, "z": 0.002662 },
-    "201_centre_wheel_mesh1320": { "x": 0.0, "y": -0.00205, "z": 0.0 },
-    "180_195_415_barrel_mesh3475": { "x": 0.0084, "y": -0.0012, "z": 0.0045 },
-    "420_422_crown_wheel_mesh2086": { "x": 0.0, "y": -0.00115, "z": 0.0111 },
-    "410_sliding_pinion": { "x": 0.0, "y": 0.0004, "z": 0.01592 },
-    "407_winding_pinion": { "x": 0.0, "y": 0.0004, "z": 0.01339 },
-    "450_setting_wheel_mesh2031": { "x": 0.000002, "y": 0.001522, "z": 0.01016 },
-    "453_intermediate_setting_wheel": { "x": -0.00256, "y": 0.00185, "z": 0.007678 },
-    "260_minute_wheel": { "x": -0.004616, "y": 0.00166, "z": 0.002398 },
-    "250_hour_wheel": { "x": 0.0, "y": 0.00185, "z": 0.0 },
-    "435_yoke": { "x": -0.008565, "y": 0.00175, "z": 0.01342 },
-    "443M_setting_lever": { "x": 0.001962, "y": 0.0014, "z": 0.0171 }
+    "721_balance_wheel": {
+      "x": -0.003905,
+      "y": 0.000124,
+      "z": -0.010363
+    },
+    "710_pallet_fork_mesh1436": {
+      "x": -0.007773,
+      "y": 0.0003,
+      "z": -0.00699
+    },
+    "705_escape_wheel_mesh4212": {
+      "x": -0.01065,
+      "y": -0.001887,
+      "z": -0.004747
+    },
+    "220_224_second_wheel_mesh3815": {
+      "x": -0.01025,
+      "y": 0.0021,
+      "z": 0.0
+    },
+    "210_third_wheel_mesh1057": {
+      "x": -0.006074,
+      "y": 0.001275,
+      "z": 0.002662
+    },
+    "201_centre_wheel_mesh1320": {
+      "x": 0.0,
+      "y": -0.00205,
+      "z": 0.0
+    },
+    "180_195_415_barrel_mesh3475": {
+      "x": 0.0084,
+      "y": -0.0012,
+      "z": 0.0045
+    },
+    "420_422_crown_wheel_mesh2086": {
+      "x": 0.0,
+      "y": -0.00115,
+      "z": 0.0111
+    },
+    "410_sliding_pinion": {
+      "x": 0.0,
+      "y": 0.0004,
+      "z": 0.01592
+    },
+    "407_winding_pinion": {
+      "x": 0.0,
+      "y": 0.0004,
+      "z": 0.01339
+    },
+    "450_setting_wheel_mesh2031": {
+      "x": 2e-06,
+      "y": 0.001522,
+      "z": 0.01016
+    },
+    "453_intermediate_setting_wheel": {
+      "x": -0.00256,
+      "y": 0.00185,
+      "z": 0.007678
+    },
+    "260_minute_wheel": {
+      "x": -0.004616,
+      "y": 0.00166,
+      "z": 0.002398
+    },
+    "250_hour_wheel": {
+      "x": 0.0,
+      "y": 0.00185,
+      "z": 0.0
+    },
+    "435_yoke": {
+      "x": -0.008565,
+      "y": 0.00175,
+      "z": 0.01342
+    },
+    "443M_setting_lever": {
+      "x": 0.001962,
+      "y": 0.0014,
+      "z": 0.0171
+    }
   },
   "components_meta": {
     "balance_721": {
@@ -33,12 +97,30 @@
       ]
     },
     "pallet_fork_710": {
+      "mesh": "710 Pallet fork-1__Imported1",
       "pivot_reference": "pinion_not_ruby"
+    },
+    "escape_wheel_705": {
+      "mesh": "705 Escape wheel-1__Imported1",
+      "pivot_reference": "blender_axis_verified"
+    },
+    "second_wheel_220": {
+      "mesh": "220 Second wheel-1__Imported1",
+      "pivot_reference": "blender_3d_cursor_verified"
+    },
+    "click_425": {
+      "mesh": "425 Click-1__Imported1",
+      "anchor_screw_ref": "5425 Screw for click-1__Imported1",
+      "motion_mode": "ratchet_62_teeth_ramp_and_snap"
     },
     "setting_mechanism": {
       "443M_setting_lever": {
         "mesh": "443M Setting Lever-1__Imported1",
-        "cursor_ref_3d": { "x": 0.002, "y": 0.001, "z": 0.017 }
+        "cursor_ref_3d": {
+          "x": 0.002,
+          "y": 0.001,
+          "z": 0.017
+        }
       },
       "445M_setting_lever_jumper": {
         "mesh": "445M Setting Lever Jumper-1__Imported1",
@@ -46,6 +128,7 @@
         "motion_mode": "elastic_flex_not_rigid_pivot"
       },
       "440_yoke_spring": {
+        "mesh": "440 Yoke Spring Compressed-1__Imported1",
         "motion_mode": "elastic_flex_along_blade"
       }
     }
