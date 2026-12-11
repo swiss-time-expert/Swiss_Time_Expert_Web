@@ -14,13 +14,8 @@
     "450_setting_wheel_mesh2031": { "x": 0.000002, "y": 0.001522, "z": 0.01016 },
     "453_intermediate_setting_wheel": { "x": -0.00256, "y": 0.00185, "z": 0.007678 },
     "260_minute_wheel": { "x": -0.004616, "y": 0.00166, "z": 0.002398 },
-    "250_hour_wheel": { "x": 0.0, "y": 0.00185, "z": 0.0 }
+    "250_hour_wheel": { "x": 0.0, "y": 0.00185, "z": 0.0 },
+    "435_yoke": { "x": -0.008565, "y": 0.00175, "z": 0.01342 },
+    "443M_setting_lever": { "x": 0.001962, "y": 0.0014, "z": 0.0171 }
   }
 }
-```[cite: 1, 2, 3, 4, 5, 6]
-
-<ElicitationsGroup message="Come vuoi procedere adesso?">
-  <Elicitation label="Salvo e vado alla 210" query="Ho salvato il JSON: ora passiamo a sistemare il colore delle stelle sulla ruota terza 210."/>
-  <Elicitation label="Prendo prima le leve" query="Prima di chiudere il rilievo, aiutami a prendere i perni di tirette 443M e bascula 435."/>
-  <Elicitation label="Boilero struttura HTML" query="Preparaci una bozza di struttura HTML interattiva che legga queste coordinate."/>
-</ElicitationsGroup>
