@@ -1,0 +1,26 @@
+{
+  "movement": "ETA 6498-1",
+  "unit": "meters",
+  "pivots": {
+    "710_pallet_fork_mesh1436": { "x": -0.007773, "y": 0.0003, "z": -0.00699 },
+    "705_escape_wheel_mesh4212": { "x": -0.01065, "y": -0.001887, "z": -0.004747 },
+    "220_224_second_wheel_mesh3815": { "x": -0.01025, "y": 0.0021, "z": 0.0 },
+    "210_third_wheel_mesh1057": { "x": -0.006074, "y": 0.001275, "z": 0.002662 },
+    "201_centre_wheel_mesh1320": { "x": 0.0, "y": -0.00205, "z": 0.0 },
+    "180_195_415_barrel_mesh3475": { "x": 0.0084, "y": -0.0012, "z": 0.0045 },
+    "420_422_crown_wheel_mesh2086": { "x": 0.0, "y": -0.00115, "z": 0.0111 },
+    "410_sliding_pinion": { "x": 0.0, "y": 0.0004, "z": 0.01592 },
+    "407_winding_pinion": { "x": 0.0, "y": 0.0004, "z": 0.01339 },
+    "450_setting_wheel_mesh2031": { "x": 0.000002, "y": 0.001522, "z": 0.01016 },
+    "453_intermediate_setting_wheel": { "x": -0.00256, "y": 0.00185, "z": 0.007678 },
+    "260_minute_wheel": { "x": -0.004616, "y": 0.00166, "z": 0.002398 },
+    "250_hour_wheel": { "x": 0.0, "y": 0.00185, "z": 0.0 }
+  }
+}
+```[cite: 1, 2, 3, 4, 5, 6]
+
+<ElicitationsGroup message="Come vuoi procedere adesso?">
+  <Elicitation label="Salvo e vado alla 210" query="Ho salvato il JSON: ora passiamo a sistemare il colore delle stelle sulla ruota terza 210."/>
+  <Elicitation label="Prendo prima le leve" query="Prima di chiudere il rilievo, aiutami a prendere i perni di tirette 443M e bascula 435."/>
+  <Elicitation label="Boilero struttura HTML" query="Preparaci una bozza di struttura HTML interattiva che legga queste coordinate."/>
+</ElicitationsGroup>
