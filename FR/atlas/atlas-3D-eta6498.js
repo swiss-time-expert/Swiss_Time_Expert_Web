@@ -20,8 +20,8 @@ const BLENDER_PIVOTS = {
   second_220:  { x: -0.01025,  y: 0.0021,   z: 0.0       }
 };
 
-// Explosion reach multiplier so the slider gives wide, well-modulated separation
-const EXPLODE_RANGE_SCALE = 1.85;
+// Controlled, smooth explosion scale so parts separate cleanly without shooting out or wobbling
+const EXPLODE_RANGE_SCALE = 1.05;
 
 const catalogByObj = new Map(PARTS_CATALOG.map(p => [p.obj, p]));
 
@@ -742,57 +742,45 @@ function applySequentialExplosion(rawPct) {
 
   if (!isModelReady) return;
 
-  // Phase 1 (0..25%): unscrew screws & gently separate bridges/plates
-  const phase1 = Math.min(t / 0.25, 1);
-  const smoothP1 = phase1 * phase1 * (3 - 2 * phase1);
+  // Stage 1 (0..25%): screws unscrew & lift slightly, bridges/plates start separating gently
+  const p1 = Math.min(t / 0.25, 1);
+  const easeP1 = p1 * p1 * (3 - 2 * p1);
 
   SCREW_SEQUENCE.forEach(s => {
     const list = getMeshesForObjNames([s.obj]);
     if (!list.length) return;
-
-    const localSpin = Math.min(Math.max((phase1 - s.delay * 0.25) / 0.65, 0), 1);
-    const localLift = Math.min(Math.max((phase1 - (0.15 + s.delay * 0.25)) / 0.75, 0), 1);
-    const smoothLift = localLift * localLift * (3 - 2 * localLift);
+    const screwProg = Math.min(Math.max((p1 - s.delay * 0.2) / 0.8, 0), 1);
+    const easeScrew = screwProg * screwProg * (3 - 2 * screwProg);
 
     list.forEach(m => {
       const basePos = meshBaseLocalPos.get(m);
       if (!basePos) return;
       const localAxis = getLocalExplosionAxis(m);
-      m.position.copy(basePos).addScaledVector(localAxis, s.lift * 0.45 * EXPLODE_RANGE_SCALE * smoothLift);
-      const turns = localSpin * Math.PI * 5 * (s.obj.startsWith('5420') ? -1 : 1);
+      const liftDist = s.lift * 0.28 * EXPLODE_RANGE_SCALE * easeScrew;
+      m.position.copy(basePos).addScaledVector(localAxis, liftDist);
+      const turns = easeScrew * Math.PI * 3 * (s.obj.startsWith('5420') ? -1 : 1);
       m.setRotationFromAxisAngle(localAxis, turns);
     });
   });
 
-  // Phase 2 (25..100%): smooth, wide expansion of all remaining layers
-  const phase2 = t <= 0.25 ? 0 : (t - 0.25) / 0.75;
-  const smoothP2 = phase2 * phase2 * (3 - 2 * phase2);
+  // Stage 2 (25..100%): smooth, controlled expansion along the movement axis
+  const p2 = t <= 0.25 ? 0 : (t - 0.25) / 0.75;
+  const easeP2 = p2 * p2 * (3 - 2 * p2);
 
   Object.entries(LAYER_OFFSETS).forEach(([objName, offset]) => {
     const list = getMeshesForObjNames([objName]);
     if (!list.length) return;
     const isBridge = isPlateOrBridgeObj(objName);
     const cohesion = getCohesionFactor(objName);
-    // Bridges start lifting slightly in Phase 1 (0..25%) and complete in Phase 2 (25..100%)
-    const layerFactor = isBridge
-      ? (0.22 * smoothP1 + 0.78 * smoothP2)
-      : smoothP2;
+    const factor = isBridge
+      ? (0.20 * easeP1 + 0.80 * easeP2)
+      : easeP2;
 
     list.forEach(m => {
-      if (m.parent && m.parent.userData && m.parent.userData.isKinematicPivot) {
-        const p = m.parent;
-        if (!meshBaseLocalPos.has(p)) {
-          meshBaseLocalPos.set(p, p.position.clone());
-        }
-        const pBase = meshBaseLocalPos.get(p);
-        const pAxis = getLocalExplosionAxis(p);
-        p.position.copy(pBase).addScaledVector(pAxis, offset * cohesion * EXPLODE_RANGE_SCALE * layerFactor);
-        return;
-      }
       const basePos = meshBaseLocalPos.get(m);
       if (!basePos) return;
       const localAxis = getLocalExplosionAxis(m);
-      m.position.copy(basePos).addScaledVector(localAxis, offset * cohesion * EXPLODE_RANGE_SCALE * layerFactor);
+      m.position.copy(basePos).addScaledVector(localAxis, offset * cohesion * EXPLODE_RANGE_SCALE * factor);
     });
   });
 
@@ -1065,6 +1053,7 @@ function loadMovementGLB() {
           escapePivot.attach(m);
           meshBaseLocalPos.set(m, m.position.clone());
         });
+        console.debug('[Atlas 3D] Escape wheel (705) meshes attached:', escapeMeshes.length);
       }
 
       // 5. Second wheel (220) pivoted on Blender 3D Cursor axis (-0.01025, 0.0021, 0)
@@ -1201,6 +1190,10 @@ explodeSliderEl?.addEventListener('input', (e) => {
   }
   applySequentialExplosion(val);
 });
+
+if (speedSliderEl) {
+  speedSliderEl.style.display = 'none';
+}
 
 function updateSpeedUI() {
   if (speedLabelEl) {
@@ -1499,7 +1492,7 @@ function animate() {
 
       if (balancePivot) balancePivot.setRotationFromAxisAngle(movementNormal, balanceAngle);
       if (palletPivot) palletPivot.setRotationFromAxisAngle(movementNormal, palletAngle);
-      if (escapePivot) escapePivot.setRotationFromAxisAngle(movementNormal, escapeAngle);
+      if (escapePivot) escapePivot.rotation.y = escapeAngle;
       if (secondPivot) secondPivot.setRotationFromAxisAngle(movementNormal, secondAngle);
       if (thirdPivot) thirdPivot.setRotationFromAxisAngle(movementNormal, thirdAngle);
       if (centrePivot) centrePivot.setRotationFromAxisAngle(movementNormal, centreAngle);
@@ -1521,9 +1514,7 @@ function animate() {
       if (slidingPinionPivot) {
         slidingPinionPivot.rotateOnAxis(stemAxis, stemStep);
         if (slidingBasePos) {
-          // Harmonious subtle axial glide along stem axis during winding engagement
-          const glideOffset = Math.sin(performance.now() * 0.0022) * 0.012;
-          slidingPinionPivot.position.copy(slidingBasePos).addScaledVector(stemAxis, glideOffset);
+          slidingPinionPivot.position.copy(slidingBasePos);
         }
       }
       if (windingPinionPivot) windingPinionPivot.rotateOnAxis(stemAxis, stemStep);
