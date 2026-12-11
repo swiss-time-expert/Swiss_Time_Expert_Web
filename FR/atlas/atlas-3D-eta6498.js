@@ -18,6 +18,9 @@ const BLENDER_PIVOTS = {
   pallet_710:  { x: -0.007773, y: 0.0003,   z: -0.00699  }
 };
 
+// Explosion reach multiplier so the slider gives wide, well-modulated separation
+const EXPLODE_RANGE_SCALE = 1.85;
+
 const catalogByObj = new Map(PARTS_CATALOG.map(p => [p.obj, p]));
 
 // UI ELEMENTS
@@ -46,7 +49,7 @@ const loaderRingEl = document.getElementById('loader-ring-progress');
 const loaderPercentEl = document.getElementById('loader-percent');
 const loaderText = document.getElementById('loader-text');
 
-// THREE.JS SETUP WITH ANTI-GLARE CALIBRATED LIGHTING
+// THREE.JS SETUP WITH ANTI-GLARE CALIBRATED LIGHTING (SIDES A & B)
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(
   35,
@@ -61,10 +64,16 @@ camera.position.copy(initialCamPos);
 let renderer = null;
 let controls = null;
 let envTex = null;
+let cameraFillLight = null;
 
 // SCENE & KINEMATIC STATE
 const movementGroup = new THREE.Group();
 scene.add(movementGroup);
+
+// Blender-style orange selection outline container
+const selectionOutlineGroup = new THREE.Group();
+movementGroup.add(selectionOutlineGroup);
+const outlineMat = new THREE.LineBasicMaterial({ color: 0xff7a1a });
 
 const meshesByCatalogObj = new Map();
 const meshBaseLocalPos = new WeakMap();
@@ -192,6 +201,25 @@ function getMeshesForObjNames(objNames) {
   return out;
 }
 
+// Prefix-aware lookup so components like 705 Escape wheel match even if mesh sub-names vary
+function getMeshesByPrefix(prefix) {
+  const out = [];
+  const seen = new Set();
+  const normPref = normName(prefix).toLowerCase();
+  meshesByCatalogObj.forEach((list, key) => {
+    const normKey = normName(key).toLowerCase();
+    if (normKey.startsWith(normPref)) {
+      list.forEach(m => {
+        if (!seen.has(m.uuid)) {
+          seen.add(m.uuid);
+          out.push(m);
+        }
+      });
+    }
+  });
+  return out;
+}
+
 function getCenterOfObjects(objNames) {
   const meshes = getMeshesForObjNames(objNames);
   if (meshes.length === 0) return null;
@@ -202,8 +230,11 @@ function getCenterOfObjects(objNames) {
   return movementGroup.worldToLocal(worldCenter);
 }
 
-function buildPivotAtLocalAnchor(partObjNames, localAnchorPoint) {
-  const meshes = getMeshesForObjNames(partObjNames);
+function buildPivotAtLocalAnchor(partObjNames, localAnchorPoint, fallbackPrefix = '') {
+  let meshes = getMeshesForObjNames(partObjNames);
+  if (meshes.length === 0 && fallbackPrefix) {
+    meshes = getMeshesByPrefix(fallbackPrefix);
+  }
   if (meshes.length === 0) return null;
 
   movementGroup.updateMatrixWorld(true);
@@ -226,9 +257,9 @@ function buildPivotAtLocalAnchor(partObjNames, localAnchorPoint) {
   return pivot;
 }
 
-function buildPivotWithJewelAnchor(partObjNames, jewelObjNames = []) {
+function buildPivotWithJewelAnchor(partObjNames, jewelObjNames = [], fallbackPrefix = '') {
   const jewelCenter = jewelObjNames.length > 0 ? getCenterOfObjects(jewelObjNames) : null;
-  return buildPivotAtLocalAnchor(partObjNames, jewelCenter);
+  return buildPivotAtLocalAnchor(partObjNames, jewelCenter, fallbackPrefix);
 }
 
 function buildFlexPivot(springObjNames, anchorScrewObjNames) {
@@ -238,6 +269,32 @@ function buildFlexPivot(springObjNames, anchorScrewObjNames) {
   return buildPivotAtLocalAnchor(springObjNames, screwCenter);
 }
 
+// BLENDER-STYLE ORANGE SELECTION OUTLINE
+function clearSelectionOutline() {
+  while (selectionOutlineGroup.children.length > 0) {
+    const child = selectionOutlineGroup.children.pop();
+    child.geometry?.dispose();
+  }
+}
+
+function updateSelectionOutline(meshList) {
+  clearSelectionOutline();
+  if (!meshList || meshList.length === 0) return;
+
+  movementGroup.updateMatrixWorld(true);
+  const invMovMatrix = movementGroup.matrixWorld.clone().invert();
+
+  meshList.forEach(mesh => {
+    if (!mesh.geometry || !mesh.visible) return;
+    const edgesGeo = new THREE.EdgesGeometry(mesh.geometry, 25);
+    const lines = new THREE.LineSegments(edgesGeo, outlineMat);
+    lines.matrixAutoUpdate = false;
+    lines.matrix.copy(invMovMatrix).multiply(mesh.matrixWorld);
+    lines.matrix.decompose(lines.position, lines.quaternion, lines.scale);
+    selectionOutlineGroup.add(lines);
+  });
+}
+
 // DRAWER TOGGLE
 function toggleDrawer() {
   drawerEl?.classList.toggle('collapsed');
@@ -245,11 +302,30 @@ function toggleDrawer() {
 document.getElementById('btn-toggle-drawer')?.addEventListener('click', toggleDrawer);
 document.getElementById('drawer-tab')?.addEventListener('click', toggleDrawer);
 
-// X-RAY PLATINES ONLY
-xrayBtn?.addEventListener('click', () => {
-  xrayPlatesActive = !xrayPlatesActive;
-  xrayBtn.classList.toggle('xray-on', xrayPlatesActive);
+// X-RAY PLATINES ONLY (covers main plate + bridges so internal gear train & escapement become visible)
+function isPlateOrBridgeObj(objName) {
+  const n = normName(objName);
+  return (
+    n.startsWith('100 Main Plate') ||
+    n.startsWith('105M Barrel bridge') ||
+    n.startsWith('110 Train wheel bridge') ||
+    n.startsWith('121 Balancing bridge') ||
+    n.startsWith('125 Pallet bridge')
+  );
+}
+
+function setXrayState(active) {
+  xrayPlatesActive = Boolean(active);
+  if (xrayBtn) {
+    xrayBtn.classList.toggle('xray-on', xrayPlatesActive);
+    xrayBtn.classList.toggle('active', xrayPlatesActive);
+    xrayBtn.setAttribute('aria-pressed', String(xrayPlatesActive));
+  }
   applyVisibilityAndHighlight();
+}
+
+xrayBtn?.addEventListener('click', () => {
+  setXrayState(!xrayPlatesActive);
 });
 
 function renderSidebar() {
@@ -323,6 +399,9 @@ function renderSidebar() {
       if (e.target.closest('.btn-inline-isolate')) {
         e.stopPropagation();
         isolatedObjName = isolatedObjName === part.obj ? null : part.obj;
+        if (isolatedObjName) {
+          selectedObjName = isolatedObjName;
+        }
         activeGroupIsolation = null;
         renderSidebar();
         applyVisibilityAndHighlight();
@@ -342,41 +421,57 @@ function renderSidebar() {
 }
 
 function applyVisibilityAndHighlight() {
-  if (!isModelReady || !groupFilter) return;
-  const activeGrp = activeGroupIsolation || (groupFilter.value !== 'ALL' ? groupFilter.value : null);
+  if (!isModelReady) return;
+  const filterVal = groupFilter ? groupFilter.value : 'ALL';
+  const activeGrp = activeGroupIsolation || (filterVal !== 'ALL' ? filterVal : null);
   const allowedInGroup = activeGrp
     ? new Set(PARTS_CATALOG.filter(p => p.group === activeGrp).map(p => p.obj))
     : null;
 
-  meshesByCatalogObj.forEach((meshList, objName) => {
-    const isMainPlateBody = objName === '100 Main Plate-1__Imported1';
-    const isXrayOnPlate = Boolean(xrayPlatesActive && isMainPlateBody && selectedObjName !== objName);
+  const selectedMeshes = [];
 
+  meshesByCatalogObj.forEach((meshList, objName) => {
+    const isPlateOrBridge = isPlateOrBridgeObj(objName);
+    const isXrayOnPlate = Boolean(xrayPlatesActive && isPlateOrBridge && selectedObjName !== objName);
+
+    let isVisible = true;
     let dimmed = false;
+
     if (isolatedObjName) {
-      dimmed = objName !== isolatedObjName;
+      // Hide plates and all non-isolated parts completely (no ghost overlay)
+      isVisible = objName === isolatedObjName;
     } else if (allowedInGroup) {
-      dimmed = !allowedInGroup.has(objName);
+      isVisible = allowedInGroup.has(objName);
     } else if (isXrayOnPlate) {
       dimmed = true;
     }
 
     meshList.forEach(mesh => {
+      const prevMat = mesh.material;
       const orig = meshOrigMat.get(mesh);
       if (!orig) return;
 
-      mesh.userData.xrayGhost = isXrayOnPlate;
+      mesh.visible = isVisible;
+      mesh.userData.xrayGhost = isVisible && isXrayOnPlate;
+
+      if (!isVisible) return;
+
+      if (prevMat && prevMat !== orig && typeof prevMat.dispose === 'function') {
+        prevMat.dispose();
+      }
 
       if (objName === selectedObjName) {
-        mesh.material = orig.clone();
-        if ('emissive' in mesh.material) {
-          mesh.material.emissive.setHex(0xd4af37);
-          mesh.material.emissiveIntensity = 0.65;
+        selectedMeshes.push(mesh);
+        const hiMat = orig.clone();
+        if ('emissive' in hiMat) {
+          hiMat.emissive.setHex(0xd4af37);
+          hiMat.emissiveIntensity = 0.28;
         }
+        mesh.material = hiMat;
       } else if (dimmed) {
         const ghost = orig.clone();
         ghost.transparent = true;
-        ghost.opacity = isXrayOnPlate ? 0.14 : 0.16;
+        ghost.opacity = 0.14;
         ghost.depthWrite = false;
         mesh.material = ghost;
       } else {
@@ -385,6 +480,7 @@ function applyVisibilityAndHighlight() {
     });
   });
 
+  updateSelectionOutline(selectedMeshes);
   updateContextHudsVisibility();
 }
 
@@ -529,9 +625,6 @@ const LAYER_OFFSETS = {
 };
 
 function getLocalExplosionAxis(mesh) {
-  // movementNormal is (0, 1, 0) in movementGroup space (perpendicular to the main plate).
-  // Convert that world direction into mesh.parent's local space so meshes under `root`
-  // and meshes under `pivot` groups move along the exact same physical axis.
   if (!mesh.parent) return movementNormal.clone();
   movementGroup.updateMatrixWorld(true);
   const worldOrigin = movementGroup.localToWorld(new THREE.Vector3(0, 0, 0));
@@ -542,16 +635,19 @@ function getLocalExplosionAxis(mesh) {
 }
 
 function applySequentialExplosion(rawPct) {
-  const t = rawPct / 100;
+  const maxSlider = Number(explodeSliderEl?.max) || 100;
+  const t = Math.min(Math.max(rawPct / maxSlider, 0), 1);
+  const displayPct = Math.round(t * 100);
+
   if (explodePhaseLabelEl) {
-    if (rawPct === 0) {
+    if (displayPct === 0) {
       explodePhaseLabelEl.textContent = '0%';
-    } else if (rawPct <= 25) {
-      explodePhaseLabelEl.textContent = `Vis ${rawPct}%`;
-    } else if (rawPct <= 50) {
-      explodePhaseLabelEl.textContent = `Sortie ${rawPct}%`;
+    } else if (displayPct <= 25) {
+      explodePhaseLabelEl.textContent = `Vis ${displayPct}%`;
+    } else if (displayPct <= 50) {
+      explodePhaseLabelEl.textContent = `Sortie ${displayPct}%`;
     } else {
-      explodePhaseLabelEl.textContent = `Éclaté ${rawPct}%`;
+      explodePhaseLabelEl.textContent = `Éclaté ${displayPct}%`;
     }
   }
 
@@ -569,13 +665,13 @@ function applySequentialExplosion(rawPct) {
       const basePos = meshBaseLocalPos.get(m);
       if (!basePos) return;
       const localAxis = getLocalExplosionAxis(m);
-      m.position.copy(basePos).addScaledVector(localAxis, s.lift * smoothLift);
+      m.position.copy(basePos).addScaledVector(localAxis, s.lift * EXPLODE_RANGE_SCALE * smoothLift);
       const turns = spinProgress * Math.PI * 5 * (s.obj.startsWith('5420') ? -1 : 1);
       m.setRotationFromAxisAngle(localAxis, turns);
     });
   });
 
-  const bodyProgress = Math.min(Math.max((t - 0.42) / 0.58, 0), 1);
+  const bodyProgress = Math.min(Math.max((t - 0.35) / 0.65, 0), 1);
   const smoothBody = bodyProgress * bodyProgress * (3 - 2 * bodyProgress);
 
   Object.entries(LAYER_OFFSETS).forEach(([objName, offset]) => {
@@ -585,9 +681,13 @@ function applySequentialExplosion(rawPct) {
       const basePos = meshBaseLocalPos.get(m);
       if (!basePos) return;
       const localAxis = getLocalExplosionAxis(m);
-      m.position.copy(basePos).addScaledVector(localAxis, offset * smoothBody);
+      m.position.copy(basePos).addScaledVector(localAxis, offset * EXPLODE_RANGE_SCALE * smoothBody);
     });
   });
+
+  if (selectedObjName) {
+    updateSelectionOutline(getMeshesForObjNames([selectedObjName]));
+  }
 }
 
 function setKeylessWorksPosition(isSettingPos1) {
@@ -627,29 +727,46 @@ function stopAllModes() {
 }
 
 function initRendererAndLights() {
-  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: true,
+    powerPreference: 'high-performance'
+  });
   renderer.setSize(Math.max(1, container.clientWidth), Math.max(1, container.clientHeight));
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.96;
+  renderer.toneMappingExposure = 1.12;
   container.appendChild(renderer.domElement);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   pmrem.dispose();
   scene.environment = envTex;
-  scene.environmentIntensity = 0.55;
+  scene.environmentIntensity = 0.85;
 
-  const hemiLight = new THREE.HemisphereLight(0xe2e8f0, 0x1e293b, 0.85);
+  // Balanced 3-point + Side B (dial side) studio lighting so neither side goes dark
+  const hemiLight = new THREE.HemisphereLight(0xf1f5f9, 0x94a3b8, 1.15);
   scene.add(hemiLight);
 
-  const dirLight1 = new THREE.DirectionalLight(0xfffaf0, 1.15);
-  dirLight1.position.set(4, 7, 5);
-  scene.add(dirLight1);
+  // Side A (bridges) key light
+  const dirLightSideA = new THREE.DirectionalLight(0xfffaf0, 1.25);
+  dirLightSideA.position.set(4, 7, 5);
+  scene.add(dirLightSideA);
 
-  const dirLight2 = new THREE.DirectionalLight(0x9ec5ff, 0.65);
-  dirLight2.position.set(-5, -3, -4);
-  scene.add(dirLight2);
+  // Side B (dial side) dedicated key + rim lights
+  const dirLightSideB1 = new THREE.DirectionalLight(0xf8fafc, 1.35);
+  dirLightSideB1.position.set(-3.5, -7.5, 4.5);
+  scene.add(dirLightSideB1);
+
+  const dirLightSideB2 = new THREE.DirectionalLight(0xdbeafe, 0.95);
+  dirLightSideB2.position.set(4.5, -6.5, -4.5);
+  scene.add(dirLightSideB2);
+
+  // Soft camera-mounted fill light so whichever face you inspect stays readable
+  cameraFillLight = new THREE.DirectionalLight(0xffffff, 0.55);
+  camera.add(cameraFillLight);
+  cameraFillLight.position.set(0.5, 0.8, 1.0);
+  scene.add(camera);
 
   controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
@@ -670,7 +787,8 @@ function initRendererAndLights() {
     pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     raycaster.setFromCamera(pointer, camera);
-    const hits = raycaster.intersectObjects(pickableMeshes, false);
+    const visiblePickables = pickableMeshes.filter(m => m.visible);
+    const hits = raycaster.intersectObjects(visiblePickables, false);
     const validHit = hits.find(h => !h.object.userData.xrayGhost);
     if (validHit) {
       const hitName = validHit.object.userData.catalogObj || validHit.object.name;
@@ -768,7 +886,6 @@ function loadMovementGLB() {
       root.updateMatrixWorld(true);
 
       function blenderXYZToMovementLocal(b) {
-        // Blender (X, Y, Z) -> glTF root local (X, Z, -Y) -> world -> movementGroup local
         const inRoot = new THREE.Vector3(b.x, b.z, -b.y);
         const inWorld = inRoot.applyMatrix4(root.matrixWorld);
         return movementGroup.worldToLocal(inWorld);
@@ -811,7 +928,16 @@ function loadMovementGLB() {
         palletLocalAnchor
       );
 
-      escapePivot = buildPivotWithJewelAnchor(['705 Escape wheel-1__Imported1']);
+      // 4. Escape wheel (705) with prefix fallback so all sub-meshes rotate reliably
+      escapePivot = buildPivotWithJewelAnchor(
+        [
+          '705 Escape wheel-1__Imported1',
+          '705 Escape wheel-1__Imported2',
+          '705 Escape wheel-1__Imported3'
+        ],
+        [],
+        '705 Escape wheel'
+      );
 
       secondPivot = buildPivotWithJewelAnchor(
         [
@@ -930,8 +1056,7 @@ document.getElementById('btn-show-all')?.addEventListener('click', () => {
   isolatedObjName = null;
   selectedObjName = null;
   activeGroupIsolation = null;
-  xrayPlatesActive = false;
-  xrayBtn?.classList.remove('xray-on');
+  setXrayState(false);
   if (groupFilter) groupFilter.value = 'ALL';
   if (searchInput) searchInput.value = '';
   renderSidebar();
@@ -1114,6 +1239,12 @@ window.addEventListener('resize', () => {
   }
 });
 
+// Widen explosion slider CSS track slightly so fine modulation is easier
+if (explodeSliderEl) {
+  explodeSliderEl.style.minWidth = '150px';
+  explodeSliderEl.step = '1';
+}
+
 renderSidebar();
 updateSpeedUI();
 
@@ -1231,6 +1362,10 @@ function animate() {
       if (minuteWheelPivot) minuteWheelPivot.rotateOnAxis(movementNormal, minStep);
       if (cannonPinionPivot) cannonPinionPivot.rotateOnAxis(movementNormal, cannonStep);
       if (hourWheelPivot) hourWheelPivot.rotateOnAxis(movementNormal, hourStep);
+    }
+
+    if (selectedObjName && (animRunning || windRunning || setTimeRunning)) {
+      updateSelectionOutline(getMeshesForObjNames([selectedObjName]));
     }
   }
 
