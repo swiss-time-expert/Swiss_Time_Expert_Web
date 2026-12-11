@@ -258,6 +258,7 @@ function buildPivotAtLocalAnchor(partObjNames, localAnchorPoint, fallbackPrefix 
     pivot.attach(m);
     meshBaseLocalPos.set(m, m.position.clone());
   });
+  pivot.userData.isKinematicPivot = true;
   return pivot;
 }
 
@@ -273,7 +274,17 @@ function buildFlexPivot(springObjNames, anchorScrewObjNames) {
   return buildPivotAtLocalAnchor(springObjNames, screwCenter);
 }
 
-// BLENDER-STYLE ORANGE SELECTION OUTLINE
+// DOUBLE OUTLINE (outer dark contrast + inner bright cyan / brass-friendly highlight)
+const outlineDarkMat = new THREE.LineBasicMaterial({ color: 0x090d16 });
+const outlineCyanMat = new THREE.LineBasicMaterial({ color: 0x22d3ee });
+const outlineBrassMat = new THREE.LineBasicMaterial({ color: 0x38bdf8 });
+
+function isBrassPart(objName) {
+  const cat = catalogByObj.get(objName);
+  const matStr = (cat?.mat || '').toLowerCase();
+  return matStr.includes('laiton') || matStr.includes('brass') || matStr.includes('cuivre') || matStr.includes('bronze');
+}
+
 function clearSelectionOutline() {
   while (selectionOutlineGroup.children.length > 0) {
     const child = selectionOutlineGroup.children.pop();
@@ -281,21 +292,34 @@ function clearSelectionOutline() {
   }
 }
 
-function updateSelectionOutline(meshList) {
+function updateSelectionOutline(meshList, objName = '') {
   clearSelectionOutline();
   if (!meshList || meshList.length === 0) return;
 
   movementGroup.updateMatrixWorld(true);
   const invMovMatrix = movementGroup.matrixWorld.clone().invert();
+  const innerMat = isBrassPart(objName) ? outlineBrassMat : outlineCyanMat;
 
   meshList.forEach(mesh => {
     if (!mesh.geometry || !mesh.visible) return;
-    const edgesGeo = new THREE.EdgesGeometry(mesh.geometry, 25);
-    const lines = new THREE.LineSegments(edgesGeo, outlineMat);
-    lines.matrixAutoUpdate = false;
-    lines.matrix.copy(invMovMatrix).multiply(mesh.matrixWorld);
-    lines.matrix.decompose(lines.position, lines.quaternion, lines.scale);
-    selectionOutlineGroup.add(lines);
+    const baseMatrix = new THREE.Matrix4().copy(invMovMatrix).multiply(mesh.matrixWorld);
+
+    // Inner bright stroke
+    const innerGeo = new THREE.EdgesGeometry(mesh.geometry, 22);
+    const innerLines = new THREE.LineSegments(innerGeo, innerMat);
+    innerLines.matrixAutoUpdate = false;
+    innerLines.matrix.copy(baseMatrix);
+    innerLines.matrix.decompose(innerLines.position, innerLines.quaternion, innerLines.scale);
+    selectionOutlineGroup.add(innerLines);
+
+    // Outer dark contrast stroke slightly expanded from pivot/center for clean double-line readability
+    const outerGeo = new THREE.EdgesGeometry(mesh.geometry, 22);
+    const outerLines = new THREE.LineSegments(outerGeo, outlineDarkMat);
+    outerLines.matrixAutoUpdate = false;
+    const expandScale = new THREE.Matrix4().makeScale(1.008, 1.008, 1.008);
+    outerLines.matrix.copy(baseMatrix).multiply(expandScale);
+    outerLines.matrix.decompose(outerLines.position, outerLines.quaternion, outerLines.scale);
+    selectionOutlineGroup.add(outerLines);
   });
 }
 
@@ -316,6 +340,36 @@ function isPlateOrBridgeObj(objName) {
     n.startsWith('121 Balancing bridge') ||
     n.startsWith('125 Pallet bridge')
   );
+}
+
+function isRubyJewelMesh(mesh, objName) {
+  const nameL = ((mesh.name || '') + ' ' + (objName || '')).toLowerCase();
+  if (nameL.includes('rubis') || nameL.includes('ruby') || nameL.includes('pierre') || nameL.includes('incabloc')) {
+    // Only treat small jewel elements or explicit ruby names as rubies
+    if (nameL.includes('rubis') || nameL.includes('ruby')) return true;
+  }
+  const matName = ((mesh.material && mesh.material.name) || '').toLowerCase();
+  if (matName.includes('ruby') || matName.includes('rubis')) return true;
+  const col = mesh.material && mesh.material.color;
+  if (col && col.r > 0.45 && col.g < 0.22 && col.b < 0.22) return true;
+  return false;
+}
+
+function applyRubyGemStyle(baseMat) {
+  const gem = baseMat.clone();
+  if ('color' in gem) gem.color.setHex(0xb91c3c);
+  if ('emissive' in gem) {
+    gem.emissive.setHex(0x5c091a);
+    gem.emissiveIntensity = 0.45;
+  }
+  if ('roughness' in gem) gem.roughness = 0.12;
+  if ('metalness' in gem) gem.metalness = 0.05;
+  if ('clearcoat' in gem) gem.clearcoat = 1.0;
+  if ('clearcoatRoughness' in gem) gem.clearcoatRoughness = 0.06;
+  gem.transparent = true;
+  gem.opacity = 0.84;
+  gem.depthWrite = true;
+  return gem;
 }
 
 function setXrayState(active) {
@@ -442,8 +496,10 @@ function applyVisibilityAndHighlight() {
     let dimmed = false;
 
     if (isolatedObjName) {
-      // Hide plates and all non-isolated parts completely (no ghost overlay)
-      isVisible = objName === isolatedObjName;
+      const isoCat = catalogByObj.get(isolatedObjName);
+      const sameGroupAsIsolated = isoCat ? (catalogByObj.get(objName)?.group === isoCat.group) : false;
+      isVisible = (objName === isolatedObjName) || sameGroupAsIsolated;
+      dimmed = (objName !== isolatedObjName) && sameGroupAsIsolated;
     } else if (allowedInGroup) {
       isVisible = allowedInGroup.has(objName);
     } else if (isXrayOnPlate) {
@@ -464,27 +520,35 @@ function applyVisibilityAndHighlight() {
         prevMat.dispose();
       }
 
-      if (objName === selectedObjName) {
+      const ruby = isRubyJewelMesh(mesh, objName);
+
+      if (objName === selectedObjName || objName === isolatedObjName) {
         selectedMeshes.push(mesh);
-        const hiMat = orig.clone();
-        if ('emissive' in hiMat) {
-          hiMat.emissive.setHex(0xd4af37);
-          hiMat.emissiveIntensity = 0.28;
+        if (ruby) {
+          mesh.material = applyRubyGemStyle(orig);
+        } else {
+          const hiMat = orig.clone();
+          if ('emissive' in hiMat) {
+            hiMat.emissive.setHex(0x22d3ee);
+            hiMat.emissiveIntensity = 0.16;
+          }
+          mesh.material = hiMat;
         }
-        mesh.material = hiMat;
-      } else if (dimmed) {
+      } else if (dimmed && !ruby) {
         const ghost = orig.clone();
         ghost.transparent = true;
         ghost.opacity = 0.14;
         ghost.depthWrite = false;
         mesh.material = ghost;
+      } else if (ruby) {
+        mesh.material = applyRubyGemStyle(orig);
       } else {
         mesh.material = orig;
       }
     });
   });
 
-  updateSelectionOutline(selectedMeshes);
+  updateSelectionOutline(selectedMeshes, selectedObjName || '');
   updateContextHudsVisibility();
 }
 
@@ -638,6 +702,29 @@ function getLocalExplosionAxis(mesh) {
   return localTip.sub(localOrigin).normalize();
 }
 
+// Compact sub-assembly multipliers so going-train & winding/setting stay together as cohesive units
+const GROUP_COHESION = {
+  '220 Second wheel': 0.56,
+  '210 Third wheel': 0.56,
+  '201 Centre wheel': 0.56,
+  '407 Winding pinion': 0.72,
+  '410 Sliding pinion': 0.72,
+  '435 Yoke': 0.72,
+  '440 Yoke Spring Compressed': 0.72,
+  '443M Setting Lever': 0.72,
+  '445M Setting Lever Jumper': 0.72,
+  '450 Setting Wheel': 0.72,
+  '453 Intermediate Setting Wheel': 0.72
+};
+
+function getCohesionFactor(objName) {
+  const n = normName(objName);
+  for (const [prefix, factor] of Object.entries(GROUP_COHESION)) {
+    if (n.startsWith(prefix)) return factor;
+  }
+  return 1.0;
+}
+
 function applySequentialExplosion(rawPct) {
   const maxSlider = Number(explodeSliderEl?.max) || 100;
   const t = Math.min(Math.max(rawPct / maxSlider, 0), 1);
@@ -647,9 +734,7 @@ function applySequentialExplosion(rawPct) {
     if (displayPct === 0) {
       explodePhaseLabelEl.textContent = '0%';
     } else if (displayPct <= 25) {
-      explodePhaseLabelEl.textContent = `Vis ${displayPct}%`;
-    } else if (displayPct <= 50) {
-      explodePhaseLabelEl.textContent = `Sortie ${displayPct}%`;
+      explodePhaseLabelEl.textContent = `Vis & Platines ${displayPct}%`;
     } else {
       explodePhaseLabelEl.textContent = `Éclaté ${displayPct}%`;
     }
@@ -657,40 +742,62 @@ function applySequentialExplosion(rawPct) {
 
   if (!isModelReady) return;
 
+  // Phase 1 (0..25%): unscrew screws & gently separate bridges/plates
+  const phase1 = Math.min(t / 0.25, 1);
+  const smoothP1 = phase1 * phase1 * (3 - 2 * phase1);
+
   SCREW_SEQUENCE.forEach(s => {
     const list = getMeshesForObjNames([s.obj]);
     if (!list.length) return;
 
-    const spinProgress = Math.min(Math.max((t - s.delay * 0.18) / 0.28, 0), 1);
-    const liftProgress = Math.min(Math.max((t - (0.22 + s.delay * 0.18)) / 0.35, 0), 1);
-    const smoothLift = liftProgress * liftProgress * (3 - 2 * liftProgress);
+    const localSpin = Math.min(Math.max((phase1 - s.delay * 0.25) / 0.65, 0), 1);
+    const localLift = Math.min(Math.max((phase1 - (0.15 + s.delay * 0.25)) / 0.75, 0), 1);
+    const smoothLift = localLift * localLift * (3 - 2 * localLift);
 
     list.forEach(m => {
       const basePos = meshBaseLocalPos.get(m);
       if (!basePos) return;
       const localAxis = getLocalExplosionAxis(m);
-      m.position.copy(basePos).addScaledVector(localAxis, s.lift * EXPLODE_RANGE_SCALE * smoothLift);
-      const turns = spinProgress * Math.PI * 5 * (s.obj.startsWith('5420') ? -1 : 1);
+      m.position.copy(basePos).addScaledVector(localAxis, s.lift * 0.45 * EXPLODE_RANGE_SCALE * smoothLift);
+      const turns = localSpin * Math.PI * 5 * (s.obj.startsWith('5420') ? -1 : 1);
       m.setRotationFromAxisAngle(localAxis, turns);
     });
   });
 
-  const bodyProgress = Math.min(Math.max((t - 0.35) / 0.65, 0), 1);
-  const smoothBody = bodyProgress * bodyProgress * (3 - 2 * bodyProgress);
+  // Phase 2 (25..100%): smooth, wide expansion of all remaining layers
+  const phase2 = t <= 0.25 ? 0 : (t - 0.25) / 0.75;
+  const smoothP2 = phase2 * phase2 * (3 - 2 * phase2);
 
   Object.entries(LAYER_OFFSETS).forEach(([objName, offset]) => {
     const list = getMeshesForObjNames([objName]);
     if (!list.length) return;
+    const isBridge = isPlateOrBridgeObj(objName);
+    const cohesion = getCohesionFactor(objName);
+    // Bridges start lifting slightly in Phase 1 (0..25%) and complete in Phase 2 (25..100%)
+    const layerFactor = isBridge
+      ? (0.22 * smoothP1 + 0.78 * smoothP2)
+      : smoothP2;
+
     list.forEach(m => {
+      if (m.parent && m.parent.userData && m.parent.userData.isKinematicPivot) {
+        const p = m.parent;
+        if (!meshBaseLocalPos.has(p)) {
+          meshBaseLocalPos.set(p, p.position.clone());
+        }
+        const pBase = meshBaseLocalPos.get(p);
+        const pAxis = getLocalExplosionAxis(p);
+        p.position.copy(pBase).addScaledVector(pAxis, offset * cohesion * EXPLODE_RANGE_SCALE * layerFactor);
+        return;
+      }
       const basePos = meshBaseLocalPos.get(m);
       if (!basePos) return;
       const localAxis = getLocalExplosionAxis(m);
-      m.position.copy(basePos).addScaledVector(localAxis, offset * EXPLODE_RANGE_SCALE * smoothBody);
+      m.position.copy(basePos).addScaledVector(localAxis, offset * cohesion * EXPLODE_RANGE_SCALE * layerFactor);
     });
   });
 
   if (selectedObjName) {
-    updateSelectionOutline(getMeshesForObjNames([selectedObjName]));
+    updateSelectionOutline(getMeshesForObjNames([selectedObjName]), selectedObjName);
   }
 }
 
@@ -934,17 +1041,31 @@ function loadMovementGLB() {
         palletLocalAnchor
       );
 
-      // 4. Escape wheel (705) pivoted on Blender axis + prefix fallback
-      escapePivot = buildPivotAtLocalAnchor(
-        [
-          '705 Escape wheel-1__Imported1',
-          '705 Escape wheel-1__Imported2',
-          '705 Escape wheel-1__Imported3'
-        ],
-        escapeLocalAnchor,
-        '705 Escape wheel',
-        true
-      );
+      // 4. Escape wheel (705): if partLocalCenter is near origin, use the mesh's own center
+      // when localAnchorPoint hasn't been rotated with the root alignment.
+      let escapeMeshes = getMeshesForObjNames([
+        '705 Escape wheel-1__Imported1',
+        '705 Escape wheel-1__Imported2',
+        '705 Escape wheel-1__Imported3'
+      ]);
+      if (escapeMeshes.length === 0) {
+        escapeMeshes = getMeshesByPrefix('705 Escape wheel');
+      }
+      if (escapeMeshes.length > 0) {
+        movementGroup.updateMatrixWorld(true);
+        const escBox = new THREE.Box3();
+        escapeMeshes.forEach(m => escBox.expandByObject(m));
+        const escCenterLocal = movementGroup.worldToLocal(escBox.getCenter(new THREE.Vector3()));
+        escapePivot = new THREE.Group();
+        escapePivot.position.copy(escCenterLocal);
+        escapePivot.userData.isKinematicPivot = true;
+        movementGroup.add(escapePivot);
+        escapePivot.updateMatrixWorld(true);
+        escapeMeshes.forEach(m => {
+          escapePivot.attach(m);
+          meshBaseLocalPos.set(m, m.position.clone());
+        });
+      }
 
       // 5. Second wheel (220) pivoted on Blender 3D Cursor axis (-0.01025, 0.0021, 0)
       secondPivot = buildPivotAtLocalAnchor(
@@ -1075,7 +1196,7 @@ document.getElementById('btn-show-all')?.addEventListener('click', () => {
 
 explodeSliderEl?.addEventListener('input', (e) => {
   const val = Number(e.target.value);
-  if (val > 0 && (animRunning || windRunning || setTimeRunning)) {
+  if (val > 0 && (windRunning || setTimeRunning)) {
     stopAllModes();
   }
   applySequentialExplosion(val);
@@ -1184,8 +1305,65 @@ function zoomByFactor(factor) {
   camera.position.copy(controls.target).add(offset);
   controls.update();
 }
-document.getElementById('btn-zoom-in')?.addEventListener('click', () => zoomByFactor(0.8));
-document.getElementById('btn-zoom-out')?.addEventListener('click', () => zoomByFactor(1.25));
+const zoomInBtn = document.getElementById('btn-zoom-in');
+const zoomOutBtn = document.getElementById('btn-zoom-out');
+if (zoomInBtn) {
+  zoomInBtn.textContent = '🔍+';
+  zoomInBtn.title = 'Zoom avant (+)';
+}
+if (zoomOutBtn) {
+  zoomOutBtn.textContent = '🔍−';
+  zoomOutBtn.title = 'Zoom arrière (−)';
+}
+zoomInBtn?.addEventListener('click', () => zoomByFactor(0.8));
+zoomOutBtn?.addEventListener('click', () => zoomByFactor(1.25));
+
+// Speed step buttons (- slower / + faster toward 1x real time) alongside existing slider
+const SPEED_STEPS = [24, 18, 12, 8, 6, 4, 2, 1];
+if (speedSliderEl && speedSliderEl.parentElement) {
+  const stepWrap = document.createElement('span');
+  stepWrap.className = 'speed-step-controls';
+  stepWrap.style.display = 'inline-flex';
+  stepWrap.style.gap = '4px';
+  stepWrap.style.marginRight = '6px';
+
+  const btnSlower = document.createElement('button');
+  btnSlower.type = 'button';
+  btnSlower.className = 'yt-btn';
+  btnSlower.id = 'btn-speed-slower';
+  btnSlower.textContent = '−';
+  btnSlower.title = 'Ralentir';
+
+  const btnFaster = document.createElement('button');
+  btnFaster.type = 'button';
+  btnFaster.className = 'yt-btn';
+  btnFaster.id = 'btn-speed-faster';
+  btnFaster.textContent = '+';
+  btnFaster.title = 'Accélérer vers 1× Réel';
+
+  function stepSpeed(deltaIdx) {
+    if (realtimeBurstTimer) {
+      clearTimeout(realtimeBurstTimer);
+      realtimeBurstTimer = null;
+      burstBtn?.classList.remove('active');
+    }
+    let idx = SPEED_STEPS.indexOf(slowFactor);
+    if (idx === -1) {
+      idx = SPEED_STEPS.reduce((bestI, val, i) =>
+        Math.abs(val - slowFactor) < Math.abs(SPEED_STEPS[bestI] - slowFactor) ? i : bestI, 0);
+    }
+    const nextIdx = Math.max(0, Math.min(SPEED_STEPS.length - 1, idx + deltaIdx));
+    slowFactor = SPEED_STEPS[nextIdx];
+    if (speedSliderEl) speedSliderEl.value = String(slowFactor);
+    updateSpeedUI();
+  }
+
+  btnSlower.addEventListener('click', () => stepSpeed(-1));
+  btnFaster.addEventListener('click', () => stepSpeed(1));
+  stepWrap.appendChild(btnSlower);
+  stepWrap.appendChild(btnFaster);
+  speedSliderEl.parentElement.insertBefore(stepWrap, speedSliderEl);
+}
 
 const panBtn = document.getElementById('btn-pan-mode');
 const pivotBtn = document.getElementById('btn-pivot-mode');
@@ -1282,6 +1460,8 @@ function animate() {
         if (bs) {
           const breath = 1.0 + swingNorm * 0.065;
           hairspringPivot.scale.set(bs.x * breath, bs.y, bs.z * breath);
+          // Keep hairspring stud alignment anchored rather than swinging full balance arc
+          hairspringPivot.setRotationFromAxisAngle(movementNormal, -balanceAngle * 0.85);
         }
       }
 
@@ -1338,7 +1518,14 @@ function animate() {
 
       const stemStep = crownSpeed * (44 / 18);
       if (windingStemPivot) windingStemPivot.rotateOnAxis(stemAxis, stemStep);
-      if (slidingPinionPivot) slidingPinionPivot.rotateOnAxis(stemAxis, stemStep);
+      if (slidingPinionPivot) {
+        slidingPinionPivot.rotateOnAxis(stemAxis, stemStep);
+        if (slidingBasePos) {
+          // Harmonious subtle axial glide along stem axis during winding engagement
+          const glideOffset = Math.sin(performance.now() * 0.0022) * 0.012;
+          slidingPinionPivot.position.copy(slidingBasePos).addScaledVector(stemAxis, glideOffset);
+        }
+      }
       if (windingPinionPivot) windingPinionPivot.rotateOnAxis(stemAxis, stemStep);
 
       if (crownWheelPivot) crownWheelPivot.rotateOnAxis(movementNormal, -crownSpeed);
@@ -1384,7 +1571,7 @@ function animate() {
     }
 
     if (selectedObjName && (animRunning || windRunning || setTimeRunning)) {
-      updateSelectionOutline(getMeshesForObjNames([selectedObjName]));
+      updateSelectionOutline(getMeshesForObjNames([selectedObjName]), selectedObjName);
     }
   }
 
