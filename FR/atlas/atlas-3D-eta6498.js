@@ -12,8 +12,11 @@ import { PARTS_CATALOG } from './atlas-tabella81-eta6498.js';
 const MODEL_URL = '../../ETA_6498-1_Movement_parts.glb';
 const LOADER_CIRCUMFERENCE = 2 * Math.PI * 52;
 
-// BLENDER RUBY PIVOT COORDINATES FOR PALLET FORK (125 Pallet bridge-1__Imported2 / mesh1804_mesh)
-const PALLET_JEWEL_BLENDER_XYZ = { x: -0.007885, y: 0.0008, z: -0.007145 };
+// BLENDER VERIFIED PIVOTS (meters, Blender Z-up -> converted to Three.js Y-up via root.matrixWorld)
+const BLENDER_PIVOTS = {
+  balance_721: { x: -0.003905, y: 0.000124, z: -0.010363 },
+  pallet_710:  { x: -0.007773, y: 0.0003,   z: -0.00699  }
+};
 
 const catalogByObj = new Map(PARTS_CATALOG.map(p => [p.obj, p]));
 
@@ -90,6 +93,7 @@ let stemAxis = new THREE.Vector3(0, 0, -1);
 
 // Kinematic pivots
 let balancePivot = null;
+let hairspringPivot = null;
 let hairspringMesh = null;
 let palletPivot = null;
 let escapePivot = null;
@@ -524,6 +528,19 @@ const LAYER_OFFSETS = {
   'Incabloc under-1__Imported4': -0.28
 };
 
+function getLocalExplosionAxis(mesh) {
+  // movementNormal is (0, 1, 0) in movementGroup space (perpendicular to the main plate).
+  // Convert that world direction into mesh.parent's local space so meshes under `root`
+  // and meshes under `pivot` groups move along the exact same physical axis.
+  if (!mesh.parent) return movementNormal.clone();
+  movementGroup.updateMatrixWorld(true);
+  const worldOrigin = movementGroup.localToWorld(new THREE.Vector3(0, 0, 0));
+  const worldTip = movementGroup.localToWorld(movementNormal.clone());
+  const localOrigin = mesh.parent.worldToLocal(worldOrigin);
+  const localTip = mesh.parent.worldToLocal(worldTip);
+  return localTip.sub(localOrigin).normalize();
+}
+
 function applySequentialExplosion(rawPct) {
   const t = rawPct / 100;
   if (explodePhaseLabelEl) {
@@ -551,9 +568,10 @@ function applySequentialExplosion(rawPct) {
     list.forEach(m => {
       const basePos = meshBaseLocalPos.get(m);
       if (!basePos) return;
-      m.position.copy(basePos).addScaledVector(movementNormal, s.lift * smoothLift);
+      const localAxis = getLocalExplosionAxis(m);
+      m.position.copy(basePos).addScaledVector(localAxis, s.lift * smoothLift);
       const turns = spinProgress * Math.PI * 5 * (s.obj.startsWith('5420') ? -1 : 1);
-      m.setRotationFromAxisAngle(movementNormal, turns);
+      m.setRotationFromAxisAngle(localAxis, turns);
     });
   });
 
@@ -566,7 +584,8 @@ function applySequentialExplosion(rawPct) {
     list.forEach(m => {
       const basePos = meshBaseLocalPos.get(m);
       if (!basePos) return;
-      m.position.copy(basePos).addScaledVector(movementNormal, offset * smoothBody);
+      const localAxis = getLocalExplosionAxis(m);
+      m.position.copy(basePos).addScaledVector(localAxis, offset * smoothBody);
     });
   });
 }
@@ -747,38 +766,49 @@ function loadMovementGLB() {
       }
 
       root.updateMatrixWorld(true);
-      const blenderRubyInRoot = new THREE.Vector3(
-        PALLET_JEWEL_BLENDER_XYZ.x,
-        PALLET_JEWEL_BLENDER_XYZ.z,
-        -PALLET_JEWEL_BLENDER_XYZ.y
-      );
-      const rubyWorld = blenderRubyInRoot.clone().applyMatrix4(root.matrixWorld);
-      const rubyLocalAnchor = movementGroup.worldToLocal(rubyWorld);
 
-      balancePivot = buildPivotWithJewelAnchor(
+      function blenderXYZToMovementLocal(b) {
+        // Blender (X, Y, Z) -> glTF root local (X, Z, -Y) -> world -> movementGroup local
+        const inRoot = new THREE.Vector3(b.x, b.z, -b.y);
+        const inWorld = inRoot.applyMatrix4(root.matrixWorld);
+        return movementGroup.worldToLocal(inWorld);
+      }
+
+      const balanceLocalAnchor = blenderXYZToMovementLocal(BLENDER_PIVOTS.balance_721);
+      const palletLocalAnchor  = blenderXYZToMovementLocal(BLENDER_PIVOTS.pallet_710);
+
+      // 1. Balance wheel + staff + collet + roller pivoted on exact Blender axis
+      balancePivot = buildPivotAtLocalAnchor(
         [
           '721 Balance-1__Imported1',
           '721 Balance-1__Imported2',
           '721 Balance-1__Imported4',
           '721 Balance-1__Imported5'
         ],
-        ['Incabloc over-1__Imported2', 'Incabloc under-1__Imported3']
+        balanceLocalAnchor
       );
 
+      // 2. Hairspring pivoted on the exact same balance axis so radial breathing stays concentric
       const hairspringList = getMeshesForObjNames(['721 Balance-1__Imported3']);
-      if (hairspringList.length > 0) {
+      if (hairspringList.length > 0 && balancePivot) {
         hairspringMesh = hairspringList[0];
-        meshBaseScale.set(hairspringMesh, hairspringMesh.scale.clone());
+        hairspringPivot = new THREE.Group();
+        hairspringPivot.position.copy(balancePivot.position);
+        movementGroup.add(hairspringPivot);
+        hairspringPivot.updateMatrixWorld(true);
+        hairspringPivot.attach(hairspringMesh);
         meshBaseLocalPos.set(hairspringMesh, hairspringMesh.position.clone());
+        meshBaseScale.set(hairspringPivot, hairspringPivot.scale.clone());
       }
 
+      // 3. Pallet fork pivoted on pinion axis (from JSON, not ruby)
       palletPivot = buildPivotAtLocalAnchor(
         [
           '710 Pallet fork-1__Imported1',
           '710 Pallet fork-1__Imported2',
           '710 Pallet fork-1__Imported3'
         ],
-        rubyLocalAnchor
+        palletLocalAnchor
       );
 
       escapePivot = buildPivotWithJewelAnchor(['705 Escape wheel-1__Imported1']);
@@ -1106,11 +1136,11 @@ function animate() {
       const swingNorm = Math.sin(phase);
       const balanceAngle = swingNorm * 2.15;
 
-      if (hairspringMesh) {
-        const bs = meshBaseScale.get(hairspringMesh);
+      if (hairspringPivot) {
+        const bs = meshBaseScale.get(hairspringPivot);
         if (bs) {
           const breath = 1.0 + swingNorm * 0.065;
-          hairspringMesh.scale.set(bs.x * breath, bs.y, bs.z * breath);
+          hairspringPivot.scale.set(bs.x * breath, bs.y, bs.z * breath);
         }
       }
 
