@@ -693,9 +693,30 @@ function loadMovementGLB() {
       root.position.sub(center);
       movementGroup.add(root);
 
+      // Index catalog keys also by underscore-normalized form so GLB names like '710_Pallet_fork-1__Imported1'
+      // match catalog entries like '710 Pallet fork-1__Imported1' cleanly.
+      const catalogByNormObj = new Map();
+      PARTS_CATALOG.forEach(p => {
+        catalogByNormObj.set(p.obj, p.obj);
+        catalogByNormObj.set(normName(p.obj), p.obj);
+      });
+
+      function resolveCatalogKeyUnified(meshObj) {
+        let cur = meshObj;
+        while (cur) {
+          if (cur.name) {
+            if (catalogByNormObj.has(cur.name)) return catalogByNormObj.get(cur.name);
+            const n = normName(cur.name);
+            if (catalogByNormObj.has(n)) return catalogByNormObj.get(n);
+          }
+          cur = cur.parent;
+        }
+        return resolveCatalogKey(meshObj);
+      }
+
       root.traverse((child) => {
         if (!child.isMesh) return;
-        const key = resolveCatalogKey(child);
+        const key = resolveCatalogKeyUnified(child);
         child.userData.catalogObj = key;
         if (!meshesByCatalogObj.has(key)) meshesByCatalogObj.set(key, []);
         meshesByCatalogObj.get(key).push(child);
@@ -703,6 +724,11 @@ function loadMovementGLB() {
         if (normKey && normKey !== key) {
           if (!meshesByCatalogObj.has(normKey)) meshesByCatalogObj.set(normKey, []);
           meshesByCatalogObj.get(normKey).push(child);
+        }
+        const underKey = key.replace(/ /g, '_');
+        if (underKey && underKey !== key) {
+          if (!meshesByCatalogObj.has(underKey)) meshesByCatalogObj.set(underKey, []);
+          meshesByCatalogObj.get(underKey).push(child);
         }
         meshOrigMat.set(child, child.material);
         pickableMeshes.push(child);
