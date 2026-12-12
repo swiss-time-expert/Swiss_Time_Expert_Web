@@ -29,6 +29,55 @@ export function createEchappementBalancierController(ctx) {
   const BALANCE_AMPLITUDE_RAD = 2.15;             // ~123° d'amplitude visuelle lisible
   const PALLET_BANKING_RAD = 0.095;               // ~5,4° de repos contre goupille de limitation
 
+  function findEscapeMeshesFallback() {
+    const found = [];
+    const seen = new Set();
+    movementGroup.traverse((obj) => {
+      if (!obj.isMesh || seen.has(obj.uuid)) return;
+      const n = ((obj.name || '') + ' ' + (obj.userData?.catalogObj || '')).toLowerCase();
+      if (n.includes('705') || n.includes('escape')) {
+        seen.add(obj.uuid);
+        found.push(obj);
+      }
+    });
+    return found;
+  }
+
+  function buildEscapePivotSafe(localAnchor) {
+    let pivot = buildPivotAtLocalAnchor(
+      [
+        '705 Escape wheel-1__Imported1',
+        '705 Escape wheel-1__Imported2',
+        '705 Escape wheel-1__Imported3'
+      ],
+      localAnchor,
+      '705 Escape wheel',
+      true
+    );
+    if (pivot) return pivot;
+
+    const fallbackMeshes = findEscapeMeshesFallback();
+    if (fallbackMeshes.length === 0) return null;
+
+    movementGroup.updateMatrixWorld(true);
+    const box = new THREE.Box3();
+    fallbackMeshes.forEach(m => box.expandByObject(m));
+    const centerLocal = movementGroup.worldToLocal(box.getCenter(new THREE.Vector3()));
+    const anchor = localAnchor ? localAnchor.clone() : centerLocal;
+
+    pivot = new THREE.Group();
+    pivot.position.copy(anchor);
+    movementGroup.add(pivot);
+    pivot.updateMatrixWorld(true);
+
+    fallbackMeshes.forEach(m => {
+      pivot.attach(m);
+      meshBaseLocalPos.set(m, m.position.clone());
+    });
+    pivot.userData.isKinematicPivot = true;
+    return pivot;
+  }
+
   function initPivots() {
     const balanceLocalAnchor = blenderXYZToMovementLocal(BLENDER_PIVOTS.balance_721);
     const palletLocalAnchor  = blenderXYZToMovementLocal(BLENDER_PIVOTS.pallet_710);
@@ -73,16 +122,7 @@ export function createEchappementBalancierController(ctx) {
     );
 
     // 4. Roue d'échappement (705) pivotée sur son axe vérifié
-    escapePivot = buildPivotAtLocalAnchor(
-      [
-        '705 Escape wheel-1__Imported1',
-        '705 Escape wheel-1__Imported2',
-        '705 Escape wheel-1__Imported3'
-      ],
-      escapeLocalAnchor,
-      '705 Escape wheel',
-      true
-    );
+    escapePivot = buildEscapePivotSafe(escapeLocalAnchor);
   }
 
   /**
