@@ -160,7 +160,7 @@ function resolveCatalogKey(meshObj) {
     if (cur.name) {
       const n = normName(cur.name);
       for (const key of catalogByObj.keys()) {
-        if (n.startsWith(key)) return key;
+        if (n.startsWith(key) || key.startsWith(n)) return key;
       }
     }
     cur = cur.parent;
@@ -775,27 +775,6 @@ function loadMovementGLB() {
 
       isModelReady = true;
       applyVisibilityAndHighlight();
-
-      const matchingKeys = [...meshesByCatalogObj.keys()].filter(k =>
-        /705|escape/i.test(k)
-      );
-      const rawSceneMatches = [];
-      root.traverse(obj => {
-        const chain = [obj.name, obj.parent?.name, obj.parent?.parent?.name].filter(Boolean).join(' | ');
-        if (/705|escape/i.test(chain)) {
-          rawSceneMatches.push({
-            isMesh: Boolean(obj.isMesh),
-            name: obj.name,
-            parent: obj.parent?.name,
-            grandParent: obj.parent?.parent?.name,
-            catalogObj: obj.userData?.catalogObj
-          });
-        }
-      });
-      console.log('[DIAG 705]', {
-        matchingKeys,
-        rawSceneMatches
-      });
 
       setCircularProgress(100, 'Modèle prêt');
       if (loaderEl) {
