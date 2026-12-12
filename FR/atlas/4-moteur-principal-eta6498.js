@@ -776,16 +776,25 @@ function loadMovementGLB() {
       isModelReady = true;
       applyVisibilityAndHighlight();
 
-      const escapeDebugList = getMeshesByPrefix('705 Escape wheel');
+      const matchingKeys = [...meshesByCatalogObj.keys()].filter(k =>
+        /705|escape/i.test(k)
+      );
+      const rawSceneMatches = [];
+      root.traverse(obj => {
+        const chain = [obj.name, obj.parent?.name, obj.parent?.parent?.name].filter(Boolean).join(' | ');
+        if (/705|escape/i.test(chain)) {
+          rawSceneMatches.push({
+            isMesh: Boolean(obj.isMesh),
+            name: obj.name,
+            parent: obj.parent?.name,
+            grandParent: obj.parent?.parent?.name,
+            catalogObj: obj.userData?.catalogObj
+          });
+        }
+      });
       console.log('[DIAG 705]', {
-        count: escapeDebugList.length,
-        items: escapeDebugList.map(m => ({
-          name: m.name,
-          catalogObj: m.userData?.catalogObj,
-          visible: m.visible,
-          parentName: m.parent?.name,
-          pos: m.position.toArray().map(v => Number(v.toFixed(5)))
-        }))
+        matchingKeys,
+        rawSceneMatches
       });
 
       setCircularProgress(100, 'Modèle prêt');
