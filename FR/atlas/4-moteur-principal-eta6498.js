@@ -1,6 +1,6 @@
 /* ==========================================================================
-   ATLAS EXPO 3D — MOTEUR THREE.JS & CINÉMATIQUE ETA 6498-1
-   Fichier : FR/atlas/atlas-3D-eta6498.js
+   ATLAS EXPO 3D — MODULE 4 : MOTEUR PRINCIPAL THREE.JS, SCÈNE & INTERFACE
+   Fichier : FR/atlas/4-moteur-principal-eta6498.js
    ========================================================================== */
 
 import * as THREE from 'three';
@@ -8,32 +8,32 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { PARTS_CATALOG } from './atlas-tabella81-eta6498.js';
+import { createRemontageMiseALHeureController } from './1-remontage-mise-a-lheure-eta6498.js';
+import { createRouageMinuterieController } from './2-rouage-minuterie-eta6498.js';
+import { createEchappementBalancierController } from './3-echappement-balancier-eta6498.js';
 
 const MODEL_URL = '../../ETA_6498-1_Movement_parts.glb';
 const LOADER_CIRCUMFERENCE = 2 * Math.PI * 52;
 
 // BLENDER VERIFIED PIVOTS from eta_6498_1_map.json (meters, Blender Z-up -> Three.js via root.matrixWorld)
 const BLENDER_PIVOTS = {
-  balance_721: { x: -0.003905, y: 0.000124,  z: -0.010363 },
-  pallet_710:  { x: -0.007773, y: 0.0003,    z: -0.00699  },
-  escape_705:  { x: -0.01065,  y: -0.001887, z: -0.004747 },
-  second_220:  { x: -0.01025,  y: 0.0021,    z: 0.0       },
-  third_210:   { x: -0.006074, y: 0.001275,  z: 0.002662  },
-  centre_201:  { x: 0.0,       y: -0.00205,  z: 0.0       },
-  barrel_180:  { x: 0.0084,    y: -0.0012,   z: 0.0045    },
-  crown_420:   { x: 0.0,       y: -0.00115,  z: 0.0111    },
-  sliding_410: { x: 0.0,       y: 0.0004,    z: 0.01592   },
-  winding_407: { x: 0.0,       y: 0.0004,    z: 0.01339   },
-  setting1_450:{ x: 2e-06,     y: 0.001522,  z: 0.01016   },
-  setting2_453:{ x: -0.00256,  y: 0.00185,   z: 0.007678  },
-  minute_260:  { x: -0.004616, y: 0.00166,   z: 0.002398  },
-  hour_250:    { x: 0.0,       y: 0.00185,   z: 0.0       },
-  yoke_435:    { x: -0.008565, y: 0.00175,   z: 0.01342   },
-  lever_443m:  { x: 0.001962,  y: 0.0014,    z: 0.0171    }
+  balance_721:  { x: -0.003905, y: 0.000124,  z: -0.010363 },
+  pallet_710:   { x: -0.007773, y: 0.0003,    z: -0.00699  },
+  escape_705:   { x: -0.01065,  y: -0.001887, z: -0.004747 },
+  second_220:   { x: -0.01025,  y: 0.0021,    z: 0.0       },
+  third_210:    { x: -0.006074, y: 0.001275,  z: 0.002662  },
+  centre_201:   { x: 0.0,       y: -0.00205,  z: 0.0       },
+  barrel_180:   { x: 0.0084,    y: -0.0012,   z: 0.0045    },
+  crown_420:    { x: 0.0,       y: -0.00115,  z: 0.0111    },
+  sliding_410:  { x: 0.0,       y: 0.0004,    z: 0.01592   },
+  winding_407:  { x: 0.0,       y: 0.0004,    z: 0.01339   },
+  setting1_450: { x: 2e-06,     y: 0.001522,  z: 0.01016   },
+  setting2_453: { x: -0.00256,  y: 0.00185,   z: 0.007678  },
+  minute_260:   { x: -0.004616, y: 0.00166,   z: 0.002398  },
+  hour_250:     { x: 0.0,       y: 0.00185,   z: 0.0       },
+  yoke_435:     { x: -0.008565, y: 0.00175,   z: 0.01342   },
+  lever_443m:   { x: 0.001962,  y: 0.0014,    z: 0.0171    }
 };
-
-// Controlled, smooth explosion scale so parts separate cleanly without shooting out or wobbling
-const EXPLODE_RANGE_SCALE = 1.05;
 
 const catalogByObj = new Map(PARTS_CATALOG.map(p => [p.obj, p]));
 
@@ -84,10 +84,8 @@ let cameraFillLight = null;
 const movementGroup = new THREE.Group();
 scene.add(movementGroup);
 
-// Blender-style orange selection outline container
 const selectionOutlineGroup = new THREE.Group();
 movementGroup.add(selectionOutlineGroup);
-const outlineMat = new THREE.LineBasicMaterial({ color: 0xff7a1a });
 
 const meshesByCatalogObj = new Map();
 const meshBaseLocalPos = new WeakMap();
@@ -110,41 +108,16 @@ let slowFactor = 12;
 let realtimeBurstTimer = null;
 let simTime = 0;
 
-let mainspringReserve = 0.45;
-let movementNormal = new THREE.Vector3(0, 1, 0);
-let stemAxis = new THREE.Vector3(0, 0, -1);
+const sharedReserveState = {
+  mainspringReserve: 0.45
+};
 
-// Kinematic pivots
-let balancePivot = null;
-let hairspringPivot = null;
-let hairspringMesh = null;
-let palletPivot = null;
-let escapePivot = null;
-let secondPivot = null;
-let thirdPivot = null;
-let centrePivot = null;
-let barrelPivot = null;
-let barrelArborMesh = null;
-let cannonPinionPivot = null;
-let minuteWheelPivot = null;
-let hourWheelPivot = null;
+const movementNormal = new THREE.Vector3(0, 1, 0);
 
-let ratchetPivot = null;
-let crownWheelPivot = null;
-let windingPinionPivot = null;
-let slidingPinionPivot = null;
-let windingStemPivot = null;
-let settingWheel1Pivot = null;
-let settingWheel2Pivot = null;
-
-let clickFlexPivot = null;
-let yokePivot = null;
-let yokeSpringFlexPivot = null;
-let settingLeverPivot = null;
-let jumperFlexPivot = null;
-
-let stemBasePos = null;
-let slidingBasePos = null;
+// CONTROLLERS MODULAIRES (1, 2, 3)
+let remontageController = null;
+let rouageController = null;
+let echappementController = null;
 
 // CIRCULAR LOADER (0% - 100%)
 if (loaderRingEl) {
@@ -215,7 +188,6 @@ function getMeshesForObjNames(objNames) {
   return out;
 }
 
-// Prefix-aware lookup so components like 705 Escape wheel match even if mesh sub-names vary
 function getMeshesByPrefix(prefix) {
   const out = [];
   const seen = new Set();
@@ -287,7 +259,7 @@ function buildFlexPivot(springObjNames, anchorScrewObjNames) {
 }
 
 // AZURE/CYAN SELECTION OUTLINE (0x22d3ee) + dark contrast edge
-const outlineOrangeMat = new THREE.LineBasicMaterial({ color: 0x22d3ee });
+const outlineAzureMat = new THREE.LineBasicMaterial({ color: 0x22d3ee });
 const outlineDarkContrastMat = new THREE.LineBasicMaterial({ color: 0x071824 });
 
 function clearSelectionOutline() {
@@ -297,7 +269,7 @@ function clearSelectionOutline() {
   }
 }
 
-function updateSelectionOutline(meshList, _objName = '') {
+function updateSelectionOutline(meshList) {
   clearSelectionOutline();
   if (!meshList || meshList.length === 0) return;
 
@@ -308,15 +280,13 @@ function updateSelectionOutline(meshList, _objName = '') {
     if (!mesh.geometry || !mesh.visible) return;
     const baseMatrix = new THREE.Matrix4().copy(invMovMatrix).multiply(mesh.matrixWorld);
 
-    // Bright orange edge highlight
-    const orangeGeo = new THREE.EdgesGeometry(mesh.geometry, 18);
-    const orangeLines = new THREE.LineSegments(orangeGeo, outlineOrangeMat);
-    orangeLines.matrixAutoUpdate = false;
-    orangeLines.matrix.copy(baseMatrix);
-    orangeLines.matrix.decompose(orangeLines.position, orangeLines.quaternion, orangeLines.scale);
-    selectionOutlineGroup.add(orangeLines);
+    const azureGeo = new THREE.EdgesGeometry(mesh.geometry, 18);
+    const azureLines = new THREE.LineSegments(azureGeo, outlineAzureMat);
+    azureLines.matrixAutoUpdate = false;
+    azureLines.matrix.copy(baseMatrix);
+    azureLines.matrix.decompose(azureLines.position, azureLines.quaternion, azureLines.scale);
+    selectionOutlineGroup.add(azureLines);
 
-    // Subtle dark contrast edge slightly offset for visibility over bright/brass surfaces
     const darkGeo = new THREE.EdgesGeometry(mesh.geometry, 18);
     const darkLines = new THREE.LineSegments(darkGeo, outlineDarkContrastMat);
     darkLines.matrixAutoUpdate = false;
@@ -334,7 +304,7 @@ function toggleDrawer() {
 document.getElementById('btn-toggle-drawer')?.addEventListener('click', toggleDrawer);
 document.getElementById('drawer-tab')?.addEventListener('click', toggleDrawer);
 
-// X-RAY PLATINES ONLY (covers main plate + bridges so internal gear train & escapement become visible)
+// X-RAY PLATINES ONLY
 function isPlateOrBridgeObj(objName) {
   const n = normName(objName);
   return (
@@ -348,10 +318,7 @@ function isPlateOrBridgeObj(objName) {
 
 function isRubyJewelMesh(mesh, objName) {
   const nameL = ((mesh.name || '') + ' ' + (objName || '')).toLowerCase();
-  if (nameL.includes('rubis') || nameL.includes('ruby') || nameL.includes('pierre') || nameL.includes('incabloc')) {
-    // Only treat small jewel elements or explicit ruby names as rubies
-    if (nameL.includes('rubis') || nameL.includes('ruby')) return true;
-  }
+  if (nameL.includes('rubis') || nameL.includes('ruby')) return true;
   const matName = ((mesh.material && mesh.material.name) || '').toLowerCase();
   if (matName.includes('ruby') || matName.includes('rubis')) return true;
   const col = mesh.material && mesh.material.color;
@@ -540,7 +507,7 @@ function applyVisibilityAndHighlight() {
     });
   });
 
-  updateSelectionOutline(selectedMeshes, selectedObjName || '');
+  updateSelectionOutline(selectedMeshes);
   updateContextHudsVisibility();
 }
 
@@ -559,8 +526,8 @@ function updateContextHudsVisibility() {
 }
 
 function updateReserveUI() {
-  const pct = Math.round(mainspringReserve * 100);
-  const hours = (mainspringReserve * 46).toFixed(1).replace('.', ',');
+  const pct = Math.round(sharedReserveState.mainspringReserve * 100);
+  const hours = (sharedReserveState.mainspringReserve * 46).toFixed(1).replace('.', ',');
   if (chargeBarFillEl) chargeBarFillEl.style.width = `${pct}%`;
   if (chargeDetailEl) chargeDetailEl.textContent = `${pct}% (~${hours} h / 46 h)`;
 }
@@ -603,143 +570,6 @@ function toggleGroupIsolation(grp) {
   applyVisibilityAndHighlight();
 }
 
-// SEQUENTIAL 3-STAGE EXPLODED VIEW
-const SCREW_SEQUENCE = [
-  { obj: '5121 Screw for balance bridge-1__Imported1', delay: 0.00, lift: 1.18 },
-  { obj: '5125 Screw for pallet bridge-1-1__Imported1', delay: 0.08, lift: 1.05 },
-  { obj: '5125 Screw for pallet bridge-1__Imported1', delay: 0.14, lift: 1.05 },
-  { obj: '5110 Screw for train wheel bridge-1__Imported1', delay: 0.20, lift: 1.12 },
-  { obj: '5105 Screw for barrel bridge-1-1__Imported1', delay: 0.26, lift: 1.15 },
-  { obj: '5105 Screw for barrel bridge-1__Imported1', delay: 0.32, lift: 1.15 },
-  { obj: '5105 Screw for barrel bridge-2-1__Imported1', delay: 0.38, lift: 1.15 },
-  { obj: '5415 Screw for ratchet wheel-1__Imported1', delay: 0.44, lift: 1.24 },
-  { obj: '5420 Screw for crown wheel-1__Imported1', delay: 0.50, lift: 1.24 },
-  { obj: '5425 Screw for click-1__Imported1', delay: 0.56, lift: 1.22 },
-  { obj: '5445 Screw for combined setting lever-1__Imported1', delay: 0.62, lift: 1.16 },
-  { obj: '5443 Screw for setting lever-1__Imported1', delay: 0.68, lift: -0.92 }
-];
-
-const LAYER_OFFSETS = {
-  '303 Two–piece regulator with pointer-1__Imported1': 0.96,
-  '303 Two–piece regulator with pointer-1__Imported2': 0.96,
-  '303 Two–piece regulator with pointer-1__Imported3': 0.96,
-  '303 Two–piece regulator with pointer-1__Imported4': 0.96,
-  '303 Two–piece regulator with pointer-1__Imported5': 0.96,
-  'Incabloc over-1__Imported1': 0.92,
-  'Incabloc over-1__Imported2': 0.92,
-  'Incabloc over-1__Imported3': 0.92,
-  'Incabloc over-1__Imported4': 0.92,
-  '121 Balancing bridge-1__Imported1': 0.84,
-  '721 Balance-1__Imported1': 0.62,
-  '721 Balance-1__Imported2': 0.62,
-  '721 Balance-1__Imported3': 0.62,
-  '721 Balance-1__Imported4': 0.62,
-  '721 Balance-1__Imported5': 0.62,
-  '125 Pallet bridge-1__Imported1': 0.72,
-  '125 Pallet bridge-1__Imported2': 0.72,
-  '710 Pallet fork-1__Imported1': 0.48,
-  '710 Pallet fork-1__Imported2': 0.48,
-  '710 Pallet fork-1__Imported3': 0.48,
-  '415 Ratchet wheel-1__Imported1': 0.94,
-  '420 Crown wheel-1__Imported1': 0.94,
-  '422 Crown wheel ring-1__Imported1': 0.90,
-  '425 Click-1__Imported1': 0.88,
-  '105M Barrel bridge-1__Imported1': 0.76,
-  '105M Barrel bridge-1__Imported2': 0.76,
-  '105M Barrel bridge-1__Imported3': 0.76,
-  '110 Train wheel bridge-1__Imported1': 0.76,
-  '110 Train wheel bridge-1__Imported2': 0.76,
-  '110 Train wheel bridge-1__Imported3': 0.76,
-  '110 Train wheel bridge-1__Imported4': 0.76,
-  '705 Escape wheel-1__Imported1': 0.46,
-  '220 Second wheel-1__Imported1': 0.44,
-  '220 Second wheel-1__Imported2': 0.44,
-  '220 Second wheel-1__Imported3': 0.44,
-  '220 Second wheel-1__Imported4': 0.44,
-  '210 Third wheel-1__Imported1': 0.40,
-  '210 Third wheel-1__Imported2': 0.40,
-  '210 Third wheel-1__Imported3': 0.40,
-  '201 Centre wheel-1__Imported1': 0.34,
-  '201 Centre wheel-1__Imported2': 0.34,
-  '201 Centre wheel-1__Imported3': 0.34,
-  '201 Centre wheel-1__Imported4': 0.34,
-  '180 Movement barrel complete-1__Imported1': 0.36,
-  '180 Movement barrel complete-1__Imported2': 0.36,
-  '180 Movement barrel complete-1__Imported3': 0.36,
-  '180 Movement barrel complete-1__Imported4': 0.36,
-  '407 Winding pinion-1__Imported1': -0.26,
-  '410 Sliding pinion-1__Imported1': -0.26,
-  '435 Yoke-1__Imported1': -0.34,
-  '440 Yoke Spring Compressed-1__Imported1': -0.34,
-  '443M Setting Lever-1__Imported1': -0.40,
-  '445M Setting Lever Jumper-1__Imported1': -0.38,
-  '450 Setting Wheel-1__Imported1': -0.36,
-  '453 Intermediate Setting Wheel-1__Imported1': -0.36,
-  '240 Driver Cannon Pinion-1__Imported1': -0.34,
-  '260 Minute wheel-1__Imported1': -0.46,
-  '250 Hour Wheel-1__Imported1': -0.58,
-  'Incabloc under-1__Imported1': -0.28,
-  'Incabloc under-1__Imported2': -0.28,
-  'Incabloc under-1__Imported3': -0.28,
-  'Incabloc under-1__Imported4': -0.28
-};
-
-function getLocalExplosionAxis(mesh) {
-  if (!mesh.parent) return movementNormal.clone();
-  movementGroup.updateMatrixWorld(true);
-  const worldOrigin = movementGroup.localToWorld(new THREE.Vector3(0, 0, 0));
-  const worldTip = movementGroup.localToWorld(movementNormal.clone());
-  const localOrigin = mesh.parent.worldToLocal(worldOrigin);
-  const localTip = mesh.parent.worldToLocal(worldTip);
-  return localTip.sub(localOrigin).normalize();
-}
-
-// Compact sub-assembly multipliers so going-train & winding/setting stay together as cohesive units
-const GROUP_COHESION = {
-  '220 Second wheel': 0.56,
-  '210 Third wheel': 0.56,
-  '201 Centre wheel': 0.56,
-  '407 Winding pinion': 0.72,
-  '410 Sliding pinion': 0.72,
-  '435 Yoke': 0.72,
-  '440 Yoke Spring Compressed': 0.72,
-  '443M Setting Lever': 0.72,
-  '445M Setting Lever Jumper': 0.72,
-  '450 Setting Wheel': 0.72,
-  '453 Intermediate Setting Wheel': 0.72
-};
-
-function getCohesionFactor(objName) {
-  const n = normName(objName);
-  for (const [prefix, factor] of Object.entries(GROUP_COHESION)) {
-    if (n.startsWith(prefix)) return factor;
-  }
-  return 1.0;
-}
-
-function applySequentialExplosion(_rawPct) {
-  // Explosion removed from this Atlas version
-}
-
-function setKeylessWorksPosition(isSettingPos1) {
-  const pullDist = isSettingPos1 ? 0.14 : 0.0;
-  if (windingStemPivot && stemBasePos) {
-    windingStemPivot.position.copy(stemBasePos).addScaledVector(stemAxis, pullDist);
-  }
-  if (slidingPinionPivot && slidingBasePos) {
-    slidingPinionPivot.position.copy(slidingBasePos).addScaledVector(stemAxis, -pullDist * 0.72);
-  }
-  if (settingLeverPivot) {
-    settingLeverPivot.setRotationFromAxisAngle(movementNormal, isSettingPos1 ? 0.11 : 0);
-  }
-  if (yokePivot) {
-    yokePivot.setRotationFromAxisAngle(movementNormal, isSettingPos1 ? -0.10 : 0);
-  }
-  if (jumperFlexPivot) {
-    jumperFlexPivot.setRotationFromAxisAngle(movementNormal, isSettingPos1 ? 0.05 : 0);
-  }
-}
-
 const playPauseBtn = document.getElementById('btn-play-pause');
 const windBtn = document.getElementById('btn-wind-toggle');
 const setBtn = document.getElementById('btn-set-toggle');
@@ -753,7 +583,7 @@ function stopAllModes() {
   if (playPauseBtn) playPauseBtn.textContent = '▶';
   windBtn?.classList.remove('active');
   setBtn?.classList.remove('active');
-  setKeylessWorksPosition(false);
+  remontageController?.setKeylessWorksPosition(false);
   updateContextHudsVisibility();
 }
 
@@ -775,16 +605,13 @@ function initRendererAndLights() {
   scene.environment = envTex;
   scene.environmentIntensity = 0.85;
 
-  // Balanced 3-point + Side B (dial side) studio lighting so neither side goes dark
   const hemiLight = new THREE.HemisphereLight(0xf1f5f9, 0x94a3b8, 1.15);
   scene.add(hemiLight);
 
-  // Side A (bridges) key light
   const dirLightSideA = new THREE.DirectionalLight(0xfffaf0, 1.25);
   dirLightSideA.position.set(4, 7, 5);
   scene.add(dirLightSideA);
 
-  // Side B (dial side) dedicated key + rim lights
   const dirLightSideB1 = new THREE.DirectionalLight(0xf8fafc, 1.35);
   dirLightSideB1.position.set(-3.5, -7.5, 4.5);
   scene.add(dirLightSideB1);
@@ -793,7 +620,6 @@ function initRendererAndLights() {
   dirLightSideB2.position.set(4.5, -6.5, -4.5);
   scene.add(dirLightSideB2);
 
-  // Soft camera-mounted fill light so whichever face you inspect stays readable
   cameraFillLight = new THREE.DirectionalLight(0xffffff, 0.55);
   camera.add(cameraFillLight);
   cameraFillLight.position.set(0.5, 0.8, 1.0);
@@ -905,15 +731,6 @@ function loadMovementGLB() {
       const alignedCenter = alignedBox.getCenter(new THREE.Vector3());
       root.position.sub(alignedCenter);
       movementGroup.updateMatrixWorld(true);
-
-      const stemTipLocal = getCenterOfObjects(['401 Winding stem-1__Imported1']);
-      const slidingLocal = getCenterOfObjects(['410 Sliding pinion-1__Imported1']);
-      if (stemTipLocal && slidingLocal) {
-        stemAxis.copy(stemTipLocal).sub(slidingLocal).normalize();
-      } else {
-        stemAxis.set(0, 0, -1);
-      }
-
       root.updateMatrixWorld(true);
 
       function blenderXYZToMovementLocal(b) {
@@ -922,148 +739,33 @@ function loadMovementGLB() {
         return movementGroup.worldToLocal(inWorld);
       }
 
-      const balanceLocalAnchor = blenderXYZToMovementLocal(BLENDER_PIVOTS.balance_721);
-      const palletLocalAnchor  = blenderXYZToMovementLocal(BLENDER_PIVOTS.pallet_710);
-      const escapeLocalAnchor  = blenderXYZToMovementLocal(BLENDER_PIVOTS.escape_705);
-      const secondLocalAnchor  = blenderXYZToMovementLocal(BLENDER_PIVOTS.second_220);
+      const sharedCtx = {
+        THREE,
+        BLENDER_PIVOTS,
+        blenderXYZToMovementLocal,
+        buildPivotAtLocalAnchor,
+        buildPivotWithJewelAnchor,
+        buildFlexPivot,
+        getCenterOfObjects,
+        getMeshesForObjNames,
+        meshBaseLocalPos,
+        meshBaseScale,
+        movementGroup,
+        movementNormal
+      };
 
-      // 1. Balance wheel + staff + collet + roller pivoted on exact Blender axis
-      balancePivot = buildPivotAtLocalAnchor(
-        [
-          '721 Balance-1__Imported1',
-          '721 Balance-1__Imported2',
-          '721 Balance-1__Imported4',
-          '721 Balance-1__Imported5'
-        ],
-        balanceLocalAnchor
-      );
+      // Initialisation séquentielle des 3 contrôleurs :
+      // 1. Remontage & mise à l'heure
+      remontageController = createRemontageMiseALHeureController(sharedCtx);
+      remontageController.initPivots();
 
-      // 2. Hairspring pivoted on the exact same balance axis so radial breathing stays concentric
-      const hairspringList = getMeshesForObjNames(['721 Balance-1__Imported3']);
-      if (hairspringList.length > 0 && balancePivot) {
-        hairspringMesh = hairspringList[0];
-        hairspringPivot = new THREE.Group();
-        hairspringPivot.position.copy(balancePivot.position);
-        movementGroup.add(hairspringPivot);
-        hairspringPivot.updateMatrixWorld(true);
-        hairspringPivot.attach(hairspringMesh);
-        meshBaseLocalPos.set(hairspringMesh, hairspringMesh.position.clone());
-        meshBaseScale.set(hairspringPivot, hairspringPivot.scale.clone());
-      }
+      // 2. Rouage & minuterie
+      rouageController = createRouageMinuterieController(sharedCtx);
+      rouageController.initPivots();
 
-      // 3. Pallet fork pivoted on pinion axis (from JSON, not ruby)
-      palletPivot = buildPivotAtLocalAnchor(
-        [
-          '710 Pallet fork-1__Imported1',
-          '710 Pallet fork-1__Imported2',
-          '710 Pallet fork-1__Imported3'
-        ],
-        palletLocalAnchor
-      );
-
-      // 4. Escape wheel (705) anchored on mapped Blender axis
-      escapePivot = buildPivotAtLocalAnchor(
-        [
-          '705 Escape wheel-1__Imported1',
-          '705 Escape wheel-1__Imported2',
-          '705 Escape wheel-1__Imported3'
-        ],
-        escapeLocalAnchor,
-        '705 Escape wheel',
-        true
-      );
-
-      // 5. Second wheel (220) pivoted on Blender 3D Cursor axis (-0.01025, 0.0021, 0)
-      secondPivot = buildPivotAtLocalAnchor(
-        [
-          '220 Second wheel-1__Imported1',
-          '220 Second wheel-1__Imported2',
-          '220 Second wheel-1__Imported3',
-          '220 Second wheel-1__Imported4'
-        ],
-        secondLocalAnchor,
-        '220 Second wheel',
-        true
-      );
-
-      const thirdLocalAnchor  = blenderXYZToMovementLocal(BLENDER_PIVOTS.third_210);
-      const centreLocalAnchor = blenderXYZToMovementLocal(BLENDER_PIVOTS.centre_201);
-      const barrelLocalAnchor = blenderXYZToMovementLocal(BLENDER_PIVOTS.barrel_180);
-      const minuteLocalAnchor = blenderXYZToMovementLocal(BLENDER_PIVOTS.minute_260);
-      const hourLocalAnchor   = blenderXYZToMovementLocal(BLENDER_PIVOTS.hour_250);
-
-      thirdPivot = buildPivotAtLocalAnchor(
-        [
-          '210 Third wheel-1__Imported1',
-          '210 Third wheel-1__Imported2',
-          '210 Third wheel-1__Imported3'
-        ],
-        thirdLocalAnchor,
-        '210 Third wheel',
-        true
-      );
-
-      centrePivot = buildPivotAtLocalAnchor(
-        [
-          '201 Centre wheel-1__Imported1',
-          '201 Centre wheel-1__Imported2',
-          '201 Centre wheel-1__Imported3',
-          '201 Centre wheel-1__Imported4'
-        ],
-        centreLocalAnchor,
-        '201 Centre wheel',
-        true
-      );
-
-      barrelPivot = buildPivotAtLocalAnchor(
-        [
-          '180 Movement barrel complete-1__Imported1',
-          '180 Movement barrel complete-1__Imported2',
-          '180 Movement barrel complete-1__Imported3',
-          '180 Movement barrel complete-1__Imported4'
-        ],
-        barrelLocalAnchor,
-        '180 Movement barrel',
-        true
-      );
-      const arborList = getMeshesForObjNames(['180 Movement barrel complete-1__Imported3']);
-      if (arborList.length > 0) barrelArborMesh = arborList[0];
-
-      cannonPinionPivot = buildPivotAtLocalAnchor(
-        ['240 Driver Cannon Pinion-1__Imported1'],
-        centreLocalAnchor,
-        '240 Driver Cannon Pinion',
-        true
-      );
-      minuteWheelPivot = buildPivotAtLocalAnchor(
-        ['260 Minute wheel-1__Imported1'],
-        minuteLocalAnchor,
-        '260 Minute wheel',
-        true
-      );
-      hourWheelPivot = buildPivotAtLocalAnchor(
-        ['250 Hour Wheel-1__Imported1'],
-        hourLocalAnchor,
-        '250 Hour Wheel',
-        true
-      );
-
-      ratchetPivot = buildPivotWithJewelAnchor(['415 Ratchet wheel-1__Imported1']);
-      crownWheelPivot = buildPivotWithJewelAnchor(['420 Crown wheel-1__Imported1'], ['422 Crown wheel ring-1__Imported1']);
-      windingPinionPivot = buildPivotWithJewelAnchor(['407 Winding pinion-1__Imported1']);
-      slidingPinionPivot = buildPivotWithJewelAnchor(['410 Sliding pinion-1__Imported1']);
-      windingStemPivot = buildPivotWithJewelAnchor(['401 Winding stem-1__Imported1']);
-      settingWheel1Pivot = buildPivotWithJewelAnchor(['450 Setting Wheel-1__Imported1']);
-      settingWheel2Pivot = buildPivotWithJewelAnchor(['453 Intermediate Setting Wheel-1__Imported1']);
-
-      clickFlexPivot = buildFlexPivot(['425 Click-1__Imported1'], ['5425 Screw for click-1__Imported1']);
-      yokePivot = buildFlexPivot(['435 Yoke-1__Imported1'], ['440 Yoke Spring Compressed-1__Imported1']);
-      yokeSpringFlexPivot = buildFlexPivot(['440 Yoke Spring Compressed-1__Imported1'], ['435 Yoke-1__Imported1']);
-      settingLeverPivot = buildFlexPivot(['443M Setting Lever-1__Imported1'], ['5443 Screw for setting lever-1__Imported1']);
-      jumperFlexPivot = buildFlexPivot(['445M Setting Lever Jumper-1__Imported1'], ['5445 Screw for combined setting lever-1__Imported1']);
-
-      if (windingStemPivot) stemBasePos = windingStemPivot.position.clone();
-      if (slidingPinionPivot) slidingBasePos = slidingPinionPivot.position.clone();
+      // 3. Échappement & organe réglant
+      echappementController = createEchappementBalancierController(sharedCtx);
+      echappementController.initPivots();
 
       pickableMeshes.forEach(m => {
         if (!meshBaseLocalPos.has(m)) {
@@ -1073,9 +775,6 @@ function loadMovementGLB() {
 
       isModelReady = true;
       applyVisibilityAndHighlight();
-      if (explodeSliderEl && Number(explodeSliderEl.value) > 0) {
-        applySequentialExplosion(Number(explodeSliderEl.value));
-      }
 
       setCircularProgress(100, 'Modèle prêt');
       if (loaderEl) {
@@ -1133,14 +832,6 @@ document.getElementById('btn-show-all')?.addEventListener('click', () => {
   applyVisibilityAndHighlight();
 });
 
-explodeSliderEl?.addEventListener('input', (e) => {
-  const val = Number(e.target.value);
-  if (val > 0 && (windRunning || setTimeRunning)) {
-    stopAllModes();
-  }
-  applySequentialExplosion(val);
-});
-
 if (speedSliderEl) {
   speedSliderEl.style.display = 'none';
 }
@@ -1169,10 +860,6 @@ burstBtn?.addEventListener('click', () => {
   updateSpeedUI();
 
   if (!animRunning) {
-    if (explodeSliderEl && Number(explodeSliderEl.value) > 0) {
-      explodeSliderEl.value = '0';
-      applySequentialExplosion(0);
-    }
     animRunning = true;
     playPauseBtn?.classList.add('active');
     if (playPauseBtn) playPauseBtn.textContent = '⏸';
@@ -1190,14 +877,10 @@ burstBtn?.addEventListener('click', () => {
 });
 
 playPauseBtn?.addEventListener('click', () => {
-  if (explodeSliderEl && Number(explodeSliderEl.value) > 0) {
-    explodeSliderEl.value = '0';
-    applySequentialExplosion(0);
-  }
   if (setTimeRunning) {
     setTimeRunning = false;
     setBtn?.classList.remove('active');
-    setKeylessWorksPosition(false);
+    remontageController?.setKeylessWorksPosition(false);
   }
   animRunning = !animRunning;
   playPauseBtn.classList.toggle('active', animRunning);
@@ -1206,25 +889,17 @@ playPauseBtn?.addEventListener('click', () => {
 });
 
 windBtn?.addEventListener('click', () => {
-  if (explodeSliderEl && Number(explodeSliderEl.value) > 0) {
-    explodeSliderEl.value = '0';
-    applySequentialExplosion(0);
-  }
   if (setTimeRunning) {
     setTimeRunning = false;
     setBtn?.classList.remove('active');
   }
   windRunning = !windRunning;
   windBtn.classList.toggle('active', windRunning);
-  setKeylessWorksPosition(false);
+  remontageController?.setKeylessWorksPosition(false);
   updateContextHudsVisibility();
 });
 
 setBtn?.addEventListener('click', () => {
-  if (explodeSliderEl && Number(explodeSliderEl.value) > 0) {
-    explodeSliderEl.value = '0';
-    applySequentialExplosion(0);
-  }
   if (windRunning) {
     windRunning = false;
     windBtn?.classList.remove('active');
@@ -1236,7 +911,7 @@ setBtn?.addEventListener('click', () => {
   }
   setTimeRunning = !setTimeRunning;
   setBtn.classList.toggle('active', setTimeRunning);
-  setKeylessWorksPosition(setTimeRunning);
+  remontageController?.setKeylessWorksPosition(setTimeRunning);
   updateContextHudsVisibility();
 });
 
@@ -1261,7 +936,6 @@ if (zoomOutBtn) {
 zoomInBtn?.addEventListener('click', () => zoomByFactor(0.8));
 zoomOutBtn?.addEventListener('click', () => zoomByFactor(1.25));
 
-// Speed step buttons (- slower / + faster toward 1x real time) alongside existing slider
 const SPEED_STEPS = [24, 18, 12, 8, 6, 4, 2, 1];
 if (speedSliderEl && speedSliderEl.parentElement) {
   const stepWrap = document.createElement('span');
@@ -1391,137 +1065,43 @@ function animate() {
   const rawDt = Math.min(clock.getDelta(), 0.05);
 
   if (isModelReady) {
-    if (animRunning) {
+    // 1. Marche normale : Module 3 (échappement) pilote Module 2 (rouage & minuterie)
+    if (animRunning && echappementController && rouageController) {
       const dt = rawDt / slowFactor;
       simTime += dt;
 
-      mainspringReserve = Math.max(0.0, mainspringReserve - dt * 0.0025);
+      sharedReserveState.mainspringReserve = Math.max(0.0, sharedReserveState.mainspringReserve - dt * 0.0025);
       if (barrelHudEl?.classList.contains('visible')) updateReserveUI();
 
-      const freq = 2.5;
-      const phase = simTime * freq * Math.PI * 2;
-      const swingNorm = Math.sin(phase);
-      const balanceAngle = swingNorm * 2.15;
-
-      // Align half-cycles with balance zero-crossings (where roller/ellipse impulse occurs)
-      const halfCycles = simTime * freq * 2;
-      const beatIndex = Math.floor(halfCycles);
-      const beatFrac = halfCycles - beatIndex;
-
-      // Smooth tooth advance centered around the impulse window
-      const stepProgress = Math.min(Math.max((beatFrac - 0.35) / 0.30, 0), 1);
-      const smoothStep = stepProgress * stepProgress * (3 - 2 * stepProgress);
-      const escapeAngle = -(beatIndex + smoothStep) * (Math.PI / 15);
-
-      // Keep hairspring anchored to its fixed stud/bridge orientation while breathing radially
-      if (hairspringPivot) {
-        const bs = meshBaseScale.get(hairspringPivot);
-        if (bs) {
-          const breath = 1.0 + swingNorm * 0.065;
-          hairspringPivot.scale.set(bs.x * breath, bs.y, bs.z * breath);
-          hairspringPivot.setRotationFromAxisAngle(movementNormal, -balanceAngle);
+      const escapeAngle = echappementController.update(simTime, {
+        onBeatUpdate: ({ isTac, impulseActive }) => {
+          if (!tictacHudEl?.classList.contains('visible')) return;
+          lampTicEl?.classList.toggle('tic-on', !isTac && impulseActive);
+          lampTacEl?.classList.toggle('tac-on', isTac && impulseActive);
+          if (tictacDetailEl) {
+            tictacDetailEl.textContent = isTac
+              ? 'TAC — Impulsion palette de sortie (12°)'
+              : 'TIC — Impulsion palette d’entrée (12°)';
+          }
         }
-      }
+      });
 
-      // Synchronize pallet fork tilt with balance swing & impulse crossing
-      const isTac = (beatIndex % 2) === 1;
-      const crossingSign = Math.cos(phase) >= 0 ? 1 : -1;
-      const impulseWave = Math.sin(beatFrac * Math.PI);
-      const palletAngle = -(swingNorm * 0.55 + crossingSign * impulseWave * 0.45) * 0.13 * (isTac ? 0.85 : 1.0);
-
-      if (tictacHudEl?.classList.contains('visible')) {
-        const impulseActive = beatFrac >= 0.35 && beatFrac <= 0.72;
-        lampTicEl?.classList.toggle('tic-on', !isTac && impulseActive);
-        lampTacEl?.classList.toggle('tac-on', isTac && impulseActive);
-        if (tictacDetailEl) {
-          tictacDetailEl.textContent = isTac
-            ? 'TAC — Impulsion palette de sortie (12°)'
-            : 'TIC — Impulsion palette d’entrée (12°)';
-        }
-      }
-
-      const secondAngle = -escapeAngle / 10;
-      const thirdAngle  = -secondAngle / 7.5;
-      const centreAngle = -thirdAngle / 8;
-      const barrelAngle = -centreAngle / 6;
-
-      const cannonAngle = centreAngle;
-      const minuteAngle = -cannonAngle / 3;
-      const hourAngle   = -minuteAngle / 4;
-
-      if (balancePivot) balancePivot.setRotationFromAxisAngle(movementNormal, balanceAngle);
-      if (palletPivot) palletPivot.setRotationFromAxisAngle(movementNormal, palletAngle);
-      if (escapePivot) escapePivot.setRotationFromAxisAngle(movementNormal, escapeAngle);
-      if (secondPivot) secondPivot.setRotationFromAxisAngle(movementNormal, secondAngle);
-      if (thirdPivot) thirdPivot.setRotationFromAxisAngle(movementNormal, thirdAngle);
-      if (centrePivot) centrePivot.setRotationFromAxisAngle(movementNormal, centreAngle);
-      if (barrelPivot) barrelPivot.setRotationFromAxisAngle(movementNormal, barrelAngle);
-      if (cannonPinionPivot) cannonPinionPivot.setRotationFromAxisAngle(movementNormal, cannonAngle);
-      if (minuteWheelPivot) minuteWheelPivot.setRotationFromAxisAngle(movementNormal, minuteAngle);
-      if (hourWheelPivot) hourWheelPivot.setRotationFromAxisAngle(movementNormal, hourAngle);
+      rouageController.updateFromEscapeAngle(escapeAngle);
     }
 
-    if (windRunning) {
-      const wDt = rawDt / Math.max(slowFactor * 0.35, 1);
-      const crownSpeed = 2.6 * wDt;
-
-      mainspringReserve = Math.min(1.0, mainspringReserve + wDt * 0.085);
+    // 2. Remontage manuel : Module 1
+    if (windRunning && remontageController) {
+      remontageController.updateWinding(rawDt, slowFactor, sharedReserveState);
       if (barrelHudEl?.classList.contains('visible')) updateReserveUI();
-
-      const stemStep = crownSpeed * (44 / 18);
-      if (windingStemPivot) windingStemPivot.rotateOnAxis(stemAxis, stemStep);
-      if (slidingPinionPivot) {
-        slidingPinionPivot.rotateOnAxis(stemAxis, stemStep);
-        if (slidingBasePos) {
-          slidingPinionPivot.position.copy(slidingBasePos);
-        }
-      }
-      if (windingPinionPivot) windingPinionPivot.rotateOnAxis(stemAxis, stemStep);
-
-      if (crownWheelPivot) crownWheelPivot.rotateOnAxis(movementNormal, -crownSpeed);
-      const ratchetStep = crownSpeed * (44 / 62);
-      if (ratchetPivot) ratchetPivot.rotateOnAxis(movementNormal, ratchetStep);
-      if (barrelArborMesh) barrelArborMesh.rotateOnAxis(movementNormal, ratchetStep);
-
-      // Natural click snap: gradual outward deflection while riding the ratchet tooth slope,
-      // followed by a brisk inward snap when the tooth tip clears the click beak
-      if (ratchetPivot) {
-        const ratchetAngle = ratchetPivot.rotation.y || 0;
-        const toothSpan = (Math.PI * 2) / 62;
-        const rawTooth = Math.abs(ratchetAngle) / toothSpan;
-        const u = rawTooth - Math.floor(rawTooth);
-        const rampOut = Math.pow(Math.min(u / 0.78, 1), 1.35);
-        const snapIn = u > 0.78 ? Math.pow((u - 0.78) / 0.22, 0.45) : 0;
-        const clickProfile = u <= 0.78 ? rampOut : (1.0 - snapIn);
-        const flexAngle = clickProfile * 0.11;
-
-        if (clickFlexPivot) clickFlexPivot.setRotationFromAxisAngle(movementNormal, flexAngle);
-        if (yokeSpringFlexPivot) yokeSpringFlexPivot.setRotationFromAxisAngle(movementNormal, -flexAngle * 0.3);
-      }
     }
 
-    if (setTimeRunning) {
-      const sDt = rawDt / Math.max(slowFactor * 0.35, 1);
-      const stemSetSpeed = 4.2 * sDt;
-
-      if (windingStemPivot) windingStemPivot.rotateOnAxis(stemAxis, stemSetSpeed);
-      if (slidingPinionPivot) slidingPinionPivot.rotateOnAxis(stemAxis, stemSetSpeed);
-
-      const sw1Step = stemSetSpeed * (16 / 20);
-      const sw2Step = -sw1Step;
-      const minStep = -sw2Step * (20 / 42);
-      const cannonStep = -minStep * (42 / 14);
-      const hourStep = -minStep * (12 / 48);
-
-      if (settingWheel1Pivot) settingWheel1Pivot.rotateOnAxis(movementNormal, sw1Step);
-      if (settingWheel2Pivot) settingWheel2Pivot.rotateOnAxis(movementNormal, sw2Step);
-      if (minuteWheelPivot) minuteWheelPivot.rotateOnAxis(movementNormal, minStep);
-      if (cannonPinionPivot) cannonPinionPivot.rotateOnAxis(movementNormal, cannonStep);
-      if (hourWheelPivot) hourWheelPivot.rotateOnAxis(movementNormal, hourStep);
+    // 3. Mise à l'heure : Module 1 pilote Module 2
+    if (setTimeRunning && remontageController) {
+      remontageController.updateTimeSetting(rawDt, slowFactor, rouageController);
     }
 
     if (selectedObjName && (animRunning || windRunning || setTimeRunning)) {
-      updateSelectionOutline(getMeshesForObjNames([selectedObjName]), selectedObjName);
+      updateSelectionOutline(getMeshesForObjNames([selectedObjName]));
     }
   }
 
