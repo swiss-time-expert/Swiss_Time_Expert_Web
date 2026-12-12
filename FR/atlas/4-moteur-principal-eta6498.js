@@ -65,6 +65,30 @@ const loaderText = document.getElementById('loader-text');
 
 // THREE.JS SETUP WITH ANTI-GLARE CALIBRATED LIGHTING (SIDES A & B)
 const scene = new THREE.Scene();
+window.__atlasScene = scene;
+
+window.__diag705 = function diag705() {
+  const rows = [];
+  scene.traverse((o) => {
+    const n = o.name || '';
+    const cat = o.userData?.catalogObj || '';
+    if (/705|mesh4212/i.test(n) || /705|escape/i.test(cat)) {
+      rows.push({
+        type: o.type,
+        isMesh: Boolean(o.isMesh),
+        name: n,
+        parent: o.parent?.name || '(unnamed)',
+        parentIsPivot: Boolean(o.parent?.userData?.isKinematicPivot),
+        catalogObj: cat,
+        visible: o.visible,
+        rotY: Number((o.rotation?.y ?? 0).toFixed(4)),
+        pos: (o.position ? o.position.toArray().map(v => Number(v.toFixed(5))) : [])
+      });
+    }
+  });
+  console.log('[DIAG 705]', rows);
+  return rows;
+};
 const camera = new THREE.PerspectiveCamera(
   35,
   Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight),
@@ -775,6 +799,7 @@ function loadMovementGLB() {
 
       isModelReady = true;
       applyVisibilityAndHighlight();
+      window.__diag705?.();
 
       setCircularProgress(100, 'Modèle prêt');
       if (loaderEl) {
