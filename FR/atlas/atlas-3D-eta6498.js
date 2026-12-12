@@ -286,9 +286,9 @@ function buildFlexPivot(springObjNames, anchorScrewObjNames) {
   return buildPivotAtLocalAnchor(springObjNames, screwCenter);
 }
 
-// CLEAR ORANGE SELECTION OUTLINE (0xff7a1a) + dark contrast edge
-const outlineOrangeMat = new THREE.LineBasicMaterial({ color: 0xff7a1a });
-const outlineDarkContrastMat = new THREE.LineBasicMaterial({ color: 0x120902 });
+// AZURE/CYAN SELECTION OUTLINE (0x22d3ee) + dark contrast edge
+const outlineOrangeMat = new THREE.LineBasicMaterial({ color: 0x22d3ee });
+const outlineDarkContrastMat = new THREE.LineBasicMaterial({ color: 0x071824 });
 
 function clearSelectionOutline() {
   while (selectionOutlineGroup.children.length > 0) {
@@ -410,7 +410,7 @@ function renderSidebar() {
     );
   });
 
-  visibleCountEl.textContent = `${filtered.length} composant${filtered.length > 1 ? 's' : ''} affiché${filtered.length > 1 ? 's' : ''}`;
+  visibleCountEl.textContent = 'Calibre ETA 6498-1';
   partsListEl.innerHTML = '';
 
   let currentGroup = '';
@@ -451,24 +451,12 @@ function renderSidebar() {
         </div>
         <div class="tech-note">${part.note}</div>
         <div class="tech-actions">
-          <button type="button" class="yt-btn btn-inline-isolate">${isolatedObjName === part.obj ? '👁️ Tout réafficher' : '🎯 Isoler cette pièce'}</button>
           <button type="button" class="yt-btn btn-inline-zoom">🔍 Centrer</button>
         </div>
       </div>
     `;
 
     item.addEventListener('click', (e) => {
-      if (e.target.closest('.btn-inline-isolate')) {
-        e.stopPropagation();
-        isolatedObjName = isolatedObjName === part.obj ? null : part.obj;
-        if (isolatedObjName) {
-          selectedObjName = isolatedObjName;
-        }
-        activeGroupIsolation = null;
-        renderSidebar();
-        applyVisibilityAndHighlight();
-        return;
-      }
       if (e.target.closest('.btn-inline-zoom')) {
         e.stopPropagation();
         focusOnCatalogObj(part.obj);
@@ -533,8 +521,8 @@ function applyVisibilityAndHighlight() {
         } else {
           const hiMat = orig.clone();
           if ('emissive' in hiMat) {
-            hiMat.emissive.setHex(0xff7a1a);
-            hiMat.emissiveIntensity = 0.24;
+            hiMat.emissive.setHex(0x22d3ee);
+            hiMat.emissiveIntensity = 0.22;
           }
           mesh.material = hiMat;
         }
@@ -841,7 +829,7 @@ function initRendererAndLights() {
 }
 
 function loadMovementGLB() {
-  setCircularProgress(0, 'Chargement d’Atlas Expo — ETA 6498-1...');
+  setCircularProgress(0, 'Calibre ETA 6498-1...');
   const gltfLoader = new GLTFLoader();
 
   gltfLoader.load(
@@ -1098,10 +1086,10 @@ function loadMovementGLB() {
     (xhr) => {
       if (xhr && xhr.lengthComputable && xhr.total > 0) {
         const pct = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
-        setCircularProgress(pct, `Chargement Atlas Expo : ${pct}%`);
+        setCircularProgress(pct, `Calibre ETA 6498-1 : ${pct}%`);
       } else if (xhr && xhr.loaded > 0) {
         const est = Math.min(95, Math.round(xhr.loaded / 250000));
-        setCircularProgress(est, `Chargement Atlas Expo : ${est}%`);
+        setCircularProgress(est, `Calibre ETA 6498-1 : ${est}%`);
       }
     },
     (err) => {
