@@ -973,32 +973,17 @@ function loadMovementGLB() {
         palletLocalAnchor
       );
 
-      // 4. Escape wheel (705): if partLocalCenter is near origin, use the mesh's own center
-      // when localAnchorPoint hasn't been rotated with the root alignment.
-      let escapeMeshes = getMeshesForObjNames([
-        '705 Escape wheel-1__Imported1',
-        '705 Escape wheel-1__Imported2',
-        '705 Escape wheel-1__Imported3'
-      ]);
-      if (escapeMeshes.length === 0) {
-        escapeMeshes = getMeshesByPrefix('705 Escape wheel');
-      }
-      if (escapeMeshes.length > 0) {
-        movementGroup.updateMatrixWorld(true);
-        const escBox = new THREE.Box3();
-        escapeMeshes.forEach(m => escBox.expandByObject(m));
-        const escCenterLocal = movementGroup.worldToLocal(escBox.getCenter(new THREE.Vector3()));
-        escapePivot = new THREE.Group();
-        escapePivot.position.copy(escCenterLocal);
-        escapePivot.userData.isKinematicPivot = true;
-        movementGroup.add(escapePivot);
-        escapePivot.updateMatrixWorld(true);
-        escapeMeshes.forEach(m => {
-          escapePivot.attach(m);
-          meshBaseLocalPos.set(m, m.position.clone());
-        });
-        console.debug('[Atlas 3D] Escape wheel (705) meshes attached:', escapeMeshes.length);
-      }
+      // 4. Escape wheel (705) anchored on mapped Blender axis
+      escapePivot = buildPivotAtLocalAnchor(
+        [
+          '705 Escape wheel-1__Imported1',
+          '705 Escape wheel-1__Imported2',
+          '705 Escape wheel-1__Imported3'
+        ],
+        escapeLocalAnchor,
+        '705 Escape wheel',
+        true
+      );
 
       // 5. Second wheel (220) pivoted on Blender 3D Cursor axis (-0.01025, 0.0021, 0)
       secondPivot = buildPivotAtLocalAnchor(
@@ -1430,11 +1415,13 @@ function animate() {
       const swingNorm = Math.sin(phase);
       const balanceAngle = swingNorm * 2.15;
 
+      // Align half-cycles with balance zero-crossings (where roller/ellipse impulse occurs)
       const halfCycles = simTime * freq * 2;
       const beatIndex = Math.floor(halfCycles);
       const beatFrac = halfCycles - beatIndex;
 
-      const stepProgress = Math.min(Math.max((beatFrac - 0.42) / 0.18, 0), 1);
+      // Smooth tooth advance centered around the impulse window
+      const stepProgress = Math.min(Math.max((beatFrac - 0.35) / 0.30, 0), 1);
       const smoothStep = stepProgress * stepProgress * (3 - 2 * stepProgress);
       const escapeAngle = -(beatIndex + smoothStep) * (Math.PI / 15);
 
@@ -1448,11 +1435,11 @@ function animate() {
         }
       }
 
-      // Synchronize pallet fork impulse with balance crossing / escapement tooth release
+      // Synchronize pallet fork tilt with balance swing & impulse crossing
       const isTac = (beatIndex % 2) === 1;
-      const impulseSnap = Math.tanh((beatFrac - 0.5) * 20.0);
-      const balanceCoupling = swingNorm * 0.35 + impulseSnap * 0.65;
-      const palletAngle = (isTac ? -1 : 1) * balanceCoupling * 0.13;
+      const crossingSign = Math.cos(phase) >= 0 ? 1 : -1;
+      const impulseWave = Math.sin(beatFrac * Math.PI);
+      const palletAngle = -(swingNorm * 0.55 + crossingSign * impulseWave * 0.45) * 0.13 * (isTac ? 0.85 : 1.0);
 
       if (tictacHudEl?.classList.contains('visible')) {
         const impulseActive = beatFrac >= 0.35 && beatFrac <= 0.72;
