@@ -11,6 +11,10 @@ export function createRouageMinuterieController(ctx) {
     movementNormal
   } = ctx;
 
+  // 1 = rapports réels purs ; > 1 = amplification visuelle pour mieux percevoir
+  // la rotation des mobiles lents (210, 201, 180 et minuterie) en vue 3D
+  const VISUAL_TRAIN_BOOST = 24;
+
   let secondPivot = null;
   let thirdPivot = null;
   let centrePivot = null;
@@ -97,7 +101,9 @@ export function createRouageMinuterieController(ctx) {
   }
 
   function updateFromEscapeAngle(escapeAngle) {
-    const secondAngle = -escapeAngle / 10;
+    const drivenEscapeAngle = escapeAngle * VISUAL_TRAIN_BOOST;
+
+    const secondAngle = -drivenEscapeAngle / 10;
     const thirdAngle  = -secondAngle / 7.5;
     const centreAngle = -thirdAngle / 8;
     const barrelAngle = -centreAngle / 6;
