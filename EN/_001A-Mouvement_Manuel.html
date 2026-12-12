@@ -434,15 +434,16 @@
       color: #ffffff;
     }
 
-    /* Interactive Cycle Assembly Bench Section */
+    /* Interactive Cycle Assembly Bench Section (Dark Studio) */
     .atelier-embed-card {
-      background: #ffffff;
-      border: 1px solid #dcdcdc;
-      border-top: 4px solid #b8860b;
-      border-radius: 8px;
+      background: #0d131f;
+      border: 1px solid #24324a;
+      border-top: 4px solid #d4af37;
+      border-radius: 10px;
       padding: 16px;
       margin: 25px 0;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 10px 28px rgba(10, 18, 32, 0.22);
+      color: #f1f5f9;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
     .atelier-embed-top {
@@ -455,30 +456,34 @@
     }
     .atelier-embed-title {
       margin: 0;
-      color: #1a365d;
+      color: #ffd43b;
       font-size: 1.05rem;
       font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
     }
     .atelier-embed-sub {
-      margin: 2px 0 0 0;
-      color: #5a6778;
+      margin: 4px 0 0 0;
+      color: #e2e8f0;
       font-size: 0.82rem;
     }
     .atelier-open-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #1a365d;
-      color: #ffffff !important;
+      background: #1a253a;
+      color: #f8fafc !important;
       text-decoration: none;
-      padding: 7px 13px;
+      padding: 6px 12px;
+      border: 1px solid #d4af37;
       border-radius: 6px;
       font-size: 0.82rem;
       font-weight: 700;
-      transition: background 0.15s;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
     .atelier-open-link:hover {
-      background: #b8860b;
+      background: #d4af37;
+      color: #0d131f !important;
+      border-color: #f3c64f;
     }
     .atelier-iframe {
       width: 100%;
@@ -864,6 +869,7 @@
         <span class="quick-section-label">Quick Jumps:</span>
         <a href="#p1" class="quick-section-link">Block Diagram</a>
         <a href="#eta-6498-section" class="quick-section-link">ETA 6498-1 (3D)</a>
+        <a href="#atlas-cinematique-section" class="quick-section-link">X-Ray &amp; Kinematics</a>
         <a href="#barillet" class="quick-section-link">Barrel</a>
         <a href="#croix-de-malte" class="quick-section-link">Maltese Cross &amp; Fusee</a>
         <a href="#p4" class="quick-section-link" data-jump-part="0">Nivaflex®</a>
@@ -1042,6 +1048,29 @@
         <div class="img-container"><img src="../01-02 Scema Bloc-Energie-Trasmission-Distribution-Regulation.jpg" alt="Sheet 01-02"></div>
       </details>
 
+      <!-- 1D. EXTERNAL 3D ATLAS X-RAY & KINEMATICS — CALIBRE ETA 6498-1 -->
+      <div class="eta-embed-card" id="atlas-cinematique-section">
+        <div class="eta-embed-top">
+          <div>
+            <h3 class="eta-embed-title">🩻 X-Ray &amp; Kinematics — Calibre ETA 6498-1</h3>
+            <p class="eta-embed-sub">Mainplate X-ray view • Slow-motion running, TIC/TAC escapement, winding &amp; hand-setting</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <a href="atlas/atlas-cornice-eta6498.html" target="_blank" rel="noopener noreferrer" class="eta-open-link">↗ Full Tab</a>
+            <button type="button" id="atlas-fullscreen-btn" class="eta-open-link" style="cursor:pointer;">⛶ Full Screen</button>
+          </div>
+        </div>
+
+        <iframe
+          src="atlas/atlas-cornice-eta6498.html"
+          class="eta-iframe"
+          style="height: 680px;"
+          title="X-Ray & Kinematics — Calibre ETA 6498-1"
+          allow="fullscreen"
+          loading="lazy">
+        </iframe>
+      </div>
+
       <h2 id="barillet">2. Motor Organ (Energy): The Barrel &amp; Winding Systems</h2>
       <p>The barrel is the central component for storing potential energy in a mechanical movement. The assembly consists of four fundamental elements:</p>
       <ul>
@@ -1170,6 +1199,7 @@
       <a href="#train-3d-section" class="mini-nav-btn">⚙️ Train 3D</a>
       <a href="#eta-6498-section" class="mini-nav-btn">🔧 Exploded 3D</a>
       <a href="#atelier-assemblage-section" class="mini-nav-btn">🛠️ Bench 3D</a>
+      <a href="#atlas-cinematique-section" class="mini-nav-btn">🩻 X-Ray 3D</a>
       <div class="mini-nav-sep"></div>
       <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Top</button>
     </div>
@@ -1791,6 +1821,26 @@
         etaFsBtn.textContent = isFs ? '✕ Exit' : '⛶ Full Screen';
         etaFsBtn.style.background = isFs ? '#b8860b' : '';
         etaFsBtn.style.color = isFs ? '#ffffff' : '';
+      });
+    }
+
+    // Same-page fullscreen for X-Ray & Kinematics ETA 6498-1 card
+    const atlasCard = document.getElementById('atlas-cinematique-section');
+    const atlasFsBtn = document.getElementById('atlas-fullscreen-btn');
+    if (atlasCard && atlasFsBtn) {
+      atlasFsBtn.addEventListener('click', () => {
+        if (document.fullscreenElement !== atlasCard) {
+          atlasCard.requestFullscreen?.().catch((e) => console.warn(e));
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        const isFs = document.fullscreenElement === atlasCard;
+        atlasFsBtn.textContent = isFs ? '✕ Exit' : '⛶ Full Screen';
+        atlasFsBtn.style.background = isFs ? '#b8860b' : '';
+        atlasFsBtn.style.color = isFs ? '#ffffff' : '';
       });
     }
   </script>
