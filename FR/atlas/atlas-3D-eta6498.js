@@ -274,16 +274,9 @@ function buildFlexPivot(springObjNames, anchorScrewObjNames) {
   return buildPivotAtLocalAnchor(springObjNames, screwCenter);
 }
 
-// DOUBLE OUTLINE (outer dark contrast + inner bright cyan / brass-friendly highlight)
-const outlineDarkMat = new THREE.LineBasicMaterial({ color: 0x090d16 });
-const outlineCyanMat = new THREE.LineBasicMaterial({ color: 0x22d3ee });
-const outlineBrassMat = new THREE.LineBasicMaterial({ color: 0x38bdf8 });
-
-function isBrassPart(objName) {
-  const cat = catalogByObj.get(objName);
-  const matStr = (cat?.mat || '').toLowerCase();
-  return matStr.includes('laiton') || matStr.includes('brass') || matStr.includes('cuivre') || matStr.includes('bronze');
-}
+// CLEAR ORANGE SELECTION OUTLINE (0xff7a1a) + dark contrast edge
+const outlineOrangeMat = new THREE.LineBasicMaterial({ color: 0xff7a1a });
+const outlineDarkContrastMat = new THREE.LineBasicMaterial({ color: 0x120902 });
 
 function clearSelectionOutline() {
   while (selectionOutlineGroup.children.length > 0) {
@@ -292,34 +285,33 @@ function clearSelectionOutline() {
   }
 }
 
-function updateSelectionOutline(meshList, objName = '') {
+function updateSelectionOutline(meshList, _objName = '') {
   clearSelectionOutline();
   if (!meshList || meshList.length === 0) return;
 
   movementGroup.updateMatrixWorld(true);
   const invMovMatrix = movementGroup.matrixWorld.clone().invert();
-  const innerMat = isBrassPart(objName) ? outlineBrassMat : outlineCyanMat;
 
   meshList.forEach(mesh => {
     if (!mesh.geometry || !mesh.visible) return;
     const baseMatrix = new THREE.Matrix4().copy(invMovMatrix).multiply(mesh.matrixWorld);
 
-    // Inner bright stroke
-    const innerGeo = new THREE.EdgesGeometry(mesh.geometry, 22);
-    const innerLines = new THREE.LineSegments(innerGeo, innerMat);
-    innerLines.matrixAutoUpdate = false;
-    innerLines.matrix.copy(baseMatrix);
-    innerLines.matrix.decompose(innerLines.position, innerLines.quaternion, innerLines.scale);
-    selectionOutlineGroup.add(innerLines);
+    // Bright orange edge highlight
+    const orangeGeo = new THREE.EdgesGeometry(mesh.geometry, 18);
+    const orangeLines = new THREE.LineSegments(orangeGeo, outlineOrangeMat);
+    orangeLines.matrixAutoUpdate = false;
+    orangeLines.matrix.copy(baseMatrix);
+    orangeLines.matrix.decompose(orangeLines.position, orangeLines.quaternion, orangeLines.scale);
+    selectionOutlineGroup.add(orangeLines);
 
-    // Outer dark contrast stroke slightly expanded from pivot/center for clean double-line readability
-    const outerGeo = new THREE.EdgesGeometry(mesh.geometry, 22);
-    const outerLines = new THREE.LineSegments(outerGeo, outlineDarkMat);
-    outerLines.matrixAutoUpdate = false;
-    const expandScale = new THREE.Matrix4().makeScale(1.008, 1.008, 1.008);
-    outerLines.matrix.copy(baseMatrix).multiply(expandScale);
-    outerLines.matrix.decompose(outerLines.position, outerLines.quaternion, outerLines.scale);
-    selectionOutlineGroup.add(outerLines);
+    // Subtle dark contrast edge slightly offset for visibility over bright/brass surfaces
+    const darkGeo = new THREE.EdgesGeometry(mesh.geometry, 18);
+    const darkLines = new THREE.LineSegments(darkGeo, outlineDarkContrastMat);
+    darkLines.matrixAutoUpdate = false;
+    const expandScale = new THREE.Matrix4().makeScale(1.006, 1.006, 1.006);
+    darkLines.matrix.copy(baseMatrix).multiply(expandScale);
+    darkLines.matrix.decompose(darkLines.position, darkLines.quaternion, darkLines.scale);
+    selectionOutlineGroup.add(darkLines);
   });
 }
 
@@ -529,8 +521,8 @@ function applyVisibilityAndHighlight() {
         } else {
           const hiMat = orig.clone();
           if ('emissive' in hiMat) {
-            hiMat.emissive.setHex(0x22d3ee);
-            hiMat.emissiveIntensity = 0.16;
+            hiMat.emissive.setHex(0xff7a1a);
+            hiMat.emissiveIntensity = 0.24;
           }
           mesh.material = hiMat;
         }
@@ -725,68 +717,8 @@ function getCohesionFactor(objName) {
   return 1.0;
 }
 
-function applySequentialExplosion(rawPct) {
-  const maxSlider = Number(explodeSliderEl?.max) || 100;
-  const t = Math.min(Math.max(rawPct / maxSlider, 0), 1);
-  const displayPct = Math.round(t * 100);
-
-  if (explodePhaseLabelEl) {
-    if (displayPct === 0) {
-      explodePhaseLabelEl.textContent = '0%';
-    } else if (displayPct <= 25) {
-      explodePhaseLabelEl.textContent = `Vis & Platines ${displayPct}%`;
-    } else {
-      explodePhaseLabelEl.textContent = `Éclaté ${displayPct}%`;
-    }
-  }
-
-  if (!isModelReady) return;
-
-  // Stage 1 (0..25%): screws unscrew & lift slightly, bridges/plates start separating gently
-  const p1 = Math.min(t / 0.25, 1);
-  const easeP1 = p1 * p1 * (3 - 2 * p1);
-
-  SCREW_SEQUENCE.forEach(s => {
-    const list = getMeshesForObjNames([s.obj]);
-    if (!list.length) return;
-    const screwProg = Math.min(Math.max((p1 - s.delay * 0.2) / 0.8, 0), 1);
-    const easeScrew = screwProg * screwProg * (3 - 2 * screwProg);
-
-    list.forEach(m => {
-      const basePos = meshBaseLocalPos.get(m);
-      if (!basePos) return;
-      const localAxis = getLocalExplosionAxis(m);
-      const liftDist = s.lift * 0.28 * EXPLODE_RANGE_SCALE * easeScrew;
-      m.position.copy(basePos).addScaledVector(localAxis, liftDist);
-      const turns = easeScrew * Math.PI * 3 * (s.obj.startsWith('5420') ? -1 : 1);
-      m.setRotationFromAxisAngle(localAxis, turns);
-    });
-  });
-
-  // Stage 2 (25..100%): smooth, controlled expansion along the movement axis
-  const p2 = t <= 0.25 ? 0 : (t - 0.25) / 0.75;
-  const easeP2 = p2 * p2 * (3 - 2 * p2);
-
-  Object.entries(LAYER_OFFSETS).forEach(([objName, offset]) => {
-    const list = getMeshesForObjNames([objName]);
-    if (!list.length) return;
-    const isBridge = isPlateOrBridgeObj(objName);
-    const cohesion = getCohesionFactor(objName);
-    const factor = isBridge
-      ? (0.20 * easeP1 + 0.80 * easeP2)
-      : easeP2;
-
-    list.forEach(m => {
-      const basePos = meshBaseLocalPos.get(m);
-      if (!basePos) return;
-      const localAxis = getLocalExplosionAxis(m);
-      m.position.copy(basePos).addScaledVector(localAxis, offset * cohesion * EXPLODE_RANGE_SCALE * factor);
-    });
-  });
-
-  if (selectedObjName) {
-    updateSelectionOutline(getMeshesForObjNames([selectedObjName]), selectedObjName);
-  }
+function applySequentialExplosion(_rawPct) {
+  // Explosion removed from this Atlas version
 }
 
 function setKeylessWorksPosition(isSettingPos1) {
@@ -1420,10 +1352,15 @@ window.addEventListener('resize', () => {
   }
 });
 
-// Widen explosion slider CSS track slightly so fine modulation is easier
+// Explosion disabled in this Atlas file (kept for dedicated exploded view page)
 if (explodeSliderEl) {
-  explodeSliderEl.style.minWidth = '150px';
-  explodeSliderEl.step = '1';
+  explodeSliderEl.style.display = 'none';
+  if (explodeSliderEl.parentElement) {
+    explodeSliderEl.parentElement.style.display = 'none';
+  }
+}
+if (explodePhaseLabelEl) {
+  explodePhaseLabelEl.style.display = 'none';
 }
 
 renderSidebar();
@@ -1448,27 +1385,29 @@ function animate() {
       const swingNorm = Math.sin(phase);
       const balanceAngle = swingNorm * 2.15;
 
+      const halfCycles = simTime * freq * 2;
+      const beatIndex = Math.floor(halfCycles);
+      const beatFrac = halfCycles - beatIndex;
+
+      const stepProgress = Math.min(Math.max((beatFrac - 0.42) / 0.18, 0), 1);
+      const smoothStep = stepProgress * stepProgress * (3 - 2 * stepProgress);
+      const escapeAngle = -(beatIndex + smoothStep) * (Math.PI / 15);
+
+      // Keep hairspring anchored to its fixed stud/bridge orientation while breathing radially
       if (hairspringPivot) {
         const bs = meshBaseScale.get(hairspringPivot);
         if (bs) {
           const breath = 1.0 + swingNorm * 0.065;
           hairspringPivot.scale.set(bs.x * breath, bs.y, bs.z * breath);
-          // Keep hairspring stud alignment anchored rather than swinging full balance arc
-          hairspringPivot.setRotationFromAxisAngle(movementNormal, -balanceAngle * 0.85);
+          hairspringPivot.setRotationFromAxisAngle(movementNormal, -balanceAngle);
         }
       }
 
-      const halfCycles = simTime * freq * 2;
-      const beatIndex = Math.floor(halfCycles);
-      const beatFrac = halfCycles - beatIndex;
-
-      const snap = Math.tanh((beatFrac - 0.5) * 18.0);
+      // Synchronize pallet fork impulse with balance crossing / escapement tooth release
       const isTac = (beatIndex % 2) === 1;
-      const palletAngle = (isTac ? -snap : snap) * 0.13;
-
-      const stepProgress = Math.min(Math.max((beatFrac - 0.42) / 0.18, 0), 1);
-      const smoothStep = stepProgress * stepProgress * (3 - 2 * stepProgress);
-      const escapeAngle = -(beatIndex + smoothStep) * (Math.PI / 15);
+      const impulseSnap = Math.tanh((beatFrac - 0.5) * 20.0);
+      const balanceCoupling = swingNorm * 0.35 + impulseSnap * 0.65;
+      const palletAngle = (isTac ? -1 : 1) * balanceCoupling * 0.13;
 
       if (tictacHudEl?.classList.contains('visible')) {
         const impulseActive = beatFrac >= 0.35 && beatFrac <= 0.72;
@@ -1492,7 +1431,7 @@ function animate() {
 
       if (balancePivot) balancePivot.setRotationFromAxisAngle(movementNormal, balanceAngle);
       if (palletPivot) palletPivot.setRotationFromAxisAngle(movementNormal, palletAngle);
-      if (escapePivot) escapePivot.rotation.y = escapeAngle;
+      if (escapePivot) escapePivot.setRotationFromAxisAngle(movementNormal, escapeAngle);
       if (secondPivot) secondPivot.setRotationFromAxisAngle(movementNormal, secondAngle);
       if (thirdPivot) thirdPivot.setRotationFromAxisAngle(movementNormal, thirdAngle);
       if (centrePivot) centrePivot.setRotationFromAxisAngle(movementNormal, centreAngle);
