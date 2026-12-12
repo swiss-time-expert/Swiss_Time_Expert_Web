@@ -776,6 +776,18 @@ function loadMovementGLB() {
       isModelReady = true;
       applyVisibilityAndHighlight();
 
+      const escapeDebugList = getMeshesByPrefix('705 Escape wheel');
+      console.log('[DIAG 705]', {
+        count: escapeDebugList.length,
+        items: escapeDebugList.map(m => ({
+          name: m.name,
+          catalogObj: m.userData?.catalogObj,
+          visible: m.visible,
+          parentName: m.parent?.name,
+          pos: m.position.toArray().map(v => Number(v.toFixed(5)))
+        }))
+      });
+
       setCircularProgress(100, 'Modèle prêt');
       if (loaderEl) {
         loaderEl.style.opacity = '0';
