@@ -109,7 +109,12 @@ export function createEchappementBalancierController(ctx) {
         obj.userData?.catalogObj || ''
       ].join(' ').toLowerCase();
 
-      if (chain.includes('710') || chain.includes('pallet')) {
+      if (
+        (chain.includes('710') || chain.includes('pallet fork')) &&
+        !chain.includes('125') &&
+        !chain.includes('bridge') &&
+        !chain.includes('121')
+      ) {
         seen.add(obj.uuid);
         found.push(obj);
       }
@@ -157,7 +162,7 @@ export function createEchappementBalancierController(ctx) {
         '721 Balance-1__Imported5'
       ],
       balanceLocalAnchor,
-      '721 Balance',
+      '',
       true
     );
 
