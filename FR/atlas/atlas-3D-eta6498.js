@@ -12,12 +12,24 @@ import { PARTS_CATALOG } from './atlas-tabella81-eta6498.js';
 const MODEL_URL = '../../ETA_6498-1_Movement_parts.glb';
 const LOADER_CIRCUMFERENCE = 2 * Math.PI * 52;
 
-// BLENDER VERIFIED PIVOTS (meters, Blender Z-up -> converted to Three.js Y-up via root.matrixWorld)
+// BLENDER VERIFIED PIVOTS from eta_6498_1_map.json (meters, Blender Z-up -> Three.js via root.matrixWorld)
 const BLENDER_PIVOTS = {
-  balance_721: { x: -0.003905, y: 0.000124, z: -0.010363 },
-  pallet_710:  { x: -0.007773, y: 0.0003,   z: -0.00699  },
+  balance_721: { x: -0.003905, y: 0.000124,  z: -0.010363 },
+  pallet_710:  { x: -0.007773, y: 0.0003,    z: -0.00699  },
   escape_705:  { x: -0.01065,  y: -0.001887, z: -0.004747 },
-  second_220:  { x: -0.01025,  y: 0.0021,   z: 0.0       }
+  second_220:  { x: -0.01025,  y: 0.0021,    z: 0.0       },
+  third_210:   { x: -0.006074, y: 0.001275,  z: 0.002662  },
+  centre_201:  { x: 0.0,       y: -0.00205,  z: 0.0       },
+  barrel_180:  { x: 0.0084,    y: -0.0012,   z: 0.0045    },
+  crown_420:   { x: 0.0,       y: -0.00115,  z: 0.0111    },
+  sliding_410: { x: 0.0,       y: 0.0004,    z: 0.01592   },
+  winding_407: { x: 0.0,       y: 0.0004,    z: 0.01339   },
+  setting1_450:{ x: 2e-06,     y: 0.001522,  z: 0.01016   },
+  setting2_453:{ x: -0.00256,  y: 0.00185,   z: 0.007678  },
+  minute_260:  { x: -0.004616, y: 0.00166,   z: 0.002398  },
+  hour_250:    { x: 0.0,       y: 0.00185,   z: 0.0       },
+  yoke_435:    { x: -0.008565, y: 0.00175,   z: 0.01342   },
+  lever_443m:  { x: 0.001962,  y: 0.0014,    z: 0.0171    }
 };
 
 // Controlled, smooth explosion scale so parts separate cleanly without shooting out or wobbling
@@ -1001,34 +1013,67 @@ function loadMovementGLB() {
         true
       );
 
-      thirdPivot = buildPivotWithJewelAnchor(
+      const thirdLocalAnchor  = blenderXYZToMovementLocal(BLENDER_PIVOTS.third_210);
+      const centreLocalAnchor = blenderXYZToMovementLocal(BLENDER_PIVOTS.centre_201);
+      const barrelLocalAnchor = blenderXYZToMovementLocal(BLENDER_PIVOTS.barrel_180);
+      const minuteLocalAnchor = blenderXYZToMovementLocal(BLENDER_PIVOTS.minute_260);
+      const hourLocalAnchor   = blenderXYZToMovementLocal(BLENDER_PIVOTS.hour_250);
+
+      thirdPivot = buildPivotAtLocalAnchor(
         [
           '210 Third wheel-1__Imported1',
           '210 Third wheel-1__Imported2',
           '210 Third wheel-1__Imported3'
         ],
-        ['110 Train wheel bridge-1__Imported3']
+        thirdLocalAnchor,
+        '210 Third wheel',
+        true
       );
 
-      centrePivot = buildPivotWithJewelAnchor([
-        '201 Centre wheel-1__Imported1',
-        '201 Centre wheel-1__Imported2',
-        '201 Centre wheel-1__Imported3',
-        '201 Centre wheel-1__Imported4'
-      ]);
+      centrePivot = buildPivotAtLocalAnchor(
+        [
+          '201 Centre wheel-1__Imported1',
+          '201 Centre wheel-1__Imported2',
+          '201 Centre wheel-1__Imported3',
+          '201 Centre wheel-1__Imported4'
+        ],
+        centreLocalAnchor,
+        '201 Centre wheel',
+        true
+      );
 
-      barrelPivot = buildPivotWithJewelAnchor([
-        '180 Movement barrel complete-1__Imported1',
-        '180 Movement barrel complete-1__Imported2',
-        '180 Movement barrel complete-1__Imported3',
-        '180 Movement barrel complete-1__Imported4'
-      ]);
+      barrelPivot = buildPivotAtLocalAnchor(
+        [
+          '180 Movement barrel complete-1__Imported1',
+          '180 Movement barrel complete-1__Imported2',
+          '180 Movement barrel complete-1__Imported3',
+          '180 Movement barrel complete-1__Imported4'
+        ],
+        barrelLocalAnchor,
+        '180 Movement barrel',
+        true
+      );
       const arborList = getMeshesForObjNames(['180 Movement barrel complete-1__Imported3']);
       if (arborList.length > 0) barrelArborMesh = arborList[0];
 
-      cannonPinionPivot = buildPivotWithJewelAnchor(['240 Driver Cannon Pinion-1__Imported1']);
-      minuteWheelPivot = buildPivotWithJewelAnchor(['260 Minute wheel-1__Imported1']);
-      hourWheelPivot = buildPivotWithJewelAnchor(['250 Hour Wheel-1__Imported1']);
+      cannonPinionPivot = buildPivotAtLocalAnchor(
+        ['240 Driver Cannon Pinion-1__Imported1'],
+        centreLocalAnchor,
+        '240 Driver Cannon Pinion',
+        true
+      );
+      minuteWheelPivot = buildPivotAtLocalAnchor(
+        ['260 Minute wheel-1__Imported1'],
+        minuteLocalAnchor,
+        '260 Minute wheel',
+        true
+      );
+      hourWheelPivot = buildPivotAtLocalAnchor(
+        ['250 Hour Wheel-1__Imported1'],
+        hourLocalAnchor,
+        '250 Hour Wheel',
+        true
+      );
 
       ratchetPivot = buildPivotWithJewelAnchor(['415 Ratchet wheel-1__Imported1']);
       crownWheelPivot = buildPivotWithJewelAnchor(['420 Crown wheel-1__Imported1'], ['422 Crown wheel ring-1__Imported1']);
