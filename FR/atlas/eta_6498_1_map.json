@@ -94,15 +94,37 @@
         "721 Balance-1__Imported3",
         "721 Balance-1__Imported4",
         "721 Balance-1__Imported5"
-      ]
+      ],
+      "impulse_jewel_ellipse": {
+        "carried_by": "balance_721_roller_plateau",
+        "kinematic_coupling": "rotates_with_balance_721_and_engages_pallet_fork_near_zero_crossing"
+      }
     },
     "pallet_fork_710": {
       "mesh": "710 Pallet fork-1__Imported1",
-      "pivot_reference": "pinion_not_ruby"
+      "pivot_reference": "pinion_not_ruby",
+      "sub_objects": [
+        "710 Pallet fork-1__Imported1",
+        "710 Pallet fork-1__Imported2",
+        "710 Pallet fork-1__Imported3"
+      ],
+      "blender_cursor_check": {
+        "source_mesh": "710 Pallet fork-1__Imported2 | mesh1436_mesh",
+        "x": -0.007292,
+        "y": 0.001194,
+        "z": -0.007737,
+        "notes": "Measured in Blender vs mapped 710_pallet_fork_mesh1436 (-0.007773, 0.0003, -0.00699)."
+      }
     },
     "escape_wheel_705": {
       "mesh": "705 Escape wheel-1__Imported1",
-      "pivot_reference": "blender_axis_verified"
+      "pivot_reference": "blender_axis_verified",
+      "blender_cursor_check": {
+        "x": -0.01065,
+        "y": 0.0021,
+        "z": -0.004697,
+        "notes": "X matches mapped pivot (-0.01065); Z within ~0.05 mm (-0.004747); Y differs from -0.001887."
+      }
     },
     "second_wheel_220": {
       "mesh": "220 Second wheel-1__Imported1",
