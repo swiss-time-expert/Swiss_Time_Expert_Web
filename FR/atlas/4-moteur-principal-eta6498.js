@@ -536,13 +536,8 @@ function applyVisibilityAndHighlight() {
 }
 
 function updateContextHudsVisibility() {
-  const isEscapementSelected = selectedObjName && (
-    selectedObjName.startsWith('710 Pallet fork') ||
-    selectedObjName.startsWith('705 Escape wheel') ||
-    selectedObjName.startsWith('721 Balance')
-  );
   const isReadableSlowMo = animRunning && slowFactor >= 4;
-  tictacHudEl?.classList.toggle('visible', Boolean(isEscapementSelected && isReadableSlowMo));
+  tictacHudEl?.classList.toggle('visible', Boolean(isReadableSlowMo));
 
   const isBarrelSelected = selectedObjName && selectedObjName.startsWith('180 Movement barrel');
   barrelHudEl?.classList.toggle('visible', Boolean(windRunning || isBarrelSelected));
@@ -799,7 +794,6 @@ function loadMovementGLB() {
 
       isModelReady = true;
       applyVisibilityAndHighlight();
-      window.__diag705?.();
 
       setCircularProgress(100, 'Modèle prêt');
       if (loaderEl) {

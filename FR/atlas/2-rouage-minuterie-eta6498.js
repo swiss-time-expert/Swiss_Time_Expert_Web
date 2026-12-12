@@ -8,12 +8,20 @@ export function createRouageMinuterieController(ctx) {
     BLENDER_PIVOTS,
     blenderXYZToMovementLocal,
     buildPivotAtLocalAnchor,
-    movementNormal
+    getMeshesForObjNames,
+    meshBaseLocalPos,
+    movementGroup,
+    movementNormal,
+    THREE
   } = ctx;
 
-  // 1 = rapports réels purs ; > 1 = amplification visuelle pour mieux percevoir
-  // la rotation des mobiles lents (210, 201, 180 et minuterie) en vue 3D
-  const VISUAL_TRAIN_BOOST = 24;
+  // Rapports mécaniques réels du calibre ETA 6498-1 (18 000 A/h = 2,5 Hz = 5 alt./s) :
+  // - Roue d'échappement (705, 15 dents) : 1 tour en 6 s
+  // - Roue de seconde (220, 60/6 = 10:1)  : 1 tour en 60 s (1 min)
+  // - Roue moyenne / petite moyenne (210, 60/8 = 7,5:1) : 1 tour en 450 s (7,5 min)
+  // - Roue de centre (201, 64/8 = 8:1)    : 1 tour en 3 600 s (1 h)
+  // - Barillet (180, 72/12 = 6:1)         : 1 tour en 21 600 s (6 h)
+  const VISUAL_TRAIN_BOOST = 1;
 
   let secondPivot = null;
   let thirdPivot = null;
@@ -23,6 +31,55 @@ export function createRouageMinuterieController(ctx) {
   let minuteWheelPivot = null;
   let hourWheelPivot = null;
 
+  function buildExplicitWheelPivot(pivotName, catalogNames, codeRegex, localAnchor) {
+    const found = [];
+    const seen = new Set();
+
+    const fromCat = getMeshesForObjNames(catalogNames);
+    fromCat.forEach(m => {
+      if (m && m.isMesh && !seen.has(m.uuid)) {
+        seen.add(m.uuid);
+        found.push(m);
+      }
+    });
+
+    movementGroup.traverse((obj) => {
+      if (!obj.isMesh || seen.has(obj.uuid)) return;
+      const chain = [
+        obj.name || '',
+        obj.parent?.name || '',
+        obj.parent?.parent?.name || '',
+        obj.userData?.catalogObj || ''
+      ].join(' ');
+      if (codeRegex.test(chain)) {
+        seen.add(obj.uuid);
+        found.push(obj);
+      }
+    });
+
+    if (found.length === 0) return null;
+
+    movementGroup.updateMatrixWorld(true);
+    const box = new THREE.Box3();
+    found.forEach(m => box.expandByObject(m));
+    const centerLocal = movementGroup.worldToLocal(box.getCenter(new THREE.Vector3()));
+    const anchor = localAnchor ? localAnchor.clone() : centerLocal;
+
+    const pivot = new THREE.Group();
+    pivot.name = pivotName;
+    pivot.position.copy(anchor);
+    pivot.userData.isKinematicPivot = true;
+    movementGroup.add(pivot);
+    pivot.updateMatrixWorld(true);
+
+    found.forEach(m => {
+      pivot.attach(m);
+      meshBaseLocalPos.set(m, m.position.clone());
+    });
+
+    return pivot;
+  }
+
   function initPivots() {
     const secondLocalAnchor = blenderXYZToMovementLocal(BLENDER_PIVOTS.second_220);
     const thirdLocalAnchor  = blenderXYZToMovementLocal(BLENDER_PIVOTS.third_210);
@@ -31,51 +88,53 @@ export function createRouageMinuterieController(ctx) {
     const minuteLocalAnchor = blenderXYZToMovementLocal(BLENDER_PIVOTS.minute_260);
     const hourLocalAnchor   = blenderXYZToMovementLocal(BLENDER_PIVOTS.hour_250);
 
-    secondPivot = buildPivotAtLocalAnchor(
+    secondPivot = buildExplicitWheelPivot(
+      'secondPivot_220',
       [
         '220 Second wheel-1__Imported1',
         '220 Second wheel-1__Imported2',
         '220 Second wheel-1__Imported3',
         '220 Second wheel-1__Imported4'
       ],
-      secondLocalAnchor,
-      '220 Second wheel',
-      true
+      /220[\s_]/i,
+      secondLocalAnchor
     );
 
-    thirdPivot = buildPivotAtLocalAnchor(
+    // Roue moyenne (210) : inclut le pignon ET la planche de roue (Imported1..4 / sous-maillages)
+    thirdPivot = buildExplicitWheelPivot(
+      'thirdPivot_210',
       [
         '210 Third wheel-1__Imported1',
         '210 Third wheel-1__Imported2',
-        '210 Third wheel-1__Imported3'
+        '210 Third wheel-1__Imported3',
+        '210 Third wheel-1__Imported4'
       ],
-      thirdLocalAnchor,
-      '210 Third wheel',
-      true
+      /210[\s_]/i,
+      thirdLocalAnchor
     );
 
-    centrePivot = buildPivotAtLocalAnchor(
+    centrePivot = buildExplicitWheelPivot(
+      'centrePivot_201',
       [
         '201 Centre wheel-1__Imported1',
         '201 Centre wheel-1__Imported2',
         '201 Centre wheel-1__Imported3',
         '201 Centre wheel-1__Imported4'
       ],
-      centreLocalAnchor,
-      '201 Centre wheel',
-      true
+      /201[\s_]/i,
+      centreLocalAnchor
     );
 
-    barrelPivot = buildPivotAtLocalAnchor(
+    barrelPivot = buildExplicitWheelPivot(
+      'barrelPivot_180',
       [
         '180 Movement barrel complete-1__Imported1',
         '180 Movement barrel complete-1__Imported2',
         '180 Movement barrel complete-1__Imported3',
         '180 Movement barrel complete-1__Imported4'
       ],
-      barrelLocalAnchor,
-      '180 Movement barrel',
-      true
+      /180[\s_]/i,
+      barrelLocalAnchor
     );
 
     cannonPinionPivot = buildPivotAtLocalAnchor(
