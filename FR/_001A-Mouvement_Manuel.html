@@ -1827,24 +1827,28 @@
       );
       rendererTrain.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       rendererTrain.toneMapping = THREE.ACESFilmicToneMapping;
-      rendererTrain.toneMappingExposure = 1.25;
+      rendererTrain.toneMappingExposure = 1.12;
       trainContainer.appendChild(rendererTrain.domElement);
 
       const pmremTrain = new THREE.PMREMGenerator(rendererTrain);
       sharedEnvMap = pmremTrain.fromScene(new RoomEnvironment(), 0.04).texture;
       sceneTrain.environment = sharedEnvMap;
+      sceneTrain.environmentIntensity = 0.55;
 
-      const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-      keyLight.position.set(5, 8, 6);
-      sceneTrain.add(keyLight);
+      const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x334155, 1.15);
+      sceneTrain.add(hemiLight);
 
-      const rimLight = new THREE.DirectionalLight(0x9ec5ff, 1.2);
-      rimLight.position.set(-6, 4, -5);
-      sceneTrain.add(rimLight);
+      const frontKeyLight = new THREE.DirectionalLight(0xfffaf0, 1.35);
+      frontKeyLight.position.set(4, 6, 7);
+      sceneTrain.add(frontKeyLight);
 
-      const warmFill = new THREE.PointLight(0xffdf9e, 1.0, 20);
-      warmFill.position.set(0, -3, 4);
-      sceneTrain.add(warmFill);
+      const backKeyLight = new THREE.DirectionalLight(0xfff8e7, 1.35);
+      backKeyLight.position.set(-4, 5, -7);
+      sceneTrain.add(backKeyLight);
+
+      const sideFillLight = new THREE.DirectionalLight(0xdbeafe, 0.65);
+      sideFillLight.position.set(-6, -3, 3);
+      sceneTrain.add(sideFillLight);
 
       const controlsTrain = new OrbitControls(cameraTrain, rendererTrain.domElement);
       controlsTrain.enableDamping = true;
@@ -2118,6 +2122,12 @@
           trainRoot.traverse((child) => {
             if (child.isMesh) {
               if (child.material) {
+                if ('roughness' in child.material && child.material.roughness < 0.28) {
+                  child.material.roughness = 0.28;
+                }
+                if ('envMapIntensity' in child.material) {
+                  child.material.envMapIntensity = 0.6;
+                }
                 child.material.needsUpdate = true;
               }
               trainPickableMeshes.push(child);
