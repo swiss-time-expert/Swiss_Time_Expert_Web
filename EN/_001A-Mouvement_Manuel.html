@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert — 1. The Manual-Winding Movement: Energy & Barrel</title>
+  <title>Swiss Time Expert — The Manual-Winding Movement: Energy & Barrel</title>
   
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="shortcut icon" type="image/png" href="../favicon.png?v=2">
   <link rel="stylesheet" href="../_stile.css">
   
   <style>
-    /* Forced alignment to synchronize Header, Notebook, Navigation and Footer during zoom */
+    /* Allineamento forzato per sincronizzare Header, Notebook, Navigazione e Footer durante lo zoom */
     .header-card, .notebook-container, .btn-nav-row, footer {
       max-width: 1100px !important;
       margin-left: auto !important;
@@ -26,13 +26,13 @@
       padding-right: 12px;
     }
 
-    /* Language Switcher */
+    /* Stili per le Lingue */
     .lang-switcher { display: flex; gap: 8px; margin-right: 15px; }
     .lang-btn { background: rgba(255,255,255,0.15); color: #fff; text-decoration: none; padding: 5px 12px; border-radius: 6px; font-weight: 700; font-size: 9pt; border: 1px solid rgba(255,255,255,0.3); transition: all 0.2s; }
     .lang-btn:hover { background: rgba(255,255,255,0.3); }
     .lang-btn.active { background: #d9534f; border-color: #d9534f; box-shadow: 0 0 10px rgba(217, 83, 79, 0.5); pointer-events: none; }
 
-    /* Dropdown Menu */
+    /* Menu a Tendina */
     .dropdown { position: relative; display: inline-block; margin-right: 15px; }
     .dropbtn { background: rgba(255,255,255,0.15); color: #fff; text-decoration: none; padding: 6px 14px; border-radius: 6px; font-weight: 700; font-size: 10pt; border: 1px solid rgba(255,255,255,0.3); cursor: pointer; transition: all 0.2s; }
     .dropbtn:hover { background: rgba(255,255,255,0.3); }
@@ -42,7 +42,7 @@
     .dropdown-content a:hover { background-color: #e2e6ea; border-radius: 6px; color: #d9534f; }
     .dropdown:hover .dropdown-content { display: block; }
 
-    /* Technical documentation box with gold left bar */
+    /* Box di approfondimento con barra oro a sinistra */
     .tech-doc-box { 
       background: #f8f9fa; 
       border-left: 5px solid #b8860b; 
@@ -65,7 +65,7 @@
     .tech-table th { background-color: #1a365d; color: white; }
 
     /* =========================================================================
-       DARK STUDIO 3D VIEWER — KINEMATIC GOING TRAIN
+       VISUALIZZATORE 3D DARK STUDIO — CHAÎNE CINÉMATIQUE (TRENO DEL TEMPO)
        ========================================================================= */
     .train-studio-card {
       background: #0d131f;
@@ -130,6 +130,7 @@
       border: 1px solid #1e293b;
       position: relative;
       overflow: hidden;
+      touch-action: none;
     }
     #canvas-container-train.mode-pan {
       cursor: grab;
@@ -151,35 +152,47 @@
       left: 50%;
       transform: translateX(-50%);
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       justify-content: center;
       align-items: center;
-      gap: 6px;
-      background: rgba(13, 19, 31, 0.88);
+      gap: clamp(3px, 0.6vw, 7px);
+      background: rgba(13, 19, 31, 0.9);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(212, 175, 55, 0.45);
       border-radius: 10px;
-      padding: 7px 10px;
+      padding: clamp(5px, 0.7vw, 8px) clamp(7px, 1vw, 12px);
       z-index: 25;
-      max-width: calc(100% - 24px);
+      max-width: calc(100% - 16px);
+      overflow-x: auto;
+      scrollbar-width: none;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
     }
+    .train-hud-dock::-webkit-scrollbar {
+      display: none;
+    }
+    .train-hud-dock .train-btn {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: clamp(5px, 0.55vw, 7px) clamp(7px, 0.85vw, 12px);
+      font-size: clamp(0.72rem, 0.85vw, 0.84rem);
+    }
     .train-hud-sep {
+      flex: 0 0 auto;
       width: 1px;
-      height: 20px;
+      height: 18px;
       background: rgba(148, 163, 184, 0.25);
-      margin: 0 2px;
+      margin: 0 1px;
     }
     #canvas-container-train:fullscreen .train-hud-dock,
     #canvas-container-train:-webkit-full-screen .train-hud-dock {
-      bottom: 24px;
-      padding: 10px 14px;
+      bottom: 22px;
+      padding: 8px 14px;
       gap: 8px;
     }
     #canvas-container-train:fullscreen .train-hud-dock .train-btn,
     #canvas-container-train:-webkit-full-screen .train-hud-dock .train-btn {
-      padding: 9px 14px;
-      font-size: 0.92rem;
+      padding: 8px 13px;
+      font-size: 0.88rem;
     }
 
     #train-loader {
@@ -317,7 +330,100 @@
     }
 
     /* =========================================================================
-       EXTERNAL 3D "SANDWICH" EXPLODED VIEW — ETA 6498-1 (DARK STUDIO)
+       MODALITÀ MOBILE SOLO-TRENO (PORTRAIT PULITO CON SOLO CASETTA HOME IN ALTO A DX)
+       ========================================================================= */
+    .mobile-home-btn {
+      display: none;
+    }
+
+    html.ste-mobile-train-only,
+    html.ste-mobile-train-only body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      overflow: hidden !important;
+      background: #090d16 !important;
+    }
+
+    html.ste-mobile-train-only #mobile-rotate-guard,
+    html.ste-mobile-train-only .header-card,
+    html.ste-mobile-train-only .notebook-header,
+    html.ste-mobile-train-only .quick-section-bar,
+    html.ste-mobile-train-only #p1,
+    html.ste-mobile-train-only .handwritten-body > p,
+    html.ste-mobile-train-only .handwritten-body > h2,
+    html.ste-mobile-train-only .handwritten-body > ul,
+    html.ste-mobile-train-only .handwritten-body > div:not(.ste-container),
+    html.ste-mobile-train-only .handwritten-body > details,
+    html.ste-mobile-train-only .ste-grid,
+    html.ste-mobile-train-only .train-studio-header,
+    html.ste-mobile-train-only .train-hud-dock,
+    html.ste-mobile-train-only .floating-mini-nav,
+    html.ste-mobile-train-only .chapters-popup-menu,
+    html.ste-mobile-train-only #continuous-stream-sentinel,
+    html.ste-mobile-train-only footer {
+      display: none !important;
+    }
+
+    html.ste-mobile-train-only .notebook-container,
+    html.ste-mobile-train-only .handwritten-body,
+    html.ste-mobile-train-only .ste-container,
+    html.ste-mobile-train-only .train-studio-card {
+      margin: 0 !important;
+      padding: 0 !important;
+      max-width: 100vw !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      background: transparent !important;
+    }
+
+    html.ste-mobile-train-only #canvas-container-train {
+      width: 100vw !important;
+      height: 100dvh !important;
+      border: none !important;
+      border-radius: 0 !important;
+    }
+
+    html.ste-mobile-train-only .mobile-home-btn {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 10px) + 10px);
+      right: 14px;
+      z-index: 1200;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(13, 19, 31, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid #d4af37;
+      color: #ffd43b;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html.ste-mobile-train-only .mobile-home-btn:active {
+      transform: scale(0.94);
+      background: #19253c;
+    }
+
+    html.ste-mobile-train-only #train-spec-popup {
+      top: calc(env(safe-area-inset-top, 10px) + 10px);
+      left: 12px;
+      width: calc(100vw - 82px);
+      max-width: none;
+      padding: 12px 14px;
+    }
+
+    /* =========================================================================
+       FINESTRA ESTERNA VUE ÉCLATÉE "PANINO" ETA 6498-1 (DARK STUDIO)
        ========================================================================= */
     .eta-embed-card {
       background: #0d131f;
@@ -434,7 +540,7 @@
       color: #ffffff;
     }
 
-    /* Interactive Cycle Assembly Bench Section (Dark Studio) */
+    /* Sezione Atelier Interactif d'Assemblage (Dark Studio coerente) */
     .atelier-embed-card {
       background: #0d131f;
       border: 1px solid #24324a;
@@ -494,7 +600,6 @@
       background: #0b1933;
     }
 
-    /* Quick Section Bar */
     .quick-section-bar {
       display: flex;
       flex-wrap: wrap;
@@ -540,14 +645,423 @@
       border-color: #cbd5e1;
     }
 
-    /* Continuous Stream Sections (_001B, _001C, _001D) */
+    /* =========================================================================
+       STILI DELLE SEZIONI ACCODATE IN LETTURA CONTINUA (_001B, _001C, _001D)
+       ========================================================================= */
     .continuous-chapter-divider {
       margin: 42px 0 26px 0;
       padding-top: 22px;
       border-top: 2px solid #d4af37;
     }
 
-    /* Balanced Header (Titles left, Logo + Controls right) */
+    /* Box interni dentro .tech-doc-box */
+    .tech-doc-box div[style*="background: #fff"],
+    .tech-doc-box div[style*="background:#fff"] {
+      background: #131c2e !important;
+      border: 1px solid #263652 !important;
+      border-left: 4px solid #d4af37 !important;
+      border-radius: 8px !important;
+      color: #e2e8f0 !important;
+    }
+    .tech-doc-box div[style*="background: #fff"] p,
+    .tech-doc-box div[style*="background: #fff"] li {
+      color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] .tech-doc-box div[style*="background: #fff"],
+    html[data-theme="light"] .tech-doc-box div[style*="background:#fff"] {
+      background: #ffffff !important;
+      border-color: #dcdcdc !important;
+      border-left-color: #b8860b !important;
+      color: #1e293b !important;
+    }
+
+    /* Tabella dedicata ai rapporti di trasmissione */
+    .transmission-ratio-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 14px 0 18px 0;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .transmission-ratio-table th {
+      background: #19253c;
+      color: #ffd43b;
+      border-bottom: 2px solid #d4af37;
+      border-right: 1px solid #263652;
+      padding: 11px 14px;
+      text-align: left;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .transmission-ratio-table th:last-child,
+    .transmission-ratio-table td:last-child {
+      border-right: none;
+    }
+    .transmission-ratio-table td {
+      border-bottom: 1px solid #263652;
+      border-right: 1px solid #263652;
+      padding: 10px 14px;
+      color: #e2e8f0;
+    }
+    .transmission-ratio-table tr:last-child td {
+      border-bottom: none;
+    }
+    .transmission-ratio-table tr:nth-child(even) td {
+      background: #131c2e;
+    }
+    .transmission-ratio-table td:nth-child(3),
+    .transmission-ratio-table td:nth-child(4),
+    .transmission-ratio-table th:nth-child(3),
+    .transmission-ratio-table th:nth-child(4) {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .transmission-ratio-table td:nth-child(4) {
+      color: #ffd43b;
+      font-weight: 800;
+    }
+    html[data-theme="light"] .transmission-ratio-table {
+      background: #ffffff;
+      border-color: #b8860b;
+    }
+    html[data-theme="light"] .transmission-ratio-table th {
+      background: #132238;
+      color: #ffd43b;
+    }
+    html[data-theme="light"] .transmission-ratio-table td {
+      color: #1e293b;
+      border-color: #cbd5e1;
+    }
+    html[data-theme="light"] .transmission-ratio-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    html[data-theme="light"] .transmission-ratio-table td:nth-child(4) {
+      color: #9a6b00;
+    }
+    .table-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0 18px 0;
+    }
+
+    /* Banc d'Essai & Calibres Historiques */
+    .lab-interactive-box {
+      background: #131c2e !important;
+      border: 1px solid #263652 !important;
+      border-left: 4px solid #d4af37 !important;
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-top: 26px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      color: #e2e8f0;
+    }
+    .lab-interactive-box h3 {
+      color: #ffd43b !important;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45) !important;
+    }
+    .lab-interactive-box .intro {
+      color: #cbd5e1 !important;
+    }
+    .gear-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #0d131f !important;
+      padding: 11px 15px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #263652 !important;
+    }
+    .gear-row[style*="background: #eef2f7"],
+    .gear-row[style*="background: #e8f4fd"] {
+      background: #19253c !important;
+      border-color: rgba(212, 175, 55, 0.45) !important;
+    }
+    .gear-label {
+      font-weight: 700;
+      color: #f8fafc !important;
+      font-size: 0.9rem;
+    }
+    .gear-select, .gear-input {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #3b4c66 !important;
+      font-weight: 700;
+      color: #ffd43b !important;
+      background: #131c2e !important;
+      font-size: 0.92rem;
+    }
+    .lab-interactive-box .results-box {
+      background: #0d131f !important;
+      border: 1px solid #d4af37 !important;
+      border-radius: 8px;
+    }
+    .lab-interactive-box .results-box h4,
+    .lab-interactive-box .gauge-title {
+      color: #ffd43b !important;
+    }
+    .lab-interactive-box .result-value {
+      background: #131c2e !important;
+      color: #ffd43b !important;
+      border: 1px solid #263652 !important;
+    }
+    .gauge-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #131c2e !important;
+      border: 1px solid #263652 !important;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 20px;
+    }
+    .clock-dial {
+      position: relative;
+      width: 180px;
+      height: 90px;
+      border-top-left-radius: 90px;
+      border-top-right-radius: 90px;
+      background: linear-gradient(90deg, rgba(59,130,246,0.22) 0%, rgba(212,175,55,0.22) 50%, rgba(239,68,68,0.22) 100%);
+      border: 2px solid #d4af37;
+      border-bottom: none;
+      overflow: hidden;
+    }
+    .dial-mark-center {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      height: 15px;
+      background: #ffd43b;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+    .dial-mark {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      height: 8px;
+      background: #94a3b8;
+      transform-origin: bottom center;
+    }
+    .needle {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      height: 75px;
+      background: #ffd43b;
+      transform-origin: bottom center;
+      transform: translateX(-50%) rotate(0deg);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 4px 4px 0 0;
+      z-index: 3;
+    }
+    .needle::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      background: #ffd43b;
+      border-radius: 50%;
+      border: 2px solid #0d131f;
+    }
+    .dial-labels {
+      display: flex;
+      justify-content: space-between;
+      width: 200px;
+      font-size: 0.8em;
+      color: #cbd5e1;
+      font-weight: bold;
+      margin-top: 6px;
+    }
+
+    /* =========================================================================
+       VISUALIZZATORE 3D ÉCHAPPEMENT (Dark Atelier)
+       ========================================================================= */
+    .esc-studio-card {
+      background: #0d131f !important;
+      border: 1px solid #263652 !important;
+      border-top: 3px solid #d4af37 !important;
+      border-radius: 10px !important;
+      padding: 18px !important;
+      margin: 24px 0 !important;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+      color: #f1f5f9 !important;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    }
+    .esc-studio-header {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 10px !important;
+      margin-bottom: 12px !important;
+    }
+    .esc-studio-title {
+      margin: 0 !important;
+      font-size: 1.05rem !important;
+      font-weight: 700 !important;
+      color: #ffd43b !important;
+      border: none !important;
+      padding: 0 !important;
+    }
+    .esc-studio-hint {
+      margin: 3px 0 0 0 !important;
+      font-size: 0.8rem !important;
+      color: #cbd5e1 !important;
+    }
+    #canvas-container-escapement {
+      width: 100% !important;
+      height: 480px !important;
+      min-height: 480px !important;
+      background: radial-gradient(circle at center, #1b263b 0%, #090d16 100%) !important;
+      border-radius: 8px !important;
+      border: 1px solid #263652 !important;
+      position: relative !important;
+      overflow: hidden !important;
+      display: block !important;
+    }
+    #canvas-container-escapement canvas {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
+    #canvas-container-escapement.mode-pan { cursor: grab !important; }
+    #canvas-container-escapement.mode-pan:active { cursor: grabbing !important; }
+    #canvas-container-escapement:fullscreen,
+    #canvas-container-escapement:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      border-radius: 0 !important;
+      border: none !important;
+    }
+    #canvas-container-escapement .esc-hud-dock {
+      position: absolute !important;
+      bottom: 14px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 6px !important;
+      width: auto !important;
+      background: rgba(13, 19, 31, 0.9) !important;
+      backdrop-filter: blur(8px) !important;
+      border: 1px solid rgba(212, 175, 55, 0.5) !important;
+      border-radius: 10px !important;
+      padding: 7px 10px !important;
+      z-index: 25 !important;
+      max-width: calc(100% - 24px) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
+    }
+    #canvas-container-escapement .esc-hud-sep {
+      width: 1px !important;
+      height: 20px !important;
+      background: rgba(148, 163, 184, 0.25) !important;
+      margin: 0 2px !important;
+    }
+    #canvas-container-escapement .esc-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: auto !important;
+      background: rgba(30, 41, 59, 0.92) !important;
+      color: #f8fafc !important;
+      border: 1px solid #3b4c66 !important;
+      padding: 6px 11px !important;
+      border-radius: 6px !important;
+      font-size: 0.8rem !important;
+      font-weight: 600 !important;
+      line-height: 1.2 !important;
+      cursor: pointer !important;
+      user-select: none !important;
+      white-space: nowrap !important;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s !important;
+    }
+    #canvas-container-escapement .esc-btn:hover {
+      background: #2c3e55 !important;
+      border-color: #d4af37 !important;
+    }
+    #canvas-container-escapement .esc-btn:active { transform: scale(0.96) !important; }
+    #canvas-container-escapement .esc-btn.active {
+      background: #b8860b !important;
+      border-color: #f3c64f !important;
+      color: #ffffff !important;
+    }
+    .esc-studio-caption {
+      text-align: center !important;
+      font-size: 0.84rem !important;
+      color: #cbd5e1 !important;
+      margin: 10px 0 0 0 !important;
+      font-style: italic !important;
+    }
+    #esc-loader {
+      position: absolute !important;
+      inset: 0 !important;
+      background: rgba(9, 13, 22, 0.92) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      z-index: 30 !important;
+      color: #e2e8f0 !important;
+      font-size: 0.9rem !important;
+      font-weight: 600 !important;
+      transition: opacity 0.35s ease !important;
+    }
+    .esc-spinner {
+      width: 34px !important;
+      height: 34px !important;
+      border: 3px solid rgba(255,255,255,0.15) !important;
+      border-top-color: #ffd43b !important;
+      border-radius: 50% !important;
+      animation: escSpin 0.85s linear infinite !important;
+      margin-bottom: 10px !important;
+    }
+    @keyframes escSpin { to { transform: rotate(360deg); } }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      background: #0d131f !important;
+      border: 1px solid #d4af37 !important;
+      border-radius: 10px !important;
+      margin: 16px 0 !important;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35) !important;
+    }
+    .table-responsive .table-custom th {
+      background: #19253c !important;
+      color: #ffd43b !important;
+      border-color: #263652 !important;
+    }
+    .table-responsive .table-custom td {
+      background: #0d131f !important;
+      color: #e2e8f0 !important;
+      border-color: #263652 !important;
+    }
+    .table-responsive .table-custom tr:nth-child(even) td {
+      background: #131c2e !important;
+    }
+
+    /* =========================================================================
+       TESTATA BILANCIATA (TITOLI A SX, LOGO + COMANDI A DX) & RESPONSIVE
+       ========================================================================= */
     .header-card {
       display: flex !important;
       flex-direction: row !important;
@@ -622,7 +1136,9 @@
       .header-left-block h1 { font-size: 1.25rem !important; }
     }
 
-    /* Dark Atelier contrast for formulas and cards */
+    /* =========================================================================
+       CONTRASTO DARK ATELIER SU SCHEDE, TABELLE E FORMULE (INCLUSO CAP. 10)
+       ========================================================================= */
     .formula-math {
       display: block !important;
       margin: 8px 0 !important;
@@ -634,8 +1150,34 @@
       border-radius: 6px !important;
     }
 
+    .spiral-profile-card {
+      display: flex !important;
+      align-items: center !important;
+      gap: 24px !important;
+      flex-wrap: wrap !important;
+      background: #131c2e !important;
+      border: 1px solid #263652 !important;
+      border-left: 4px solid #d4af37 !important;
+      border-radius: 8px !important;
+      padding: 20px !important;
+      margin: 18px 0 24px 0 !important;
+      color: #e2e8f0 !important;
+    }
+    .spiral-profile-card li {
+      color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] .spiral-profile-card {
+      background: #ffffff !important;
+      border-color: #dcdcdc !important;
+      border-left-color: #b8860b !important;
+      color: #1e293b !important;
+    }
+    html[data-theme="light"] .spiral-profile-card li {
+      color: #1e293b !important;
+    }
+
     /* =========================================================================
-       COLLAPSIBLE FLOATING MENU (BOTTOM-RIGHT): ARROW TOGGLE + HOME + 1..12 + 3D
+       MENU FLOTTANTE A SCOMPARSA IN BASSO A DESTRA: FRECCETTA + HOME + 1..12 + 3D
        ========================================================================= */
     .floating-mini-nav {
       position: fixed;
@@ -684,7 +1226,6 @@
       border-radius: 10px;
       padding: 8px;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
-      transition: opacity 0.18s ease, transform 0.18s ease;
     }
     .floating-mini-nav.collapsed .mini-nav-panel {
       display: none;
@@ -719,7 +1260,7 @@
       margin: 2px 0;
     }
 
-    /* Chapters 1..12 Popup Submenu */
+    /* Pop-up sottomenu Capitoli 1..12 */
     .chapters-popup-menu {
       position: fixed;
       right: 175px;
@@ -794,9 +1335,100 @@
     [id] {
       scroll-margin-top: 24px;
     }
+  
+    .mobile-back-btn {
+      display: none;
+    }
+    .mobile-load-train-btn {
+      display: none;
+    }
+    html.ste-mobile-train-only .mobile-back-btn.visible-back {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 10px) + 10px);
+      right: 66px;
+      z-index: 1200;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(13, 19, 31, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid #d4af37;
+      color: #ffd43b;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      -webkit-tap-highlight-color: transparent;
+    }
+    html.ste-mobile-chapter-mode,
+    html.ste-mobile-chapter-mode body {
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden !important;
+      background: #0d131f !important;
+    }
+    html.ste-mobile-chapter-mode #mobile-rotate-guard,
+    html.ste-mobile-chapter-mode .floating-mini-nav,
+    html.ste-mobile-chapter-mode .chapters-popup-menu,
+    html.ste-mobile-chapter-mode #continuous-stream-sentinel {
+      display: none !important;
+    }
+    html.ste-mobile-chapter-mode .mobile-load-train-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px auto 18px auto;
+      padding: 12px 20px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+      color: #090d16;
+      border: 1px solid #ffe066;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+    }
+
   </style>
 
-  <!-- Single shared Import Map for Three.js r160 -->
+  <!-- Rilevamento mobile immediato prima del rendering: nasconde il guardiano di rotazione e isola il solo 3D del treno -->
+  <script>
+    (function () {
+      function detectMobileDevice() {
+        const coarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        const smallScreen = Math.min(window.screen.width || window.innerWidth, window.screen.height || window.innerHeight) <= 768;
+        const uaMobile = /Android|iPhone|iPod|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent || '');
+        const touchCapable = ('ontouchstart' in window) || (navigator.maxTouchPoints && navigator.maxTouchPoints > 0);
+        return Boolean((uaMobile || (coarsePointer && touchCapable)) && (smallScreen || uaMobile));
+      }
+
+      window.__STE_IS_MOBILE__ = detectMobileDevice();
+      const hashLower = (window.location.hash || '').toLowerCase();
+      const searchLower = (window.location.search || '').toLowerCase();
+      const isDirectTrainLink = hashLower.includes('canvas-container-train') ||
+        hashLower.includes('train-3d-section') ||
+        searchLower.includes('view=train') ||
+        searchLower.includes('mode=train');
+
+      window.__STE_MOBILE_DIRECT_TRAIN__ = Boolean(window.__STE_IS_MOBILE__ && isDirectTrainLink);
+      window.__STE_MOBILE_DEFER_TRAIN__ = Boolean(window.__STE_IS_MOBILE__ && !isDirectTrainLink);
+
+      if (window.__STE_IS_MOBILE__) {
+        document.documentElement.classList.remove('ste-portrait-locked');
+        if (window.__STE_MOBILE_DIRECT_TRAIN__) {
+          document.documentElement.classList.add('ste-mobile-train-only');
+        } else {
+          document.documentElement.classList.add('ste-mobile-chapter-mode');
+        }
+      }
+    })();
+  </script>
+
+  <!-- Import Map unico per Three.js r160 -->
   <script type="importmap">
     {
       "imports": {
@@ -808,19 +1440,23 @@
 </head>
 <body>
 
+  <!-- Unica casetta in alto a destra su mobile per tornare alla Home -->
+  <a href="index.html" class="mobile-home-btn" title="Home" aria-label="Back to home">🏠</a>
+  <button type="button" class="mobile-back-btn" id="mobile-back-btn" title="Back to chapter" aria-label="Back to chapter">←</button>
+
   <div id="mobile-rotate-guard" aria-live="polite">
     <div class="rotate-guard-card">
       <div class="rotate-guard-icon">↻</div>
-      <div class="rotate-guard-title">Rotate your device horizontally</div>
-      <div class="rotate-guard-text">Landscape mode is recommended for viewing diagrams and 3D models on mobile.</div>
+      <div class="rotate-guard-title">Rotate your device to landscape mode</div>
+      <div class="rotate-guard-text">Landscape mode is recommended to view diagrams and 3D models on mobile.</div>
     </div>
   </div>
 
   <div class="header-card">
     <div class="header-left-block">
-      <div class="badge">Haute Horlogerie — Federal Diploma</div>
-      <h1>1. The Manual-Winding Movement: How Does a Mechanical Watch Work?</h1>
-      <p class="subtitle">Watchmaking Expertise Course — Energy, Barrel &amp; Going Train</p>
+      <div class="badge">Haute Horlogerie — Swiss Federal Diploma</div>
+      <h1>The Manual-Winding Movement</h1>
+      <p class="subtitle">Horological Expertise Course — Energy, Barrel &amp; Gear Train</p>
     </div>
 
     <div class="header-right-block">
@@ -835,19 +1471,19 @@
           <a href="../DE/_001A-Mouvement_Manuel.html" class="lang-btn">DE</a>
         </div>
 
-        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Switch between dark and light theme">Light</button>
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Basculer entre thème sombre et clair">Light</button>
 
         <div class="dropdown">
           <button class="dropbtn">☰ Menu</button>
           <div class="dropdown-content">
             <a href="_001A-Mouvement_Manuel.html">1. The Manual-Winding Movement</a>
             <a href="_002-la-montre-automatique.html">2. The Automatic Watch</a>
-            <a href="_003-Horloge_Electronique.html">3. Electronic Clock &amp; Quartz</a>
-            <a href="_004-Complications.html">4. Complications</a>
-            <a href="_005-Familles_Matieres.html">5. Material Families</a>
+            <a href="_003-Horloge_Electronique.html">3. Electronic &amp; Quartz Watch</a>
+            <a href="_004-Complications.html">4. Watch Complications</a>
+            <a href="_005-Familles_Matieres.html">5. Families of Materials</a>
             <a href="_006-Fhasses_Fabrication.html">6. Manufacturing Phases &amp; Technologies</a>
-            <a href="_007-Habillage.html">7. Watch Exterior (Casing)</a>
-            <a href="_008-Histoire_Mesure_Temps.html">8. History of Time Measurement</a>
+            <a href="_007-Habillage.html">7. Watch Exterior &amp; Casing</a>
+            <a href="_008-Histoire_Mesure_Temps.html">8. History of Timekeeping</a>
           </div>
         </div>
       </div>
@@ -858,27 +1494,27 @@
     
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Module 01: Energy, Barrel &amp; Kinematic Train</h2>
+        <h2 class="handwritten-heading">The Mechanical Movement: Energy, Barrel &amp; Kinematic Chain</h2>
       </div>
-      <div class="tag-chic">✍️ Lecture Notes &amp; Diagrams</div>
+      <div class="tag-chic">✍️ Course Notes &amp; Diagrams</div>
     </div>
 
     <div class="handwritten-body" id="course-content-area">
 
-      <nav class="quick-section-bar" aria-label="Quick section navigation">
-        <span class="quick-section-label">Quick Jumps:</span>
+      <nav class="quick-section-bar" aria-label="Quick chapter navigation">
+        <span class="quick-section-label">Sections:</span>
         <a href="#p1" class="quick-section-link">Block Diagram</a>
         <a href="#eta-6498-section" class="quick-section-link">ETA 6498-1 (3D)</a>
-        <a href="#atlas-cinematique-section" class="quick-section-link">X-Ray &amp; Kinematics</a>
+        <a href="#atlas-cinematique-section" class="quick-section-link">Kinematics &amp; X-Ray</a>
         <a href="#barillet" class="quick-section-link">Barrel</a>
         <a href="#croix-de-malte" class="quick-section-link">Maltese Cross &amp; Fusee</a>
         <a href="#p4" class="quick-section-link" data-jump-part="0">Nivaflex®</a>
-        <a href="#p5" class="quick-section-link" data-jump-part="0">Going Train</a>
+        <a href="#p5" class="quick-section-link" data-jump-part="0">Transmission &amp; Gear Train</a>
         <a href="#banc-essai" class="quick-section-link" data-jump-part="0">Test Bench</a>
       </nav>
 
-      <h2 id="p1">1. Block Diagram of the Mechanical Movement: Architecture and Fundamental Principles</h2>
-      <p>The block diagram defines the fundamental functional architecture of the manual-winding mechanical watch. The accumulated energy is transmitted, distributed, and regulated continuously:</p>
+      <h2 id="p1">1. Block Diagram of the Mechanical Movement</h2>
+      <p>The block diagram defines the fundamental functional architecture of the manual-winding mechanical watch. Stored energy is continuously transmitted, distributed, and regulated:</p>
 
       <style>
         .ste-container { max-width: 1000px; margin: 0 auto; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
@@ -890,30 +1526,31 @@
         @media (max-width: 768px) { .ste-grid { grid-template-columns: 1fr; gap: 15px; } }
       </style>
 
-      <!-- 1. 3D INTERACTIVE GOING TRAIN VIEWER -->
+      <!-- 1. MODELLO 3D INTERATTIVO DEL TRENO IN ALTO -->
       <div class="ste-container">
         <div class="train-studio-card" id="train-3d-section">
           <div class="train-studio-header">
             <div>
-              <h3 class="train-studio-title">⚙️ Interactive 3D Kinematic Train — Haute Horlogerie Finish</h3>
-              <p class="train-studio-hint" id="train-mode-hint">Click a part: component card • Drag: rotate • 🔍 + / − buttons: zoom</p>
+              <h3 class="train-studio-title">⚙️ Interactive 3D Kinematic Chain — Haute Horlogerie Finishing</h3>
+              <p class="train-studio-hint" id="train-mode-hint">Click a part: technical sheet • Drag: rotate • Buttons 🔍 + / −: zoom</p>
             </div>
+            <button type="button" class="mobile-load-train-btn" id="mobile-load-train-btn">⚙️ Load Going Train (3D)</button>
           </div>
 
           <div id="canvas-container-train">
             <div id="train-loader">
               <div class="train-spinner"></div>
-              <div id="train-loader-text">Loading 3D kinematic train...</div>
+              <div id="train-loader-text">Loading 3D model...</div>
             </div>
 
             <div id="train-spec-popup" role="dialog" aria-live="polite">
               <div class="train-popup-top">
-                <span class="train-popup-badge">Component Card</span>
+                <span class="train-popup-badge">Component Sheet</span>
                 <button type="button" class="train-popup-close" id="train-popup-close" aria-label="Close">✕</button>
               </div>
               <div class="train-popup-title" id="train-popup-name">—</div>
               <div class="train-popup-row">
-                <span class="train-popup-key">Number of teeth (Z)</span>
+                <span class="train-popup-key">Tooth Count (Z)</span>
                 <span class="train-popup-val" id="train-popup-teeth">—</span>
               </div>
               <div class="train-popup-row">
@@ -927,15 +1564,15 @@
             </div>
 
             <div class="train-hud-dock">
-              <button type="button" class="train-btn active" id="train-tool-orbit" title="Rotate model">⟳ Orbit</button>
-              <button type="button" class="train-btn" id="train-tool-pan" title="Pan laterally">✋ Pan</button>
+              <button type="button" class="train-btn active" id="train-tool-orbit" title="Rotate model">⟳ Rotate</button>
+              <button type="button" class="train-btn" id="train-tool-pan" title="Pan view">✋ Pan</button>
               <span class="train-hud-sep"></span>
-              <button type="button" class="train-btn" id="train-zoom-in" title="Zoom in (hold to zoom)">🔍 +</button>
-              <button type="button" class="train-btn" id="train-zoom-out" title="Zoom out (hold to zoom)">🔍 −</button>
+              <button type="button" class="train-btn" id="train-zoom-in" title="Zoom in (press and hold)">🔍 +</button>
+              <button type="button" class="train-btn" id="train-zoom-out" title="Zoom out (press and hold)">🔍 −</button>
               <span class="train-hud-sep"></span>
               <button type="button" class="train-btn active" id="train-autorotate-btn" title="Auto-rotate">↻ Auto</button>
               <button type="button" class="train-btn" id="train-reset-btn" title="Reset view">Center</button>
-              <button type="button" class="train-btn" id="train-fullscreen-btn" title="Full Screen">⛶ Full Screen</button>
+              <button type="button" class="train-btn" id="train-fullscreen-btn" title="Full screen">⛶ Full Screen</button>
             </div>
           </div>
         </div>
@@ -943,44 +1580,44 @@
         <div class="ste-grid">
           <div class="ste-card">
             <div class="ste-step">Step 1: Energy</div>
-            <h3 class="ste-title">The Mainspring &amp; Barrel</h3>
-            <p class="ste-text">The engine of the watch. The mainspring, housed inside the drum (1), stores mechanical energy during winding.</p>
+            <h3 class="ste-title">Mainspring &amp; Barrel</h3>
+            <p class="ste-text">The power source of the watch. The mainspring, housed inside the barrel drum (1), stores mechanical energy when wound.</p>
           </div>
           <div class="ste-card">
             <div class="ste-step">Step 2: Transmission</div>
             <h3 class="ste-title">The Going Train</h3>
-            <p class="ste-text">Force multiplication. The gear train (2) routes the energy forward.</p>
+            <p class="ste-text">Speed multiplication and torque transfer. The gear train (2) delivers energy from the barrel to the escapement.</p>
           </div>
           <div class="ste-card">
             <div class="ste-step">Step 3: Distribution</div>
             <h3 class="ste-title">The Escapement</h3>
-            <p class="ste-text">Cinematic converter. The escape wheel (3) transforms continuous rotation into impulses.</p>
+            <p class="ste-text">The kinematic converter. The escape wheel (3) converts continuous rotary motion into discrete impulses.</p>
           </div>
           <div class="ste-card">
             <div class="ste-step">Step 4: Regulation</div>
             <h3 class="ste-title">The Oscillator</h3>
-            <p class="ste-text">The isochronous heart. The balance-spring assembly (4) dictates the absolute rhythm.</p>
+            <p class="ste-text">The isochronous heart. The balance wheel and hairspring assembly (4) governs the timekeeping rate.</p>
           </div>
         </div>
       </div>
 
-      <!-- 1B. EXTERNAL 3D "SANDWICH" EXPLODED VIEW — CALIBRE ETA 6498-1 -->
+      <!-- 1B. FINESTRA ESTERNA VUE ÉCLATÉE 3D "PANINO" — CALIBRE ETA 6498-1 -->
       <div class="eta-embed-card" id="eta-6498-section">
         <div class="eta-embed-top">
           <div>
-            <h3 class="eta-embed-title">🔧 Interactive 3D Exploded View — Calibre ETA 6498-1 (Savonnette / Wristwatch Architecture)</h3>
-            <p class="eta-embed-sub">"Sandwich" layer opening • Pallet &amp; impulse jewels integral with parts • Screws extracted outward</p>
+            <h3 class="eta-embed-title">🔧 Interactive 3D Exploded View — Calibre ETA 6498-1 (Hunter / Wristwatch Architecture)</h3>
+            <p class="eta-embed-sub">Layered axial expansion • Pallet stones &amp; impulse jewel integrated • Screws extracted outward</p>
           </div>
           <button type="button" id="eta-fullscreen-btn" class="eta-open-link" style="cursor:pointer;">⛶ Full Screen</button>
         </div>
 
         <div class="eta-specs-strip">
-          <span class="eta-spec-pill">Ø 36.60 mm (16 ½''')</span>
+          <span class="eta-spec-pill">Ø 36,60 mm (16 ½''')</span>
           <span class="eta-spec-pill">Height: 4.50 mm</span>
           <span class="eta-spec-pill">18,000 vph (2.5 Hz)</span>
           <span class="eta-spec-pill">Power Reserve: 46 h</span>
           <span class="eta-spec-pill">17 Jewels</span>
-          <span class="eta-spec-pill">Lift: 44° • ETACHRON &amp; INCABLOC</span>
+          <span class="eta-spec-pill">Lift Angle: 44° • ETACHRON &amp; INCABLOC</span>
         </div>
 
         <iframe
@@ -992,71 +1629,45 @@
         </iframe>
 
         <div class="eta-credits-box">
-          <strong>Architecture note &amp; credits:</strong> The <strong>ETA 6497-1</strong> (<em>Lepine</em>, crown and small seconds at 180°) and <strong>ETA 6498-1</strong> (<em>Savonnette</em>, crown at 3 o'clock and small seconds at 6 o'clock at 90°) family shares the same functional components, dimensions, and lubrication rules. Reference CAD model <em>ETA 6498-1 Complete Watch Movement</em> available on
+          <strong>Architecture Note &amp; Credits:</strong> The <strong>ETA 6497-1</strong> (<em>Lépine</em>, stem and small seconds at 180°) and <strong>ETA 6498-1</strong> (<em>Hunter / Savonnette</em>, stem at 3 o'clock and small seconds at 6 o'clock at 90°) share the same functional components, dimensions, and lubrication specifications. Reference CAD model <em>ETA 6498-1 Complete Watch Movement</em> available on
           <a href="https://grabcad.com/library/eta-6498-1-complete-watch-movement-1" target="_blank" rel="noopener noreferrer">GrabCAD (community library)</a>.
-          Interactive 3D integration and educational notes created for <strong>Swiss Time Expert</strong>.
+          Interactive 3D integration and educational sheets created for <strong>Swiss Time Expert</strong>.
         </div>
       </div>
 
-      <!-- 1C. INTERACTIVE 3D CYCLE ASSEMBLY BENCH — CALIBRE ETA 6498-1 -->
+      <!-- 2. ATELIER INTERACTIF D'ASSEMBLAGE PAR CYCLES -->
       <div class="atelier-embed-card" id="atelier-assemblage-section">
         <div class="atelier-embed-top">
           <div>
-            <h3 class="atelier-embed-title">🛠️ Practical 3D Exercise — Movement Assembly by Cycles (ETA 6498-1)</h3>
-            <p class="atelier-embed-sub">Pick each component on the bench (touch or mouse) and place it on the mainplate: screws seat automatically.</p>
+            <h3 class="atelier-embed-title">🛠️ Practical 3D Exercise — Sequential Movement Assembly (ETA 6498-1)</h3>
+            <p class="atelier-embed-sub">Select each component on the workbench (touch or mouse) and fit it onto the mainplate: screws drop into place automatically.</p>
           </div>
-          <a href="assemblage-eta6498.html" target="_blank" rel="noopener noreferrer" class="atelier-open-link">↗ Open Bench in Full Tab</a>
+          <a href="assemblage-eta6498.html" target="_blank" rel="noopener noreferrer" class="atelier-open-link">↗ Open workshop full page</a>
         </div>
 
         <iframe
           src="assemblage-eta6498.html"
           class="atelier-iframe"
-          title="Virtual 3D Bench — Interactive Cycle Assembly Calibre ETA 6498-1"
+          title="3D Virtual Assembly Workshop — Calibre ETA 6498-1"
           allow="fullscreen"
           loading="lazy">
         </iframe>
       </div>
 
-      <!-- 2. STATIC IMAGE WITH PINS -->
-      <div class="img-always-visible" style="background: #fff; border: 1px solid #dcdcdc; border-radius: 8px; padding: 15px; margin-bottom: 25px;">
-        <div class="interactive-wrapper" style="position: relative; width: 100%;">
-          <img src="../chaine-cinematique-mecanique.png" alt="Complete kinematic chain" style="width: 100%; height: auto; display: block; border-radius: 4px;">
-          <div class="pin-marker" style="top: 14%; left: 49%; position: absolute; z-index: 5;">1</div>
-          <div class="pin-marker" style="top: 46%; left: 51%; position: absolute; z-index: 5;">2</div>
-          <div class="pin-marker" style="top: 41%; left: 33%; position: absolute; z-index: 5;">3</div>
-          <div class="pin-marker" style="top: 56%; left: 44%; position: absolute; z-index: 5;">4</div>
-          <div class="pin-marker" style="top: 72%; left: 32%; position: absolute; z-index: 5;">5</div>
-          <div class="pin-marker" style="top: 76%; left: 59%; position: absolute; z-index: 5;">8</div>
-          <div class="pin-marker" style="top: 64%; left: 60%; position: absolute; z-index: 5;">9</div>
-          <div class="pin-marker" style="top: 38%; left: 81%; background: #1b365d; position: absolute; z-index: 5;">⚙️</div>
-        </div>
-      </div>
-
-      <div class="legend-grid">
-        <div class="legend-item"><span class="badge-mini">1</span> Barrel</div>
-        <div class="legend-item"><span class="badge-mini">2</span> Center wheel</div>
-        <div class="legend-item"><span class="badge-mini">3</span> Third wheel</div>
-        <div class="legend-item"><span class="badge-mini">4</span> Fourth (seconds) wheel</div>
-        <div class="legend-item"><span class="badge-mini">5</span> Escape wheel</div>
-        <div class="legend-item"><span class="badge-mini">8</span> Balance wheel</div>
-        <div class="legend-item"><span class="badge-mini">9</span> Hairspring</div>
-        <div class="legend-item"><span class="badge-mini" style="background:#1b365d;">⚙️</span> Winding mechanism</div>
-      </div>
-
       <details class="image-popover">
-        <summary>📷 ORIGINAL MANUSCRIPT SHEET (01-02) — Block Diagram &amp; Introduction</summary>
-        <div class="img-container"><img src="../01-02 Scema Bloc-Energie-Trasmission-Distribution-Regulation.jpg" alt="Sheet 01-02"></div>
+        <summary>📷 ORIGINAL HANDWRITTEN SHEET (01-02) — Block Diagram &amp; Introduction</summary>
+        <div class="img-container"><img src="../01-02 Scema Bloc-Energie-Trasmission-Distribution-Regulation.jpg" alt="Fiche 01-02"></div>
       </details>
 
-      <!-- 1D. EXTERNAL 3D ATLAS X-RAY & KINEMATICS — CALIBRE ETA 6498-1 -->
+      <!-- 1C. FINESTRA ESTERNA ATLAS CINÉMATIQUE & RAYONS X — CALIBRE ETA 6498-1 -->
       <div class="eta-embed-card" id="atlas-cinematique-section">
         <div class="eta-embed-top">
           <div>
-            <h3 class="eta-embed-title">🩻 X-Ray &amp; Kinematics — Calibre ETA 6498-1</h3>
-            <p class="eta-embed-sub">Mainplate X-ray view • Slow-motion running, TIC/TAC escapement, winding &amp; hand-setting</p>
+            <h3 class="eta-embed-title">🩻 X-Ray View &amp; Kinematics — Calibre ETA 6498-1</h3>
+            <p class="eta-embed-sub">Mainplate X-ray view • Slow-motion running, TIC/TAC escapement, winding and hand-setting</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <a href="atlas/atlas-cornice-eta6498.html" target="_blank" rel="noopener noreferrer" class="eta-open-link">↗ Full Tab</a>
+            <a href="atlas/atlas-cornice-eta6498.html" target="_blank" rel="noopener noreferrer" class="eta-open-link">↗ Full page</a>
             <button type="button" id="atlas-fullscreen-btn" class="eta-open-link" style="cursor:pointer;">⛶ Full Screen</button>
           </div>
         </div>
@@ -1065,121 +1676,125 @@
           src="atlas/atlas-cornice-eta6498.html"
           class="eta-iframe"
           style="height: 680px;"
-          title="X-Ray & Kinematics — Calibre ETA 6498-1"
+          title="X-Ray View & Kinematics — Calibre ETA 6498-1"
           allow="fullscreen"
           loading="lazy">
         </iframe>
       </div>
 
-      <h2 id="barillet">2. Motor Organ (Energy): The Barrel &amp; Winding Systems</h2>
-      <p>The barrel is the central component for storing potential energy in a mechanical movement. The assembly consists of four fundamental elements:</p>
+      <h2 id="barillet">2. Power Source (Energy): The Barrel &amp; Winding Systems</h2>
+      <p>The barrel is the central potential-energy storage unit of a mechanical movement. The assembly consists of four fundamental components:</p>
       <ul>
-        <li><strong>The Drum:</strong> Cylindrical box housing the spring and bearing the outer teeth that mesh with the center pinion.</li>
-        <li><strong>The Mainspring:</strong> Elastic blade wound inside, whose outer end is fixed to the inner wall of the drum.</li>
-        <li><strong>The Barrel Arbor:</strong> Pivoting axis between the bridge and mainplate, equipped with a hook for the inner attachment of the mainspring.</li>
-        <li><strong>The Cover:</strong> Closing element ensuring axial guidance of the arbor and protecting the mechanism from dust.</li>
+        <li><strong>The Barrel Drum:</strong> Cylindrical housing containing the mainspring and carrying the outer teeth that mesh with the center pinion.</li>
+        <li><strong>The Mainspring:</strong> Elastic ribbon coiled inside, whose outer end is anchored against the inner wall of the drum.</li>
+        <li><strong>The Barrel Arbor:</strong> Shaft pivoting between the barrel bridge and mainplate, fitted with a hub and hook for the inner end of the spring.</li>
+        <li><strong>The Barrel Cover:</strong> Snap-fit lid ensuring axial guidance of the arbor and protecting the mechanism from dust.</li>
       </ul>
 
-      <!-- 3. INTERACTIVE 3D BARREL -->
+      <!-- 3. MODULE 3D BARILLET — TRAVAUX EN COURS (STAND-BY) -->
       <div class="img-always-visible">
-        <div class="interactive-wrapper" style="position: relative; background: #ffffff; border: 1px solid #dcdcdc; border-radius: 8px; padding: 15px;">
-          
-          <div id="canvas-container-barillet" style="width: 100%; height: 450px; background-color: #ffffff; border-radius: 8px; position: relative; overflow: hidden;">
-            <div id="label-arbre" style="position: absolute; display: none; background: #1a365d; color: #fff; padding: 4px 8px; font-size: 11px; font-weight: bold; border-radius: 4px; pointer-events: none; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">1. Arbor &amp; Pinion</div>
-            <div id="label-tambour" style="position: absolute; display: none; background: #1a365d; color: #fff; padding: 4px 8px; font-size: 11px; font-weight: bold; border-radius: 4px; pointer-events: none; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">1. Drum &amp; Wheel</div>
-            <div id="label-molla" style="position: absolute; display: none; background: #1a365d; color: #fff; padding: 4px 8px; font-size: 11px; font-weight: bold; border-radius: 4px; pointer-events: none; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">1. Mainspring</div>
-            <div id="label-coperchio" style="position: absolute; display: none; background: #1a365d; color: #fff; padding: 4px 8px; font-size: 11px; font-weight: bold; border-radius: 4px; pointer-events: none; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">1. Cover</div>
+        <div class="interactive-wrapper" style="position: relative; background: #0d131f; border: 1px solid #d4af37; border-radius: 10px; padding: 18px; box-shadow: 0 10px 26px rgba(0,0,0,0.45);">
+          <div style="width: 100%; min-height: 310px; background: radial-gradient(circle at center, #19253c 0%, #090d16 100%); border-radius: 8px; border: 1px dashed rgba(212, 175, 55, 0.55); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px 20px; box-sizing: border-box;">
+            <svg width="86" height="86" viewBox="0 0 86 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="margin-bottom: 14px;">
+              <circle cx="43" cy="43" r="36" stroke="#d4af37" stroke-width="2" stroke-dasharray="5 4"/>
+              <circle cx="43" cy="43" r="24" stroke="#ffd43b" stroke-width="2.2"/>
+              <path d="M43 24C52.5 24 60 31.5 60 41C60 49.5 53.5 56 45 56C37.5 56 32 50.5 32 43C32 37 36.5 32 42.5 32C47.5 32 51 35.5 51 40.5C51 44.5 48 47.5 44 47.5" stroke="#ffd43b" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="43" cy="43" r="3.5" fill="#d4af37"/>
+              <path d="M43 3V10M43 76V83M3 43H10M76 43H83M14.7 14.7L19.6 19.6M66.4 66.4L71.3 71.3M71.3 14.7L66.4 19.6M19.6 66.4L14.7 71.3" stroke="#d4af37" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <span style="display: inline-block; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: #0d131f; background: #ffd43b; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;">
+              🛠️ Work in Progress — 3D Modeling
+            </span>
+            <h4 style="margin: 0 0 8px 0; color: #ffd43b; font-size: 1.12rem; font-weight: 800;">
+              Interactive Exploded Barrel View in Preparation
+            </h4>
+            <p style="margin: 0; max-width: 520px; color: #cbd5e1; font-size: 0.9rem; line-height: 1.55;">
+              The interactive opening animation of the drum, mainspring, arbor, and cover is currently undergoing workshop calibration.
+            </p>
           </div>
-
-          <div style="margin-top: 15px; padding: 10px; background: #f8f9fa; border-radius: 6px; display: flex; align-items: center; gap: 15px;">
-            <label for="exploder-barillet" style="font-size: 14px; font-weight: bold; color: #1a365d; white-space: nowrap;">⚙️ Exploded View Control:</label>
-            <input type="range" id="exploder-barillet" min="0" max="100" value="0" style="flex-grow: 1; cursor: pointer; accent-color: #1a365d;">
-            <span id="val-scale-barillet" style="font-size: 13px; font-weight: bold; color: #6c757d; min-width: 40px;">0%</span>
-          </div>
-
-          <div class="img-caption" style="margin-top: 10px;">📷 3D TECHNICAL VIEW — Barrel anatomy with dynamic labels.</div>
+          <div class="img-caption" style="margin-top: 12px; color: #cbd5e1;">📷 WORKSHOP 3D MODEL — ETA 6498-1 Barrel (Interactive update in progress).</div>
         </div>
       </div>
 
-      <!-- TECHNICAL DOCUMENTATION BOX -->
+      <!-- BLOCCO DI APPROFONDIMENTO TECNICO CON LA BARRA ORO A SINISTRA -->
       <div class="tech-doc-box">
-        <h3>2.1 Generalities and Role of the Energy Accumulator</h3>
-        <p>In a mechanical movement architecture, initial energy is supplied by the user winding the crown. The system acts as an accumulator converting kinetic energy into elastic potential energy.</p>
-        <p>The classical watchmaking functional chain breaks down into five major subsystems:</p>
+        <h3>2.1 Overview and Role of the Energy Accumulator</h3>
+        <p>In the architecture of a mechanical movement, initial energy is supplied by the wearer turning the winding crown to wind the mainspring. The barrel acts as an accumulator converting kinetic input into elastic potential energy.</p>
+        <p>The classic horological functional chain comprises five main subsystems:</p>
         <ul>
           <li><strong>Energy Source:</strong> Manual or automatic winding.</li>
           <li><strong>Accumulator:</strong> Barrel and mainspring.</li>
-          <li><strong>Counting &amp; Transmission:</strong> Going train.</li>
+          <li><strong>Counting &amp; Transmission:</strong> Gear train.</li>
           <li><strong>Distribution:</strong> Escapement.</li>
-          <li><strong>Regulation &amp; Display:</strong> Regulator and time display.</li>
+          <li><strong>Regulation &amp; Display:</strong> Regulating organ and time indication.</li>
         </ul>
 
-        <h3>2.2 Physical Principle, Geometry and Kinematics of the Mainspring</h3>
-        <h4>2.2.1 Geometric Evolution and Energy Delivery</h4>
-        <p>The spring is a rectangular blade. By attempting to return to its initial form after being tightly coiled around the arbor hub, it produces the torque needed to power the movement.</p>
-        <p>Historically, the mainspring geometry evolved from a classic spiral wind to an S-shaped (reverse curve) bridle, optimized for the material's yield strength to ensure more linear energy delivery. The drum's peripheral teeth transmit this torque directly to the train.</p>
+        <h3>2.2 Physical Principle, Geometry, and Kinematics of the Mainspring</h3>
+        <h4>2.2.1 Geometric evolution and energy delivery</h4>
+        <p>The mainspring is a rectangular-section ribbon. Attempting to return to its uncoiled shape after being wound tightly around the barrel arbor hub, it generates the torque required to drive the movement.</p>
+        <p>Historically, mainspring geometry evolved from a simple spiral coil to a reverse-S profile, optimized to the elastic limit of the alloy to deliver a flatter, more linear torque curve. The peripheral teeth of the drum transmit this torque directly to the center pinion.</p>
 
-        <h4>2.2.2 Number of Turns and Spring States</h4>
-        <p>To model spring behavior, three fundamental states of development are defined:</p>
+        <h4>2.2.2 Number of turns and winding states</h4>
+        <p>To model mainspring behavior, three fundamental winding states are defined:</p>
         <ul>
-          <li><strong>N'' :</strong> Number of turns when the spring is fully wound (tightly coiled around the arbor).</li>
-          <li><strong>N' :</strong> Number of turns when uncoiled inside the drum (resting against internal wall R).</li>
-          <li><strong>N₀ :</strong> Theoretical number of turns in free state (uncoiled outside the barrel).</li>
+          <li><strong>N'':</strong> Number of turns when fully wound (tightly coiled around the arbor hub).</li>
+          <li><strong>N':</strong> Number of turns when unwound inside the drum (resting against the inner wall R).</li>
+          <li><strong>N₀:</strong> Theoretical number of turns in the free state (relaxed outside the barrel).</li>
         </ul>
-        <p>The difference between the arbor hub space (r) and internal drum radius (R) is calculated to reserve ~50% occupied surface and ~50% free surface, maximizing energy storage capacity.</p>
-        <p><strong>Fundamental Development Formulas:</strong></p>
+        <p>The radial space between the arbor hub radius (r) and the inner drum radius (R) is calculated so that roughly 50% of the cross-sectional area is occupied by steel and 50% remains free space, maximizing energy storage.</p>
+        <p><strong>Fundamental winding formulas:</strong></p>
         <ul>
-          <li>Total development turns (ΔN_t): <div class="formula-math">ΔN_t = N'' - N₀</div></li>
-          <li>Useful turns in the barrel (ΔN_u): <div class="formula-math">ΔN_u = N'' - N'</div></li>
+          <li>Total theoretical unwinding turns (ΔN_t): <div class="formula-math">ΔN_t = N'' - N₀</div></li>
+          <li>Usable turns inside the barrel (ΔN_u): <div class="formula-math">ΔN_u = N'' - N'</div></li>
         </ul>
 
         <h3>2.3 Design Parameters and Engineering Formulas</h3>
-        <h4>2.3.1 Theoretical Spring Length</h4>
-        <p>The active length <em>L</em> of the spring depends on drum and hub geometry:</p>
+        <h4>2.3.1 Theoretical mainspring length</h4>
+        <p>The active length <em>L</em> of the spring depends on drum and arbor geometry:</p>
         <div class="formula-math">L ≈ (R² - r²) / (2 · e)</div>
-        <p><em>(Empirical workshop note: to optimize real energy, this theoretical length is generally increased by 10% to 33% depending on movement dimensions).</em></p>
+        <p><em>(Empirical workshop note: to optimize actual stored energy, this theoretical length is typically increased by 10% to 33% depending on movement caliber dimensions.)</em></p>
 
-        <h4>2.3.2 Maximum Torque Moment (M_opmax)</h4>
-        <p>When the spring is fully wound around the hub, maximum torque is calculated as:</p>
+        <h4>2.3.2 Maximum torque (M_opmax)</h4>
+        <p>When fully wound around the arbor hub, maximum torque is given by:</p>
         <div class="formula-math">M_opmax = (E · h · e³) / (12 · L) · 2π · ΔN_t</div>
         <p><strong>Where:</strong></p>
         <ul>
-          <li><strong>E</strong> = Modulus of elasticity of the material (2.2 × 10⁵ to 2.3 × 10⁵ MPa or N·mm⁻²).</li>
-          <li><strong>h</strong> = Height (width) of the spring blade [mm].</li>
+          <li><strong>E</strong> = Elastic modulus of the alloy (2.2 × 10⁵ to 2.3 × 10⁵ MPa or N·mm⁻²).</li>
+          <li><strong>h</strong> = Blade height (width) of the mainspring [mm].</li>
           <li><strong>e</strong> = Blade thickness [mm].</li>
-          <li><strong>L</strong> = Spring length [mm].</li>
-          <li><strong>ΔN_t</strong> = Total development turns.</li>
+          <li><strong>L</strong> = Mainspring length [mm].</li>
+          <li><strong>Δ N_t</strong> = Total number of unwinding turns.</li>
         </ul>
 
         <h4>2.3.3 Material Properties</h4>
-        <p>Modern high-horology mainsprings use structural precipitation-hardening alloys based on cobalt, nickel, and chrome (e.g., Nivaflex). These antimagnetic materials offer high ductility, corrosion resistance, and withstand heavy elastic stress without permanent plastic deformation.</p>
-        <p><strong>Allowable stress limit (σ_max):</strong> Between 2840 MPa and 3340 MPa depending on grade.</p>
+        <p>Modern haute horlogerie mainsprings use precipitation-hardening cobalt-nickel-chromium alloys (e.g. Nivaflex). These antimagnetic alloys offer high ductility, corrosion resistance, and withstand high elastic stress without permanent plastic deformation.</p>
+        <p><strong>Allowable yield stress (σ_max):</strong> Between 2,840 MPa and 3,340 MPa depending on grade.</p>
       </div>
 
-      <h2 id="croix-de-malte">3. Mainspring Fixation &amp; Torque Regulation: The Maltese Cross</h2>
+      <h2 id="croix-de-malte">3. Mainspring Attachment &amp; Torque Regulation</h2>
       <div class="img-always-visible">
-        <img src="../croix-de-malte.png" alt="Maltese Cross operating principle">
-        <div class="img-caption">📷 TECHNICAL DIAGRAM — The Maltese Cross: rotation blocking to exploit the linear torque range.</div>
+        <img src="../croix-de-malte.png" alt="Operating principle of the Maltese Cross stopwork">
+        <div class="img-caption">📷 TECHNICAL DIAGRAM — The Maltese Cross Stopwork: limiting turns to use only the linear torque range.</div>
       </div>
 
       <details class="image-popover">
-        <summary>📷 ORIGINAL MANUSCRIPT SHEET (01-03) — Spring Fixation, Maltese Cross &amp; Fusee</summary>
-        <div class="img-container"><img src="../01-03 Energie - Le Ressort (F4.4P46).jpg" alt="Sheet 01-03"></div>
+        <summary>📷 ORIGINAL HANDWRITTEN SHEET (01-03) — Mainspring Attachment, Maltese Cross &amp; Fusee</summary>
+        <div class="img-container"><img src="../01-03 Energie - Le Ressort (F4.4P46).jpg" alt="Fiche 01-03"></div>
       </details>
 
-      <!-- FUSEE-CHAIN -->
+      <!-- FUSÉE-CHAÎNE -->
       <div style="display: flex; gap: 20px; align-items: center; background: #fff; padding: 20px; border: 1px solid #dcdcdc; border-radius: 8px; margin-top: 25px; margin-bottom: 25px;">
         <div style="flex: 0 0 45%;">
-          <img src="../fusee-chaine.png" alt="Fusee-Chain System" style="width: 100%; height: auto; border-radius: 4px;">
+          <img src="../fusee-chaine.png" alt="Système Fusée-Chaîne" style="width: 100%; height: auto; border-radius: 4px;">
         </div>
         <div style="flex: 1;">
-          <h4 style="margin-top: 0; color: #2c4d75; font-size: 16px;">Constant Force: The Fusee-Chain System</h4>
+          <h4 style="margin-top: 0; color: #2c4d75; font-size: 16px;">Constant Force: The Fusee and Chain</h4>
           <p style="font-size: 14px; margin-bottom: 10px;">
-            This historical mechanism acts like a continuously variable transmission gearbox to compensate for mainspring torque loss as it unwinds.
+            This historic mechanism acts as a continuously variable transmission to compensate for the drop in mainspring torque as the watch unwinds.
           </p>
           <ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.5;">
-            <li><strong>Max Winding:</strong> Spring is strong; the chain pulls on the <em>small diameter</em> of the fusee (short lever arm).</li>
-            <li><strong>Unwinding:</strong> Spring weakens; the chain pulls on the <em>large diameter</em> of the fusee (long lever arm), perfectly equalizing the force transmitted to the escapement.</li>
+            <li><strong>Full wind:</strong> The mainspring is at peak tension, and the chain pulls on the <em>smallest diameter</em> of the fusee (short lever arm).</li>
+            <li><strong>Unwinding:</strong> As the mainspring weakens, the chain pulls on the <em>largest diameter</em> of the fusee (long lever arm), equalizing the torque delivered to the escapement.</li>
           </ul>
         </div>
       </div>
@@ -1189,47 +1804,47 @@
 
   <div id="continuous-stream-sentinel" aria-hidden="true" style="height: 1px; width: 100%;"></div>
 
-  <!-- Collapsible floating menu (bottom-right): Arrow toggle + Home + Chapters 1..12 + 3D links -->
+  <!-- Menu flottant à scomparsa en bas à droite : Freccetta + Accueil + Chapitres 1..12 + Liens 3D -->
   <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Floating navigation">
-    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Collapse floating menu" title="Hide / Show menu">▶</button>
+    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Collapse / Expand menu">▶</button>
     <div class="mini-nav-panel" id="mini-nav-panel">
       <a href="index.html" class="mini-nav-btn home-btn">🏠 Home</a>
       <button type="button" class="mini-nav-btn" id="chapters-menu-btn" aria-expanded="false" aria-controls="chapters-popup-menu">📖 Chapters 1–12</button>
       <div class="mini-nav-sep"></div>
-      <a href="#train-3d-section" class="mini-nav-btn">⚙️ Train 3D</a>
+      <a href="#train-3d-section" class="mini-nav-btn">⚙️ Gear Train 3D</a>
       <a href="#eta-6498-section" class="mini-nav-btn">🔧 Exploded 3D</a>
-      <a href="#atelier-assemblage-section" class="mini-nav-btn">🛠️ Bench 3D</a>
-      <a href="#atlas-cinematique-section" class="mini-nav-btn">🩻 X-Ray 3D</a>
+      <a href="#atelier-assemblage-section" class="mini-nav-btn">🛠️ Workshop 3D</a>
+      <a href="#atlas-cinematique-section" class="mini-nav-btn">⚡ Kinematics 3D</a>
       <div class="mini-nav-sep"></div>
       <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Top</button>
     </div>
   </nav>
 
-  <!-- Chapters 1..12 Popup Submenu -->
-  <div class="chapters-popup-menu" id="chapters-popup-menu" role="region" aria-label="Chapters 1 to 12 list">
+  <!-- Pop-up sottomenu Chapitres 1..12 -->
+  <div class="chapters-popup-menu" id="chapters-popup-menu" role="region" aria-label="Liste des chapitres 1 à 12">
     <div class="chapters-popup-header">
       <span>Module 01 — Chapters 1 to 12</span>
-      <button type="button" class="chapters-popup-close" id="chapters-popup-close" aria-label="Close chapters menu">✕</button>
+      <button type="button" class="chapters-popup-close" id="chapters-popup-close" aria-label="Fermer le menu des chapitres">✕</button>
     </div>
     <div class="chapters-popup-list" id="chapters-popup-list">
       <a href="#p1" data-jump-part="0">1. Block Diagram of the Mechanical Movement</a>
       <a href="#barillet" data-jump-part="0">2. The Barrel &amp; Winding Systems</a>
-      <a href="#croix-de-malte" data-jump-part="0">3. Mainspring Fixation, Maltese Cross &amp; Fusee</a>
+      <a href="#croix-de-malte" data-jump-part="0">3. Mainspring Attachment, Maltese Cross &amp; Fusee</a>
       <a href="#p4" data-jump-part="0">4. Mainspring Alloys (Nivaflex®)</a>
       <a href="#p5" data-jump-part="0">5. Transmission &amp; Going Train</a>
       <a href="#p5-2" data-jump-part="0">6. Gear Ratios &amp; Calculations</a>
       <a href="#p7" data-jump-part="1">7. Swiss Lever Escapement</a>
       <a href="#p8" data-jump-part="1">8. Regulating Organ (Balance &amp; Hairspring)</a>
-      <a href="#p9" data-jump-part="1">9. Isochronism &amp; Shock Protection</a>
-      <a href="#p10" data-jump-part="2">10. Hairspring Terminal Curve &amp; Regulator</a>
-      <a href="#p11" data-jump-part="2">11. Display &amp; Motion Work</a>
-      <a href="#p12" data-jump-part="2">12. Winding Crown &amp; Yoke Kinematics</a>
+      <a href="#p9" data-jump-part="1">9. Isochronism &amp; Regulation</a>
+      <a href="#p10" data-jump-part="2">10. Hairspring Terminal Curves &amp; Regulator</a>
+      <a href="#p11" data-jump-part="2">11. Winding &amp; Hand-Setting Mechanism</a>
+      <a href="#p12" data-jump-part="2">12. Winding Crown &amp; Finishes</a>
     </div>
   </div>
   
   <footer>© 2026 Swiss Time Expert. All rights reserved.</footer>
 
-  <!-- Theme Switcher Script (Dark default, Light / Dark toggle) -->
+  <!-- Script sélecteur de thème (Dark par défaut, bascule Light / Dark) -->
   <script>
     (function () {
       const STORAGE_KEY = 'ste_theme_mode';
@@ -1241,13 +1856,13 @@
           root.setAttribute('data-theme', 'light');
           if (btn) {
             btn.textContent = 'Dark';
-            btn.setAttribute('aria-label', 'Switch to dark theme');
+            btn.setAttribute('aria-label', 'Passer au thème sombre');
           }
         } else {
           root.removeAttribute('data-theme');
           if (btn) {
             btn.textContent = 'Light';
-            btn.setAttribute('aria-label', 'Switch to light theme');
+            btn.setAttribute('aria-label', 'Passer au thème clair');
           }
         }
       }
@@ -1265,13 +1880,14 @@
     })();
   </script>
 
-  <!-- Unified Three.js r160 script for Going Train and Barrel -->
+  <!-- Script unico Three.js r160 -->
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
+    const isMobileMode = Boolean(window.__STE_IS_MOBILE__);
     const TRAIN_MODEL_URL = '../Train_fix.main_design.glb';
     const trainContainer = document.getElementById('canvas-container-train');
     let sharedEnvMap = null;
@@ -1280,40 +1896,61 @@
       const sceneTrain = new THREE.Scene();
 
       const cameraTrain = new THREE.PerspectiveCamera(
-        38,
-        trainContainer.clientWidth / trainContainer.clientHeight,
+        isMobileMode ? 44 : 38,
+        (trainContainer.clientWidth || window.innerWidth) / (trainContainer.clientHeight || window.innerHeight),
         0.01,
         1000
       );
-      cameraTrain.position.set(0, 1.4, 4.2);
+      const trainInitialCamPos = isMobileMode
+        ? new THREE.Vector3(0, 0.8, 5.2)
+        : new THREE.Vector3(0, 1.4, 4.2);
+      cameraTrain.position.copy(trainInitialCamPos);
 
       const rendererTrain = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      rendererTrain.setSize(trainContainer.clientWidth, trainContainer.clientHeight);
+      rendererTrain.setSize(
+        trainContainer.clientWidth || window.innerWidth,
+        trainContainer.clientHeight || window.innerHeight
+      );
       rendererTrain.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       rendererTrain.toneMapping = THREE.ACESFilmicToneMapping;
-      rendererTrain.toneMappingExposure = 1.25;
+      rendererTrain.toneMappingExposure = 1.22;
       trainContainer.appendChild(rendererTrain.domElement);
 
       const pmremTrain = new THREE.PMREMGenerator(rendererTrain);
       sharedEnvMap = pmremTrain.fromScene(new RoomEnvironment(), 0.04).texture;
       sceneTrain.environment = sharedEnvMap;
+      sceneTrain.environmentIntensity = 0.72;
 
-      const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-      keyLight.position.set(5, 8, 6);
-      sceneTrain.add(keyLight);
+      const hemiLight = new THREE.HemisphereLight(0xffffff, 0x64748b, 1.55);
+      sceneTrain.add(hemiLight);
 
-      const rimLight = new THREE.DirectionalLight(0x9ec5ff, 1.2);
-      rimLight.position.set(-6, 4, -5);
-      sceneTrain.add(rimLight);
+      const frontKeyLight = new THREE.DirectionalLight(0xfffdf7, 1.55);
+      frontKeyLight.position.set(4, 6, 8);
+      sceneTrain.add(frontKeyLight);
 
-      const warmFill = new THREE.PointLight(0xffdf9e, 1.0, 20);
-      warmFill.position.set(0, -3, 4);
-      sceneTrain.add(warmFill);
+      const frontFillLight = new THREE.DirectionalLight(0xeef6ff, 0.95);
+      frontFillLight.position.set(-5, -2, 6);
+      sceneTrain.add(frontFillLight);
+
+      const backKeyLight = new THREE.DirectionalLight(0xfffdf7, 1.65);
+      backKeyLight.position.set(-4, 6, -8);
+      sceneTrain.add(backKeyLight);
+
+      const backFillLight = new THREE.DirectionalLight(0xfff3d1, 1.05);
+      backFillLight.position.set(5, -2, -6);
+      sceneTrain.add(backFillLight);
+
+      const sideFillLight = new THREE.DirectionalLight(0xf1f5f9, 0.85);
+      sideFillLight.position.set(0, -6, 0);
+      sceneTrain.add(sideFillLight);
 
       const controlsTrain = new OrbitControls(cameraTrain, rendererTrain.domElement);
       controlsTrain.enableDamping = true;
       controlsTrain.dampingFactor = 0.06;
-      controlsTrain.autoRotate = true;
+      controlsTrain.enableRotate = true;
+      controlsTrain.enablePan = true;
+      controlsTrain.enableZoom = true;
+      controlsTrain.autoRotate = !isMobileMode;
       controlsTrain.autoRotateSpeed = 1.35;
 
       const toolOrbitBtn = document.getElementById('train-tool-orbit');
@@ -1323,6 +1960,7 @@
       const modeHintEl = document.getElementById('train-mode-hint');
 
       function setBlenderTool(tool) {
+        if (!toolOrbitBtn || !toolPanBtn) return;
         toolOrbitBtn.classList.toggle('active', tool === 'orbit');
         toolPanBtn.classList.toggle('active', tool === 'pan');
         trainContainer.classList.toggle('mode-pan', tool === 'pan');
@@ -1335,7 +1973,9 @@
             MIDDLE: THREE.MOUSE.DOLLY,
             RIGHT: THREE.MOUSE.PAN
           };
-          modeHintEl.textContent = 'Click a part: component card • Drag: rotate • 🔍 + / − buttons: zoom';
+          if (modeHintEl) {
+            modeHintEl.textContent = 'Click a part: technical sheet • Drag: rotate • Buttons 🔍 + / −: zoom';
+          }
         } else {
           controlsTrain.enableRotate = false;
           controlsTrain.enablePan = true;
@@ -1344,17 +1984,21 @@
             MIDDLE: THREE.MOUSE.DOLLY,
             RIGHT: THREE.MOUSE.PAN
           };
-          modeHintEl.textContent = 'Pan mode active: drag to move the camera laterally';
+          if (modeHintEl) {
+            modeHintEl.textContent = 'Pan mode active: drag to move the view laterally';
+          }
         }
       }
 
-      toolOrbitBtn.addEventListener('click', () => setBlenderTool('orbit'));
-      toolPanBtn.addEventListener('click', () => setBlenderTool('pan'));
-      setBlenderTool('orbit');
+      if (toolOrbitBtn && toolPanBtn) {
+        toolOrbitBtn.addEventListener('click', () => setBlenderTool('orbit'));
+        toolPanBtn.addEventListener('click', () => setBlenderTool('pan'));
+        setBlenderTool('orbit');
+      }
 
       function applyCameraZoom(scaleFactor) {
         const offset = cameraTrain.position.clone().sub(controlsTrain.target);
-        const newDist = THREE.MathUtils.clamp(offset.length() * scaleFactor, 0.7, 14.0);
+        const newDist = THREE.MathUtils.clamp(offset.length() * scaleFactor, 0.7, 16.0);
         offset.setLength(newDist);
         cameraTrain.position.copy(controlsTrain.target).add(offset);
         controlsTrain.update();
@@ -1362,6 +2006,7 @@
 
       let zoomHoldInterval = null;
       function bindZoomButton(btn, scaleFactor) {
+        if (!btn) return;
         const startZoom = (e) => {
           e.preventDefault();
           applyCameraZoom(scaleFactor);
@@ -1382,10 +2027,7 @@
       bindZoomButton(zoomOutBtn, 1.14);
 
       const trainPickableMeshes = [];
-      const trainInitialCamPos = new THREE.Vector3(0, 1.4, 4.2);
-      let trainSelectedMesh = null;
-      let trainPrevEmissive = null;
-      let trainPrevEmissiveIntensity = 0;
+      let trainSelectedMeshes = [];
 
       const trainLoaderEl = document.getElementById('train-loader');
       const trainLoaderText = document.getElementById('train-loader-text');
@@ -1396,98 +2038,236 @@
       const popupRoleEl = document.getElementById('train-popup-role');
       const popupCloseBtn = document.getElementById('train-popup-close');
 
-      const TRAIN_SPECS_EN = [
-        { match: /tambour|barillet|barrel|drum/i, name: 'Mainspring Barrel Drum', teeth: '72 to 80 teeth', material: 'Gilded brass (CuZn37)', role: 'Mainspring torque storage and delivery' },
-        { match: /arbre|albero|shaft|asse|arbor/i, name: 'Barrel Arbor', teeth: 'Winding square', material: 'Tempered polished steel', role: 'Pivoting and winding of the mainspring' },
-        { match: /centre|center|grande\s*moyenne/i, name: 'Center Wheel', teeth: '64 to 80 teeth (1 rev / hour)', material: 'Gilded brass & steel pinion', role: 'Primary power transmission & motion work drive' },
-        { match: /troisi[eè]me|third|petite\s*moyenne/i, name: 'Third Wheel', teeth: '60 to 75 teeth', material: 'Gilded brass & tempered steel pinion', role: 'Intermediate gear train reduction' },
-        { match: /seconde|fourth|second/i, name: 'Fourth (Seconds) Wheel', teeth: '60 to 70 teeth (1 rev / minute)', material: 'Gilded brass & tempered steel pinion', role: 'Seconds indication & escapement link' },
-        { match: /[eé]chappement|escape/i, name: 'Escape Wheel', teeth: '15 angled locking/impulse teeth', material: 'Hardened tempered steel', role: 'Impulse delivery to the pallet fork' },
-        { match: /ancre|pallet|palette|lev[eé]e/i, name: 'Swiss Lever & Pallet Stones', teeth: '2 pallet stones (entry / exit)', material: 'Polished steel & Synthetic ruby (Corundum)', role: 'Locking and sustaining balance oscillations' },
-        { match: /balancier|balance/i, name: 'Balance Wheel', teeth: 'Toothless (oscillating organ)', material: 'Glucydur / Gilded brass & steel staff', role: 'Isochronous timebase (2.5 – 4 Hz)' },
-        { match: /spiral|hairspring/i, name: 'Hairspring (Balance Spring)', teeth: '12 to 16 concentric coils', material: 'Nivarox alloy / Heat-blued steel', role: 'Elastic restoring torque for the balance' },
-        { match: /aiguille|lancetta|hand|index/i, name: 'Indicator Hand / Index', teeth: 'Collet fitted on arbor', material: 'Flame-blued steel', role: 'Visual rotation readout' },
-        { match: /pignon|pinion/i, name: 'Finishing Pinion', teeth: '8 to 12 leaves (epicycloidal profile)', material: 'Mirror-polished tempered steel', role: 'Torque reception between gear wheels' },
-        { match: /rubis|ruby|pierre|jewel/i, name: 'Ruby Bearing / Pallet Jewel', teeth: 'Toothless', material: 'Synthetic ruby (Al₂O₃)', role: 'Minimal friction pivot/impulse surface' }
+      function getFullHierarchyName(mesh) {
+        let full = '';
+        let cur = mesh;
+        while (cur) {
+          if (cur.name) full += ' ' + cur.name;
+          cur = cur.parent;
+        }
+        return full;
+      }
+
+      function isBarrelAssemblyMesh(mesh) {
+        const h = getFullHierarchyName(mesh);
+        return /tamburo|tambour|barillet|barrel|bride\s*fix|gola\s*coperchio|corona.*80|couronne.*80|m015/i.test(h);
+      }
+
+      const TRAIN_SPECS_FR = [
+        {
+          match: /corona.*80|couronne.*80|m015/i,
+          name: 'Toothed Barrel Drum',
+          teeth: '80 teeth (module 0.15 • 20° pressure angle)',
+          material: 'Gilded watchmaker brass (CuZn37)',
+          role: 'Drives the center pinion from barrel torque'
+        },
+        {
+          match: /tamburo|tambour|barillet|barrel|bride\s*fix|gola\s*coperchio/i,
+          name: 'Barrel Drum',
+          teeth: null,
+          material: 'Gilded watchmaker brass (CuZn37)',
+          role: 'Houses the mainspring and delivers rotational torque'
+        },
+        {
+          match: /arbre|albero|shaft|asse/i,
+          name: 'Barrel Arbor',
+          teeth: null,
+          material: 'Polished hardened steel',
+          role: 'Pivots the barrel drum and winds the inner end of the mainspring'
+        },
+        {
+          match: /centro|centre|center|grande\s*moyenne/i,
+          name: 'Center Wheel (5-spoke Great Wheel)',
+          teeth: '64 teeth',
+          material: 'Gilded brass & hardened steel pinion',
+          role: 'Primary torque transmission and motion-work drive'
+        },
+        {
+          match: /troisi[eè]me|terza|third|petite\s*moyenne/i,
+          name: 'Third Wheel',
+          teeth: '60 teeth',
+          material: 'Gilded brass & polished steel pinion',
+          role: 'Intermediate gear-train speed multiplication'
+        },
+        {
+          match: /seconde|seconda|fourth|second/i,
+          name: 'Fourth (Seconds) Wheel',
+          teeth: '60 teeth',
+          material: 'Gilded brass & polished steel pinion',
+          role: 'Seconds indication (1 rpm) and drive to the escape pinion'
+        },
+        {
+          match: /[eé]chappement|scappamento|escape/i,
+          name: 'Escape Wheel',
+          teeth: '15 teeth',
+          material: 'High-hardness tempered steel',
+          role: 'Delivers sequential impulses to the pallet fork stones'
+        },
+        {
+          match: /paletta\s*entrata|palette\s*entr[eé]e|entrata/i,
+          name: 'Entry Pallet Stone (Ruby)',
+          teeth: null,
+          material: 'Synthetic ruby (Corundum Al₂O₃)',
+          role: 'Locking and impulse reception on the entry arm of the pallet fork'
+        },
+        {
+          match: /paletta\s*uscita|palette\s*sortie|uscita/i,
+          name: 'Exit Pallet Stone (Ruby)',
+          teeth: null,
+          material: 'Synthetic ruby (Corundum Al₂O₃)',
+          role: 'Locking and impulse reception on the exit arm of the pallet fork'
+        },
+        {
+          match: /ancre|ancora|pallet|palette|lev[eé]e/i,
+          name: 'Swiss Lever Pallet Fork',
+          teeth: null,
+          material: 'Mirror-polished steel & synthetic ruby',
+          role: 'Converts continuous escape-wheel rotation into oscillating impulses'
+        },
+        {
+          match: /balancier|bilanciere|balance/i,
+          name: 'Annular Balance Wheel',
+          teeth: null,
+          material: 'Gilded antimagnetic alloy & steel staff',
+          role: 'Isochronous oscillator governing the frequency of the movement'
+        },
+        {
+          match: /spiral|spirale|hairspring/i,
+          name: 'Regulating Hairspring',
+          teeth: null,
+          material: 'Blued self-compensating alloy',
+          role: 'Provides the elastic restoring torque for balance isochronism'
+        },
+        {
+          match: /aiguille|lancetta|hand|index/i,
+          name: 'Indicator Hand / Pointer',
+          teeth: null,
+          material: 'Flame-blued steel',
+          role: 'Visual indication of seconds rotation'
+        },
+        {
+          match: /pignon|pignone|pinion/i,
+          name: 'Going-Train Pinion',
+          teeth: '8 to 10 leaves',
+          material: 'Polished hardened steel',
+          role: 'Transmits torque from the driving wheel to the next mobile'
+        },
+        {
+          match: /rubis|rubino|ruby|pierre|jewel/i,
+          name: 'Ruby Jewel Bearing',
+          teeth: null,
+          material: 'Synthetic ruby (Corundum Al₂O₃)',
+          role: 'Minimizes pivot friction and wear'
+        }
       ];
 
-      function formatEnglishComponentLabel(rawText) {
-        let s = (rawText || 'Going train component')
+      function formatFrenchComponentLabel(rawText) {
+        let s = ' ' + (rawText || 'Mobile du train de rouage')
           .replace(/\.(glb|gltf|blend|step|stp|sldprt|sldasm)$/i, '')
           .replace(/\s*\.\d+$/, '')
           .replace(/[_-]+/g, ' ')
           .replace(/\s+/g, ' ')
-          .trim();
+          .trim() + ' ';
 
         const replacements = [
-          [/ tamburo /gi, 'Drum'],
-          [/ corona /gi, 'Crown gear'],
-          [/ denti /gi, 'teeth'],
-          [/ dente /gi, 'tooth'],
-          [/ fermo /gi, 'stop'],
-          [/ gola /gi, 'groove'],
-          [/ coperchio /gi, 'cover'],
-          [/ ottone\d* /gi, 'brass'],
-          [/ albero /gi, 'Arbor'],
-          [/ asse /gi, 'Axis'],
-          [/ molla /gi, 'Spring'],
-          [/ ruota /gi, 'Wheel'],
-          [/ aiguille /gi, 'Hand'],
-          [/ lancetta /gi, 'Hand'],
-          [/ barillet /gi, 'Barrel'],
-          [/ roue /gi, 'Wheel'],
-          [/ pignon /gi, 'Pinion'],
-          [/ ressort /gi, 'Spring'],
-          [/ laiton /gi, 'Brass'],
-          [/ acier /gi, 'Steel'],
-          [/ rubis /gi, 'Ruby'],
-          [/ dents /gi, 'teeth'],
-          [/ dent /gi, 'tooth']
+          [/\btamburo\b/gi, 'Tambour'],
+          [/\bcorona\b/gi, 'Couronne'],
+          [/\bdenti\b/gi, 'dents'],
+          [/\bdente\b/gi, 'dent'],
+          [/\bfermo\b/gi, 'arrêt'],
+          [/\bgola\b/gi, 'gorge'],
+          [/\bcoperchio\b/gi, 'couvercle'],
+          [/\bottone\d*\b/gi, 'laiton'],
+          [/\bgiallo\b/gi, 'doré'],
+          [/\brazze\b/gi, 'bras'],
+          [/\bondulate\b/gi, 'ondulés'],
+          [/\bcentro\b/gi, 'de centre'],
+          [/\bpaletta\b/gi, 'Palette'],
+          [/\bentrata\b/gi, "d'entrée"],
+          [/\buscita\b/gi, 'de sortie'],
+          [/\brubino\b/gi, 'rubis'],
+          [/\briferimento\d*\b/gi, ''],
+          [/\balbero\b/gi, 'Arbre'],
+          [/\basse\b/gi, 'Axe'],
+          [/\bmolla\b/gi, 'Ressort'],
+          [/\bruota\b/gi, 'Roue'],
+          [/\baiguille\b/gi, 'Aiguille'],
+          [/\blancetta\b/gi, 'Aiguille'],
+          [/\bbarrel\b/gi, 'Barillet'],
+          [/\bdrum\b/gi, 'Tambour'],
+          [/\bcover\b/gi, 'Couvercle'],
+          [/\bshaft\b/gi, 'Arbre'],
+          [/\bwheel\b/gi, 'Roue'],
+          [/\bpinion\b/gi, 'Pignon'],
+          [/\bspring\b/gi, 'Ressort'],
+          [/\bbrass\b/gi, 'Laiton'],
+          [/\bsteel\b/gi, 'Acier'],
+          [/\bruby\b/gi, 'Rubis'],
+          [/\bteeth\b/gi, 'dents'],
+          [/\btooth\b/gi, 'dent'],
+          [/\bcon\b/gi, 'avec'],
+          [/\bdi\b/gi, 'de'],
+          [/\be\b/gi, 'et'],
+          [/\bper\b/gi, 'pour'],
+          [/\bsu\b/gi, 'sur'],
+          [/\bdegli\b/gi, 'des'],
+          [/\bdelle\b/gi, 'des'],
+          [/\bdel\b/gi, 'du'],
+          [/\bdella\b/gi, 'de la'],
+          [/\bacciaio\b/gi, 'acier'],
+          [/\bponte\b/gi, 'Pont'],
+          [/\bplatina\b/gi, 'Platine'],
+          [/\bvite\b/gi, 'Vis'],
+          [/\bviti\b/gi, 'Vis'],
+          [/\bperno\b/gi, 'Pivot'],
+          [/\bspina\b/gi, 'Goupille'],
+          [/\bghiera\b/gi, 'Bague']
         ];
 
-        for (const [re, enReplacement] of replacements) {
-          s = s.replace(re, enReplacement);
+        for (const [re, frReplacement] of replacements) {
+          s = s.replace(re, frReplacement);
         }
 
-        s = s.replace(/\s*—\s*brass$/i, '').replace(/\s+/g, ' ').trim();
-        return s ? s.charAt(0).toUpperCase() + s.slice(1) : 'Going train component';
+        s = s
+          .replace(/\bm\d{3,4}\b/gi, '')
+          .replace(/\b20°\d+\b/gi, '')
+          .replace(/\bobject\d*\b/gi, 'Composant du train de rouage')
+          .replace(/\bmesh\d*\b/gi, 'Composant du train de rouage')
+          .replace(/\s*—\s*(laiton|brass|ottone)\s*$/i, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        return s ? s.charAt(0).toUpperCase() + s.slice(1) : 'Mobile du train de rouage';
       }
 
-      function detectMaterialLabelEN(mesh) {
+      function detectMaterialLabel(mesh) {
         const matName = (mesh.material?.name || '').toLowerCase();
         if (matName.includes('ottone') || matName.includes('brass') || matName.includes('laiton') || matName.includes('gold')) {
-          return 'Gilded brass (CuZn)';
+          return 'Laiton doré (CuZn)';
         }
         if (matName.includes('azzurr') || matName.includes('blue') || matName.includes('bleui')) {
-          return 'Heat-blued steel';
+          return 'Acier bleui thermiquement';
         }
         if (matName.includes('rubin') || matName.includes('ruby') || matName.includes('rubis')) {
-          return 'Synthetic ruby (Corundum)';
+          return 'Rubis synthétique (Corindon)';
         }
         if (matName.includes('acciaio') || matName.includes('steel') || matName.includes('acier') || matName.includes('rodiat')) {
-          return 'Rhodium-plated tempered steel';
+          return 'Acier trempé rhodié';
         }
         if (mesh.material?.color) {
           const c = mesh.material.color;
-          if (c.r > 0.55 && c.g < 0.2 && c.b < 0.2) return 'Synthetic ruby (Corundum)';
-          if (c.b > 0.45 && c.r < 0.25) return 'Heat-blued steel';
-          if (c.r > 0.65 && c.g > 0.45 && c.b < 0.35) return 'Gilded brass (CuZn)';
+          if (c.r > 0.55 && c.g < 0.2 && c.b < 0.2) return 'Rubis synthétique (Corindon)';
+          if (c.b > 0.45 && c.r < 0.25) return 'Acier bleui thermiquement';
+          if (c.r > 0.65 && c.g > 0.45 && c.b < 0.35) return 'Laiton doré (CuZn)';
         }
-        return 'Tempered watchmaking steel';
+        return 'Acier horloger trempé';
       }
 
-      function resolveTrainComponentInfoEN(mesh) {
-        let fullHierarchyName = '';
-        let cur = mesh;
-        while (cur) {
-          if (cur.name) fullHierarchyName += ' ' + cur.name;
-          cur = cur.parent;
-        }
+      function resolveTrainComponentInfo(mesh) {
+        const fullHierarchyName = getFullHierarchyName(mesh);
+        const explicitTeethMatch = fullHierarchyName.match(/(?:\bz\s*(\d{1,3})\b|\b(\d{1,3})\s*(?:dents|denti|teeth)\b)/i);
+        const explicitTeeth = explicitTeethMatch ? `${explicitTeethMatch[1] || explicitTeethMatch[2]} dents` : null;
 
-        const explicitTeethMatch = fullHierarchyName.match(/(?: z\s*(\d{1,3}) | (\d{1,3})\s*(?:dents|denti|teeth|d) )/i);
-        const explicitTeeth = explicitTeethMatch ? `${explicitTeethMatch[1] || explicitTeethMatch[2]} teeth` : null;
-
-        for (const spec of TRAIN_SPECS_EN) {
+        for (const spec of TRAIN_SPECS_FR) {
           if (spec.match.test(fullHierarchyName)) {
             return {
               name: spec.name,
@@ -1498,59 +2278,122 @@
           }
         }
 
-        const englishName = formatEnglishComponentLabel(mesh.name || mesh.parent?.name);
+        const frenchName = formatFrenchComponentLabel(mesh.name || mesh.parent?.name);
+        const isGearLike = /roue|ruota|wheel|pignon|pignone|pinion|couronne|corona|tamburo|tambour|dent/i.test(fullHierarchyName);
         return {
-          name: englishName,
-          teeth: explicitTeeth || 'Precision gearing',
-          material: detectMaterialLabelEN(mesh),
-          role: 'Kinematic power transmission'
+          name: frenchName,
+          teeth: explicitTeeth || (isGearLike ? 'Non précisé' : null),
+          material: detectMaterialLabel(mesh),
+          role: 'Transmission cinématique du train de rouage'
         };
       }
 
       function clearTrainSelection() {
-        if (trainSelectedMesh && trainSelectedMesh.material && 'emissive' in trainSelectedMesh.material) {
-          trainSelectedMesh.material.emissive.copy(trainPrevEmissive);
-          trainSelectedMesh.material.emissiveIntensity = trainPrevEmissiveIntensity;
+        for (const item of trainSelectedMeshes) {
+          if (item.mesh && item.mesh.material && 'emissive' in item.mesh.material) {
+            item.mesh.material.emissive.copy(item.prevEmissive);
+            item.mesh.material.emissiveIntensity = item.prevEmissiveIntensity;
+          }
         }
-        trainSelectedMesh = null;
-        trainPrevEmissive = null;
-        popupEl.classList.remove('visible');
+        trainSelectedMeshes = [];
+        if (popupEl) popupEl.classList.remove('visible');
+      }
+
+      function highlightSingleMesh(mesh) {
+        if (!mesh || !mesh.material || !('emissive' in mesh.material)) return;
+        mesh.material = mesh.material.clone();
+        trainSelectedMeshes.push({
+          mesh,
+          prevEmissive: mesh.material.emissive.clone(),
+          prevEmissiveIntensity: mesh.material.emissiveIntensity ?? 1
+        });
+        mesh.material.emissive.setHex(0xd4af37);
+        mesh.material.emissiveIntensity = 0.58;
       }
 
       function selectTrainMesh(mesh) {
         clearTrainSelection();
-        trainSelectedMesh = mesh;
 
-        const info = resolveTrainComponentInfoEN(mesh);
-        popupNameEl.textContent = info.name;
-        popupTeethEl.textContent = info.teeth;
-        popupMatEl.textContent = info.material;
-        popupRoleEl.textContent = info.role;
-        popupEl.classList.add('visible');
-
-        if (mesh.material && 'emissive' in mesh.material) {
-          mesh.material = mesh.material.clone();
-          trainPrevEmissive = mesh.material.emissive.clone();
-          trainPrevEmissiveIntensity = mesh.material.emissiveIntensity ?? 1;
-          mesh.material.emissive.setHex(0xd4af37);
-          mesh.material.emissiveIntensity = 0.55;
+        const info = resolveTrainComponentInfo(mesh);
+        if (popupNameEl) popupNameEl.textContent = info.name;
+        if (popupTeethEl) {
+          const teethRow = popupTeethEl.closest('.train-popup-row');
+          if (info.teeth) {
+            popupTeethEl.textContent = info.teeth;
+            if (teethRow) teethRow.style.display = '';
+          } else {
+            popupTeethEl.textContent = '';
+            if (teethRow) teethRow.style.display = 'none';
+          }
         }
+        if (popupMatEl) popupMatEl.textContent = info.material;
+        if (popupRoleEl) popupRoleEl.textContent = info.role;
+        if (popupEl) popupEl.classList.add('visible');
+
+        highlightSingleMesh(mesh);
       }
 
-      popupCloseBtn.addEventListener('click', clearTrainSelection);
+      if (popupCloseBtn) {
+        popupCloseBtn.addEventListener('click', clearTrainSelection);
+      }
 
       const trainLoader = new GLTFLoader();
-      trainLoader.load(
-        TRAIN_MODEL_URL,
+      let trainModelStarted = false;
+      const backBtnEl = document.getElementById('mobile-back-btn');
+      const loadTrainBtnEl = document.getElementById('mobile-load-train-btn');
+
+      function activateMobileTrainView(showBackButton) {
+        document.documentElement.classList.remove('ste-mobile-chapter-mode');
+        document.documentElement.classList.add('ste-mobile-train-only');
+        if (backBtnEl) {
+          backBtnEl.classList.toggle('visible-back', Boolean(showBackButton));
+        }
+        resizeTrainViewer();
+      }
+
+      function returnToMobileChapterView() {
+        document.documentElement.classList.remove('ste-mobile-train-only');
+        document.documentElement.classList.add('ste-mobile-chapter-mode');
+        if (backBtnEl) {
+          backBtnEl.classList.remove('visible-back');
+        }
+        const secEl = document.getElementById('train-3d-section');
+        if (secEl) secEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      if (backBtnEl) {
+        backBtnEl.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          returnToMobileChapterView();
+        });
+      }
+
+      function startTrainModelLoad() {
+        if (trainModelStarted) return;
+        trainModelStarted = true;
+        if (trainLoaderEl) {
+          trainLoaderEl.style.display = 'flex';
+          trainLoaderEl.style.opacity = '1';
+        }
+        trainLoader.load(
+          TRAIN_MODEL_URL,
         (gltf) => {
           const trainRoot = gltf.scene;
+          window.__trainRootRef = trainRoot;
+
+          // Su mobile orientiamo il treno già in verticale per sfruttare lo schermo portrait
+          if (isMobileMode) {
+            trainRoot.rotation.z = Math.PI / 2;
+            trainRoot.updateMatrixWorld(true);
+          }
 
           const box = new THREE.Box3().setFromObject(trainRoot);
           const center = box.getCenter(new THREE.Vector3());
           const size = box.getSize(new THREE.Vector3());
           const maxDim = Math.max(size.x, size.y, size.z) || 1;
 
-          trainRoot.scale.setScalar(3.3 / maxDim);
+          trainRoot.scale.setScalar((isMobileMode ? 2.85 : 3.3) / maxDim);
+          trainRoot.updateMatrixWorld(true);
           box.setFromObject(trainRoot);
           box.getCenter(center);
           trainRoot.position.sub(center);
@@ -1560,6 +2403,12 @@
           trainRoot.traverse((child) => {
             if (child.isMesh) {
               if (child.material) {
+                if ('roughness' in child.material && child.material.roughness < 0.34) {
+                  child.material.roughness = 0.34;
+                }
+                if ('envMapIntensity' in child.material) {
+                  child.material.envMapIntensity = 0.52;
+                }
                 child.material.needsUpdate = true;
               }
               trainPickableMeshes.push(child);
@@ -1570,21 +2419,42 @@
           controlsTrain.target.set(0, 0, 0);
           controlsTrain.update();
 
-          trainLoaderEl.style.opacity = '0';
-          setTimeout(() => trainLoaderEl.remove(), 350);
+          if (trainLoaderEl) {
+            trainLoaderEl.style.opacity = '0';
+            setTimeout(() => trainLoaderEl.remove(), 350);
+          }
         },
         (xhr) => {
-          if (xhr.total > 0 && trainLoaderText) {
-            trainLoaderText.textContent = `Loading: ${Math.round((xhr.loaded / xhr.total) * 100)}%`;
+          if (trainLoaderText) {
+            if (xhr.lengthComputable && xhr.total > 0) {
+              const pct = Math.min(100, Math.max(0, Math.round((xhr.loaded / xhr.total) * 100)));
+              trainLoaderText.textContent = pct < 100 ? `Loading (${pct}%)...` : 'Finalizing 3D model...';
+            } else {
+              trainLoaderText.textContent = 'Loading...';
+            }
           }
         },
-        (err) => {
-          console.error('Error loading Train GLB:', err);
-          if (trainLoaderText) {
-            trainLoaderText.innerHTML = 'Error loading "Train_fix.main_design.glb".';
+          (err) => {
+            console.error('Erreur chargement Train GLB:', err);
+            if (trainLoaderText) {
+              trainLoaderText.innerHTML = 'Erreur de chargement de "Train_fix.main_design.glb".';
+            }
           }
-        }
-      );
+        );
+      }
+
+      if (loadTrainBtnEl) {
+        loadTrainBtnEl.addEventListener('click', function () {
+          activateMobileTrainView(true);
+          startTrainModelLoad();
+        });
+      }
+
+      if (!window.__STE_MOBILE_DEFER_TRAIN__) {
+        startTrainModelLoad();
+      } else if (trainLoaderEl) {
+        trainLoaderEl.style.display = 'none';
+      }
 
       const trainRaycaster = new THREE.Raycaster();
       const trainPointer = new THREE.Vector2();
@@ -1598,7 +2468,12 @@
       rendererTrain.domElement.addEventListener('pointerup', (ev) => {
         if (ev.button !== 0) return;
         const dist = Math.hypot(ev.clientX - trainDownPos.x, ev.clientY - trainDownPos.y);
-        if (dist > 5 || trainPickableMeshes.length === 0) return;
+        if (dist > 6) return;
+
+        if (trainPickableMeshes.length === 0) {
+          clearTrainSelection();
+          return;
+        }
 
         const rect = rendererTrain.domElement.getBoundingClientRect();
         trainPointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
@@ -1608,21 +2483,36 @@
         const hits = trainRaycaster.intersectObjects(trainPickableMeshes, false);
         if (hits.length > 0) {
           selectTrainMesh(hits[0].object);
+        } else {
+          clearTrainSelection();
+        }
+      });
+
+      document.addEventListener('pointerdown', (ev) => {
+        if (!popupEl || !popupEl.classList.contains('visible')) return;
+        if (popupEl.contains(ev.target)) return;
+        if (!trainContainer.contains(ev.target)) {
+          clearTrainSelection();
         }
       });
 
       const autoRotateBtn = document.getElementById('train-autorotate-btn');
-      autoRotateBtn.addEventListener('click', () => {
-        controlsTrain.autoRotate = !controlsTrain.autoRotate;
-        autoRotateBtn.classList.toggle('active', controlsTrain.autoRotate);
-      });
+      if (autoRotateBtn) {
+        autoRotateBtn.addEventListener('click', () => {
+          controlsTrain.autoRotate = !controlsTrain.autoRotate;
+          autoRotateBtn.classList.toggle('active', controlsTrain.autoRotate);
+        });
+      }
 
-      document.getElementById('train-reset-btn').addEventListener('click', () => {
-        cameraTrain.position.copy(trainInitialCamPos);
-        controlsTrain.target.set(0, 0, 0);
-        setBlenderTool('orbit');
-        controlsTrain.update();
-      });
+      const resetBtn = document.getElementById('train-reset-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          cameraTrain.position.copy(trainInitialCamPos);
+          controlsTrain.target.set(0, 0, 0);
+          setBlenderTool('orbit');
+          controlsTrain.update();
+        });
+      }
 
       const fsBtn = document.getElementById('train-fullscreen-btn');
 
@@ -1634,19 +2524,28 @@
         }
       }
 
-      fsBtn.addEventListener('click', toggleTrainFullscreen);
+      if (fsBtn) {
+        fsBtn.addEventListener('click', toggleTrainFullscreen);
+      }
 
       function resizeTrainViewer() {
         if (!trainContainer) return;
         const isFs = Boolean(document.fullscreenElement);
-        fsBtn.textContent = isFs ? '✕ Exit' : '⛶ Full Screen';
-        fsBtn.classList.toggle('active', isFs);
+        if (fsBtn) {
+          fsBtn.textContent = isFs ? '✕ Exit' : '⛶ Full Screen';
+          fsBtn.classList.toggle('active', isFs);
+        }
 
         const w = trainContainer.clientWidth || window.innerWidth;
         const h = trainContainer.clientHeight || window.innerHeight;
         cameraTrain.aspect = w / h;
         cameraTrain.updateProjectionMatrix();
         rendererTrain.setSize(w, h);
+
+        if (isMobileMode && window.__trainRootRef) {
+          window.__trainRootRef.rotation.z = Math.PI / 2;
+          window.__trainRootRef.updateMatrixWorld(true);
+        }
       }
 
       document.addEventListener('fullscreenchange', resizeTrainViewer);
@@ -1660,151 +2559,7 @@
       animateTrain();
     }
 
-    // =========================================================================
-    // 2. INTERACTIVE 3D BARREL VIEWER (SHARED THREE.JS r160)
-    // =========================================================================
-    const containerBarillet = document.getElementById('canvas-container-barillet');
-    if (containerBarillet) {
-      const sceneBarillet = new THREE.Scene();
-      sceneBarillet.background = new THREE.Color(0xffffff);
-      sceneBarillet.environment = sharedEnvMap;
-
-      const cameraBarillet = new THREE.PerspectiveCamera(
-        45,
-        containerBarillet.clientWidth / containerBarillet.clientHeight,
-        0.1,
-        1000
-      );
-      cameraBarillet.position.set(0, 25, 40);
-
-      const rendererBarillet = new THREE.WebGLRenderer({ antialias: true });
-      rendererBarillet.setSize(containerBarillet.clientWidth, containerBarillet.clientHeight);
-      rendererBarillet.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      rendererBarillet.toneMapping = THREE.ACESFilmicToneMapping;
-      rendererBarillet.toneMappingExposure = 1.15;
-      containerBarillet.appendChild(rendererBarillet.domElement);
-
-      const controlsBarillet = new OrbitControls(cameraBarillet, rendererBarillet.domElement);
-      controlsBarillet.enableDamping = true;
-      controlsBarillet.dampingFactor = 0.05;
-
-      const dirLight1 = new THREE.DirectionalLight(0xffffff, 1.4);
-      dirLight1.position.set(20, 40, 20);
-      sceneBarillet.add(dirLight1);
-
-      const dirLight2 = new THREE.DirectionalLight(0x88bbff, 0.7);
-      dirLight2.position.set(-20, -20, -20);
-      sceneBarillet.add(dirLight2);
-
-      const partsBarillet = [];
-      const barilletLoader = new GLTFLoader();
-
-      barilletLoader.load(
-        '../barillet_fix.glb',
-        (gltf) => {
-          const model = gltf.scene;
-          sceneBarillet.add(model);
-
-          model.traverse((child) => {
-            if (child.isMesh) {
-              const initialPos = child.position.clone();
-              const name = child.name.toLowerCase();
-
-              let targetOffset = 0;
-              let labelType = 'tambour';
-
-              if (name.includes('albero') || name.includes('shaft') || name.includes('asse') || name.includes('pinion') || name.includes('arbor')) {
-                targetOffset = 0;
-                labelType = 'arbre';
-              } else if (name.includes('coperchio') || name.includes('cover')) {
-                targetOffset = 18;
-                labelType = 'coperchio';
-              } else if (name.includes('molla') || name.includes('spring')) {
-                targetOffset = 6;
-                labelType = 'molla';
-              } else {
-                targetOffset = -15;
-                labelType = 'tambour';
-              }
-
-              partsBarillet.push({
-                mesh: child,
-                initialPos,
-                targetOffset,
-                labelId: 'label-' + labelType
-              });
-            }
-          });
-        },
-        undefined,
-        (error) => {
-          console.error('Error loading barrel GLB file:', error);
-        }
-      );
-
-      function updateBarilletLabelsPosition() {
-        partsBarillet.forEach((p) => {
-          const lbl = document.getElementById(p.labelId);
-          if (!lbl || lbl.style.display === 'none') return;
-
-          const tempV = p.mesh.position.clone();
-          tempV.project(cameraBarillet);
-
-          const x = (tempV.x * 0.5 + 0.5) * containerBarillet.clientWidth;
-          const y = (tempV.y * -0.5 + 0.5) * containerBarillet.clientHeight;
-
-          lbl.style.left = (x - 30) + 'px';
-          lbl.style.top = (y - 15) + 'px';
-        });
-      }
-
-      function updateBarilletExplosion(t) {
-        partsBarillet.forEach((p) => {
-          p.mesh.position.x = p.initialPos.x + (p.targetOffset * t);
-          p.mesh.position.y = p.initialPos.y;
-          p.mesh.position.z = p.initialPos.z;
-        });
-
-        const showLabels = t > 0.05;
-        ['label-arbre', 'label-tambour', 'label-molla', 'label-coperchio'].forEach((id) => {
-          const lbl = document.getElementById(id);
-          if (lbl) lbl.style.display = showLabels ? 'block' : 'none';
-        });
-
-        if (showLabels) {
-          updateBarilletLabelsPosition();
-        }
-      }
-
-      const sliderBarillet = document.getElementById('exploder-barillet');
-      const valScaleBarillet = document.getElementById('val-scale-barillet');
-      if (sliderBarillet) {
-        sliderBarillet.addEventListener('input', (event) => {
-          const t = Number(event.target.value) / 100;
-          updateBarilletExplosion(t);
-          if (valScaleBarillet) valScaleBarillet.innerText = event.target.value + '%';
-        });
-      }
-
-      window.addEventListener('resize', () => {
-        cameraBarillet.aspect = containerBarillet.clientWidth / containerBarillet.clientHeight;
-        cameraBarillet.updateProjectionMatrix();
-        rendererBarillet.setSize(containerBarillet.clientWidth, containerBarillet.clientHeight);
-      });
-
-      function animateBarillet() {
-        requestAnimationFrame(animateBarillet);
-        controlsBarillet.update();
-        rendererBarillet.render(sceneBarillet, cameraBarillet);
-
-        if (sliderBarillet && Number(sliderBarillet.value) > 5) {
-          updateBarilletLabelsPosition();
-        }
-      }
-      animateBarillet();
-    }
-
-    // Same-page fullscreen for ETA 6498-1 Exploded View card
+    // Fullscreen sulla stessa pagina per la finestra Vue Éclatée ETA 6498-1
     const etaCard = document.getElementById('eta-6498-section');
     const etaFsBtn = document.getElementById('eta-fullscreen-btn');
     if (etaCard && etaFsBtn) {
@@ -1824,7 +2579,7 @@
       });
     }
 
-    // Same-page fullscreen for X-Ray & Kinematics ETA 6498-1 card
+    // Fullscreen sulla stessa pagina per la finestra Mouvement Animé & Rayons X ETA 6498-1
     const atlasCard = document.getElementById('atlas-cinematique-section');
     const atlasFsBtn = document.getElementById('atlas-fullscreen-btn');
     if (atlasCard && atlasFsBtn) {
@@ -1845,9 +2600,11 @@
     }
   </script>
 
-  <!-- Collapsible Floating Menu + Chapters 1..12 Submenu Script -->
+  <!-- Script menu flottante a scomparsa + sottomenu capitoli 1..12 -->
   <script>
     (function () {
+      if (window.__STE_IS_MOBILE__) return;
+
       const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
       const miniNav = document.getElementById('floating-mini-nav');
       const navToggleBtn = document.getElementById('mini-nav-toggle');
@@ -1867,12 +2624,11 @@
         miniNav.classList.toggle('collapsed', collapsed);
         navToggleBtn.textContent = collapsed ? '◀' : '▶';
         navToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-        navToggleBtn.setAttribute('aria-label', collapsed ? 'Expand floating menu' : 'Collapse floating menu');
+        navToggleBtn.setAttribute('aria-label', collapsed ? 'Afficher le menu flottant' : 'Réduire le menu flottant');
         if (collapsed) closeChaptersMenu();
       }
 
-      const initialCollapsed = localStorage.getItem(NAV_STATE_KEY) === '1';
-      setCollapsedState(initialCollapsed);
+      setCollapsedState(localStorage.getItem(NAV_STATE_KEY) === '1');
 
       if (navToggleBtn) {
         navToggleBtn.addEventListener('click', function (ev) {
@@ -1925,9 +2681,11 @@
     })();
   </script>
 
-  <!-- Continuous Reading Engine: automatically appends _001B, _001C, _001D without duplicate headers -->
+  <!-- Motore di lettura continua (disattivato in modalità mobile solo-treno per tenere la pagina leggera e pulita) -->
   <script>
     (function () {
+      if (window.__STE_IS_MOBILE__) return;
+
       const PARTS = [
         { file: '_001B-Mouvement_Manuel.html' },
         { file: '_001C-Mouvement_Manuel.html' },
@@ -2021,7 +2779,7 @@
           isLoading = false;
           return true;
         } catch (err) {
-          console.info('Continuous loading awaiting HTTP/GitHub Pages server:', err);
+          console.info('Chargement continu en attente de serveur HTTP/GitHub Pages :', err);
           isLoading = false;
           return false;
         }
@@ -2078,7 +2836,6 @@
       });
     })();
   </script>
-  
   <script src="../_ricerca.js"></script>
   <script src="../script.js"></script>
 </body>
