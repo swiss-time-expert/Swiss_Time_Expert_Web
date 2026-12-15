@@ -82,23 +82,41 @@
       .studio-shell { padding: 8px; }
       .studio-header { gap: 8px; margin-bottom: 8px; padding-bottom: 8px; }
       .studio-title { font-size: 1rem; }
-      .studio-sub { font-size: 0.75rem; }
-      #canvas-stage { height: 68dvh; min-height: 400px; }
-      .stage-top-bar { padding: 8px 10px; gap: 6px; top: 8px; left: 8px; right: 8px; }
-      .step-badge { font-size: 0.78rem; padding: 4px 9px; margin-right: 6px; }
-      .target-label { font-size: 0.8rem; }
-      .target-piece-name { font-size: 0.92rem; }
-      .hud-pills { gap: 5px; }
-      .score-pill, .progress-pill { font-size: 0.74rem; padding: 4px 8px; }
+      .studio-sub { display: none !important; }
+      #canvas-stage { height: 70dvh; min-height: 420px; }
+      .stage-top-bar {
+        padding: 6px 9px;
+        gap: 4px 8px;
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        border-radius: 9px;
+      }
+      .step-badge { font-size: 0.72rem; padding: 3px 7px; margin-right: 5px; }
+      .target-label { font-size: 0.74rem; margin-right: 4px; }
+      .target-piece-name { font-size: 0.82rem; }
+      .hud-pills { gap: 4px; flex-wrap: nowrap; }
+      .score-pill, .progress-pill {
+        font-size: 0.68rem;
+        padding: 2px 6px;
+        white-space: nowrap;
+      }
       .hud-dock {
         flex-wrap: nowrap;
         gap: 4px;
-        padding: 6px 7px;
+        padding: 5px 7px;
         bottom: 10px;
         max-width: calc(100% - 12px);
+        width: calc(100% - 12px);
+        justify-content: space-between;
       }
-      .hud-btn { padding: 6px 7px; font-size: 0.72rem; }
-      .hud-sep { height: 16px; }
+      .hud-btn {
+        padding: 5px 6px;
+        font-size: 0.68rem;
+        flex: 1 1 auto;
+        text-align: center;
+      }
+      .hud-sep { height: 14px; }
       #btn-fullscreen { display: none !important; }
     }
     #canvas-stage {
@@ -667,14 +685,14 @@
 
     const isMobileView = (window.innerWidth <= 820) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 
-    // Posizioni dei 5 slot flottanti adattate a desktop e mobile (così restano sempre visibili sul telefono)
+    // Posizioni dei 5 slot flottanti: su mobile allineati in alto sopra la platina, su PC a lato
     const SLOT_POSITIONS = isMobileView
       ? [
-          new THREE.Vector3(-0.45, 0.62, -0.56),
-          new THREE.Vector3(-0.88, 0.56, -0.28),
-          new THREE.Vector3(-0.45, 0.50,  0.00),
-          new THREE.Vector3(-0.88, 0.44,  0.28),
-          new THREE.Vector3(-0.45, 0.38,  0.56)
+          new THREE.Vector3(-0.76, 0.66, -0.58),
+          new THREE.Vector3(-0.38, 0.64, -0.58),
+          new THREE.Vector3( 0.00, 0.62, -0.58),
+          new THREE.Vector3( 0.38, 0.60, -0.58),
+          new THREE.Vector3( 0.76, 0.58, -0.58)
         ]
       : [
           new THREE.Vector3(-1.05, 0.62, -0.76),
@@ -1046,7 +1064,12 @@
           const cBox = new THREE.Box3().setFromObject(root);
           const center = cBox.getCenter(new THREE.Vector3());
           root.position.sub(center);
-          root.position.x += isMobileView ? 0.36 : 1.05; // Posiziona il movimento in modo bilanciato su mobile e desktop
+          if (isMobileView) {
+            root.position.x += 0.0;
+            root.position.z += 0.24;
+          } else {
+            root.position.x += 1.05;
+          }
 
           scene.add(root);
           root.updateMatrixWorld(true);
