@@ -165,6 +165,92 @@
       .hud-sep { display: none; }
       #btn-fullscreen { display: none !important; }
     }
+    html.ste-mobile-active body { padding: 6px; }
+    html.ste-mobile-active .studio-shell { padding: 8px; position: relative; }
+    html.ste-mobile-active .studio-header { display: none !important; }
+    html.ste-mobile-active .atelier-home-btn {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 45;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      font-size: 0.9rem;
+      border-radius: 8px;
+    }
+    html.ste-mobile-active #canvas-stage { height: 74dvh; min-height: 440px; }
+    html.ste-mobile-active .stage-top-bar {
+      padding: 8px 10px;
+      gap: 6px;
+      top: 8px;
+      left: 8px;
+      right: 52px;
+      border-radius: 9px;
+      flex-wrap: nowrap;
+      align-items: center;
+    }
+    html.ste-mobile-active .stage-top-bar > div:first-child {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      min-width: 0;
+      overflow: hidden;
+    }
+    html.ste-mobile-active .step-badge {
+      font-size: 0.72rem;
+      padding: 3px 7px;
+      margin-right: 6px;
+      flex-shrink: 0;
+    }
+    html.ste-mobile-active .target-label,
+    html.ste-mobile-active .target-fr-sub,
+    html.ste-mobile-active #progress-pill,
+    html.ste-mobile-active #accuracy-pill {
+      display: none !important;
+    }
+    html.ste-mobile-active .target-piece-name {
+      font-size: 0.82rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    html.ste-mobile-active .hud-pills {
+      gap: 4px;
+      flex-wrap: nowrap;
+      width: auto;
+      flex-shrink: 0;
+    }
+    html.ste-mobile-active .score-pill {
+      font-size: 0.68rem;
+      padding: 3px 7px;
+      white-space: nowrap;
+    }
+    html.ste-mobile-active .hud-dock {
+      flex-wrap: nowrap;
+      gap: 5px;
+      padding: 6px 8px;
+      bottom: 10px;
+      max-width: calc(100% - 12px);
+      width: calc(100% - 12px);
+      justify-content: space-between;
+    }
+    html.ste-mobile-active .hud-btn {
+      padding: 6px 8px;
+      font-size: 0.72rem;
+      flex: 1 1 auto;
+      text-align: center;
+    }
+    html.ste-mobile-active #btn-reset {
+      flex: 0 0 38px;
+      padding: 6px 0;
+      font-size: 0.9rem;
+    }
+    html.ste-mobile-active #btn-reset .reset-text {
+      display: none;
+    }
+    html.ste-mobile-active .hud-sep { display: none; }
+    html.ste-mobile-active #btn-fullscreen { display: none !important; }
     #canvas-stage {
       width: 100%;
       height: 580px;
@@ -729,7 +815,10 @@
     let stepHadError = false;
     let hoveredSlot = null;
 
-    const isMobileView = (window.innerWidth <= 820) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    const isMobileView = (window.innerWidth <= 900) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || /Android|iPhone|iPod|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent || '');
+    if (isMobileView) {
+      document.documentElement.classList.add('ste-mobile-active');
+    }
 
     // Posizioni dei 5 slot flottanti: su mobile in alto ben visibili sotto la barra superiore, su PC a lato
     const SLOT_POSITIONS = isMobileView
@@ -809,7 +898,7 @@
         return;
       }
 
-      const isMob = (window.innerWidth <= 900) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      const isMob = document.documentElement.classList.contains('ste-mobile-active') || (window.innerWidth <= 900) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
       if (isMob) {
         stepBadgeEl.textContent = `${mountedCount + 1}/${total}`;
         const cleanPieceName = currentItem.meta.label.replace(/^\S+\s*[—-]\s*/, '');
