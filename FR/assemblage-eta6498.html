@@ -79,45 +79,88 @@
     }
     @media (max-width: 900px) {
       body { padding: 6px; }
-      .studio-shell { padding: 8px; }
-      .studio-header { gap: 6px; margin-bottom: 8px; padding-bottom: 8px; }
-      .studio-title { font-size: 0.98rem; }
-      .studio-sub { display: none !important; }
-      #canvas-stage { height: 70dvh; min-height: 420px; }
+      .studio-shell { padding: 8px; position: relative; }
+      .studio-header { display: none !important; }
+      .atelier-home-btn {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        z-index: 45;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        font-size: 0.9rem;
+        border-radius: 8px;
+      }
+      #canvas-stage { height: 74dvh; min-height: 440px; }
       .stage-top-bar {
-        padding: 6px 8px;
-        gap: 4px 6px;
+        padding: 8px 10px;
+        gap: 6px;
         top: 8px;
         left: 8px;
-        right: 8px;
+        right: 52px;
         border-radius: 9px;
+        flex-wrap: nowrap;
+        align-items: center;
       }
-      .step-badge { font-size: 0.7rem; padding: 2px 6px; margin-right: 4px; }
-      .target-label { font-size: 0.7rem; margin-right: 3px; }
-      .target-piece-name { font-size: 0.78rem; }
-      .hud-pills { gap: 4px; flex-wrap: nowrap; width: 100%; justify-content: space-between; }
-      .score-pill, .progress-pill {
-        font-size: 0.64rem;
-        padding: 2px 5px;
+      .stage-top-bar > div:first-child {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        min-width: 0;
+        overflow: hidden;
+      }
+      .step-badge {
+        font-size: 0.72rem;
+        padding: 3px 7px;
+        margin-right: 6px;
+        flex-shrink: 0;
+      }
+      .target-label,
+      .target-fr-sub,
+      #progress-pill,
+      #accuracy-pill {
+        display: none !important;
+      }
+      .target-piece-name {
+        font-size: 0.82rem;
         white-space: nowrap;
-        flex: 1 1 auto;
-        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .hud-pills {
+        gap: 4px;
+        flex-wrap: nowrap;
+        width: auto;
+        flex-shrink: 0;
+      }
+      .score-pill {
+        font-size: 0.68rem;
+        padding: 3px 7px;
+        white-space: nowrap;
       }
       .hud-dock {
         flex-wrap: nowrap;
-        gap: 3px;
-        padding: 5px 6px;
+        gap: 5px;
+        padding: 6px 8px;
         bottom: 10px;
         max-width: calc(100% - 12px);
         width: calc(100% - 12px);
         justify-content: space-between;
       }
       .hud-btn {
-        padding: 5px 4px;
-        font-size: 0.63rem;
+        padding: 6px 8px;
+        font-size: 0.72rem;
         flex: 1 1 auto;
         text-align: center;
-        letter-spacing: -0.02em;
+      }
+      #btn-reset {
+        flex: 0 0 38px;
+        padding: 6px 0;
+        font-size: 0.9rem;
+      }
+      #btn-reset .reset-text {
+        display: none;
       }
       .hud-sep { display: none; }
       #btn-fullscreen { display: none !important; }
@@ -538,7 +581,7 @@
         <button type="button" class="hud-btn" id="btn-hint">💡 Indice</button>
         <button type="button" class="hud-btn" id="btn-auto">⚡ Monter l’étape</button>
         <span class="hud-sep"></span>
-        <button type="button" class="hud-btn gold-action" id="btn-reset">↺ Recommencer</button>
+        <button type="button" class="hud-btn gold-action" id="btn-reset" title="Recommencer">↺ <span class="reset-text">Recommencer</span></button>
         <button type="button" class="hud-btn" id="btn-fullscreen">⛶ Plein Écran</button>
       </div>
     </div>
@@ -766,10 +809,18 @@
         return;
       }
 
-      stepBadgeEl.textContent = `${TXT.stepLabel} ${mountedCount + 1}/${total}`;
-      const teethTxt = currentItem.meta.teeth ? ` • ${currentItem.meta.teeth} dents` : '';
-      targetNameEl.textContent = currentItem.meta.label + teethTxt;
-      targetFrSubEl.textContent = currentItem.meta.frSub ? `(${currentItem.meta.frSub})` : '';
+      const isMob = (window.innerWidth <= 900) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      if (isMob) {
+        stepBadgeEl.textContent = `${mountedCount + 1}/${total}`;
+        const cleanPieceName = currentItem.meta.label.replace(/^\S+\s*[—-]\s*/, '');
+        targetNameEl.textContent = cleanPieceName;
+        targetFrSubEl.textContent = '';
+      } else {
+        stepBadgeEl.textContent = `${TXT.stepLabel} ${mountedCount + 1}/${total}`;
+        const teethTxt = currentItem.meta.teeth ? ` • ${currentItem.meta.teeth} dents` : '';
+        targetNameEl.textContent = currentItem.meta.label + teethTxt;
+        targetFrSubEl.textContent = currentItem.meta.frSub ? `(${currentItem.meta.frSub})` : '';
+      }
     }
 
     function animateEntries(entries, durationMs = 420, onDone = null) {
