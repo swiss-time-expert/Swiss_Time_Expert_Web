@@ -64,6 +64,28 @@
     }
 
     /* Stage 3D Dark Studio */
+    .atelier-home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: rgba(13, 19, 31, 0.9);
+      color: #ffd43b;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    @media (max-width: 820px) {
+      body { padding: 8px; }
+      .studio-shell { padding: 10px; }
+      #canvas-stage { height: 72dvh; min-height: 420px; }
+      .stage-top-bar { padding: 8px 12px; gap: 6px; }
+      .target-piece-name { font-size: 0.96rem; }
+      .hud-dock { gap: 4px; padding: 6px 8px; }
+      .hud-btn { padding: 6px 8px; font-size: 0.76rem; }
+    }
     #canvas-stage {
       width: 100%;
       height: 580px;
@@ -167,8 +189,8 @@
       text-align: center;
       padding: 28px;
     }
-    @media screen and (max-width: 820px) and (orientation: portrait) {
-      #portrait-overlay { display: flex; }
+    #portrait-overlay {
+      display: none !important;
     }
     .rotate-icon {
       font-size: 3rem;
@@ -439,6 +461,7 @@
         <h1 class="studio-title">Atelier Virtuel d’Assemblage — Calibre ETA 6498-1</h1>
         <p class="studio-sub">Séquence officielle ETA 6498-1 • 5 pièces flottantes • Visserie aimantée</p>
       </div>
+      <a href="index.html" class="atelier-home-btn" title="Accueil" aria-label="Retour à l'accueil">🏠</a>
     </div>
 
     <div id="canvas-stage">
@@ -1264,7 +1287,20 @@
     const btnStartFs = document.getElementById('btn-start-fullscreen');
     const btnFs = document.getElementById('btn-fullscreen');
 
+    function isMobileViewport() {
+      return (window.innerWidth <= 820) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    }
+
+    if (isMobileViewport()) {
+      stage.classList.add('active-unlocked');
+    }
+
     function enterAtelierFullscreen() {
+      stage.classList.add('active-unlocked');
+      if (isMobileViewport()) {
+        onResize();
+        return;
+      }
       if (stage.requestFullscreen) {
         stage.requestFullscreen().catch(() => {
           stage.classList.add('active-unlocked');
