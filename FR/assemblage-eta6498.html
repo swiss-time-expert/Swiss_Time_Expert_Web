@@ -82,15 +82,16 @@
       .studio-shell { padding: 8px; position: relative; }
       .studio-header { display: none !important; }
       .atelier-home-btn {
-        position: fixed;
-        top: 10px;
-        right: 10px;
+        position: absolute;
+        top: 8px;
+        right: 8px;
         z-index: 45;
-        width: 34px;
-        height: 34px;
+        width: 32px;
+        height: 32px;
         padding: 0;
-        font-size: 0.9rem;
+        font-size: 0.86rem;
         border-radius: 8px;
+        line-height: 1;
       }
       #canvas-stage { height: 74dvh; min-height: 440px; }
       .stage-top-bar {
@@ -98,7 +99,7 @@
         gap: 6px;
         top: 8px;
         left: 8px;
-        right: 52px;
+        right: 46px;
         border-radius: 9px;
         flex-wrap: nowrap;
         align-items: center;
@@ -138,6 +139,12 @@
         font-size: 0.68rem;
         padding: 3px 7px;
         white-space: nowrap;
+      }
+      #feedback-banner {
+        top: 52px;
+        padding: 8px 14px;
+        font-size: 0.84rem;
+        border-radius: 9px;
       }
       .hud-dock {
         flex-wrap: nowrap;
@@ -185,7 +192,7 @@
       gap: 6px;
       top: 8px;
       left: 8px;
-      right: 52px;
+      right: 46px;
       border-radius: 9px;
       flex-wrap: nowrap;
       align-items: center;
@@ -454,7 +461,7 @@
     /* Banner centrale feedback (Rosso / Verde) */
     #feedback-banner {
       position: absolute;
-      top: 84px;
+      top: 64px;
       left: 50%;
       transform: translateX(-50%);
       padding: 13px 26px;
@@ -818,6 +825,10 @@
     const isMobileView = (window.innerWidth <= 900) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || /Android|iPhone|iPod|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent || '');
     if (isMobileView) {
       document.documentElement.classList.add('ste-mobile-active');
+      const homeBtn = document.querySelector('.atelier-home-btn');
+      if (homeBtn && stage && homeBtn.parentElement !== stage) {
+        stage.appendChild(homeBtn);
+      }
     }
 
     // Posizioni dei 5 slot flottanti: su mobile in alto ben visibili sotto la barra superiore, su PC a lato
@@ -1139,12 +1150,24 @@
       const correctLabel = targetItem
         ? (targetItem.meta.label + (targetItem.meta.teeth ? ` (${targetItem.meta.teeth} dents)` : ''))
         : '';
-      flashStrip('error-strip', 5500);
-      showBanner(
-        TXT.msgWrong.replace('{wrong}', wrongLabel).replace('{target}', correctLabel),
-        'error',
-        5500
-      );
+      const isMobErr = document.documentElement.classList.contains('ste-mobile-active') || (window.innerWidth <= 900) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      if (isMobErr) {
+        const cleanWrong = wrongLabel.replace(/^\S+\s*[—-]\s*/, '').replace(/\s*\([^)]*\)/g, '');
+        const cleanTarget = correctLabel.replace(/^\S+\s*[—-]\s*/, '').replace(/\s*\([^)]*\)/g, '');
+        flashStrip('error-strip', 2000);
+        showBanner(
+          `❌ ${cleanWrong} (-15) → Attendu : ${cleanTarget}`,
+          'error',
+          2000
+        );
+      } else {
+        flashStrip('error-strip', 5500);
+        showBanner(
+          TXT.msgWrong.replace('{wrong}', wrongLabel).replace('{target}', correctLabel),
+          'error',
+          5500
+        );
+      }
       updateHUD();
     }
 
