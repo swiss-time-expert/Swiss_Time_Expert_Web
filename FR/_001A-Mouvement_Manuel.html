@@ -130,6 +130,7 @@
       border: 1px solid #1e293b;
       position: relative;
       overflow: hidden;
+      touch-action: none;
     }
     #canvas-container-train.mode-pan {
       cursor: grab;
@@ -314,6 +315,99 @@
 
     @keyframes etaSpin {
       to { transform: rotate(360deg); }
+    }
+
+    /* =========================================================================
+       MODALITÀ MOBILE SOLO-TRENO (PORTRAIT PULITO CON SOLO CASETTA HOME IN ALTO A DX)
+       ========================================================================= */
+    .mobile-home-btn {
+      display: none;
+    }
+
+    html.ste-mobile-train-only,
+    html.ste-mobile-train-only body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      overflow: hidden !important;
+      background: #090d16 !important;
+    }
+
+    html.ste-mobile-train-only #mobile-rotate-guard,
+    html.ste-mobile-train-only .header-card,
+    html.ste-mobile-train-only .notebook-header,
+    html.ste-mobile-train-only .quick-section-bar,
+    html.ste-mobile-train-only #p1,
+    html.ste-mobile-train-only .handwritten-body > p,
+    html.ste-mobile-train-only .handwritten-body > h2,
+    html.ste-mobile-train-only .handwritten-body > ul,
+    html.ste-mobile-train-only .handwritten-body > div:not(.ste-container),
+    html.ste-mobile-train-only .handwritten-body > details,
+    html.ste-mobile-train-only .ste-grid,
+    html.ste-mobile-train-only .train-studio-header,
+    html.ste-mobile-train-only .train-hud-dock,
+    html.ste-mobile-train-only .floating-mini-nav,
+    html.ste-mobile-train-only .chapters-popup-menu,
+    html.ste-mobile-train-only #continuous-stream-sentinel,
+    html.ste-mobile-train-only footer {
+      display: none !important;
+    }
+
+    html.ste-mobile-train-only .notebook-container,
+    html.ste-mobile-train-only .handwritten-body,
+    html.ste-mobile-train-only .ste-container,
+    html.ste-mobile-train-only .train-studio-card {
+      margin: 0 !important;
+      padding: 0 !important;
+      max-width: 100vw !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      background: transparent !important;
+    }
+
+    html.ste-mobile-train-only #canvas-container-train {
+      width: 100vw !important;
+      height: 100dvh !important;
+      border: none !important;
+      border-radius: 0 !important;
+    }
+
+    html.ste-mobile-train-only .mobile-home-btn {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 10px) + 10px);
+      right: 14px;
+      z-index: 1200;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(13, 19, 31, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid #d4af37;
+      color: #ffd43b;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html.ste-mobile-train-only .mobile-home-btn:active {
+      transform: scale(0.94);
+      background: #19253c;
+    }
+
+    html.ste-mobile-train-only #train-spec-popup {
+      top: calc(env(safe-area-inset-top, 10px) + 10px);
+      left: 12px;
+      width: calc(100vw - 82px);
+      max-width: none;
+      padding: 12px 14px;
     }
 
     /* =========================================================================
@@ -1231,6 +1325,25 @@
     }
   </style>
 
+  <!-- Rilevamento mobile immediato prima del rendering: nasconde il guardiano di rotazione e isola il solo 3D del treno -->
+  <script>
+    (function () {
+      function detectMobileDevice() {
+        const coarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        const smallScreen = Math.min(window.screen.width || window.innerWidth, window.screen.height || window.innerHeight) <= 768;
+        const uaMobile = /Android|iPhone|iPod|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent || '');
+        const touchCapable = ('ontouchstart' in window) || (navigator.maxTouchPoints && navigator.maxTouchPoints > 0);
+        return Boolean((uaMobile || (coarsePointer && touchCapable)) && (smallScreen || uaMobile));
+      }
+
+      window.__STE_IS_MOBILE__ = detectMobileDevice();
+      if (window.__STE_IS_MOBILE__) {
+        document.documentElement.classList.add('ste-mobile-train-only');
+        document.documentElement.classList.remove('ste-portrait-locked');
+      }
+    })();
+  </script>
+
   <!-- Import Map unico per Three.js r160 -->
   <script type="importmap">
     {
@@ -1242,6 +1355,9 @@
   </script>
 </head>
 <body>
+
+  <!-- Unica casetta in alto a destra su mobile per tornare alla Home -->
+  <a href="index.html" class="mobile-home-btn" title="Accueil" aria-label="Retour à l'accueil">🏠</a>
 
   <div id="mobile-rotate-guard" aria-live="polite">
     <div class="rotate-guard-card">
@@ -1685,6 +1801,7 @@
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
+    const isMobileMode = Boolean(window.__STE_IS_MOBILE__);
     const TRAIN_MODEL_URL = '../Train_fix.main_design.glb';
     const trainContainer = document.getElementById('canvas-container-train');
     let sharedEnvMap = null;
@@ -1693,15 +1810,21 @@
       const sceneTrain = new THREE.Scene();
 
       const cameraTrain = new THREE.PerspectiveCamera(
-        38,
-        trainContainer.clientWidth / trainContainer.clientHeight,
+        isMobileMode ? 44 : 38,
+        (trainContainer.clientWidth || window.innerWidth) / (trainContainer.clientHeight || window.innerHeight),
         0.01,
         1000
       );
-      cameraTrain.position.set(0, 1.4, 4.2);
+      const trainInitialCamPos = isMobileMode
+        ? new THREE.Vector3(0, 0.8, 5.2)
+        : new THREE.Vector3(0, 1.4, 4.2);
+      cameraTrain.position.copy(trainInitialCamPos);
 
       const rendererTrain = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      rendererTrain.setSize(trainContainer.clientWidth, trainContainer.clientHeight);
+      rendererTrain.setSize(
+        trainContainer.clientWidth || window.innerWidth,
+        trainContainer.clientHeight || window.innerHeight
+      );
       rendererTrain.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       rendererTrain.toneMapping = THREE.ACESFilmicToneMapping;
       rendererTrain.toneMappingExposure = 1.25;
@@ -1726,7 +1849,10 @@
       const controlsTrain = new OrbitControls(cameraTrain, rendererTrain.domElement);
       controlsTrain.enableDamping = true;
       controlsTrain.dampingFactor = 0.06;
-      controlsTrain.autoRotate = true;
+      controlsTrain.enableRotate = true;
+      controlsTrain.enablePan = true;
+      controlsTrain.enableZoom = true;
+      controlsTrain.autoRotate = !isMobileMode;
       controlsTrain.autoRotateSpeed = 1.35;
 
       const toolOrbitBtn = document.getElementById('train-tool-orbit');
@@ -1736,6 +1862,7 @@
       const modeHintEl = document.getElementById('train-mode-hint');
 
       function setBlenderTool(tool) {
+        if (!toolOrbitBtn || !toolPanBtn) return;
         toolOrbitBtn.classList.toggle('active', tool === 'orbit');
         toolPanBtn.classList.toggle('active', tool === 'pan');
         trainContainer.classList.toggle('mode-pan', tool === 'pan');
@@ -1748,7 +1875,9 @@
             MIDDLE: THREE.MOUSE.DOLLY,
             RIGHT: THREE.MOUSE.PAN
           };
-          modeHintEl.textContent = 'Clic sur une pièce : fiche technique • Glisser : pivoter • Boutons 🔍 + / − : zoom';
+          if (modeHintEl) {
+            modeHintEl.textContent = 'Clic sur une pièce : fiche technique • Glisser : pivoter • Boutons 🔍 + / − : zoom';
+          }
         } else {
           controlsTrain.enableRotate = false;
           controlsTrain.enablePan = true;
@@ -1757,17 +1886,21 @@
             MIDDLE: THREE.MOUSE.DOLLY,
             RIGHT: THREE.MOUSE.PAN
           };
-          modeHintEl.textContent = 'Mode Déplacer actif : glisser pour déplacer la vue latéralement';
+          if (modeHintEl) {
+            modeHintEl.textContent = 'Mode Déplacer actif : glisser pour déplacer la vue latéralement';
+          }
         }
       }
 
-      toolOrbitBtn.addEventListener('click', () => setBlenderTool('orbit'));
-      toolPanBtn.addEventListener('click', () => setBlenderTool('pan'));
-      setBlenderTool('orbit');
+      if (toolOrbitBtn && toolPanBtn) {
+        toolOrbitBtn.addEventListener('click', () => setBlenderTool('orbit'));
+        toolPanBtn.addEventListener('click', () => setBlenderTool('pan'));
+        setBlenderTool('orbit');
+      }
 
       function applyCameraZoom(scaleFactor) {
         const offset = cameraTrain.position.clone().sub(controlsTrain.target);
-        const newDist = THREE.MathUtils.clamp(offset.length() * scaleFactor, 0.7, 14.0);
+        const newDist = THREE.MathUtils.clamp(offset.length() * scaleFactor, 0.7, 16.0);
         offset.setLength(newDist);
         cameraTrain.position.copy(controlsTrain.target).add(offset);
         controlsTrain.update();
@@ -1775,6 +1908,7 @@
 
       let zoomHoldInterval = null;
       function bindZoomButton(btn, scaleFactor) {
+        if (!btn) return;
         const startZoom = (e) => {
           e.preventDefault();
           applyCameraZoom(scaleFactor);
@@ -1795,7 +1929,6 @@
       bindZoomButton(zoomOutBtn, 1.14);
 
       const trainPickableMeshes = [];
-      const trainInitialCamPos = new THREE.Vector3(0, 1.4, 4.2);
       let trainSelectedMesh = null;
       let trainPrevEmissive = null;
       let trainPrevEmissiveIntensity = 0;
@@ -1930,7 +2063,7 @@
         }
         trainSelectedMesh = null;
         trainPrevEmissive = null;
-        popupEl.classList.remove('visible');
+        if (popupEl) popupEl.classList.remove('visible');
       }
 
       function selectTrainMesh(mesh) {
@@ -1938,11 +2071,11 @@
         trainSelectedMesh = mesh;
 
         const info = resolveTrainComponentInfo(mesh);
-        popupNameEl.textContent = info.name;
-        popupTeethEl.textContent = info.teeth;
-        popupMatEl.textContent = info.material;
-        popupRoleEl.textContent = info.role;
-        popupEl.classList.add('visible');
+        if (popupNameEl) popupNameEl.textContent = info.name;
+        if (popupTeethEl) popupTeethEl.textContent = info.teeth;
+        if (popupMatEl) popupMatEl.textContent = info.material;
+        if (popupRoleEl) popupRoleEl.textContent = info.role;
+        if (popupEl) popupEl.classList.add('visible');
 
         if (mesh.material && 'emissive' in mesh.material) {
           mesh.material = mesh.material.clone();
@@ -1953,7 +2086,9 @@
         }
       }
 
-      popupCloseBtn.addEventListener('click', clearTrainSelection);
+      if (popupCloseBtn) {
+        popupCloseBtn.addEventListener('click', clearTrainSelection);
+      }
 
       const trainLoader = new GLTFLoader();
       trainLoader.load(
@@ -1961,12 +2096,19 @@
         (gltf) => {
           const trainRoot = gltf.scene;
 
+          // Su mobile orientiamo il treno già in verticale per sfruttare lo schermo portrait
+          if (isMobileMode) {
+            trainRoot.rotation.z = Math.PI / 2;
+            trainRoot.updateMatrixWorld(true);
+          }
+
           const box = new THREE.Box3().setFromObject(trainRoot);
           const center = box.getCenter(new THREE.Vector3());
           const size = box.getSize(new THREE.Vector3());
           const maxDim = Math.max(size.x, size.y, size.z) || 1;
 
-          trainRoot.scale.setScalar(3.3 / maxDim);
+          trainRoot.scale.setScalar((isMobileMode ? 2.85 : 3.3) / maxDim);
+          trainRoot.updateMatrixWorld(true);
           box.setFromObject(trainRoot);
           box.getCenter(center);
           trainRoot.position.sub(center);
@@ -1986,8 +2128,10 @@
           controlsTrain.target.set(0, 0, 0);
           controlsTrain.update();
 
-          trainLoaderEl.style.opacity = '0';
-          setTimeout(() => trainLoaderEl.remove(), 350);
+          if (trainLoaderEl) {
+            trainLoaderEl.style.opacity = '0';
+            setTimeout(() => trainLoaderEl.remove(), 350);
+          }
         },
         (xhr) => {
           if (xhr.total > 0 && trainLoaderText) {
@@ -2014,7 +2158,7 @@
       rendererTrain.domElement.addEventListener('pointerup', (ev) => {
         if (ev.button !== 0) return;
         const dist = Math.hypot(ev.clientX - trainDownPos.x, ev.clientY - trainDownPos.y);
-        if (dist > 5 || trainPickableMeshes.length === 0) return;
+        if (dist > 6 || trainPickableMeshes.length === 0) return;
 
         const rect = rendererTrain.domElement.getBoundingClientRect();
         trainPointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
@@ -2028,17 +2172,22 @@
       });
 
       const autoRotateBtn = document.getElementById('train-autorotate-btn');
-      autoRotateBtn.addEventListener('click', () => {
-        controlsTrain.autoRotate = !controlsTrain.autoRotate;
-        autoRotateBtn.classList.toggle('active', controlsTrain.autoRotate);
-      });
+      if (autoRotateBtn) {
+        autoRotateBtn.addEventListener('click', () => {
+          controlsTrain.autoRotate = !controlsTrain.autoRotate;
+          autoRotateBtn.classList.toggle('active', controlsTrain.autoRotate);
+        });
+      }
 
-      document.getElementById('train-reset-btn').addEventListener('click', () => {
-        cameraTrain.position.copy(trainInitialCamPos);
-        controlsTrain.target.set(0, 0, 0);
-        setBlenderTool('orbit');
-        controlsTrain.update();
-      });
+      const resetBtn = document.getElementById('train-reset-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          cameraTrain.position.copy(trainInitialCamPos);
+          controlsTrain.target.set(0, 0, 0);
+          setBlenderTool('orbit');
+          controlsTrain.update();
+        });
+      }
 
       const fsBtn = document.getElementById('train-fullscreen-btn');
 
@@ -2050,13 +2199,17 @@
         }
       }
 
-      fsBtn.addEventListener('click', toggleTrainFullscreen);
+      if (fsBtn) {
+        fsBtn.addEventListener('click', toggleTrainFullscreen);
+      }
 
       function resizeTrainViewer() {
         if (!trainContainer) return;
         const isFs = Boolean(document.fullscreenElement);
-        fsBtn.textContent = isFs ? '✕ Quitter' : '⛶ Plein Écran';
-        fsBtn.classList.toggle('active', isFs);
+        if (fsBtn) {
+          fsBtn.textContent = isFs ? '✕ Quitter' : '⛶ Plein Écran';
+          fsBtn.classList.toggle('active', isFs);
+        }
 
         const w = trainContainer.clientWidth || window.innerWidth;
         const h = trainContainer.clientHeight || window.innerHeight;
@@ -2120,6 +2273,8 @@
   <!-- Script menu flottante a scomparsa + sottomenu capitoli 1..12 -->
   <script>
     (function () {
+      if (window.__STE_IS_MOBILE__) return;
+
       const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
       const miniNav = document.getElementById('floating-mini-nav');
       const navToggleBtn = document.getElementById('mini-nav-toggle');
@@ -2196,9 +2351,11 @@
     })();
   </script>
 
-  <!-- Motore di lettura continua: carica e accoda automaticamente _001B, _001C, _001D senza biscotti -->
+  <!-- Motore di lettura continua (disattivato in modalità mobile solo-treno per tenere la pagina leggera e pulita) -->
   <script>
     (function () {
+      if (window.__STE_IS_MOBILE__) return;
+
       const PARTS = [
         { file: '_001B-Mouvement_Manuel.html' },
         { file: '_001C-Mouvement_Manuel.html' },
