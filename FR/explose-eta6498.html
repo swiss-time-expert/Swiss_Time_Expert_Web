@@ -78,6 +78,9 @@
       flex: 1;
       accent-color: #d4af37;
       cursor: pointer;
+      touch-action: pan-x;
+      position: relative;
+      z-index: 15;
     }
     #explodeValue {
       color: #ffffff;
@@ -125,7 +128,7 @@
       bottom: calc(env(safe-area-inset-bottom, 16px) + 54px);
       padding: 13px 16px;
       width: calc(100% - 28px);
-      touch-action: none;
+      touch-action: auto;
     }
     html.ste-mobile-explose .slider-row {
       font-size: 13.5px;
@@ -260,13 +263,22 @@
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.dampingFactor = 0.035;
-    controls.rotateSpeed = 0.75;
+    controls.dampingFactor = 0.04;
+    controls.rotateSpeed = isMobileStandalone ? 0.9 : 0.75;
     controls.zoomSpeed = 1.15;
-    controls.panSpeed = 0.85;
+    controls.panSpeed = isMobileStandalone ? 1.0 : 0.85;
     controls.minDistance = 0.15;
     controls.maxDistance = 25.0;
     controls.target.set(0, 0, 0);
+    if (isMobileStandalone) {
+      controls.enableRotate = true;
+      controls.enablePan = true;
+      controls.enableZoom = true;
+      controls.touches = {
+        ONE: THREE.TOUCH.ROTATE,
+        TWO: THREE.TOUCH.DOLLY_PAN
+      };
+    }
 
     let displayGroup = null;
     let modelRoot = null;
@@ -499,11 +511,13 @@
 
     const slider = document.getElementById('explodeSlider');
     const sliderVal = document.getElementById('explodeValue');
-    slider.addEventListener('input', () => {
-      const rawT = parseFloat(slider.value);
+    function syncExplodeSlider() {
+      const rawT = Math.min(1, Math.max(0, parseFloat(slider.value) || 0));
       sliderVal.textContent = `${Math.round(rawT * 100)}%`;
       applyExplodeState(rawT);
-    });
+    }
+    slider.addEventListener('input', syncExplodeSlider);
+    slider.addEventListener('change', syncExplodeSlider);
 
     const btnRotate = document.getElementById('btnRotate');
     const btnPan = document.getElementById('btnPan');
@@ -585,9 +599,9 @@
     });
 
     document.addEventListener('touchmove', (e) => {
-      if (document.documentElement.classList.contains('ste-mobile-explose')) {
-        e.preventDefault();
-      }
+      if (!document.documentElement.classList.contains('ste-mobile-explose')) return;
+      if (e.target && (e.target.closest('#controls') || e.target.tagName === 'INPUT')) return;
+      e.preventDefault();
     }, { passive: false });
 
     function animate() {
