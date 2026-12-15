@@ -1953,7 +1953,6 @@
       bindZoomButton(zoomOutBtn, 1.14);
 
       const trainPickableMeshes = [];
-      const barrelGroupMeshes = [];
       let trainSelectedMeshes = [];
 
       const trainLoaderEl = document.getElementById('train-loader');
@@ -1982,100 +1981,107 @@
 
       const TRAIN_SPECS_FR = [
         {
-          match: /tamburo|tambour|barillet|barrel|bride\s*fix|gola\s*coperchio|corona.*80|couronne.*80|m015/i,
-          name: 'Tambour de Barillet Complet (Corps & Couronne Dentée)',
+          match: /corona.*80|couronne.*80|m015/i,
+          name: 'Couronne Dentée de Barillet',
           teeth: '80 dents (module 0,15 • angle 20°)',
           material: 'Laiton horloger doré (CuZn37)',
-          role: 'Stockage du ressort-moteur et entraînement du pignon de centre'
+          role: 'Entraînement du pignon de centre par le barillet'
+        },
+        {
+          match: /tamburo|tambour|barillet|barrel|bride\s*fix|gola\s*coperchio/i,
+          name: 'Tambour de Barillet',
+          teeth: null,
+          material: 'Laiton horloger doré (CuZn37)',
+          role: 'Logement et restitution du couple du ressort-moteur'
         },
         {
           match: /arbre|albero|shaft|asse/i,
           name: 'Arbre de Barillet',
-          teeth: 'Carré de remontoir & bonde à crochet',
+          teeth: null,
           material: 'Acier trempé poli',
           role: 'Pivotement du tambour et armage intérieur du ressort-moteur'
         },
         {
           match: /centro|centre|center|grande\s*moyenne/i,
           name: 'Roue de Centre (Grande Moyenne à 5 bras)',
-          teeth: '64 dents (1 tour / heure)',
+          teeth: '64 dents',
           material: 'Laiton doré & pignon acier trempé',
           role: 'Transmission principale du couple et entraînement de la minuterie'
         },
         {
           match: /troisi[eè]me|terza|third|petite\s*moyenne/i,
           name: 'Roue de Troisième (Petite Moyenne)',
-          teeth: '60 dents (profil épicycloïdal)',
+          teeth: '60 dents',
           material: 'Laiton doré & pignon acier poli',
           role: 'Démultiplication intermédiaire de la vitesse de rotation'
         },
         {
           match: /seconde|seconda|fourth|second/i,
           name: 'Roue de Seconde',
-          teeth: '60 dents (1 tour / minute)',
+          teeth: '60 dents',
           material: 'Laiton doré & pignon acier poli',
           role: 'Affichage de la seconde et liaison avec le pignon d’échappement'
         },
         {
           match: /[eé]chappement|scappamento|escape/i,
           name: "Roue d'Échappement",
-          teeth: '15 dents à plan incliné',
+          teeth: '15 dents',
           material: 'Acier trempé haute dureté',
           role: 'Distribution séquentielle des impulsions aux levées de l’ancre'
         },
         {
           match: /paletta\s*entrata|palette\s*entr[eé]e|entrata/i,
           name: "Palette d'Entrée (Levée en Rubis)",
-          teeth: 'Plan de repos & plan d’impulsion',
+          teeth: null,
           material: 'Rubis synthétique (Corindon Al₂O₃)',
           role: 'Verrouillage et réception d’impulsion sur la branche d’entrée de l’ancre'
         },
         {
           match: /paletta\s*uscita|palette\s*sortie|uscita/i,
           name: 'Palette de Sortie (Levée en Rubis)',
-          teeth: 'Plan de repos & plan d’impulsion',
+          teeth: null,
           material: 'Rubis synthétique (Corindon Al₂O₃)',
           role: 'Verrouillage et réception d’impulsion sur la branche de sortie de l’ancre'
         },
         {
           match: /ancre|ancora|pallet|palette|lev[eé]e/i,
           name: 'Ancre Suisse',
-          teeth: 'Fourchette, dard & 2 levées rubis',
+          teeth: null,
           material: 'Acier poli-miroir & Rubis synthétique',
           role: 'Conversion du mouvement alternatif du balancier en pas réguliers'
         },
         {
           match: /balancier|bilanciere|balance/i,
           name: 'Balancier Annulaire',
-          teeth: 'Sans denture (organe régulateur)',
+          teeth: null,
           material: 'Alliage amagnétique doré & axe acier',
           role: 'Oscillateur isochrone dictant la fréquence du mouvement'
         },
         {
           match: /spiral|spirale|hairspring/i,
           name: 'Spiral Régulateur',
-          teeth: 'Spires concentriques calibrées',
+          teeth: null,
           material: 'Alliage auto-compensateur bleui',
           role: 'Couple de rappel élastique assurant l’isochronisme du balancier'
         },
         {
           match: /aiguille|lancetta|hand|index/i,
           name: 'Aiguille / Index Indicateur',
-          teeth: 'Canon ajusté sur l’axe de seconde',
+          teeth: null,
           material: 'Acier bleui à la flamme',
           role: 'Lecture visuelle de la rotation des secondes'
         },
         {
           match: /pignon|pignone|pinion/i,
           name: 'Pignon de Finissage',
-          teeth: '8 à 10 ailes (profil épicycloïdal)',
+          teeth: '8 à 10 ailes',
           material: 'Acier trempé poli',
           role: 'Transmission du couple de la roue menante vers le mobile suivant'
         },
         {
           match: /rubis|rubino|ruby|pierre|jewel/i,
           name: 'Coussinet / Pierre Rubis',
-          teeth: 'Alésage huilé sans denture',
+          teeth: null,
           material: 'Rubis synthétique (Corindon Al₂O₃)',
           role: 'Réduction minimale des frottements sur les pivots'
         }
@@ -2199,10 +2205,10 @@
         }
 
         const frenchName = formatFrenchComponentLabel(mesh.name || mesh.parent?.name);
-        const hasDanglingZ = /\bz\b(?!\s*\d)/i.test(fullHierarchyName);
+        const isGearLike = /roue|ruota|wheel|pignon|pignone|pinion|couronne|corona|tamburo|tambour|dent/i.test(fullHierarchyName);
         return {
           name: frenchName,
-          teeth: explicitTeeth || (hasDanglingZ ? 'Non précisé dans le fichier CAD' : 'Selon mobile du rouage'),
+          teeth: explicitTeeth || (isGearLike ? 'Non précisé' : null),
           material: detectMaterialLabel(mesh),
           role: 'Transmission cinématique du train de rouage'
         };
@@ -2236,16 +2242,21 @@
 
         const info = resolveTrainComponentInfo(mesh);
         if (popupNameEl) popupNameEl.textContent = info.name;
-        if (popupTeethEl) popupTeethEl.textContent = info.teeth;
+        if (popupTeethEl) {
+          const teethRow = popupTeethEl.closest('.train-popup-row');
+          if (info.teeth) {
+            popupTeethEl.textContent = info.teeth;
+            if (teethRow) teethRow.style.display = '';
+          } else {
+            popupTeethEl.textContent = '';
+            if (teethRow) teethRow.style.display = 'none';
+          }
+        }
         if (popupMatEl) popupMatEl.textContent = info.material;
         if (popupRoleEl) popupRoleEl.textContent = info.role;
         if (popupEl) popupEl.classList.add('visible');
 
-        if (isBarrelAssemblyMesh(mesh) && barrelGroupMeshes.length > 0) {
-          barrelGroupMeshes.forEach((m) => highlightSingleMesh(m));
-        } else {
-          highlightSingleMesh(mesh);
-        }
+        highlightSingleMesh(mesh);
       }
 
       if (popupCloseBtn) {
@@ -2290,9 +2301,6 @@
                 child.material.needsUpdate = true;
               }
               trainPickableMeshes.push(child);
-              if (isBarrelAssemblyMesh(child)) {
-                barrelGroupMeshes.push(child);
-              }
             }
           });
 
