@@ -483,7 +483,6 @@
         );
       }
 
-      // Su mobile manteniamo fissa la distanza della camera per non rimpicciolire il volume durante lo slider
       if (!isMobileStandalone) {
         const targetDist = Math.max(0.15, BASE_CAM_DIST * (1 + 0.35 * easedT) * userZoomScale);
         const dir = camera.position.clone().sub(controls.target).normalize();
