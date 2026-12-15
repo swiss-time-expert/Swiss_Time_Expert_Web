@@ -152,35 +152,47 @@
       left: 50%;
       transform: translateX(-50%);
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       justify-content: center;
       align-items: center;
-      gap: 6px;
-      background: rgba(13, 19, 31, 0.88);
+      gap: clamp(3px, 0.6vw, 7px);
+      background: rgba(13, 19, 31, 0.9);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(212, 175, 55, 0.45);
       border-radius: 10px;
-      padding: 7px 10px;
+      padding: clamp(5px, 0.7vw, 8px) clamp(7px, 1vw, 12px);
       z-index: 25;
-      max-width: calc(100% - 24px);
+      max-width: calc(100% - 16px);
+      overflow-x: auto;
+      scrollbar-width: none;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
     }
+    .train-hud-dock::-webkit-scrollbar {
+      display: none;
+    }
+    .train-hud-dock .train-btn {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: clamp(5px, 0.55vw, 7px) clamp(7px, 0.85vw, 12px);
+      font-size: clamp(0.72rem, 0.85vw, 0.84rem);
+    }
     .train-hud-sep {
+      flex: 0 0 auto;
       width: 1px;
-      height: 20px;
+      height: 18px;
       background: rgba(148, 163, 184, 0.25);
-      margin: 0 2px;
+      margin: 0 1px;
     }
     #canvas-container-train:fullscreen .train-hud-dock,
     #canvas-container-train:-webkit-full-screen .train-hud-dock {
-      bottom: 24px;
-      padding: 10px 14px;
+      bottom: 22px;
+      padding: 8px 14px;
       gap: 8px;
     }
     #canvas-container-train:fullscreen .train-hud-dock .train-btn,
     #canvas-container-train:-webkit-full-screen .train-hud-dock .train-btn {
-      padding: 9px 14px;
-      font-size: 0.92rem;
+      padding: 8px 13px;
+      font-size: 0.88rem;
     }
 
     #train-loader {
@@ -1941,9 +1953,8 @@
       bindZoomButton(zoomOutBtn, 1.14);
 
       const trainPickableMeshes = [];
-      let trainSelectedMesh = null;
-      let trainPrevEmissive = null;
-      let trainPrevEmissiveIntensity = 0;
+      const barrelGroupMeshes = [];
+      let trainSelectedMeshes = [];
 
       const trainLoaderEl = document.getElementById('train-loader');
       const trainLoaderText = document.getElementById('train-loader-text');
@@ -1954,19 +1965,120 @@
       const popupRoleEl = document.getElementById('train-popup-role');
       const popupCloseBtn = document.getElementById('train-popup-close');
 
+      function getFullHierarchyName(mesh) {
+        let full = '';
+        let cur = mesh;
+        while (cur) {
+          if (cur.name) full += ' ' + cur.name;
+          cur = cur.parent;
+        }
+        return full;
+      }
+
+      function isBarrelAssemblyMesh(mesh) {
+        const h = getFullHierarchyName(mesh);
+        return /tamburo|tambour|barillet|barrel|bride\s*fix|gola\s*coperchio|corona.*80|couronne.*80|m015/i.test(h);
+      }
+
       const TRAIN_SPECS_FR = [
-        { match: /tambour|barillet|barrel/i, name: 'Tambour de Barillet', teeth: '72 à 80 dents', material: 'Laiton doré (CuZn37)', role: 'Stockage et restitution du couple moteur' },
-        { match: /arbre|albero|shaft|asse/i, name: 'Arbre de Barillet', teeth: 'Carré de remontoir', material: 'Acier trempé poli', role: 'Pivotement et armage du ressort-moteur' },
-        { match: /centre|center|grande\s*moyenne/i, name: 'Roue de Centre (Grande Moyenne)', teeth: '64 à 80 dents (1 tour / heure)', material: 'Laiton doré & pignon acier', role: 'Transmission principale & entraînement minuterie' },
-        { match: /troisi[eè]me|third|petite\s*moyenne/i, name: 'Roue de Troisième (Petite Moyenne)', teeth: '60 à 75 dents', material: 'Laiton doré & pignon acier trempé', role: 'Démultiplication intermédiaire du rouage' },
-        { match: /seconde|fourth|second/i, name: 'Roue de Seconde', teeth: '60 à 70 dents (1 tour / minute)', material: 'Laiton doré & pignon acier trempé', role: 'Affichage des secondes & liaison échappement' },
-        { match: /[eé]chappement|escape/i, name: "Roue d'Échappement", teeth: '15 dents inclinées', material: 'Acier trempé haute dureté', role: 'Distribution des impulsions à l’ancre' },
-        { match: /ancre|pallet|palette|lev[eé]e/i, name: 'Ancre Suisse & Levées', teeth: '2 palettes (entrée / sortie)', material: 'Acier poli & Rubis synthétique (Corindon)', role: 'Verrouillage et entretien des oscillations' },
-        { match: /balancier|balance/i, name: 'Balancier Annulaire', teeth: 'Sans denture (organe oscillant)', material: 'Glucydur / Laiton doré & axe acier', role: 'Base de temps isochrone (2,5 – 4 Hz)' },
-        { match: /spiral|hairspring/i, name: 'Spiral Régulateur', teeth: '12 à 16 spires concentriques', material: 'Alliage Nivarox / Acier bleui', role: 'Couple de rappel élastique du balancier' },
-        { match: /aiguille|lancetta|hand|index/i, name: 'Aiguille / Index Indicateur', teeth: 'Canon ajusté sur axe', material: 'Acier bleui à la flamme', role: 'Lecture visuelle de la rotation' },
-        { match: /pignon|pinion/i, name: 'Pignon de Finissage', teeth: '8 à 12 ailes (profil épicycloïdal)', material: 'Acier trempé poli-miroir', role: 'Réception du couple entre mobiles' },
-        { match: /rubis|ruby|pierre|jewel/i, name: 'Coussinet / Palette Rubis', teeth: 'Sans denture', material: 'Rubis synthétique (Al₂O₃)', role: 'Réduction minimale des frottements' }
+        {
+          match: /tamburo|tambour|barillet|barrel|bride\s*fix|gola\s*coperchio|corona.*80|couronne.*80|m015/i,
+          name: 'Tambour de Barillet Complet (Corps & Couronne Dentée)',
+          teeth: '80 dents (module 0,15 • angle 20°)',
+          material: 'Laiton horloger doré (CuZn37)',
+          role: 'Stockage du ressort-moteur et entraînement du pignon de centre'
+        },
+        {
+          match: /arbre|albero|shaft|asse/i,
+          name: 'Arbre de Barillet',
+          teeth: 'Carré de remontoir & bonde à crochet',
+          material: 'Acier trempé poli',
+          role: 'Pivotement du tambour et armage intérieur du ressort-moteur'
+        },
+        {
+          match: /centro|centre|center|grande\s*moyenne/i,
+          name: 'Roue de Centre (Grande Moyenne à 5 bras)',
+          teeth: '64 dents (1 tour / heure)',
+          material: 'Laiton doré & pignon acier trempé',
+          role: 'Transmission principale du couple et entraînement de la minuterie'
+        },
+        {
+          match: /troisi[eè]me|terza|third|petite\s*moyenne/i,
+          name: 'Roue de Troisième (Petite Moyenne)',
+          teeth: '60 dents (profil épicycloïdal)',
+          material: 'Laiton doré & pignon acier poli',
+          role: 'Démultiplication intermédiaire de la vitesse de rotation'
+        },
+        {
+          match: /seconde|seconda|fourth|second/i,
+          name: 'Roue de Seconde',
+          teeth: '60 dents (1 tour / minute)',
+          material: 'Laiton doré & pignon acier poli',
+          role: 'Affichage de la seconde et liaison avec le pignon d’échappement'
+        },
+        {
+          match: /[eé]chappement|scappamento|escape/i,
+          name: "Roue d'Échappement",
+          teeth: '15 dents à plan incliné',
+          material: 'Acier trempé haute dureté',
+          role: 'Distribution séquentielle des impulsions aux levées de l’ancre'
+        },
+        {
+          match: /paletta\s*entrata|palette\s*entr[eé]e|entrata/i,
+          name: "Palette d'Entrée (Levée en Rubis)",
+          teeth: 'Plan de repos & plan d’impulsion',
+          material: 'Rubis synthétique (Corindon Al₂O₃)',
+          role: 'Verrouillage et réception d’impulsion sur la branche d’entrée de l’ancre'
+        },
+        {
+          match: /paletta\s*uscita|palette\s*sortie|uscita/i,
+          name: 'Palette de Sortie (Levée en Rubis)',
+          teeth: 'Plan de repos & plan d’impulsion',
+          material: 'Rubis synthétique (Corindon Al₂O₃)',
+          role: 'Verrouillage et réception d’impulsion sur la branche de sortie de l’ancre'
+        },
+        {
+          match: /ancre|ancora|pallet|palette|lev[eé]e/i,
+          name: 'Ancre Suisse',
+          teeth: 'Fourchette, dard & 2 levées rubis',
+          material: 'Acier poli-miroir & Rubis synthétique',
+          role: 'Conversion du mouvement alternatif du balancier en pas réguliers'
+        },
+        {
+          match: /balancier|bilanciere|balance/i,
+          name: 'Balancier Annulaire',
+          teeth: 'Sans denture (organe régulateur)',
+          material: 'Alliage amagnétique doré & axe acier',
+          role: 'Oscillateur isochrone dictant la fréquence du mouvement'
+        },
+        {
+          match: /spiral|spirale|hairspring/i,
+          name: 'Spiral Régulateur',
+          teeth: 'Spires concentriques calibrées',
+          material: 'Alliage auto-compensateur bleui',
+          role: 'Couple de rappel élastique assurant l’isochronisme du balancier'
+        },
+        {
+          match: /aiguille|lancetta|hand|index/i,
+          name: 'Aiguille / Index Indicateur',
+          teeth: 'Canon ajusté sur l’axe de seconde',
+          material: 'Acier bleui à la flamme',
+          role: 'Lecture visuelle de la rotation des secondes'
+        },
+        {
+          match: /pignon|pignone|pinion/i,
+          name: 'Pignon de Finissage',
+          teeth: '8 à 10 ailes (profil épicycloïdal)',
+          material: 'Acier trempé poli',
+          role: 'Transmission du couple de la roue menante vers le mobile suivant'
+        },
+        {
+          match: /rubis|rubino|ruby|pierre|jewel/i,
+          name: 'Coussinet / Pierre Rubis',
+          teeth: 'Alésage huilé sans denture',
+          material: 'Rubis synthétique (Corindon Al₂O₃)',
+          role: 'Réduction minimale des frottements sur les pivots'
+        }
       ];
 
       function formatFrenchComponentLabel(rawText) {
@@ -1986,6 +2098,15 @@
           [/\bgola\b/gi, 'gorge'],
           [/\bcoperchio\b/gi, 'couvercle'],
           [/\bottone\d*\b/gi, 'laiton'],
+          [/\bgiallo\b/gi, 'doré'],
+          [/\brazze\b/gi, 'bras'],
+          [/\bondulate\b/gi, 'ondulés'],
+          [/\bcentro\b/gi, 'de centre'],
+          [/\bpaletta\b/gi, 'Palette'],
+          [/\bentrata\b/gi, "d'entrée"],
+          [/\buscita\b/gi, 'de sortie'],
+          [/\brubino\b/gi, 'rubis'],
+          [/\briferimento\d*\b/gi, ''],
           [/\balbero\b/gi, 'Arbre'],
           [/\basse\b/gi, 'Axe'],
           [/\bmolla\b/gi, 'Ressort'],
@@ -2003,14 +2124,38 @@
           [/\bsteel\b/gi, 'Acier'],
           [/\bruby\b/gi, 'Rubis'],
           [/\bteeth\b/gi, 'dents'],
-          [/\btooth\b/gi, 'dent']
+          [/\btooth\b/gi, 'dent'],
+          [/\bcon\b/gi, 'avec'],
+          [/\bdi\b/gi, 'de'],
+          [/\be\b/gi, 'et'],
+          [/\bper\b/gi, 'pour'],
+          [/\bsu\b/gi, 'sur'],
+          [/\bdegli\b/gi, 'des'],
+          [/\bdelle\b/gi, 'des'],
+          [/\bdel\b/gi, 'du'],
+          [/\bdella\b/gi, 'de la'],
+          [/\bacciaio\b/gi, 'acier'],
+          [/\bponte\b/gi, 'Pont'],
+          [/\bplatina\b/gi, 'Platine'],
+          [/\bvite\b/gi, 'Vis'],
+          [/\bviti\b/gi, 'Vis'],
+          [/\bperno\b/gi, 'Pivot'],
+          [/\bspina\b/gi, 'Goupille'],
+          [/\bghiera\b/gi, 'Bague']
         ];
 
         for (const [re, frReplacement] of replacements) {
           s = s.replace(re, frReplacement);
         }
 
-        s = s.replace(/\s*—\s*(laiton|brass|ottone)\s*$/i, '').replace(/\s+/g, ' ').trim();
+        s = s
+          .replace(/\bm\d{3,4}\b/gi, '')
+          .replace(/\b20°\d+\b/gi, '')
+          .replace(/\bobject\d*\b/gi, 'Composant du train de rouage')
+          .replace(/\bmesh\d*\b/gi, 'Composant du train de rouage')
+          .replace(/\s*—\s*(laiton|brass|ottone)\s*$/i, '')
+          .replace(/\s+/g, ' ')
+          .trim();
         return s ? s.charAt(0).toUpperCase() + s.slice(1) : 'Mobile du train de rouage';
       }
 
@@ -2038,14 +2183,8 @@
       }
 
       function resolveTrainComponentInfo(mesh) {
-        let fullHierarchyName = '';
-        let cur = mesh;
-        while (cur) {
-          if (cur.name) fullHierarchyName += ' ' + cur.name;
-          cur = cur.parent;
-        }
-
-        const explicitTeethMatch = fullHierarchyName.match(/(?: z\s*(\d{1,3}) | (\d{1,3})\s*(?:dents|denti|teeth|d) )/i);
+        const fullHierarchyName = getFullHierarchyName(mesh);
+        const explicitTeethMatch = fullHierarchyName.match(/(?:\bz\s*(\d{1,3})\b|\b(\d{1,3})\s*(?:dents|denti|teeth)\b)/i);
         const explicitTeeth = explicitTeethMatch ? `${explicitTeethMatch[1] || explicitTeethMatch[2]} dents` : null;
 
         for (const spec of TRAIN_SPECS_FR) {
@@ -2060,27 +2199,40 @@
         }
 
         const frenchName = formatFrenchComponentLabel(mesh.name || mesh.parent?.name);
+        const hasDanglingZ = /\bz\b(?!\s*\d)/i.test(fullHierarchyName);
         return {
           name: frenchName,
-          teeth: explicitTeeth || 'Denture de précision',
+          teeth: explicitTeeth || (hasDanglingZ ? 'Non précisé dans le fichier CAD' : 'Selon mobile du rouage'),
           material: detectMaterialLabel(mesh),
-          role: 'Transmission cinématique du mouvement'
+          role: 'Transmission cinématique du train de rouage'
         };
       }
 
       function clearTrainSelection() {
-        if (trainSelectedMesh && trainSelectedMesh.material && 'emissive' in trainSelectedMesh.material) {
-          trainSelectedMesh.material.emissive.copy(trainPrevEmissive);
-          trainSelectedMesh.material.emissiveIntensity = trainPrevEmissiveIntensity;
+        for (const item of trainSelectedMeshes) {
+          if (item.mesh && item.mesh.material && 'emissive' in item.mesh.material) {
+            item.mesh.material.emissive.copy(item.prevEmissive);
+            item.mesh.material.emissiveIntensity = item.prevEmissiveIntensity;
+          }
         }
-        trainSelectedMesh = null;
-        trainPrevEmissive = null;
+        trainSelectedMeshes = [];
         if (popupEl) popupEl.classList.remove('visible');
+      }
+
+      function highlightSingleMesh(mesh) {
+        if (!mesh || !mesh.material || !('emissive' in mesh.material)) return;
+        mesh.material = mesh.material.clone();
+        trainSelectedMeshes.push({
+          mesh,
+          prevEmissive: mesh.material.emissive.clone(),
+          prevEmissiveIntensity: mesh.material.emissiveIntensity ?? 1
+        });
+        mesh.material.emissive.setHex(0xd4af37);
+        mesh.material.emissiveIntensity = 0.58;
       }
 
       function selectTrainMesh(mesh) {
         clearTrainSelection();
-        trainSelectedMesh = mesh;
 
         const info = resolveTrainComponentInfo(mesh);
         if (popupNameEl) popupNameEl.textContent = info.name;
@@ -2089,12 +2241,10 @@
         if (popupRoleEl) popupRoleEl.textContent = info.role;
         if (popupEl) popupEl.classList.add('visible');
 
-        if (mesh.material && 'emissive' in mesh.material) {
-          mesh.material = mesh.material.clone();
-          trainPrevEmissive = mesh.material.emissive.clone();
-          trainPrevEmissiveIntensity = mesh.material.emissiveIntensity ?? 1;
-          mesh.material.emissive.setHex(0xd4af37);
-          mesh.material.emissiveIntensity = 0.55;
+        if (isBarrelAssemblyMesh(mesh) && barrelGroupMeshes.length > 0) {
+          barrelGroupMeshes.forEach((m) => highlightSingleMesh(m));
+        } else {
+          highlightSingleMesh(mesh);
         }
       }
 
@@ -2140,6 +2290,9 @@
                 child.material.needsUpdate = true;
               }
               trainPickableMeshes.push(child);
+              if (isBarrelAssemblyMesh(child)) {
+                barrelGroupMeshes.push(child);
+              }
             }
           });
 
