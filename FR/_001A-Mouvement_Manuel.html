@@ -1335,6 +1335,64 @@
     [id] {
       scroll-margin-top: 24px;
     }
+  
+    .mobile-back-btn {
+      display: none;
+    }
+    .mobile-load-train-btn {
+      display: none;
+    }
+    html.ste-mobile-train-only .mobile-back-btn.visible-back {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 10px) + 10px);
+      right: 66px;
+      z-index: 1200;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(13, 19, 31, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid #d4af37;
+      color: #ffd43b;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      -webkit-tap-highlight-color: transparent;
+    }
+    html.ste-mobile-chapter-mode,
+    html.ste-mobile-chapter-mode body {
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden !important;
+      background: #0d131f !important;
+    }
+    html.ste-mobile-chapter-mode #mobile-rotate-guard,
+    html.ste-mobile-chapter-mode .floating-mini-nav,
+    html.ste-mobile-chapter-mode .chapters-popup-menu,
+    html.ste-mobile-chapter-mode #continuous-stream-sentinel {
+      display: none !important;
+    }
+    html.ste-mobile-chapter-mode .mobile-load-train-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px auto 18px auto;
+      padding: 12px 20px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+      color: #090d16;
+      border: 1px solid #ffe066;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+    }
+
   </style>
 
   <!-- Rilevamento mobile immediato prima del rendering: nasconde il guardiano di rotazione e isola il solo 3D del treno -->
@@ -1349,9 +1407,23 @@
       }
 
       window.__STE_IS_MOBILE__ = detectMobileDevice();
+      const hashLower = (window.location.hash || '').toLowerCase();
+      const searchLower = (window.location.search || '').toLowerCase();
+      const isDirectTrainLink = hashLower.includes('canvas-container-train') ||
+        hashLower.includes('train-3d-section') ||
+        searchLower.includes('view=train') ||
+        searchLower.includes('mode=train');
+
+      window.__STE_MOBILE_DIRECT_TRAIN__ = Boolean(window.__STE_IS_MOBILE__ && isDirectTrainLink);
+      window.__STE_MOBILE_DEFER_TRAIN__ = Boolean(window.__STE_IS_MOBILE__ && !isDirectTrainLink);
+
       if (window.__STE_IS_MOBILE__) {
-        document.documentElement.classList.add('ste-mobile-train-only');
         document.documentElement.classList.remove('ste-portrait-locked');
+        if (window.__STE_MOBILE_DIRECT_TRAIN__) {
+          document.documentElement.classList.add('ste-mobile-train-only');
+        } else {
+          document.documentElement.classList.add('ste-mobile-chapter-mode');
+        }
       }
     })();
   </script>
@@ -1370,6 +1442,7 @@
 
   <!-- Unica casetta in alto a destra su mobile per tornare alla Home -->
   <a href="index.html" class="mobile-home-btn" title="Accueil" aria-label="Retour à l'accueil">🏠</a>
+  <button type="button" class="mobile-back-btn" id="mobile-back-btn" title="Retour au chapitre" aria-label="Retour au chapitre">←</button>
 
   <div id="mobile-rotate-guard" aria-live="polite">
     <div class="rotate-guard-card">
@@ -1461,6 +1534,7 @@
               <h3 class="train-studio-title">⚙️ Chaîne Cinématique Interactive 3D — Finition Haute Horlogerie</h3>
               <p class="train-studio-hint" id="train-mode-hint">Clic sur une pièce : fiche technique • Glisser : pivoter • Boutons 🔍 + / − : zoom</p>
             </div>
+            <button type="button" class="mobile-load-train-btn" id="mobile-load-train-btn">⚙️ Charger le train du temps (3D)</button>
           </div>
 
           <div id="canvas-container-train">
@@ -2264,8 +2338,45 @@
       }
 
       const trainLoader = new GLTFLoader();
-      trainLoader.load(
-        TRAIN_MODEL_URL,
+      let trainModelStarted = false;
+      const backBtnEl = document.getElementById('mobile-back-btn');
+      const loadTrainBtnEl = document.getElementById('mobile-load-train-btn');
+
+      function activateMobileTrainView(showBackButton) {
+        document.documentElement.classList.remove('ste-mobile-chapter-mode');
+        document.documentElement.classList.add('ste-mobile-train-only');
+        if (backBtnEl) {
+          backBtnEl.classList.toggle('visible-back', Boolean(showBackButton));
+        }
+        resizeTrainViewer();
+      }
+
+      function returnToMobileChapterView() {
+        document.documentElement.classList.remove('ste-mobile-train-only');
+        document.documentElement.classList.add('ste-mobile-chapter-mode');
+        if (backBtnEl) {
+          backBtnEl.classList.remove('visible-back');
+        }
+        const secEl = document.getElementById('train-3d-section');
+        if (secEl) secEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      if (backBtnEl) {
+        backBtnEl.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          returnToMobileChapterView();
+        });
+      }
+
+      function startTrainModelLoad() {
+        if (trainModelStarted) return;
+        trainModelStarted = true;
+        if (trainLoaderEl) {
+          trainLoaderEl.style.display = 'flex';
+          trainLoaderEl.style.opacity = '1';
+        }
+        trainLoader.load(
+          TRAIN_MODEL_URL,
         (gltf) => {
           const trainRoot = gltf.scene;
           window.__trainRootRef = trainRoot;
@@ -2323,13 +2434,27 @@
             }
           }
         },
-        (err) => {
-          console.error('Erreur chargement Train GLB:', err);
-          if (trainLoaderText) {
-            trainLoaderText.innerHTML = 'Erreur de chargement de "Train_fix.main_design.glb".';
+          (err) => {
+            console.error('Erreur chargement Train GLB:', err);
+            if (trainLoaderText) {
+              trainLoaderText.innerHTML = 'Erreur de chargement de "Train_fix.main_design.glb".';
+            }
           }
-        }
-      );
+        );
+      }
+
+      if (loadTrainBtnEl) {
+        loadTrainBtnEl.addEventListener('click', function () {
+          activateMobileTrainView(true);
+          startTrainModelLoad();
+        });
+      }
+
+      if (!window.__STE_MOBILE_DEFER_TRAIN__) {
+        startTrainModelLoad();
+      } else if (trainLoaderEl) {
+        trainLoaderEl.style.display = 'none';
+      }
 
       const trainRaycaster = new THREE.Raycaster();
       const trainPointer = new THREE.Vector2();
