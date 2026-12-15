@@ -1454,7 +1454,7 @@
           <div id="canvas-container-train">
             <div id="train-loader">
               <div class="train-spinner"></div>
-              <div id="train-loader-text">Chargement de la chaîne cinématique 3D...</div>
+              <div id="train-loader-text">Chargement en cours...</div>
             </div>
 
             <div id="train-spec-popup" role="dialog" aria-live="polite">
@@ -1827,27 +1827,35 @@
       );
       rendererTrain.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       rendererTrain.toneMapping = THREE.ACESFilmicToneMapping;
-      rendererTrain.toneMappingExposure = 1.12;
+      rendererTrain.toneMappingExposure = 1.22;
       trainContainer.appendChild(rendererTrain.domElement);
 
       const pmremTrain = new THREE.PMREMGenerator(rendererTrain);
       sharedEnvMap = pmremTrain.fromScene(new RoomEnvironment(), 0.04).texture;
       sceneTrain.environment = sharedEnvMap;
-      sceneTrain.environmentIntensity = 0.55;
+      sceneTrain.environmentIntensity = 0.72;
 
-      const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x334155, 1.15);
+      const hemiLight = new THREE.HemisphereLight(0xffffff, 0x64748b, 1.55);
       sceneTrain.add(hemiLight);
 
-      const frontKeyLight = new THREE.DirectionalLight(0xfffaf0, 1.35);
-      frontKeyLight.position.set(4, 6, 7);
+      const frontKeyLight = new THREE.DirectionalLight(0xfffdf7, 1.55);
+      frontKeyLight.position.set(4, 6, 8);
       sceneTrain.add(frontKeyLight);
 
-      const backKeyLight = new THREE.DirectionalLight(0xfff8e7, 1.35);
-      backKeyLight.position.set(-4, 5, -7);
+      const frontFillLight = new THREE.DirectionalLight(0xeef6ff, 0.95);
+      frontFillLight.position.set(-5, -2, 6);
+      sceneTrain.add(frontFillLight);
+
+      const backKeyLight = new THREE.DirectionalLight(0xfffdf7, 1.65);
+      backKeyLight.position.set(-4, 6, -8);
       sceneTrain.add(backKeyLight);
 
-      const sideFillLight = new THREE.DirectionalLight(0xdbeafe, 0.65);
-      sideFillLight.position.set(-6, -3, 3);
+      const backFillLight = new THREE.DirectionalLight(0xfff3d1, 1.05);
+      backFillLight.position.set(5, -2, -6);
+      sceneTrain.add(backFillLight);
+
+      const sideFillLight = new THREE.DirectionalLight(0xf1f5f9, 0.85);
+      sideFillLight.position.set(0, -6, 0);
       sceneTrain.add(sideFillLight);
 
       const controlsTrain = new OrbitControls(cameraTrain, rendererTrain.domElement);
@@ -1962,47 +1970,47 @@
       ];
 
       function formatFrenchComponentLabel(rawText) {
-        let s = (rawText || 'Mobile du train de rouage')
+        let s = ' ' + (rawText || 'Mobile du train de rouage')
           .replace(/\.(glb|gltf|blend|step|stp|sldprt|sldasm)$/i, '')
           .replace(/\s*\.\d+$/, '')
           .replace(/[_-]+/g, ' ')
           .replace(/\s+/g, ' ')
-          .trim();
+          .trim() + ' ';
 
         const replacements = [
-          [/ tamburo /gi, 'Tambour'],
-          [/ corona /gi, 'Couronne'],
-          [/ denti /gi, 'dents'],
-          [/ dente /gi, 'dent'],
-          [/ fermo /gi, 'arrêt'],
-          [/ gola /gi, 'gorge'],
-          [/ coperchio /gi, 'couvercle'],
-          [/ ottone\d* /gi, 'laiton'],
-          [/ albero /gi, 'Arbre'],
-          [/ asse /gi, 'Axe'],
-          [/ molla /gi, 'Ressort'],
-          [/ ruota /gi, 'Roue'],
-          [/ aiguille /gi, 'Aiguille'],
-          [/ lancetta /gi, 'Aiguille'],
-          [/ barrel /gi, 'Barillet'],
-          [/ drum /gi, 'Tambour'],
-          [/ cover /gi, 'Couvercle'],
-          [/ shaft /gi, 'Arbre'],
-          [/ wheel /gi, 'Roue'],
-          [/ pinion /gi, 'Pignon'],
-          [/ spring /gi, 'Ressort'],
-          [/ brass /gi, 'Laiton'],
-          [/ steel /gi, 'Acier'],
-          [/ ruby /gi, 'Rubis'],
-          [/ teeth /gi, 'dents'],
-          [/ tooth /gi, 'dent']
+          [/\btamburo\b/gi, 'Tambour'],
+          [/\bcorona\b/gi, 'Couronne'],
+          [/\bdenti\b/gi, 'dents'],
+          [/\bdente\b/gi, 'dent'],
+          [/\bfermo\b/gi, 'arrêt'],
+          [/\bgola\b/gi, 'gorge'],
+          [/\bcoperchio\b/gi, 'couvercle'],
+          [/\bottone\d*\b/gi, 'laiton'],
+          [/\balbero\b/gi, 'Arbre'],
+          [/\basse\b/gi, 'Axe'],
+          [/\bmolla\b/gi, 'Ressort'],
+          [/\bruota\b/gi, 'Roue'],
+          [/\baiguille\b/gi, 'Aiguille'],
+          [/\blancetta\b/gi, 'Aiguille'],
+          [/\bbarrel\b/gi, 'Barillet'],
+          [/\bdrum\b/gi, 'Tambour'],
+          [/\bcover\b/gi, 'Couvercle'],
+          [/\bshaft\b/gi, 'Arbre'],
+          [/\bwheel\b/gi, 'Roue'],
+          [/\bpinion\b/gi, 'Pignon'],
+          [/\bspring\b/gi, 'Ressort'],
+          [/\bbrass\b/gi, 'Laiton'],
+          [/\bsteel\b/gi, 'Acier'],
+          [/\bruby\b/gi, 'Rubis'],
+          [/\bteeth\b/gi, 'dents'],
+          [/\btooth\b/gi, 'dent']
         ];
 
         for (const [re, frReplacement] of replacements) {
           s = s.replace(re, frReplacement);
         }
 
-        s = s.replace(/\s*—\s*laiton$/i, '').replace(/\s+/g, ' ').trim();
+        s = s.replace(/\s*—\s*(laiton|brass|ottone)\s*$/i, '').replace(/\s+/g, ' ').trim();
         return s ? s.charAt(0).toUpperCase() + s.slice(1) : 'Mobile du train de rouage';
       }
 
@@ -2099,6 +2107,7 @@
         TRAIN_MODEL_URL,
         (gltf) => {
           const trainRoot = gltf.scene;
+          window.__trainRootRef = trainRoot;
 
           // Su mobile orientiamo il treno già in verticale per sfruttare lo schermo portrait
           if (isMobileMode) {
@@ -2122,11 +2131,11 @@
           trainRoot.traverse((child) => {
             if (child.isMesh) {
               if (child.material) {
-                if ('roughness' in child.material && child.material.roughness < 0.28) {
-                  child.material.roughness = 0.28;
+                if ('roughness' in child.material && child.material.roughness < 0.34) {
+                  child.material.roughness = 0.34;
                 }
                 if ('envMapIntensity' in child.material) {
-                  child.material.envMapIntensity = 0.6;
+                  child.material.envMapIntensity = 0.52;
                 }
                 child.material.needsUpdate = true;
               }
@@ -2144,8 +2153,13 @@
           }
         },
         (xhr) => {
-          if (xhr.total > 0 && trainLoaderText) {
-            trainLoaderText.textContent = `Chargement : ${Math.round((xhr.loaded / xhr.total) * 100)}%`;
+          if (trainLoaderText) {
+            if (xhr.lengthComputable && xhr.total > 0) {
+              const pct = Math.min(100, Math.max(0, Math.round((xhr.loaded / xhr.total) * 100)));
+              trainLoaderText.textContent = pct < 100 ? `Chargement en cours (${pct}%)...` : 'Finalisation du modèle...';
+            } else {
+              trainLoaderText.textContent = 'Chargement en cours...';
+            }
           }
         },
         (err) => {
@@ -2168,7 +2182,12 @@
       rendererTrain.domElement.addEventListener('pointerup', (ev) => {
         if (ev.button !== 0) return;
         const dist = Math.hypot(ev.clientX - trainDownPos.x, ev.clientY - trainDownPos.y);
-        if (dist > 6 || trainPickableMeshes.length === 0) return;
+        if (dist > 6) return;
+
+        if (trainPickableMeshes.length === 0) {
+          clearTrainSelection();
+          return;
+        }
 
         const rect = rendererTrain.domElement.getBoundingClientRect();
         trainPointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
@@ -2178,6 +2197,16 @@
         const hits = trainRaycaster.intersectObjects(trainPickableMeshes, false);
         if (hits.length > 0) {
           selectTrainMesh(hits[0].object);
+        } else {
+          clearTrainSelection();
+        }
+      });
+
+      document.addEventListener('pointerdown', (ev) => {
+        if (!popupEl || !popupEl.classList.contains('visible')) return;
+        if (popupEl.contains(ev.target)) return;
+        if (!trainContainer.contains(ev.target)) {
+          clearTrainSelection();
         }
       });
 
@@ -2226,6 +2255,11 @@
         cameraTrain.aspect = w / h;
         cameraTrain.updateProjectionMatrix();
         rendererTrain.setSize(w, h);
+
+        if (isMobileMode && window.__trainRootRef) {
+          window.__trainRootRef.rotation.z = Math.PI / 2;
+          window.__trainRootRef.updateMatrixWorld(true);
+        }
       }
 
       document.addEventListener('fullscreenchange', resizeTrainViewer);
