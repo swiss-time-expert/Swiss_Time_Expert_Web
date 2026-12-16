@@ -34,7 +34,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(13, 19, 31, 0.88);
+      background: rgba(13, 19, 31, 0.9);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(212, 175, 55, 0.45);
       border-radius: 10px;
@@ -86,7 +86,7 @@
       color: #f3c64f;
     }
     .molla-slider-wrap input[type="range"] {
-      width: 110px;
+      width: 120px;
       accent-color: #d4af37;
       cursor: pointer;
     }
@@ -128,10 +128,10 @@
         <button type="button" class="molla-btn active" id="btn-auto-wind">⟳ Auto-enroulement</button>
         <div class="molla-slider-wrap">
           <span>Armage :</span>
-          <input type="range" id="wind-range" min="0" max="1" step="0.005" value="0.25">
-          <span id="wind-pct">25%</span>
+          <input type="range" id="wind-range" min="0" max="1" step="0.005" value="0.0">
+          <span id="wind-pct">0%</span>
         </div>
-        <button type="button" class="molla-btn active" id="btn-spin-view">↻ Pivoter</button>
+        <button type="button" class="molla-btn" id="btn-spin-view">↻ Pivoter</button>
       </div>
     </div>
     <div id="molla-canvas-wrap"></div>
@@ -145,7 +145,8 @@
     const wrap = document.getElementById('molla-canvas-wrap');
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, wrap.clientWidth / wrap.clientHeight, 0.05, 100);
-    camera.position.set(0.0, 3.2, 2.4);
+    // Vista leggermente inclinata dall'alto come nei modelli di riferimento
+    camera.position.set(0.0, 4.2, 2.8);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(wrap.clientWidth, wrap.clientHeight);
@@ -161,73 +162,127 @@
 
     scene.add(new THREE.HemisphereLight(0xf8fafc, 0x475569, 1.4));
     const dirLight = new THREE.DirectionalLight(0xfffdf7, 1.6);
-    dirLight.position.set(3, 6, 4);
+    dirLight.position.set(3, 7, 4);
     scene.add(dirLight);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
+    controls.enableRotate = true;
+    controls.enablePan = true;
+    controls.enableZoom = true;
     controls.autoRotate = false;
-    controls.autoRotateSpeed = 0.9;
+    controls.autoRotateSpeed = 0.8;
 
-    const steelSpringMat = new THREE.MeshStandardMaterial({
-      color: 0xc8d2dc,
-      metalness: 0.92,
-      roughness: 0.20,
-      envMapIntensity: 1.15,
+    // Materiale acciaio realistico e bonde in acciaio/ottone discreto
+    const steelBladeMat = new THREE.MeshStandardMaterial({
+      color: 0x9aa6b2,
+      metalness: 0.88,
+      roughness: 0.24,
+      envMapIntensity: 1.05,
       side: THREE.DoubleSide
     });
-    const hubMat = new THREE.MeshStandardMaterial({
-      color: 0xd4a437,
-      metalness: 0.86,
-      roughness: 0.25
+    const arborSteelMat = new THREE.MeshStandardMaterial({
+      color: 0x64748b,
+      metalness: 0.85,
+      roughness: 0.28,
+      envMapIntensity: 1.0
     });
 
     const group = new THREE.Group();
     scene.add(group);
 
-    // Bonde centrale che ruota trascinando l'estremità interna della molla
-    const hubMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.26, 40), hubMat);
-    group.add(hubMesh);
+    // Bonde centrale (ruota insieme al centro della molla e avvolge le spire verso l'interno)
+    const arborGroup = new THREE.Group();
+    group.add(arborGroup);
 
-    const springHeight = 0.24;
-    const springThick = 0.022;
+    const hubCore = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.20, 36), arborSteelMat);
+    arborGroup.add(hubCore);
 
-    function buildSpringGeo(ratio) {
-      // L'estremità esterna (t = 1) resta ferma (angolo = 0), mentre il centro (t = 0) ruota e stringe le spire
-      const turns = THREE.MathUtils.lerp(2.6, 8.6, ratio);
-      const rInner = THREE.MathUtils.lerp(0.36, 0.30, ratio);
-      const rOuter = THREE.MathUtils.lerp(1.22, 0.92, ratio);
-      const steps = 420;
-      const outerPts = [];
-      const innerPts = [];
+    const hubPin = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.28, 24), steelBladeMat);
+    arborGroup.add(hubPin);
 
+    const bladeHeight = 0.16;
+    const bladeThick = 0.018;
+
+    /**
+     * Costruisce la forma reale della molla di carica (ispirata alla cinematica di carica dal centro):
+     * - u = 0: estremità esterna (con leggera contro-curva/briglia esterna che si chiude progressivamente)
+     * - u = 1: estremità interna agganciata alla bonde centrale (ruota e stringe le spire verso il centro)
+     * Quando `ratio` passa da 0 (rilasciata/aperta) a 1 (completamente avvolta/chiusa):
+     * la parte esterna si avvolge progressivamente in spire strette attorno al centro mentre la bonde ruota.
+     */
+    function buildMainspringBladeGeo(ratio) {
+      const steps = 480;
+      const totalWindTurns = THREE.MathUtils.lerp(1.4, 7.6, ratio);
+      const rCore = 0.20;
+      const rRelaxedOuter = 1.28;
+      const rTightOuter = 0.86;
+
+      // Calcoliamo prima i punti centrali della lama lungo u in [0, 1]
+      // u = 1 è vicino al centro (bonde), u = 0 è l'estremità esterna libera/aperta
+      const centerPts = [];
       for (let i = 0; i <= steps; i++) {
-        const t = i / steps;
-        const angle = -(1 - t) * turns * Math.PI * 2;
-        const flare = (1 - ratio) * 0.16 * Math.sin(t * Math.PI);
-        const radialT = Math.pow(t, THREE.MathUtils.lerp(0.75, 1.25, ratio));
-        const r = Math.max(0.29, THREE.MathUtils.lerp(rInner, rOuter, radialT) + flare);
-        const cosA = Math.cos(angle);
-        const sinA = Math.sin(angle);
-        outerPts.push(new THREE.Vector2(cosA * (r + springThick * 0.5), sinA * (r + springThick * 0.5)));
-        innerPts.push(new THREE.Vector2(cosA * (r - springThick * 0.5), sinA * (r - springThick * 0.5)));
+        const u = i / steps; // 0 = esterno, 1 = interno (bonde)
+        const fromCenter = 1 - u; // 0 = centro, 1 = esterno
+
+        // Numero di giri dal centro verso l'esterno: diminuisce quando si apre (ratio -> 0)
+        // e aumenta quando si chiude/avvolge (ratio -> 1)
+        const angleBase = fromCenter * totalWindTurns * Math.PI * 2;
+
+        // A ratio basso (molla aperta/rilasciata), la porzione esterna forma una curva ampia/a S
+        // che si ripiega e si chiude man mano che ratio aumenta verso 1
+        const openFactor = Math.pow(1 - ratio, 1.25);
+        const outerCurveOffset = openFactor * 0.52 * Math.pow(fromCenter, 1.4) * Math.sin(fromCenter * Math.PI * 1.15);
+
+        const targetOuterR = THREE.MathUtils.lerp(rRelaxedOuter, rTightOuter, ratio);
+        const r = rCore + Math.pow(fromCenter, THREE.MathUtils.lerp(0.72, 1.15, ratio)) * (targetOuterR - rCore) + outerCurveOffset;
+
+        // Leggera traslazione della curva aperta in stato rilassato per mostrare l'apertura caratteristica
+        const shiftX = openFactor * 0.24 * Math.pow(fromCenter, 1.6);
+        const shiftZ = -openFactor * 0.18 * Math.pow(fromCenter, 1.4);
+
+        const x = Math.cos(angleBase) * r + shiftX;
+        const z = Math.sin(angleBase) * r + shiftZ;
+        centerPts.push(new THREE.Vector2(x, z));
+      }
+
+      // Costruiamo il nastro con spessore costante lungo la normale della curva
+      const leftPts = [];
+      const rightPts = [];
+      const halfT = bladeThick * 0.5;
+
+      for (let i = 0; i < centerPts.length; i++) {
+        const prev = centerPts[Math.max(0, i - 1)];
+        const next = centerPts[Math.min(centerPts.length - 1, i + 1)];
+        const tx = next.x - prev.x;
+        const tz = next.y - prev.y;
+        const len = Math.hypot(tx, tz) || 1;
+        // Normale perpendicolare nel piano XZ
+        const nx = -tz / len;
+        const nz = tx / len;
+        const p = centerPts[i];
+        leftPts.push(new THREE.Vector2(p.x + nx * halfT, p.y + nz * halfT));
+        rightPts.push(new THREE.Vector2(p.x - nx * halfT, p.y - nz * halfT));
       }
 
       const shape = new THREE.Shape();
-      shape.moveTo(outerPts[0].x, outerPts[0].y);
-      for (let i = 1; i < outerPts.length; i++) shape.lineTo(outerPts[i].x, outerPts[i].y);
-      for (let i = innerPts.length - 1; i >= 0; i--) shape.lineTo(innerPts[i].x, innerPts[i].y);
+      shape.moveTo(leftPts[0].x, leftPts[0].y);
+      for (let i = 1; i < leftPts.length; i++) shape.lineTo(leftPts[i].x, leftPts[i].y);
+      for (let i = rightPts.length - 1; i >= 0; i--) shape.lineTo(rightPts[i].x, rightPts[i].y);
       shape.closePath();
 
-      const geo = new THREE.ExtrudeGeometry(shape, { depth: springHeight, bevelEnabled: false });
+      const geo = new THREE.ExtrudeGeometry(shape, {
+        depth: bladeHeight,
+        bevelEnabled: false
+      });
       geo.rotateX(-Math.PI / 2);
-      geo.translate(0, -springHeight / 2, 0);
+      geo.translate(0, -bladeHeight / 2, 0);
       return geo;
     }
 
-    let currentRatio = 0.25;
-    const springMesh = new THREE.Mesh(buildSpringGeo(currentRatio), steelSpringMat);
+    let currentRatio = 0.0;
+    const springMesh = new THREE.Mesh(buildMainspringBladeGeo(currentRatio), steelBladeMat);
     group.add(springMesh);
 
     const slider = document.getElementById('wind-range');
@@ -242,12 +297,17 @@
       currentRatio = THREE.MathUtils.clamp(r, 0, 1);
       if (slider) slider.value = String(currentRatio);
       if (pctLabel) pctLabel.textContent = `${Math.round(currentRatio * 100)}%`;
-      const g = buildSpringGeo(currentRatio);
+
+      const nextGeo = buildMainspringBladeGeo(currentRatio);
       springMesh.geometry.dispose();
-      springMesh.geometry = g;
-      const turns = THREE.MathUtils.lerp(2.6, 8.6, currentRatio);
-      hubMesh.rotation.y = turns * Math.PI * 2;
+      springMesh.geometry = nextGeo;
+
+      // Rotazione del centro/bonde coerente con l'avvolgimento progressivo
+      const turns = THREE.MathUtils.lerp(1.4, 7.6, currentRatio);
+      arborGroup.rotation.y = -turns * Math.PI * 2;
     }
+
+    applyRatio(currentRatio);
 
     slider?.addEventListener('input', () => {
       autoWind = false;
@@ -278,7 +338,7 @@
       requestAnimationFrame(animate);
       const dt = clock.getDelta();
       if (autoWind) {
-        currentRatio += windDir * dt * 0.22;
+        currentRatio += windDir * dt * 0.18;
         if (currentRatio >= 1) { currentRatio = 1; windDir = -1; }
         else if (currentRatio <= 0) { currentRatio = 0; windDir = 1; }
         applyRatio(currentRatio);
