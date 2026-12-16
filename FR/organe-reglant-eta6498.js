@@ -237,7 +237,7 @@ if (container) {
     0.05,
     100
   );
-  const initialCamPos = new THREE.Vector3(2.55, 1.95, 2.85);
+  const initialCamPos = new THREE.Vector3(2.15, 1.65, 2.45);
   camera.position.copy(initialCamPos);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -247,10 +247,15 @@ if (container) {
   renderer.toneMappingExposure = 1.2;
   container.appendChild(renderer.domElement);
 
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.85;
-  pmrem.dispose();
+  try {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    scene.environment = envTarget.texture;
+    scene.environmentIntensity = 0.9;
+    pmrem.dispose();
+  } catch (envErr) {
+    console.warn('RoomEnvironment non disponibile, uso luci direzionali:', envErr);
+  }
 
   scene.add(new THREE.HemisphereLight(0xf8fafc, 0x475569, 1.4));
   const keyLight = new THREE.DirectionalLight(0xfffdf7, 1.65);
@@ -621,5 +626,7 @@ if (container) {
     renderer.render(scene, camera);
     updateLabelsProjection();
   }
+  renderer.render(scene, camera);
+  updateLabelsProjection();
   animate();
 }
