@@ -151,8 +151,13 @@ if (container) {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
+  controls.rotateSpeed = 1.15;
   controls.enablePan = true;
   controls.enableZoom = true;
+  controls.minPolarAngle = 0.05;
+  controls.maxPolarAngle = Math.PI - 0.05;
+  controls.minAzimuthAngle = -Infinity;
+  controls.maxAzimuthAngle = Infinity;
   controls.minDistance = 1.5;
   controls.maxDistance = 11.0;
   controls.autoRotate = true;
@@ -285,31 +290,46 @@ if (container) {
   const springThick = 0.022;
 
   function getSpringTurns(windRatio) {
-    // Sequenza: 0% = più aperta/rilasciata con ricciolino interno e curva ampia,
-    // fasi intermedie = chiusura progressiva delle spire, 100% = completamente chiusa/armata.
-    return THREE.MathUtils.lerp(3.2, 8.6, windRatio);
+    // Più giri già a riposo (0%) con apertura naturale, e stringimento progressivo verso il centro a 100%
+    return THREE.MathUtils.lerp(6.4, 8.8, windRatio);
   }
 
   function buildMainspringGeometry(windRatio) {
-    // L'estremità esterna (t = 1) resta ferma contro la parete del tamburo (angolo esterno fisso = 0),
-    // mentre l'estremità interna (t = 0) ruota con la bonde e stringe le spire verso il centro.
+    // Fisica reale del bariletto:
+    // - A 0% (scarica): più giri con apertura naturale verso l'esterno; l'ultimo tratto esterno (~180°) resta sempre all'esterno.
+    // - A 100% (carica): le spire interne si stringono e si compattano verso il centro, mentre l'ultimo giro esterno resta sempre esterno.
     const turns = getSpringTurns(windRatio);
-    const rInner = THREE.MathUtils.lerp(0.42, 0.34, windRatio);
-    const rOuter = THREE.MathUtils.lerp(1.15, 0.96, windRatio);
-    const steps = 400;
+    const rInner = THREE.MathUtils.lerp(0.46, 0.34, windRatio);
+    const rOuterFixed = 1.15;
+    const steps = 440;
+
+    // Ultimo tratto esterno (~180° = 0.5 giro) sempre ancorato all'esterno
+    const outerHoldFraction = Math.min(0.16, 0.5 / turns);
+    const tStartHold = 1 - outerHoldFraction;
 
     const outerPts = [];
     const innerPts = [];
 
     for (let i = 0; i <= steps; i++) {
       const t = i / steps;
-      // t = 1 -> angle = 0 (fisso sul tamburo); t = 0 -> angle = -turns * 2 * PI (ruota con la bonde)
       const angle = -(1 - t) * turns * Math.PI * 2;
-      // Curva radiale: all'apertura (windRatio basso) ha un'espansione più ampia nella parte esterna/centrale,
-      // man mano che windRatio cresce si chiude compattandosi verso il centro.
-      const openFlare = (1 - windRatio) * 0.14 * Math.sin(t * Math.PI);
-      const radialT = Math.pow(t, THREE.MathUtils.lerp(0.75, 1.28, windRatio));
-      const r = Math.max(0.32, THREE.MathUtils.lerp(rInner, rOuter, radialT) + openFlare);
+
+      let r;
+      if (t >= tStartHold) {
+        // Ultimo giro/tratto esterno (~180°): rimane sempre alla stessa dimensione esterna
+        r = rOuterFixed;
+      } else {
+        const u = t / tStartHold; // 0 = interno (bonde), 1 = verso l'esterno
+        // Quando non è carica (windRatio = 0), curva più aperta verso l'esterno;
+        // quando è carica (windRatio = 1), si stringe verso l'interno con esponente più alto
+        const tightExp = THREE.MathUtils.lerp(0.82, 1.55, windRatio);
+        const outerBandR = rOuterFixed - THREE.MathUtils.lerp(0.025, 0.045, windRatio);
+        const radialVal = THREE.MathUtils.lerp(rInner, outerBandR, Math.pow(u, tightExp));
+        // Leggera apertura naturale verso l'esterno quando windRatio è basso, che si chiude con l'armage
+        const outwardOpen = (1 - windRatio) * 0.045 * Math.sin(u * Math.PI);
+        r = Math.min(rOuterFixed, Math.max(0.32, radialVal + outwardOpen));
+      }
+
       const cosA = Math.cos(angle);
       const sinA = Math.sin(angle);
       outerPts.push(new THREE.Vector2(cosA * (r + springThick * 0.5), sinA * (r + springThick * 0.5)));
@@ -445,10 +465,8 @@ if (container) {
       RIGHT: THREE.MOUSE.PAN
     };
     if (!isPan && triggerPivotStep) {
-      pivotStepAngle += 0.45;
-      const offset = camera.position.clone().sub(controls.target);
-      offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), 0.45);
-      camera.position.copy(controls.target).add(offset);
+      pivotStepAngle += 0.55;
+      controls.rotateLeft(0.55);
       controls.update();
     }
   }
