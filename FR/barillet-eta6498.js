@@ -151,7 +151,7 @@ if (container) {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
-  controls.rotateSpeed = 1.15;
+  controls.rotateSpeed = 1.65;
   controls.enablePan = true;
   controls.enableZoom = true;
   controls.minPolarAngle = 0.05;
@@ -461,8 +461,10 @@ if (container) {
       RIGHT: THREE.MOUSE.PAN
     };
     if (!isPan && triggerPivotStep) {
-      pivotStepAngle += 0.55;
-      controls.rotateLeft(0.55);
+      pivotStepAngle += 0.65;
+      const offset = camera.position.clone().sub(controls.target);
+      offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), 0.65);
+      camera.position.copy(controls.target).add(offset);
       controls.update();
     }
   }
