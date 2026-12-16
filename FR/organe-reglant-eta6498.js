@@ -578,5 +578,26 @@ export function initOrganeReglant3D() {
   animate();
 }
 
+function bootOrganeWhenReady() {
+  if (document.getElementById('canvas-container-balance')) {
+    initOrganeReglant3D();
+    return true;
+  }
+  return false;
+}
+
 window.__initOrganeReglant3D = initOrganeReglant3D;
-initOrganeReglant3D();
+
+if (!bootOrganeWhenReady() && typeof document !== 'undefined' && document.body) {
+  const obs = new MutationObserver(() => {
+    if (bootOrganeWhenReady()) {
+      obs.disconnect();
+    }
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+  setTimeout(() => {
+    bootOrganeWhenReady();
+    obs.disconnect();
+  }, 15000);
+}
+
