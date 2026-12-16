@@ -126,6 +126,7 @@ if (container) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.24;
+  renderer.domElement.style.touchAction = 'none';
   container.appendChild(renderer.domElement);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -469,7 +470,12 @@ if (container) {
     }
   }
 
-  barOrbitBtn?.addEventListener('click', () => setBarTool('orbit', true));
+  barOrbitBtn?.addEventListener('click', () => {
+    controls.autoRotate = false;
+    barAutoBtn?.classList.remove('active');
+    document.getElementById('barillet-autorotate-btn')?.classList.remove('active');
+    setBarTool('orbit', true);
+  });
   barPanBtn?.addEventListener('click', () => setBarTool('pan', false));
 
   function zoomBarrel(factor) {

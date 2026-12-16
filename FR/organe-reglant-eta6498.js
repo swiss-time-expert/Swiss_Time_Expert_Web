@@ -5,8 +5,6 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const container = document.getElementById('canvas-container-balance');
 const cardEl = document.getElementById('organe-reglant-3d-section');
@@ -17,7 +15,6 @@ if (container) {
 
   const I18N = {
     fr: {
-      hint: 'Glisser : pivoter • Clic sur un composant : nom & fiche technique • Sans vue éclatée',
       fsEnter: '⛶ Plein Écran',
       fsExit: '✕ Quitter',
       parts: {
@@ -50,14 +47,14 @@ if (container) {
           role: 'Fournit le couple de rappel élastique isochrone'
         },
         serge: {
-          label: 'Serge du balancier',
+          label: 'Serge',
           name: 'Serge du Balancier',
           spec: 'Anneau périphérique à forte inertie',
           material: 'Laiton doré horloger (CuZn37)',
           role: 'Concentré de masse définissant le moment d’inertie I'
         },
         bras: {
-          label: 'Bras du balancier',
+          label: 'Bras',
           name: 'Bras du Balancier',
           spec: 'Rayons rigides d’équilibrage',
           material: 'Laiton doré horloger (CuZn37)',
@@ -87,19 +84,18 @@ if (container) {
       }
     },
     en: {
-      hint: 'Drag: rotate • Click a part: label & technical sheet • No exploded view',
       fsEnter: '⛶ Fullscreen',
       fsExit: '✕ Exit',
       parts: {
         piton: {
-          label: 'Stud (Piton)',
+          label: 'Stud',
           name: 'Hairspring Stud (Piton)',
           spec: 'Fixed anchor on balance cock',
           material: 'Polished hardened steel',
           role: 'Secures the outer end of the hairspring'
         },
         virole: {
-          label: 'Collet (Virole)',
+          label: 'Collet',
           name: 'Hairspring Collet (Virole)',
           spec: 'Fitted collar on the balance staff',
           material: 'Polished hardened steel',
@@ -120,21 +116,21 @@ if (container) {
           role: 'Provides the isochronous elastic restoring torque'
         },
         serge: {
-          label: 'Balance rim',
+          label: 'Rim',
           name: 'Balance Rim (Serge)',
           spec: 'Peripheral high-inertia ring',
           material: 'Gilded watchmaking brass (CuZn37)',
           role: 'Concentrates mass to establish rotational inertia I'
         },
         bras: {
-          label: 'Balance arms',
+          label: 'Arms',
           name: 'Balance Arms (Bras)',
           spec: 'Rigid structural spokes',
           material: 'Gilded watchmaking brass (CuZn37)',
           role: 'Connect the central hub to the outer balance rim'
         },
         raquette: {
-          label: 'Regulator index',
+          label: 'Regulator',
           name: 'Regulator Index (Raquette)',
           spec: 'Curb pins assembly',
           material: 'Mirror-polished steel',
@@ -148,7 +144,7 @@ if (container) {
           role: 'Carries the impulse jewel and safety crescent'
         },
         ellipse: {
-          label: 'Impulse jewel',
+          label: 'Ellipse',
           name: 'Impulse Jewel (Ellipse)',
           spec: 'Elliptical synthetic jewel',
           material: 'Synthetic ruby (Corundum Al₂O₃)',
@@ -157,68 +153,67 @@ if (container) {
       }
     },
     de: {
-      hint: 'Ziehen: Drehen • Klick auf Bauteil: Name & Datenblatt • Ohne Explosionsansicht',
       fsEnter: '⛶ Vollbild',
       fsExit: '✕ Beenden',
       parts: {
         piton: {
-          label: 'Spiralklötzchen',
+          label: 'Piton',
           name: 'Spiralklötzchen (Piton)',
           spec: 'Feste Verankerung am Unruhkloben',
           material: 'Polierter gehärteter Stahl',
           role: 'Fixiert das äußere Ende der Spiralfeder'
         },
         virole: {
-          label: 'Spiralrolle',
+          label: 'Virole',
           name: 'Spiralrolle (Virole)',
           spec: 'Auf der Unruhwelle sitzender Ring',
           material: 'Polierter gehärteter Stahl',
           role: 'Befestigt das innere Federende an der Unruhwelle'
         },
         pivot: {
-          label: 'Zapfen',
+          label: 'Pivot',
           name: 'Unruhzapfen (Pivot)',
           spec: 'Rollierter Präzisionszapfen (~0,07 mm)',
           material: 'Hochfester gehärteter Stahl',
           role: 'Führt die Unruhwelle in Lager- und Decksteinen'
         },
         spiral: {
-          label: 'Spiralfeder',
+          label: 'Spiral',
           name: 'Regulierspirale (Spiral)',
           spec: '18’000–28’800 A/h • Konzentrische Umgänge',
           material: 'Gebläute Ausgleichslegierung',
           role: 'Liefert das isochrone Rückstellmoment'
         },
         serge: {
-          label: 'Unruhreif',
+          label: 'Serge',
           name: 'Unruhreif (Serge)',
           spec: 'Äußerer Trägheitsring',
           material: 'Vergoldetes Uhrenmessing (CuZn37)',
           role: 'Bestimmt durch seine Masse das Trägheitsmoment I'
         },
         bras: {
-          label: 'Unruhschenkel',
+          label: 'Bras',
           name: 'Unruhschenkel (Bras)',
           spec: 'Steife Verbindungsstege',
           material: 'Vergoldetes Uhrenmessing (CuZn37)',
           role: 'Verbinden die Nabe mit dem äußeren Unruhreif'
         },
         raquette: {
-          label: 'Rücker',
+          label: 'Raquette',
           name: 'Rückerzeiger (Raquette)',
           spec: 'Rückerstifte zur Gangregulierung',
           material: 'Hochglanzpolierter Stahl',
           role: 'Verändert die wirksame Spirallänge zur Gangreglage'
         },
         doublePlateau: {
-          label: 'Doppelrolle',
+          label: 'Double plateau',
           name: 'Doppelrolle (Double Plateau)',
           spec: 'Hebelrolle & Sicherheitsrolle',
           material: 'Polierter gehärteter Stahl',
           role: 'Trägt den Hebelstein und die Sicherheitsaussparung'
         },
         ellipse: {
-          label: 'Hebelstein',
+          label: 'Ellipse',
           name: 'Hebelstein (Ellipse)',
           spec: 'Elliptischer Funktionsstein',
           material: 'Synthetischer Rubin (Korund Al₂O₃)',
@@ -231,54 +226,47 @@ if (container) {
   const T = I18N[lang] || I18N.fr;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(
-    36,
-    (container.clientWidth || 800) / (container.clientHeight || 480),
-    0.05,
-    100
-  );
-  const initialCamPos = new THREE.Vector3(2.15, 1.65, 2.45);
+  const width = container.clientWidth || container.parentElement?.clientWidth || 860;
+  const height = container.clientHeight || 460;
+
+  const camera = new THREE.PerspectiveCamera(36, width / height, 0.05, 100);
+  const initialCamPos = new THREE.Vector3(2.25, 1.75, 2.55);
   camera.position.copy(initialCamPos);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setSize(container.clientWidth || 800, container.clientHeight || 480);
+  renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.2;
-  container.appendChild(renderer.domElement);
+  renderer.toneMappingExposure = 1.25;
+  renderer.domElement.style.display = 'block';
+  renderer.domElement.style.width = '100%';
+  renderer.domElement.style.height = '100%';
+  renderer.domElement.style.touchAction = 'none';
+  container.insertBefore(renderer.domElement, container.firstChild);
 
-  try {
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
-    scene.environment = envTarget.texture;
-    scene.environmentIntensity = 0.9;
-    pmrem.dispose();
-  } catch (envErr) {
-    console.warn('RoomEnvironment non disponibile, uso luci direzionali:', envErr);
-  }
-
-  scene.add(new THREE.HemisphereLight(0xf8fafc, 0x475569, 1.4));
-  const keyLight = new THREE.DirectionalLight(0xfffdf7, 1.65);
+  scene.add(new THREE.HemisphereLight(0xf8fafc, 0x334155, 1.65));
+  const keyLight = new THREE.DirectionalLight(0xfffdf7, 1.85);
   keyLight.position.set(4, 7, 5);
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0xdbeafe, 1.0);
+  const rimLight = new THREE.DirectionalLight(0x93c5fd, 1.15);
   rimLight.position.set(-4, 4, -4);
   scene.add(rimLight);
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
+  controls.rotateSpeed = 1.45;
   controls.enablePan = true;
   controls.enableZoom = true;
   controls.autoRotate = true;
   controls.autoRotateSpeed = 1.0;
 
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd9a83e, metalness: 0.84, roughness: 0.25 });
+  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd9a83e, metalness: 0.85, roughness: 0.25 });
   const steelMat = new THREE.MeshStandardMaterial({ color: 0xdbe4ee, metalness: 0.90, roughness: 0.18 });
   const springBlueMat = new THREE.MeshStandardMaterial({
-    color: 0x2563eb,
-    emissive: 0x0f2966,
+    color: 0x3b82f6,
+    emissive: 0x172554,
     emissiveIntensity: 0.25,
     metalness: 0.82,
     roughness: 0.22,
@@ -288,18 +276,16 @@ if (container) {
     color: 0xd61c2e,
     emissive: 0x3b0309,
     emissiveIntensity: 0.25,
-    metalness: 0.12,
-    roughness: 0.14
+    metalness: 0.15,
+    roughness: 0.16
   });
 
   const organeRoot = new THREE.Group();
   scene.add(organeRoot);
 
-  // Sotto-gruppo oscillante (balancier + serge + bras + virole + spiral + double plateau + ellipse)
   const oscillatingGroup = new THREE.Group();
   organeRoot.add(oscillatingGroup);
 
-  // Sotto-gruppo fisso di riferimento (piton + raquette + pivot estremo)
   const fixedGroup = new THREE.Group();
   organeRoot.add(fixedGroup);
 
@@ -314,7 +300,7 @@ if (container) {
     }
   }
 
-  // 1. Axe & Pivot
+  // 1. Pivot & Axe
   const staffMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 1.35, 32), steelMat);
   oscillatingGroup.add(staffMesh);
   registerPart(staffMesh, 'pivot');
@@ -323,7 +309,7 @@ if (container) {
   upperPivotTip.position.y = 0.78;
   fixedGroup.add(upperPivotTip);
 
-  // 2. Serge du balancier & Bras du balancier
+  // 2. Serge & Bras du balancier
   const rimR = 1.24;
   const rimGeo = new THREE.TorusGeometry(rimR, 0.075, 24, 96);
   rimGeo.rotateX(Math.PI / 2);
@@ -384,80 +370,48 @@ if (container) {
   const ellipseMesh = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.12, 0.14), rubyMat);
   ellipseMesh.position.set(0.25, -0.34, 0.06);
   oscillatingGroup.add(ellipseMesh);
-  registerPart(ellipseMesh, 'ellipse');
+  registerPartMesh(ellipseMesh, 'ellipse');
 
-  // Etichette HTML sovrapposte proiettate in 3D
+  // Etichette 3D compatte e barra di selezione rapida interna (via di mezzo pulita)
   const labelEls = {};
-  if (labelsLayer) {
-    Object.keys(T.parts).forEach((key) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'bal-pin-label';
-      btn.dataset.partKey = key;
-      btn.textContent = T.parts[key].label;
-      btn.addEventListener('click', (e) => {
+  const quickBarEl = document.createElement('div');
+  quickBarEl.style.cssText =
+    'position:absolute; bottom:12px; left:50%; transform:translateX(-50%); z-index:24; display:flex; flex-wrap:nowrap; overflow-x:auto; max-width:calc(100% - 20px); gap:5px; padding:6px 9px; background:rgba(13,19,31,0.92); backdrop-filter:blur(8px); border:1px solid rgba(212,175,55,0.5); border-radius:10px; box-shadow:0 8px 20px rgba(0,0,0,0.55);';
+  container.appendChild(quickBarEl);
+
+  const quickButtons = {};
+  Object.keys(T.parts).forEach((key) => {
+    // Pulsante nella barra rapida in basso (sempre accessibile senza scorrere la pagina)
+    const qBtn = document.createElement('button');
+    qBtn.type = 'button';
+    qBtn.className = 'esc-btn';
+    qBtn.style.padding = '4px 8px';
+    qBtn.style.fontSize = '0.74rem';
+    qBtn.textContent = T.parts[key].label;
+    qBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectPart(key);
+    });
+    quickBarEl.appendChild(qBtn);
+    quickButtons[key] = qBtn;
+
+    // Etichetta 3D proiettata sul pezzo
+    if (labelsLayer) {
+      const pin = document.createElement('button');
+      pin.type = 'button';
+      pin.className = 'bal-pin-label';
+      pin.dataset.partKey = key;
+      pin.textContent = T.parts[key].label;
+      pin.addEventListener('click', (e) => {
         e.stopPropagation();
         selectPart(key);
       });
-      labelsLayer.appendChild(btn);
-      labelEls[key] = btn;
-    });
-  }
+      labelsLayer.appendChild(pin);
+      labelEls[key] = pin;
+    }
+  });
 
-  // Tentativo opzionale di caricamento GLB esterno se presente nel progetto
-  const gltfLoader = new GLTFLoader();
-  const candidateGlbUrls = ['../organe_reglant_eta6498.glb', '../balancier_spiral_eta6498.glb'];
-  (function tryLoadCustomGlb(idx) {
-    if (idx >= candidateGlbUrls.length) return;
-    gltfLoader.load(
-      candidateGlbUrls[idx],
-      (gltf) => {
-        if (!gltf.scene) return;
-        const customGroup = gltf.scene;
-        const mapByName = [
-          { re: /piton|stud|klotz/i, key: 'piton' },
-          { re: /virole|collet|rolle/i, key: 'virole' },
-          { re: /pivot|zapfen|axe/i, key: 'pivot' },
-          { re: /spiral|hairspring/i, key: 'spiral' },
-          { re: /serge|rim|reif/i, key: 'serge' },
-          { re: /bras|arm|schenkel/i, key: 'bras' },
-          { re: /raquette|regulator|rucker/i, key: 'raquette' },
-          { re: /plateau|roller/i, key: 'doublePlateau' },
-          { re: /ellipse|impulse|rubis|ruby/i, key: 'ellipse' }
-        ];
-        let matchedAny = false;
-        customGroup.traverse((child) => {
-          if (child.isMesh) {
-            const n = ((child.name || '') + ' ' + (child.parent?.name || '')).toLowerCase();
-            const found = mapByName.find((m) => m.re.test(n));
-            if (found) {
-              child.userData.partKey = found.key;
-              pickableMeshes.push(child);
-              partAnchorObjects[found.key] = child;
-              matchedAny = true;
-            }
-          }
-        });
-        if (matchedAny) {
-          oscillatingGroup.visible = false;
-          fixedGroup.visible = false;
-          const box = new THREE.Box3().setFromObject(customGroup);
-          const center = box.getCenter(new THREE.Vector3());
-          const size = box.getSize(new THREE.Vector3());
-          const maxDim = Math.max(size.x, size.y, size.z) || 1;
-          customGroup.scale.setScalar(2.4 / maxDim);
-          box.setFromObject(customGroup);
-          box.getCenter(center);
-          customGroup.position.sub(center);
-          organeRoot.add(customGroup);
-        }
-      },
-      undefined,
-      () => tryLoadCustomGlb(idx + 1)
-    );
-  })(0);
-
-  // Scheda tecnica al clic
+  // Scheda tecnica al clic su componente o etichetta
   const popupEl = document.getElementById('bal-spec-popup');
   const popupNameEl = document.getElementById('bal-popup-name');
   const popupSpecEl = document.getElementById('bal-popup-spec');
@@ -466,7 +420,6 @@ if (container) {
   const popupCloseBtn = document.getElementById('bal-popup-close');
 
   const savedEmissives = [];
-  let activePartKey = null;
 
   function clearHighlight() {
     for (const item of savedEmissives) {
@@ -476,8 +429,8 @@ if (container) {
       }
     }
     savedEmissives.length = 0;
-    activePartKey = null;
     Object.values(labelEls).forEach((el) => el.classList.remove('active'));
+    Object.values(quickButtons).forEach((el) => el.classList.remove('active'));
     if (popupEl) popupEl.style.display = 'none';
   }
 
@@ -485,7 +438,6 @@ if (container) {
     clearHighlight();
     const info = T.parts[partKey];
     if (!info) return;
-    activePartKey = partKey;
 
     pickableMeshes.forEach((mesh) => {
       if (mesh.userData.partKey === partKey && mesh.material && 'emissive' in mesh.material) {
@@ -496,11 +448,12 @@ if (container) {
           intensity: mesh.material.emissiveIntensity ?? 1
         });
         mesh.material.emissive.setHex(0xd4af37);
-        mesh.material.emissiveIntensity = 0.5;
+        mesh.material.emissiveIntensity = 0.55;
       }
     });
 
     if (labelEls[partKey]) labelEls[partKey].classList.add('active');
+    if (quickButtons[partKey]) quickButtons[partKey].classList.add('active');
     if (popupNameEl) popupNameEl.textContent = info.name;
     if (popupSpecEl) popupSpecEl.textContent = info.spec;
     if (popupMatEl) popupMatEl.textContent = info.material;
@@ -508,9 +461,7 @@ if (container) {
     if (popupEl) popupEl.style.display = 'block';
   }
 
-  if (popupCloseBtn) {
-    popupCloseBtn.addEventListener('click', clearHighlight);
-  }
+  popupCloseBtn?.addEventListener('click', clearHighlight);
 
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
@@ -536,7 +487,6 @@ if (container) {
     }
   });
 
-  // Controlli toolbar
   let labelsVisible = true;
   let oscActive = true;
 
@@ -545,37 +495,30 @@ if (container) {
   const autoBtn = document.getElementById('bal-autorotate-btn');
   const fsBtn = document.getElementById('bal-fullscreen-btn');
 
-  if (labelsBtn) {
-    labelsBtn.addEventListener('click', () => {
-      labelsVisible = !labelsVisible;
-      labelsBtn.classList.toggle('active', labelsVisible);
-      if (labelsLayer) labelsLayer.style.display = labelsVisible ? 'block' : 'none';
-    });
-  }
+  labelsBtn?.addEventListener('click', () => {
+    labelsVisible = !labelsVisible;
+    labelsBtn.classList.toggle('active', labelsVisible);
+    if (labelsLayer) labelsLayer.style.display = labelsVisible ? 'block' : 'none';
+  });
 
-  if (oscBtn) {
-    oscBtn.addEventListener('click', () => {
-      oscActive = !oscActive;
-      oscBtn.classList.toggle('active', oscActive);
-    });
-  }
+  oscBtn?.addEventListener('click', () => {
+    oscActive = !oscActive;
+    oscBtn.classList.toggle('active', oscActive);
+  });
 
-  if (autoBtn) {
-    autoBtn.addEventListener('click', () => {
-      controls.autoRotate = !controls.autoRotate;
-      autoBtn.classList.toggle('active', controls.autoRotate);
-    });
-  }
+  autoBtn?.addEventListener('click', () => {
+    controls.autoRotate = !controls.autoRotate;
+    autoBtn.classList.toggle('active', controls.autoRotate);
+  });
 
-  if (fsBtn && cardEl) {
-    fsBtn.addEventListener('click', () => {
-      if (!document.fullscreenElement) {
-        cardEl.requestFullscreen?.().catch((e) => console.warn(e));
-      } else {
-        document.exitFullscreen?.();
-      }
-    });
-  }
+  fsBtn?.addEventListener('click', () => {
+    if (!cardEl) return;
+    if (!document.fullscreenElement) {
+      cardEl.requestFullscreen?.().catch((e) => console.warn(e));
+    } else {
+      document.exitFullscreen?.();
+    }
+  });
 
   function resizeViewer() {
     const isFs = document.fullscreenElement === cardEl;
@@ -583,8 +526,8 @@ if (container) {
       fsBtn.textContent = isFs ? T.fsExit : T.fsEnter;
       fsBtn.classList.toggle('active', isFs);
     }
-    const w = container.clientWidth || window.innerWidth;
-    const h = container.clientHeight || 480;
+    const w = container.clientWidth || container.parentElement?.clientWidth || window.innerWidth;
+    const h = container.clientHeight || 460;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
@@ -626,6 +569,7 @@ if (container) {
     renderer.render(scene, camera);
     updateLabelsProjection();
   }
+
   renderer.render(scene, camera);
   updateLabelsProjection();
   animate();
