@@ -410,7 +410,7 @@ if (container) {
     springMesh.geometry.dispose();
     springMesh.geometry = newGeo;
     const currentTurns = THREE.MathUtils.lerp(4.5, 8.8, w);
-    arbreGroup.rotation.y = currentTurns * Math.PI * 2;
+    arbreGroup.rotation.y = -currentTurns * Math.PI * 2;
   }
 
   if (explodeSlider) {
