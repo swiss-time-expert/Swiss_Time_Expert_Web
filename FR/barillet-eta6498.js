@@ -290,21 +290,20 @@ if (container) {
   const springThick = 0.022;
 
   function getSpringTurns(windRatio) {
-    // Più giri già a riposo (0%) con apertura naturale, e stringimento progressivo verso il centro a 100%
-    return THREE.MathUtils.lerp(6.4, 8.8, windRatio);
+    // Fisica "barrel held": a 0% poche spire rilassate attorno alla bonde; a 100% spire avvolte e compattate verso l'interno
+    return THREE.MathUtils.lerp(3.8, 9.2, windRatio);
   }
 
   function buildMainspringGeometry(windRatio) {
-    // Fisica reale del bariletto:
-    // - A 0% (scarica): più giri con apertura naturale verso l'esterno; l'ultimo tratto esterno (~180°) resta sempre all'esterno.
-    // - A 100% (carica): le spire interne si stringono e si compattano verso il centro, mentre l'ultimo giro esterno resta sempre esterno.
+    // - L'estremità esterna (t = 1) resta sempre ancorata alla parete interna del tamburo (rOuterFixed = 1.15).
+    // - L'estremità interna (t = 0) è solidale alla bonde e ruota avvolgendo le spire: a 0% la spirale è più aperta/rilasciata,
+    //   a 100% le spire si avvolgono strette attorno al centro mentre l'ultimo giro esterno (~180°) resta sempre all'esterno.
     const turns = getSpringTurns(windRatio);
-    const rInner = THREE.MathUtils.lerp(0.46, 0.34, windRatio);
+    const rInner = THREE.MathUtils.lerp(0.52, 0.34, windRatio);
     const rOuterFixed = 1.15;
-    const steps = 440;
+    const steps = 460;
 
-    // Ultimo tratto esterno (~180° = 0.5 giro) sempre ancorato all'esterno
-    const outerHoldFraction = Math.min(0.16, 0.5 / turns);
+    const outerHoldFraction = Math.min(0.14, 0.5 / turns);
     const tStartHold = 1 - outerHoldFraction;
 
     const outerPts = [];
@@ -316,18 +315,14 @@ if (container) {
 
       let r;
       if (t >= tStartHold) {
-        // Ultimo giro/tratto esterno (~180°): rimane sempre alla stessa dimensione esterna
+        // Ultimo tratto esterno (~180°): rimane sempre fermo contro la parete interna del tamburo
         r = rOuterFixed;
       } else {
-        const u = t / tStartHold; // 0 = interno (bonde), 1 = verso l'esterno
-        // Quando non è carica (windRatio = 0), curva più aperta verso l'esterno;
-        // quando è carica (windRatio = 1), si stringe verso l'interno con esponente più alto
-        const tightExp = THREE.MathUtils.lerp(0.82, 1.55, windRatio);
-        const outerBandR = rOuterFixed - THREE.MathUtils.lerp(0.025, 0.045, windRatio);
-        const radialVal = THREE.MathUtils.lerp(rInner, outerBandR, Math.pow(u, tightExp));
-        // Leggera apertura naturale verso l'esterno quando windRatio è basso, che si chiude con l'armage
-        const outwardOpen = (1 - windRatio) * 0.045 * Math.sin(u * Math.PI);
-        r = Math.min(rOuterFixed, Math.max(0.32, radialVal + outwardOpen));
+        const u = t / tStartHold; // 0 = bonde centrale, 1 = verso la parete esterna
+        // A windRatio = 0: profilo più aperto/rilassato (esponente minore); a windRatio = 1: avvolgimento compatto
+        const profileExp = THREE.MathUtils.lerp(0.68, 1.35, windRatio);
+        const outerLimit = rOuterFixed - THREE.MathUtils.lerp(0.02, 0.035, windRatio);
+        r = THREE.MathUtils.lerp(rInner, outerLimit, Math.pow(u, profileExp));
       }
 
       const cosA = Math.cos(angle);
