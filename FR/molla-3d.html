@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swiss Time Expert — Ressort-Moteur 3D Interactif</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, #1b263b 0%, #090d16 100%);
+      color: #f1f5f9;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+    }
+    .molla-frame {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .molla-top-bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(13, 19, 31, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 10px;
+      padding: 8px 12px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+    .molla-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffd43b;
+      margin: 0;
+    }
+    .molla-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .molla-btn {
+      background: #131c2e;
+      color: #f8fafc;
+      border: 1px solid #3b4c66;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .molla-btn:hover {
+      background: #19253c;
+      border-color: #d4af37;
+    }
+    .molla-btn.active {
+      background: #b8860b;
+      border-color: #f3c64f;
+      color: #ffffff;
+    }
+    .molla-slider-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0d131f;
+      border: 1px solid #263652;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #f3c64f;
+    }
+    .molla-slider-wrap input[type="range"] {
+      width: 110px;
+      accent-color: #d4af37;
+      cursor: pointer;
+    }
+    #molla-canvas-wrap {
+      width: 100%;
+      height: 100%;
+      flex: 1 1 auto;
+    }
+    @media (max-width: 640px) {
+      .molla-top-bar {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        padding: 6px 8px;
+        gap: 6px;
+      }
+      .molla-title {
+        font-size: 0.78rem;
+      }
+      .molla-slider-wrap input[type="range"] {
+        width: 82px;
+      }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="molla-frame">
+    <div class="molla-top-bar">
+      <p class="molla-title">🌀 Ressort-Moteur 3D — Enroulement &amp; Détente</p>
+      <div class="molla-controls">
+        <button type="button" class="molla-btn active" id="btn-auto-wind">⟳ Auto-enroulement</button>
+        <div class="molla-slider-wrap">
+          <span>Armage :</span>
+          <input type="range" id="wind-range" min="0" max="1" step="0.005" value="0.25">
+          <span id="wind-pct">25%</span>
+        </div>
+        <button type="button" class="molla-btn active" id="btn-spin-view">↻ Pivoter</button>
+      </div>
+    </div>
+    <div id="molla-canvas-wrap"></div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const wrap = document.getElementById('molla-canvas-wrap');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(36, wrap.clientWidth / wrap.clientHeight, 0.05, 100);
+    camera.position.set(0.0, 3.2, 2.4);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.25;
+    wrap.appendChild(renderer.domElement);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.95;
+    pmrem.dispose();
+
+    scene.add(new THREE.HemisphereLight(0xf8fafc, 0x475569, 1.4));
+    const dirLight = new THREE.DirectionalLight(0xfffdf7, 1.6);
+    dirLight.position.set(3, 6, 4);
+    scene.add(dirLight);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.autoRotate = false;
+    controls.autoRotateSpeed = 0.9;
+
+    const steelSpringMat = new THREE.MeshStandardMaterial({
+      color: 0xc8d2dc,
+      metalness: 0.92,
+      roughness: 0.20,
+      envMapIntensity: 1.15,
+      side: THREE.DoubleSide
+    });
+    const hubMat = new THREE.MeshStandardMaterial({
+      color: 0xd4a437,
+      metalness: 0.86,
+      roughness: 0.25
+    });
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    // Bonde centrale che ruota trascinando l'estremità interna della molla
+    const hubMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.26, 40), hubMat);
+    group.add(hubMesh);
+
+    const springHeight = 0.24;
+    const springThick = 0.022;
+
+    function buildSpringGeo(ratio) {
+      // L'estremità esterna (t = 1) resta ferma (angolo = 0), mentre il centro (t = 0) ruota e stringe le spire
+      const turns = THREE.MathUtils.lerp(2.6, 8.6, ratio);
+      const rInner = THREE.MathUtils.lerp(0.36, 0.30, ratio);
+      const rOuter = THREE.MathUtils.lerp(1.22, 0.92, ratio);
+      const steps = 420;
+      const outerPts = [];
+      const innerPts = [];
+
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const angle = -(1 - t) * turns * Math.PI * 2;
+        const flare = (1 - ratio) * 0.16 * Math.sin(t * Math.PI);
+        const radialT = Math.pow(t, THREE.MathUtils.lerp(0.75, 1.25, ratio));
+        const r = Math.max(0.29, THREE.MathUtils.lerp(rInner, rOuter, radialT) + flare);
+        const cosA = Math.cos(angle);
+        const sinA = Math.sin(angle);
+        outerPts.push(new THREE.Vector2(cosA * (r + springThick * 0.5), sinA * (r + springThick * 0.5)));
+        innerPts.push(new THREE.Vector2(cosA * (r - springThick * 0.5), sinA * (r - springThick * 0.5)));
+      }
+
+      const shape = new THREE.Shape();
+      shape.moveTo(outerPts[0].x, outerPts[0].y);
+      for (let i = 1; i < outerPts.length; i++) shape.lineTo(outerPts[i].x, outerPts[i].y);
+      for (let i = innerPts.length - 1; i >= 0; i--) shape.lineTo(innerPts[i].x, innerPts[i].y);
+      shape.closePath();
+
+      const geo = new THREE.ExtrudeGeometry(shape, { depth: springHeight, bevelEnabled: false });
+      geo.rotateX(-Math.PI / 2);
+      geo.translate(0, -springHeight / 2, 0);
+      return geo;
+    }
+
+    let currentRatio = 0.25;
+    const springMesh = new THREE.Mesh(buildSpringGeo(currentRatio), steelSpringMat);
+    group.add(springMesh);
+
+    const slider = document.getElementById('wind-range');
+    const pctLabel = document.getElementById('wind-pct');
+    const autoWindBtn = document.getElementById('btn-auto-wind');
+    const spinViewBtn = document.getElementById('btn-spin-view');
+
+    let autoWind = true;
+    let windDir = 1;
+
+    function applyRatio(r) {
+      currentRatio = THREE.MathUtils.clamp(r, 0, 1);
+      if (slider) slider.value = String(currentRatio);
+      if (pctLabel) pctLabel.textContent = `${Math.round(currentRatio * 100)}%`;
+      const g = buildSpringGeo(currentRatio);
+      springMesh.geometry.dispose();
+      springMesh.geometry = g;
+      const turns = THREE.MathUtils.lerp(2.6, 8.6, currentRatio);
+      hubMesh.rotation.y = turns * Math.PI * 2;
+    }
+
+    slider?.addEventListener('input', () => {
+      autoWind = false;
+      autoWindBtn?.classList.remove('active');
+      applyRatio(parseFloat(slider.value) || 0);
+    });
+
+    autoWindBtn?.addEventListener('click', () => {
+      autoWind = !autoWind;
+      autoWindBtn.classList.toggle('active', autoWind);
+    });
+
+    spinViewBtn?.addEventListener('click', () => {
+      controls.autoRotate = !controls.autoRotate;
+      spinViewBtn.classList.toggle('active', controls.autoRotate);
+    });
+
+    window.addEventListener('resize', () => {
+      const w = wrap.clientWidth || window.innerWidth;
+      const h = wrap.clientHeight || window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = clock.getDelta();
+      if (autoWind) {
+        currentRatio += windDir * dt * 0.22;
+        if (currentRatio >= 1) { currentRatio = 1; windDir = -1; }
+        else if (currentRatio <= 0) { currentRatio = 0; windDir = 1; }
+        applyRatio(currentRatio);
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
