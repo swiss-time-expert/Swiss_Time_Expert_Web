@@ -1393,6 +1393,118 @@
       box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
     }
 
+
+    /* =========================================================================
+       VISUALIZZATORE 3D BARILLET ETA 6498-1 (DARK STUDIO)
+       ========================================================================= */
+    .barillet-studio-card {
+      background: #0d131f;
+      border: 1px solid #24324a;
+      border-top: 4px solid #d4af37;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 24px 0;
+      box-shadow: 0 10px 28px rgba(10, 18, 32, 0.25);
+      color: #f1f5f9;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .barillet-studio-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .barillet-studio-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffd43b;
+    }
+    .barillet-studio-hint {
+      margin: 3px 0 0 0;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+    .barillet-sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 680px) {
+      .barillet-sliders-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .barillet-slider-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #131c2e;
+      border: 1px solid #263652;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f3c64f;
+    }
+    .barillet-slider-box input[type="range"] {
+      flex: 1;
+      accent-color: #d4af37;
+      cursor: pointer;
+    }
+    .barillet-slider-val {
+      color: #ffffff;
+      min-width: 38px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    #canvas-container-barillet {
+      width: 100%;
+      height: 450px;
+      background: radial-gradient(circle at center, #1b263b 0%, #090d16 100%);
+      border-radius: 8px;
+      border: 1px solid #1e293b;
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+    }
+    #canvas-container-barillet.mode-pan {
+      cursor: grab;
+    }
+    #canvas-container-barillet.mode-pan:active {
+      cursor: grabbing;
+    }
+    #canvas-container-barillet:fullscreen,
+    #canvas-container-barillet:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      border-radius: 0;
+      border: none;
+    }
+    #barillet-spec-popup {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 320px;
+      max-width: calc(100% - 28px);
+      background: rgba(13, 19, 31, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid #d4af37;
+      border-left: 5px solid #d4af37;
+      border-radius: 10px;
+      padding: 13px 15px;
+      color: #f8fafc;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      z-index: 26;
+      display: none;
+    }
+    #barillet-spec-popup.visible {
+      display: block;
+    }
+
   </style>
 
   <!-- Rilevamento mobile immediato prima del rendering: nasconde il guardiano di rotazione e isola il solo 3D del treno -->
@@ -1691,28 +1803,64 @@
         <li><strong>Le Couvercle :</strong> Élément de fermeture qui assure le guidage axial de l'arbre et protège le mécanisme des poussières.</li>
       </ul>
 
-      <!-- 3. MODULE 3D BARILLET — TRAVAUX EN COURS (STAND-BY) -->
-      <div class="img-always-visible">
-        <div class="interactive-wrapper" style="position: relative; background: #0d131f; border: 1px solid #d4af37; border-radius: 10px; padding: 18px; box-shadow: 0 10px 26px rgba(0,0,0,0.45);">
-          <div style="width: 100%; min-height: 310px; background: radial-gradient(circle at center, #19253c 0%, #090d16 100%); border-radius: 8px; border: 1px dashed rgba(212, 175, 55, 0.55); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px 20px; box-sizing: border-box;">
-            <svg width="86" height="86" viewBox="0 0 86 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="margin-bottom: 14px;">
-              <circle cx="43" cy="43" r="36" stroke="#d4af37" stroke-width="2" stroke-dasharray="5 4"/>
-              <circle cx="43" cy="43" r="24" stroke="#ffd43b" stroke-width="2.2"/>
-              <path d="M43 24C52.5 24 60 31.5 60 41C60 49.5 53.5 56 45 56C37.5 56 32 50.5 32 43C32 37 36.5 32 42.5 32C47.5 32 51 35.5 51 40.5C51 44.5 48 47.5 44 47.5" stroke="#ffd43b" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="43" cy="43" r="3.5" fill="#d4af37"/>
-              <path d="M43 3V10M43 76V83M3 43H10M76 43H83M14.7 14.7L19.6 19.6M66.4 66.4L71.3 71.3M71.3 14.7L66.4 19.6M19.6 66.4L14.7 71.3" stroke="#d4af37" stroke-width="2.2" stroke-linecap="round"/>
-            </svg>
-            <span style="display: inline-block; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: #0d131f; background: #ffd43b; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;">
-              🛠️ Travaux en cours — Modélisation 3D
-            </span>
-            <h4 style="margin: 0 0 8px 0; color: #ffd43b; font-size: 1.12rem; font-weight: 800;">
-              Vue Éclatée Interactive du Barillet en Préparation
-            </h4>
-            <p style="margin: 0; max-width: 520px; color: #cbd5e1; font-size: 0.9rem; line-height: 1.55;">
-              L'animation interactive d'ouverture du tambour, du ressort-moteur, de l'arbre et du couvercle est en cours de calibration d'atelier.
-            </p>
+      <!-- 3. MODULE 3D BARILLET INTERACTIF (FICHIER EXTERNE barillet-eta6498.js) -->
+      <div class="barillet-studio-card" id="barillet-3d-section">
+        <div class="barillet-studio-top">
+          <div>
+            <h3 class="barillet-studio-title">🌀 Vue Éclatée Interactive 3D — Le Barillet (ETA 6498-1)</h3>
+            <p class="barillet-studio-hint" id="barillet-mode-hint">Clic sur une pièce : fiche technique • Glisser : pivoter • Slider : vue éclatée</p>
           </div>
-          <div class="img-caption" style="margin-top: 12px; color: #cbd5e1;">📷 MODÈLE 3D D'ATELIER — Barillet ETA 6498-1 (Mise à jour interactive en cours).</div>
+        </div>
+
+        <div class="barillet-sliders-grid">
+          <div class="barillet-slider-box">
+            <span>⚙️ Vue Éclatée :</span>
+            <input type="range" id="barillet-explode-slider" min="0" max="1" step="0.01" value="0.55">
+            <span class="barillet-slider-val" id="barillet-explode-val">55%</span>
+          </div>
+          <div class="barillet-slider-box">
+            <span>🔑 Armage Ressort :</span>
+            <input type="range" id="barillet-wind-slider" min="0" max="1" step="0.01" value="0.45">
+            <span class="barillet-slider-val" id="barillet-wind-val">45%</span>
+          </div>
+        </div>
+
+        <div id="canvas-container-barillet">
+          <div id="barillet-spec-popup" role="dialog" aria-live="polite">
+            <div class="train-popup-top">
+              <span class="train-popup-badge">Composant du Barillet</span>
+              <button type="button" class="train-popup-close" id="barillet-popup-close" aria-label="Fermer">✕</button>
+            </div>
+            <div class="train-popup-title" id="barillet-popup-name">—</div>
+            <div class="train-popup-row">
+              <span class="train-popup-key">Cotes / Spéc.</span>
+              <span class="train-popup-val" id="barillet-popup-spec">—</span>
+            </div>
+            <div class="train-popup-row">
+              <span class="train-popup-key">Matériau</span>
+              <span class="train-popup-val" id="barillet-popup-material">—</span>
+            </div>
+            <div class="train-popup-row">
+              <span class="train-popup-key">Fonction</span>
+              <span class="train-popup-val" id="barillet-popup-role">—</span>
+            </div>
+          </div>
+
+          <div class="train-hud-dock">
+            <button type="button" class="train-btn active" id="barillet-tool-orbit" title="Pivoter">⟳ Pivoter</button>
+            <button type="button" class="train-btn" id="barillet-tool-pan" title="Déplacer">✋ Déplacer</button>
+            <span class="train-hud-sep"></span>
+            <button type="button" class="train-btn" id="barillet-zoom-in" title="Zoom avant">🔍 +</button>
+            <button type="button" class="train-btn" id="barillet-zoom-out" title="Zoom arrière">🔍 −</button>
+            <span class="train-hud-sep"></span>
+            <button type="button" class="train-btn active" id="barillet-autorotate-btn" title="Rotation automatique">↻ Auto</button>
+            <button type="button" class="train-btn" id="barillet-reset-btn" title="Recentrer">Centrer</button>
+            <button type="button" class="train-btn" id="barillet-fullscreen-btn" title="Plein écran">⛶ Plein Écran</button>
+          </div>
+        </div>
+
+        <div class="img-caption" style="margin-top: 12px; color: #cbd5e1;">
+          📷 MODÈLE 3D INTERACTIF — Tambour (80 dents), Ressort-moteur Nivaflex®, Arbre avec bonde &amp; Couvercle.
         </div>
       </div>
 
@@ -2837,6 +2985,7 @@
     })();
   </script>
   <script src="../_ricerca.js"></script>
+  <script type="module" src="./barillet-eta6498.js"></script>
   <script src="../script.js"></script>
 </body>
 </html>
