@@ -125,12 +125,12 @@ if (container) {
   renderer.setSize(container.clientWidth || 800, container.clientHeight || 450);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 1.24;
   container.appendChild(renderer.domElement);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.72;
+  scene.environmentIntensity = 0.92;
   pmrem.dispose();
 
   const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x475569, 1.35);
@@ -159,26 +159,28 @@ if (container) {
   controls.autoRotateSpeed = 1.15;
 
   const brassMat = new THREE.MeshStandardMaterial({
-    color: 0xd9a83e,
-    metalness: 0.82,
-    roughness: 0.28
+    color: 0xd4a437,
+    metalness: 0.86,
+    roughness: 0.26,
+    envMapIntensity: 1.05
   });
   const brassInnerMat = new THREE.MeshStandardMaterial({
-    color: 0xc2912e,
-    metalness: 0.78,
-    roughness: 0.36
+    color: 0xb8892a,
+    metalness: 0.82,
+    roughness: 0.34,
+    envMapIntensity: 0.95
   });
   const steelMat = new THREE.MeshStandardMaterial({
-    color: 0xdbe4ee,
-    metalness: 0.88,
-    roughness: 0.20
+    color: 0xd0d9e3,
+    metalness: 0.92,
+    roughness: 0.19,
+    envMapIntensity: 1.15
   });
   const springBlueMat = new THREE.MeshStandardMaterial({
-    color: 0x3b82f6,
-    emissive: 0x1d4ed8,
-    emissiveIntensity: 0.35,
-    metalness: 0.75,
-    roughness: 0.22,
+    color: 0xc4ced8,
+    metalness: 0.90,
+    roughness: 0.23,
+    envMapIntensity: 1.10,
     side: THREE.DoubleSide
   });
 
@@ -390,6 +392,79 @@ if (container) {
   couvercleGroup.add(coverMesh);
   registerPartMesh(coverMesh, 'couvercle');
 
+  // BARRA COMANDI INFERIORE SEMPRE VISIBILE (ANCHE IN PLEIN ÉCRAN)
+  const dockEl = document.createElement('div');
+  dockEl.className = 'train-hud-dock';
+  dockEl.style.zIndex = '25';
+  dockEl.innerHTML = `
+    <button type="button" class="train-btn active" id="bar-tool-orbit" title="Pivoter le modèle">⟳ Pivoter</button>
+    <button type="button" class="train-btn" id="bar-tool-pan" title="Déplacer latéralement">✋ Déplacer</button>
+    <span class="train-hud-sep"></span>
+    <button type="button" class="train-btn" id="bar-zoom-in" title="Zoom avant">🔍 +</button>
+    <button type="button" class="train-btn" id="bar-zoom-out" title="Zoom arrière">🔍 −</button>
+    <span class="train-hud-sep"></span>
+    <button type="button" class="train-btn active" id="bar-auto-btn" title="Rotation automatique">↻ Auto</button>
+    <button type="button" class="train-btn" id="bar-reset-btn" title="Recentrer la vue">Centrer</button>
+    <button type="button" class="train-btn" id="bar-fs-btn" title="Plein écran">⛶ Plein Écran</button>
+  `;
+  container.appendChild(dockEl);
+
+  const barOrbitBtn = dockEl.querySelector('#bar-tool-orbit');
+  const barPanBtn = dockEl.querySelector('#bar-tool-pan');
+  const barZoomInBtn = dockEl.querySelector('#bar-zoom-in');
+  const barZoomOutBtn = dockEl.querySelector('#bar-zoom-out');
+  const barAutoBtn = dockEl.querySelector('#bar-auto-btn');
+  const barResetBtn = dockEl.querySelector('#bar-reset-btn');
+  const barFsBtn = dockEl.querySelector('#bar-fs-btn');
+
+  function setBarTool(mode) {
+    const isPan = mode === 'pan';
+    barOrbitBtn?.classList.toggle('active', !isPan);
+    barPanBtn?.classList.toggle('active', isPan);
+    controls.enableRotate = !isPan;
+    controls.enablePan = true;
+    controls.mouseButtons = {
+      LEFT: isPan ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE,
+      MIDDLE: THREE.MOUSE.DOLLY,
+      RIGHT: THREE.MOUSE.PAN
+    };
+  }
+
+  barOrbitBtn?.addEventListener('click', () => setBarTool('orbit'));
+  barPanBtn?.addEventListener('click', () => setBarTool('pan'));
+
+  function zoomBarrel(factor) {
+    const offset = camera.position.clone().sub(controls.target);
+    const nextDist = THREE.MathUtils.clamp(offset.length() * factor, 1.2, 11.0);
+    offset.setLength(nextDist);
+    camera.position.copy(controls.target).add(offset);
+    controls.update();
+  }
+
+  barZoomInBtn?.addEventListener('click', () => zoomBarrel(0.86));
+  barZoomOutBtn?.addEventListener('click', () => zoomBarrel(1.16));
+
+  barAutoBtn?.addEventListener('click', () => {
+    controls.autoRotate = !controls.autoRotate;
+    barAutoBtn.classList.toggle('active', controls.autoRotate);
+    document.getElementById('barillet-autorotate-btn')?.classList.toggle('active', controls.autoRotate);
+  });
+
+  barResetBtn?.addEventListener('click', () => {
+    camera.position.copy(initialCamPos);
+    controls.target.set(0, 0, 0);
+    setBarTool('orbit');
+    controls.update();
+  });
+
+  barFsBtn?.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      cardEl?.requestFullscreen?.().catch((e) => console.warn(e));
+    } else {
+      document.exitFullscreen?.();
+    }
+  });
+
   // SLIDER VUE ÉCLATÉE & ARMAGÉ RESSORT
   const explodeSlider = document.getElementById('barillet-explode-slider');
   const explodeValEl = document.getElementById('barillet-explode-val');
@@ -547,6 +622,10 @@ if (container) {
     if (fsBtn) {
       fsBtn.textContent = isFs ? T.fsExit : T.fsEnter;
       fsBtn.classList.toggle('active', isFs);
+    }
+    if (barFsBtn) {
+      barFsBtn.textContent = isFs ? T.fsExit : T.fsEnter;
+      barFsBtn.classList.toggle('active', isFs);
     }
     const w = container.clientWidth || window.innerWidth;
     const h = container.clientHeight || 450;
