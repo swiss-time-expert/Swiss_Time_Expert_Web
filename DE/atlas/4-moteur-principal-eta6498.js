@@ -615,33 +615,38 @@ function initRendererAndLights() {
   renderer.setSize(Math.max(1, container.clientWidth), Math.max(1, container.clientHeight));
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 0.95;
   container.appendChild(renderer.domElement);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
-  envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  envTex = pmrem.fromScene(new RoomEnvironment(), 0.05).texture;
   pmrem.dispose();
   scene.environment = envTex;
-  scene.environmentIntensity = 0.85;
+  scene.environmentIntensity = 0.58;
 
-  const hemiLight = new THREE.HemisphereLight(0xf1f5f9, 0x94a3b8, 1.15);
+  // Illuminazione uniforme e bilanciata su entrambi i lati senza abbagliamenti né zone troppo scure
+  const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0xcbd5e1, 1.28);
   scene.add(hemiLight);
 
-  const dirLightSideA = new THREE.DirectionalLight(0xfffaf0, 1.25);
+  const dirLightSideA = new THREE.DirectionalLight(0xfffdf9, 0.72);
   dirLightSideA.position.set(4, 7, 5);
   scene.add(dirLightSideA);
 
-  const dirLightSideB1 = new THREE.DirectionalLight(0xf8fafc, 1.35);
+  const dirLightSideAFill = new THREE.DirectionalLight(0xf1f5f9, 0.52);
+  dirLightSideAFill.position.set(-4.5, 6.5, -4);
+  scene.add(dirLightSideAFill);
+
+  const dirLightSideB1 = new THREE.DirectionalLight(0xf8fafc, 0.78);
   dirLightSideB1.position.set(-3.5, -7.5, 4.5);
   scene.add(dirLightSideB1);
 
-  const dirLightSideB2 = new THREE.DirectionalLight(0xdbeafe, 0.95);
+  const dirLightSideB2 = new THREE.DirectionalLight(0xe2e8f0, 0.65);
   dirLightSideB2.position.set(4.5, -6.5, -4.5);
   scene.add(dirLightSideB2);
 
-  cameraFillLight = new THREE.DirectionalLight(0xffffff, 0.55);
+  cameraFillLight = new THREE.DirectionalLight(0xffffff, 0.36);
   camera.add(cameraFillLight);
-  cameraFillLight.position.set(0.5, 0.8, 1.0);
+  cameraFillLight.position.set(0.2, 0.5, 1.0);
   scene.add(camera);
 
   controls = new OrbitControls(camera, renderer.domElement);
@@ -729,6 +734,14 @@ function loadMovementGLB() {
         if (underKey && underKey !== key) {
           if (!meshesByCatalogObj.has(underKey)) meshesByCatalogObj.set(underKey, []);
           meshesByCatalogObj.get(underKey).push(child);
+        }
+        if (child.material && 'roughness' in child.material && child.material.roughness < 0.25) {
+          const softMat = child.material.clone();
+          softMat.roughness = Math.min(0.42, softMat.roughness + 0.16);
+          if ('metalness' in softMat && softMat.metalness > 0.85) {
+            softMat.metalness = 0.78;
+          }
+          child.material = softMat;
         }
         meshOrigMat.set(child, child.material);
         pickableMeshes.push(child);
