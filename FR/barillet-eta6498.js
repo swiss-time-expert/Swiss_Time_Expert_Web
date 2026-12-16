@@ -284,22 +284,32 @@ if (container) {
   const springHeight = 0.28;
   const springThick = 0.022;
 
+  function getSpringTurns(windRatio) {
+    // Sequenza: 0% = più aperta/rilasciata con ricciolino interno e curva ampia,
+    // fasi intermedie = chiusura progressiva delle spire, 100% = completamente chiusa/armata.
+    return THREE.MathUtils.lerp(3.2, 8.6, windRatio);
+  }
+
   function buildMainspringGeometry(windRatio) {
-    // Fisica reale dell'armage: l'estremità esterna (t = 1) resta agganciata alla parete del tamburo (angolo = 0),
-    // mentre la bonde centrale (t = 0) ruota trascinando e avvolgendo le spire verso il centro.
-    const turns = THREE.MathUtils.lerp(4.5, 8.8, windRatio);
-    const rInner = THREE.MathUtils.lerp(0.44, 0.34, windRatio);
-    const rOuter = THREE.MathUtils.lerp(1.15, 0.88, windRatio);
-    const steps = 360;
+    // L'estremità esterna (t = 1) resta ferma contro la parete del tamburo (angolo esterno fisso = 0),
+    // mentre l'estremità interna (t = 0) ruota con la bonde e stringe le spire verso il centro.
+    const turns = getSpringTurns(windRatio);
+    const rInner = THREE.MathUtils.lerp(0.42, 0.34, windRatio);
+    const rOuter = THREE.MathUtils.lerp(1.15, 0.96, windRatio);
+    const steps = 400;
 
     const outerPts = [];
     const innerPts = [];
 
     for (let i = 0; i <= steps; i++) {
       const t = i / steps;
+      // t = 1 -> angle = 0 (fisso sul tamburo); t = 0 -> angle = -turns * 2 * PI (ruota con la bonde)
       const angle = -(1 - t) * turns * Math.PI * 2;
-      const radialT = Math.pow(t, THREE.MathUtils.lerp(0.82, 1.22, windRatio));
-      const r = THREE.MathUtils.lerp(rInner, rOuter, radialT);
+      // Curva radiale: all'apertura (windRatio basso) ha un'espansione più ampia nella parte esterna/centrale,
+      // man mano che windRatio cresce si chiude compattandosi verso il centro.
+      const openFlare = (1 - windRatio) * 0.14 * Math.sin(t * Math.PI);
+      const radialT = Math.pow(t, THREE.MathUtils.lerp(0.75, 1.28, windRatio));
+      const r = Math.max(0.32, THREE.MathUtils.lerp(rInner, rOuter, radialT) + openFlare);
       const cosA = Math.cos(angle);
       const sinA = Math.sin(angle);
       outerPts.push(new THREE.Vector2(cosA * (r + springThick * 0.5), sinA * (r + springThick * 0.5)));
@@ -484,8 +494,9 @@ if (container) {
     const newGeo = buildMainspringGeometry(w);
     springMesh.geometry.dispose();
     springMesh.geometry = newGeo;
-    const currentTurns = THREE.MathUtils.lerp(4.5, 8.8, w);
-    arbreGroup.rotation.y = -currentTurns * Math.PI * 2;
+    const currentTurns = getSpringTurns(w);
+    // Rotazione sincronizzata dell'albero con l'estremità interna della molla
+    arbreGroup.rotation.y = currentTurns * Math.PI * 2;
   }
 
   if (explodeSlider) {
