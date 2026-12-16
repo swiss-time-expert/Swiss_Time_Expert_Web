@@ -1,0 +1,2991 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swiss Time Expert — Le Mouvement à Remontage Manuel : Énergie & Barillet</title>
+  
+  <link rel="icon" type="image/png" href="../favicon.png?v=2">
+  <link rel="shortcut icon" type="image/png" href="../favicon.png?v=2">
+  <link rel="stylesheet" href="../_stile.css">
+  
+  <style>
+    /* Allineamento forzato per sincronizzare Header, Notebook, Navigazione e Footer durante lo zoom */
+    .header-card, .notebook-container, .btn-nav-row, footer {
+      max-width: 1100px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .header-card {
+      margin-bottom: 24px !important;
+    }
+    footer {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+
+    /* Stili per le Lingue */
+    .lang-switcher { display: flex; gap: 8px; margin-right: 15px; }
+    .lang-btn { background: rgba(255,255,255,0.15); color: #fff; text-decoration: none; padding: 5px 12px; border-radius: 6px; font-weight: 700; font-size: 9pt; border: 1px solid rgba(255,255,255,0.3); transition: all 0.2s; }
+    .lang-btn:hover { background: rgba(255,255,255,0.3); }
+    .lang-btn.active { background: #d9534f; border-color: #d9534f; box-shadow: 0 0 10px rgba(217, 83, 79, 0.5); pointer-events: none; }
+
+    /* Menu a Tendina */
+    .dropdown { position: relative; display: inline-block; margin-right: 15px; }
+    .dropbtn { background: rgba(255,255,255,0.15); color: #fff; text-decoration: none; padding: 6px 14px; border-radius: 6px; font-weight: 700; font-size: 10pt; border: 1px solid rgba(255,255,255,0.3); cursor: pointer; transition: all 0.2s; }
+    .dropbtn:hover { background: rgba(255,255,255,0.3); }
+    .dropdown-content { display: none; position: absolute; background-color: #f9f9f9; min-width: 320px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); z-index: 10; border-radius: 6px; top: 100%; left: 0; margin-top: 5px; }
+    .dropdown-content a { color: #1a365d; padding: 12px 16px; text-decoration: none; display: block; font-size: 14px; border-bottom: 1px solid #eee; font-family: sans-serif; font-weight: bold; }
+    .dropdown-content a:last-child { border-bottom: none; }
+    .dropdown-content a:hover { background-color: #e2e6ea; border-radius: 6px; color: #d9534f; }
+    .dropdown:hover .dropdown-content { display: block; }
+
+    /* Box di approfondimento con barra oro a sinistra */
+    .tech-doc-box { 
+      background: #f8f9fa; 
+      border-left: 5px solid #b8860b; 
+      padding: 20px 25px; 
+      margin: 25px 0; 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      font-size: 1em; 
+      line-height: 1.6; 
+      color: #2c3e50; 
+      border-radius: 4px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+    .tech-doc-box h3 { color: #1a365d; margin-top: 20px; font-size: 1.15em; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
+    .tech-doc-box h3:first-child { margin-top: 0; }
+    .tech-doc-box h4 { color: #2980b9; margin-top: 15px; font-size: 1.05em; }
+    .tech-doc-box p, .tech-doc-box li { font-size: 0.98em; }
+    .formula-math { font-family: monospace; background: #eef2f7; padding: 8px 12px; border-radius: 4px; display: inline-block; font-weight: bold; color: #1a365d; margin: 8px 0; }
+    .tech-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.95em; }
+    .tech-table th, .tech-table td { border: 1px solid #dcdcdc; padding: 10px; text-align: center; }
+    .tech-table th { background-color: #1a365d; color: white; }
+
+    /* =========================================================================
+       VISUALIZZATORE 3D DARK STUDIO — CHAÎNE CINÉMATIQUE (TRENO DEL TEMPO)
+       ========================================================================= */
+    .train-studio-card {
+      background: #0d131f;
+      border: 1px solid #24324a;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 28px rgba(10, 18, 32, 0.22);
+      color: #f1f5f9;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .train-studio-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .train-studio-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f3c64f;
+      letter-spacing: 0.01em;
+    }
+    .train-studio-hint {
+      margin: 2px 0 0 0;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+    .train-btn {
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid #3b4c66;
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    }
+    .train-btn:hover {
+      background: #2c3e55;
+      border-color: #d4af37;
+    }
+    .train-btn:active {
+      transform: scale(0.96);
+    }
+    .train-btn.active {
+      background: #b8860b;
+      border-color: #f3c64f;
+      color: #ffffff;
+    }
+
+    #canvas-container-train {
+      width: 100%;
+      height: 500px;
+      background: radial-gradient(circle at center, #1b263b 0%, #090d16 100%);
+      border-radius: 8px;
+      border: 1px solid #1e293b;
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+    }
+    #canvas-container-train.mode-pan {
+      cursor: grab;
+    }
+    #canvas-container-train.mode-pan:active {
+      cursor: grabbing;
+    }
+    #canvas-container-train:fullscreen,
+    #canvas-container-train:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      border-radius: 0;
+      border: none;
+    }
+
+    .train-hud-dock {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(3px, 0.6vw, 7px);
+      background: rgba(13, 19, 31, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 10px;
+      padding: clamp(5px, 0.7vw, 8px) clamp(7px, 1vw, 12px);
+      z-index: 25;
+      max-width: calc(100% - 16px);
+      overflow-x: auto;
+      scrollbar-width: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+    .train-hud-dock::-webkit-scrollbar {
+      display: none;
+    }
+    .train-hud-dock .train-btn {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: clamp(5px, 0.55vw, 7px) clamp(7px, 0.85vw, 12px);
+      font-size: clamp(0.72rem, 0.85vw, 0.84rem);
+    }
+    .train-hud-sep {
+      flex: 0 0 auto;
+      width: 1px;
+      height: 18px;
+      background: rgba(148, 163, 184, 0.25);
+      margin: 0 1px;
+    }
+    #canvas-container-train:fullscreen .train-hud-dock,
+    #canvas-container-train:-webkit-full-screen .train-hud-dock {
+      bottom: 22px;
+      padding: 8px 14px;
+      gap: 8px;
+    }
+    #canvas-container-train:fullscreen .train-hud-dock .train-btn,
+    #canvas-container-train:-webkit-full-screen .train-hud-dock .train-btn {
+      padding: 8px 13px;
+      font-size: 0.88rem;
+    }
+
+    #train-loader {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 30;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: opacity 0.35s ease;
+    }
+    .train-spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(255,255,255,0.15);
+      border-top-color: #d4af37;
+      border-radius: 50%;
+      animation: etaSpin 0.85s linear infinite;
+      margin-bottom: 10px;
+    }
+
+    #train-spec-popup {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      width: 340px;
+      max-width: calc(100% - 32px);
+      background: rgba(13, 19, 31, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid #d4af37;
+      border-left: 5px solid #d4af37;
+      border-radius: 10px;
+      padding: 15px 17px;
+      color: #f8fafc;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      z-index: 26;
+      display: none;
+      animation: popupFadeIn 0.2s ease-out;
+    }
+    #train-spec-popup.visible {
+      display: block;
+    }
+
+    #canvas-container-train:fullscreen #train-spec-popup,
+    #canvas-container-train:-webkit-full-screen #train-spec-popup {
+      top: 28px;
+      left: 28px;
+      width: 440px;
+      max-width: calc(100% - 56px);
+      padding: 22px 26px;
+      border-radius: 12px;
+      border-left-width: 6px;
+    }
+    #canvas-container-train:fullscreen .train-popup-badge,
+    #canvas-container-train:-webkit-full-screen .train-popup-badge {
+      font-size: 0.82rem;
+    }
+    #canvas-container-train:fullscreen .train-popup-title,
+    #canvas-container-train:-webkit-full-screen .train-popup-title {
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+    }
+    #canvas-container-train:fullscreen .train-popup-row,
+    #canvas-container-train:-webkit-full-screen .train-popup-row {
+      font-size: 1.02rem;
+      padding: 8px 0;
+    }
+    #canvas-container-train:fullscreen .train-popup-close,
+    #canvas-container-train:-webkit-full-screen .train-popup-close {
+      font-size: 1.45rem;
+    }
+
+    @keyframes popupFadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .train-popup-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .train-popup-badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #f3c64f;
+      font-weight: 700;
+    }
+    .train-popup-close {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+    .train-popup-close:hover {
+      color: #ffffff;
+    }
+    .train-popup-title {
+      margin: 2px 0 10px 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .train-popup-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+      padding: 6px 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .train-popup-key {
+      color: #94a3b8;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .train-popup-val {
+      color: #f8fafc;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    @keyframes etaSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* =========================================================================
+       MODALITÀ MOBILE SOLO-TRENO (PORTRAIT PULITO CON SOLO CASETTA HOME IN ALTO A DX)
+       ========================================================================= */
+    .mobile-home-btn {
+      display: none;
+    }
+
+    html.ste-mobile-train-only,
+    html.ste-mobile-train-only body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      overflow: hidden !important;
+      background: #090d16 !important;
+    }
+
+    html.ste-mobile-train-only #mobile-rotate-guard,
+    html.ste-mobile-train-only .header-card,
+    html.ste-mobile-train-only .notebook-header,
+    html.ste-mobile-train-only .quick-section-bar,
+    html.ste-mobile-train-only #p1,
+    html.ste-mobile-train-only .handwritten-body > p,
+    html.ste-mobile-train-only .handwritten-body > h2,
+    html.ste-mobile-train-only .handwritten-body > ul,
+    html.ste-mobile-train-only .handwritten-body > div:not(.ste-container),
+    html.ste-mobile-train-only .handwritten-body > details,
+    html.ste-mobile-train-only .ste-grid,
+    html.ste-mobile-train-only .train-studio-header,
+    html.ste-mobile-train-only .train-hud-dock,
+    html.ste-mobile-train-only .floating-mini-nav,
+    html.ste-mobile-train-only .chapters-popup-menu,
+    html.ste-mobile-train-only #continuous-stream-sentinel,
+    html.ste-mobile-train-only footer {
+      display: none !important;
+    }
+
+    html.ste-mobile-train-only .notebook-container,
+    html.ste-mobile-train-only .handwritten-body,
+    html.ste-mobile-train-only .ste-container,
+    html.ste-mobile-train-only .train-studio-card {
+      margin: 0 !important;
+      padding: 0 !important;
+      max-width: 100vw !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      background: transparent !important;
+    }
+
+    html.ste-mobile-train-only #canvas-container-train {
+      width: 100vw !important;
+      height: 100dvh !important;
+      border: none !important;
+      border-radius: 0 !important;
+    }
+
+    html.ste-mobile-train-only .mobile-home-btn {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 10px) + 10px);
+      right: 14px;
+      z-index: 1200;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(13, 19, 31, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid #d4af37;
+      color: #ffd43b;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html.ste-mobile-train-only .mobile-home-btn:active {
+      transform: scale(0.94);
+      background: #19253c;
+    }
+
+    html.ste-mobile-train-only #train-spec-popup {
+      top: calc(env(safe-area-inset-top, 10px) + 10px);
+      left: 12px;
+      width: calc(100vw - 82px);
+      max-width: none;
+      padding: 12px 14px;
+    }
+
+    /* =========================================================================
+       FINESTRA ESTERNA VUE ÉCLATÉE "PANINO" ETA 6498-1 (DARK STUDIO)
+       ========================================================================= */
+    .eta-embed-card {
+      background: #0d131f;
+      border: 1px solid #24324a;
+      border-top: 4px solid #d4af37;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 25px 0;
+      box-shadow: 0 10px 28px rgba(10, 18, 32, 0.22);
+      color: #f1f5f9;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .eta-embed-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .eta-embed-title {
+      margin: 0;
+      color: #ffd43b;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+    }
+    .eta-embed-sub {
+      margin: 4px 0 0 0;
+      color: #e2e8f0;
+      font-size: 0.82rem;
+    }
+    .eta-specs-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .eta-spec-pill {
+      background: #1a253a;
+      border: 1px solid #3b4c66;
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .eta-open-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1a253a;
+      color: #f8fafc !important;
+      text-decoration: none;
+      padding: 6px 12px;
+      border: 1px solid #d4af37;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .eta-open-link:hover {
+      background: #d4af37;
+      color: #0d131f !important;
+      border-color: #f3c64f;
+    }
+    .eta-iframe {
+      width: 100%;
+      height: 620px;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      display: block;
+      background: radial-gradient(circle at center, #1b263b 0%, #090d16 100%);
+    }
+    .eta-embed-card:fullscreen,
+    .eta-embed-card:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: none !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      border: none !important;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 18px;
+      box-sizing: border-box;
+      background: #0d131f;
+    }
+    .eta-embed-card:fullscreen .eta-iframe,
+    .eta-embed-card:-webkit-full-screen .eta-iframe {
+      flex: 1 1 auto;
+      height: auto !important;
+    }
+    .eta-embed-card:fullscreen .eta-credits-box,
+    .eta-embed-card:-webkit-full-screen .eta-credits-box {
+      display: none;
+    }
+    .eta-credits-box {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid #24324a;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+    .eta-credits-box a {
+      color: #f3c64f;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    .eta-credits-box a:hover {
+      color: #ffffff;
+    }
+
+    /* Sezione Atelier Interactif d'Assemblage (Dark Studio coerente) */
+    .atelier-embed-card {
+      background: #0d131f;
+      border: 1px solid #24324a;
+      border-top: 4px solid #d4af37;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 25px 0;
+      box-shadow: 0 10px 28px rgba(10, 18, 32, 0.22);
+      color: #f1f5f9;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .atelier-embed-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .atelier-embed-title {
+      margin: 0;
+      color: #ffd43b;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+    }
+    .atelier-embed-sub {
+      margin: 4px 0 0 0;
+      color: #e2e8f0;
+      font-size: 0.82rem;
+    }
+    .atelier-open-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1a253a;
+      color: #f8fafc !important;
+      text-decoration: none;
+      padding: 6px 12px;
+      border: 1px solid #d4af37;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .atelier-open-link:hover {
+      background: #d4af37;
+      color: #0d131f !important;
+      border-color: #f3c64f;
+    }
+    .atelier-iframe {
+      width: 100%;
+      height: 830px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      display: block;
+      background: #0b1933;
+    }
+
+    .quick-section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      margin: 0 0 22px 0;
+      background: #0d131f;
+      border: 1px solid #263652;
+      border-left: 4px solid #d4af37;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+    .quick-section-label {
+      color: #ffd43b;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .quick-section-link {
+      color: #e2e8f0;
+      text-decoration: none;
+      background: #131c2e;
+      border: 1px solid #263652;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .quick-section-link:hover {
+      background: #19253c;
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    html[data-theme="light"] .quick-section-bar {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      border-left-color: #b8860b;
+    }
+    html[data-theme="light"] .quick-section-label { color: #132238; }
+    html[data-theme="light"] .quick-section-link {
+      background: #f8fafc;
+      color: #132238;
+      border-color: #cbd5e1;
+    }
+
+    /* =========================================================================
+       STILI DELLE SEZIONI ACCODATE IN LETTURA CONTINUA (_001B, _001C, _001D)
+       ========================================================================= */
+    .continuous-chapter-divider {
+      margin: 42px 0 26px 0;
+      padding-top: 22px;
+      border-top: 2px solid #d4af37;
+    }
+
+    /* Box interni dentro .tech-doc-box */
+    .tech-doc-box div[style*="background: #fff"],
+    .tech-doc-box div[style*="background:#fff"] {
+      background: #131c2e !important;
+      border: 1px solid #263652 !important;
+      border-left: 4px solid #d4af37 !important;
+      border-radius: 8px !important;
+      color: #e2e8f0 !important;
+    }
+    .tech-doc-box div[style*="background: #fff"] p,
+    .tech-doc-box div[style*="background: #fff"] li {
+      color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] .tech-doc-box div[style*="background: #fff"],
+    html[data-theme="light"] .tech-doc-box div[style*="background:#fff"] {
+      background: #ffffff !important;
+      border-color: #dcdcdc !important;
+      border-left-color: #b8860b !important;
+      color: #1e293b !important;
+    }
+
+    /* Tabella dedicata ai rapporti di trasmissione */
+    .transmission-ratio-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 14px 0 18px 0;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .transmission-ratio-table th {
+      background: #19253c;
+      color: #ffd43b;
+      border-bottom: 2px solid #d4af37;
+      border-right: 1px solid #263652;
+      padding: 11px 14px;
+      text-align: left;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .transmission-ratio-table th:last-child,
+    .transmission-ratio-table td:last-child {
+      border-right: none;
+    }
+    .transmission-ratio-table td {
+      border-bottom: 1px solid #263652;
+      border-right: 1px solid #263652;
+      padding: 10px 14px;
+      color: #e2e8f0;
+    }
+    .transmission-ratio-table tr:last-child td {
+      border-bottom: none;
+    }
+    .transmission-ratio-table tr:nth-child(even) td {
+      background: #131c2e;
+    }
+    .transmission-ratio-table td:nth-child(3),
+    .transmission-ratio-table td:nth-child(4),
+    .transmission-ratio-table th:nth-child(3),
+    .transmission-ratio-table th:nth-child(4) {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .transmission-ratio-table td:nth-child(4) {
+      color: #ffd43b;
+      font-weight: 800;
+    }
+    html[data-theme="light"] .transmission-ratio-table {
+      background: #ffffff;
+      border-color: #b8860b;
+    }
+    html[data-theme="light"] .transmission-ratio-table th {
+      background: #132238;
+      color: #ffd43b;
+    }
+    html[data-theme="light"] .transmission-ratio-table td {
+      color: #1e293b;
+      border-color: #cbd5e1;
+    }
+    html[data-theme="light"] .transmission-ratio-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    html[data-theme="light"] .transmission-ratio-table td:nth-child(4) {
+      color: #9a6b00;
+    }
+    .table-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0 18px 0;
+    }
+
+    /* Banc d'Essai & Calibres Historiques */
+    .lab-interactive-box {
+      background: #131c2e !important;
+      border: 1px solid #263652 !important;
+      border-left: 4px solid #d4af37 !important;
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-top: 26px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      color: #e2e8f0;
+    }
+    .lab-interactive-box h3 {
+      color: #ffd43b !important;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45) !important;
+    }
+    .lab-interactive-box .intro {
+      color: #cbd5e1 !important;
+    }
+    .gear-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #0d131f !important;
+      padding: 11px 15px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #263652 !important;
+    }
+    .gear-row[style*="background: #eef2f7"],
+    .gear-row[style*="background: #e8f4fd"] {
+      background: #19253c !important;
+      border-color: rgba(212, 175, 55, 0.45) !important;
+    }
+    .gear-label {
+      font-weight: 700;
+      color: #f8fafc !important;
+      font-size: 0.9rem;
+    }
+    .gear-select, .gear-input {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #3b4c66 !important;
+      font-weight: 700;
+      color: #ffd43b !important;
+      background: #131c2e !important;
+      font-size: 0.92rem;
+    }
+    .lab-interactive-box .results-box {
+      background: #0d131f !important;
+      border: 1px solid #d4af37 !important;
+      border-radius: 8px;
+    }
+    .lab-interactive-box .results-box h4,
+    .lab-interactive-box .gauge-title {
+      color: #ffd43b !important;
+    }
+    .lab-interactive-box .result-value {
+      background: #131c2e !important;
+      color: #ffd43b !important;
+      border: 1px solid #263652 !important;
+    }
+    .gauge-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #131c2e !important;
+      border: 1px solid #263652 !important;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 20px;
+    }
+    .clock-dial {
+      position: relative;
+      width: 180px;
+      height: 90px;
+      border-top-left-radius: 90px;
+      border-top-right-radius: 90px;
+      background: linear-gradient(90deg, rgba(59,130,246,0.22) 0%, rgba(212,175,55,0.22) 50%, rgba(239,68,68,0.22) 100%);
+      border: 2px solid #d4af37;
+      border-bottom: none;
+      overflow: hidden;
+    }
+    .dial-mark-center {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      height: 15px;
+      background: #ffd43b;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+    .dial-mark {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      height: 8px;
+      background: #94a3b8;
+      transform-origin: bottom center;
+    }
+    .needle {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      height: 75px;
+      background: #ffd43b;
+      transform-origin: bottom center;
+      transform: translateX(-50%) rotate(0deg);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 4px 4px 0 0;
+      z-index: 3;
+    }
+    .needle::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      background: #ffd43b;
+      border-radius: 50%;
+      border: 2px solid #0d131f;
+    }
+    .dial-labels {
+      display: flex;
+      justify-content: space-between;
+      width: 200px;
+      font-size: 0.8em;
+      color: #cbd5e1;
+      font-weight: bold;
+      margin-top: 6px;
+    }
+
+    /* =========================================================================
+       VISUALIZZATORE 3D ÉCHAPPEMENT (Dark Atelier)
+       ========================================================================= */
+    .esc-studio-card {
+      background: #0d131f !important;
+      border: 1px solid #263652 !important;
+      border-top: 3px solid #d4af37 !important;
+      border-radius: 10px !important;
+      padding: 18px !important;
+      margin: 24px 0 !important;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+      color: #f1f5f9 !important;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    }
+    .esc-studio-header {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 10px !important;
+      margin-bottom: 12px !important;
+    }
+    .esc-studio-title {
+      margin: 0 !important;
+      font-size: 1.05rem !important;
+      font-weight: 700 !important;
+      color: #ffd43b !important;
+      border: none !important;
+      padding: 0 !important;
+    }
+    .esc-studio-hint {
+      margin: 3px 0 0 0 !important;
+      font-size: 0.8rem !important;
+      color: #cbd5e1 !important;
+    }
+    #canvas-container-escapement {
+      width: 100% !important;
+      height: 480px !important;
+      min-height: 480px !important;
+      background: radial-gradient(circle at center, #1b263b 0%, #090d16 100%) !important;
+      border-radius: 8px !important;
+      border: 1px solid #263652 !important;
+      position: relative !important;
+      overflow: hidden !important;
+      display: block !important;
+    }
+    #canvas-container-escapement canvas {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
+    #canvas-container-escapement.mode-pan { cursor: grab !important; }
+    #canvas-container-escapement.mode-pan:active { cursor: grabbing !important; }
+    #canvas-container-escapement:fullscreen,
+    #canvas-container-escapement:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      border-radius: 0 !important;
+      border: none !important;
+    }
+    #canvas-container-escapement .esc-hud-dock {
+      position: absolute !important;
+      bottom: 14px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 6px !important;
+      width: auto !important;
+      background: rgba(13, 19, 31, 0.9) !important;
+      backdrop-filter: blur(8px) !important;
+      border: 1px solid rgba(212, 175, 55, 0.5) !important;
+      border-radius: 10px !important;
+      padding: 7px 10px !important;
+      z-index: 25 !important;
+      max-width: calc(100% - 24px) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
+    }
+    #canvas-container-escapement .esc-hud-sep {
+      width: 1px !important;
+      height: 20px !important;
+      background: rgba(148, 163, 184, 0.25) !important;
+      margin: 0 2px !important;
+    }
+    #canvas-container-escapement .esc-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: auto !important;
+      background: rgba(30, 41, 59, 0.92) !important;
+      color: #f8fafc !important;
+      border: 1px solid #3b4c66 !important;
+      padding: 6px 11px !important;
+      border-radius: 6px !important;
+      font-size: 0.8rem !important;
+      font-weight: 600 !important;
+      line-height: 1.2 !important;
+      cursor: pointer !important;
+      user-select: none !important;
+      white-space: nowrap !important;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s !important;
+    }
+    #canvas-container-escapement .esc-btn:hover {
+      background: #2c3e55 !important;
+      border-color: #d4af37 !important;
+    }
+    #canvas-container-escapement .esc-btn:active { transform: scale(0.96) !important; }
+    #canvas-container-escapement .esc-btn.active {
+      background: #b8860b !important;
+      border-color: #f3c64f !important;
+      color: #ffffff !important;
+    }
+    .esc-studio-caption {
+      text-align: center !important;
+      font-size: 0.84rem !important;
+      color: #cbd5e1 !important;
+      margin: 10px 0 0 0 !important;
+      font-style: italic !important;
+    }
+    #esc-loader {
+      position: absolute !important;
+      inset: 0 !important;
+      background: rgba(9, 13, 22, 0.92) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      z-index: 30 !important;
+      color: #e2e8f0 !important;
+      font-size: 0.9rem !important;
+      font-weight: 600 !important;
+      transition: opacity 0.35s ease !important;
+    }
+    .esc-spinner {
+      width: 34px !important;
+      height: 34px !important;
+      border: 3px solid rgba(255,255,255,0.15) !important;
+      border-top-color: #ffd43b !important;
+      border-radius: 50% !important;
+      animation: escSpin 0.85s linear infinite !important;
+      margin-bottom: 10px !important;
+    }
+    @keyframes escSpin { to { transform: rotate(360deg); } }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      background: #0d131f !important;
+      border: 1px solid #d4af37 !important;
+      border-radius: 10px !important;
+      margin: 16px 0 !important;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35) !important;
+    }
+    .table-responsive .table-custom th {
+      background: #19253c !important;
+      color: #ffd43b !important;
+      border-color: #263652 !important;
+    }
+    .table-responsive .table-custom td {
+      background: #0d131f !important;
+      color: #e2e8f0 !important;
+      border-color: #263652 !important;
+    }
+    .table-responsive .table-custom tr:nth-child(even) td {
+      background: #131c2e !important;
+    }
+
+    /* =========================================================================
+       TESTATA BILANCIATA (TITOLI A SX, LOGO + COMANDI A DX) & RESPONSIVE
+       ========================================================================= */
+    .header-card {
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 24px !important;
+      padding: 20px 26px !important;
+      margin-bottom: 24px !important;
+    }
+    .header-left-block {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      text-align: left !important;
+    }
+    .header-left-block h1 {
+      font-size: 1.55rem !important;
+      line-height: 1.25 !important;
+      margin: 8px 0 6px 0 !important;
+    }
+    .header-left-block .subtitle {
+      margin: 0 !important;
+      font-size: 0.95rem !important;
+    }
+    .header-right-block {
+      flex: 0 0 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-end !important;
+      justify-content: center !important;
+      gap: 10px !important;
+    }
+    .header-right-block .header-logo-link img {
+      max-height: 54px !important;
+      width: auto !important;
+      display: block !important;
+    }
+    .header-controls {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      gap: 8px !important;
+      margin-top: 0 !important;
+    }
+    .header-controls .dropdown { margin-right: 0 !important; }
+    .header-controls .dropdown-content { left: auto !important; right: 0 !important; }
+    .header-controls .lang-switcher { margin-right: 0 !important; gap: 5px !important; }
+    .header-controls .lang-btn { padding: 5px 9px !important; font-size: 0.8rem !important; }
+    .header-controls .dropbtn,
+    .header-controls .theme-toggle-btn { padding: 5px 11px !important; font-size: 0.84rem !important; }
+
+    @media (max-width: 768px) {
+      .header-card {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 16px !important;
+        gap: 14px !important;
+      }
+      .header-right-block {
+        order: -1;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100% !important;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      }
+      .header-right-block .header-logo-link img { max-height: 40px !important; }
+      .header-controls { justify-content: flex-end !important; gap: 6px !important; }
+      .header-controls .dropdown-content { left: 0 !important; right: auto !important; min-width: 260px !important; }
+      .header-left-block h1 { font-size: 1.25rem !important; }
+    }
+
+    /* =========================================================================
+       CONTRASTO DARK ATELIER SU SCHEDE, TABELLE E FORMULE (INCLUSO CAP. 10)
+       ========================================================================= */
+    .formula-math {
+      display: block !important;
+      margin: 8px 0 !important;
+      padding: 7px 12px !important;
+      line-height: 1.4 !important;
+      background: #0d131f !important;
+      color: #ffd43b !important;
+      border: 1px solid rgba(212, 175, 55, 0.35) !important;
+      border-radius: 6px !important;
+    }
+
+    .spiral-profile-card {
+      display: flex !important;
+      align-items: center !important;
+      gap: 24px !important;
+      flex-wrap: wrap !important;
+      background: #131c2e !important;
+      border: 1px solid #263652 !important;
+      border-left: 4px solid #d4af37 !important;
+      border-radius: 8px !important;
+      padding: 20px !important;
+      margin: 18px 0 24px 0 !important;
+      color: #e2e8f0 !important;
+    }
+    .spiral-profile-card li {
+      color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] .spiral-profile-card {
+      background: #ffffff !important;
+      border-color: #dcdcdc !important;
+      border-left-color: #b8860b !important;
+      color: #1e293b !important;
+    }
+    html[data-theme="light"] .spiral-profile-card li {
+      color: #1e293b !important;
+    }
+
+    /* =========================================================================
+       MENU FLOTTANTE A SCOMPARSA IN BASSO A DESTRA: FRECCETTA + HOME + 1..12 + 3D
+       ========================================================================= */
+    .floating-mini-nav {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 950;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .floating-mini-nav.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .mini-nav-toggle {
+      background: #0d131f;
+      color: #ffd43b;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      width: 36px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      transition: background 0.15s, color 0.15s, transform 0.12s;
+      flex-shrink: 0;
+    }
+    .mini-nav-toggle:hover {
+      background: #19253c;
+    }
+    .mini-nav-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+    .floating-mini-nav.collapsed .mini-nav-panel {
+      display: none;
+    }
+    .mini-nav-btn {
+      background: #131c2e;
+      color: #f8fafc;
+      border: 1px solid #263652;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .mini-nav-btn:hover,
+    .mini-nav-btn.active {
+      background: #19253c;
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    .mini-nav-btn.home-btn {
+      color: #ffd43b;
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+    .mini-nav-sep {
+      height: 1px;
+      background: rgba(148, 163, 184, 0.22);
+      margin: 2px 0;
+    }
+
+    /* Pop-up sottomenu Capitoli 1..12 */
+    .chapters-popup-menu {
+      position: fixed;
+      right: 175px;
+      bottom: 16px;
+      width: 310px;
+      max-width: calc(100vw - 190px);
+      max-height: 75vh;
+      overflow-y: auto;
+      z-index: 960;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
+      display: none;
+      color: #f8fafc;
+    }
+    .chapters-popup-menu.open {
+      display: block;
+    }
+    .chapters-popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #ffd43b;
+    }
+    .chapters-popup-close {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .chapters-popup-close:hover {
+      color: #ffd43b;
+    }
+    .chapters-popup-list a {
+      display: block;
+      padding: 6px 8px;
+      margin-bottom: 3px;
+      border-radius: 6px;
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .chapters-popup-list a:hover {
+      background: #19253c;
+      border-color: rgba(212, 175, 55, 0.45);
+      color: #ffd43b;
+    }
+    @media (max-width: 640px) {
+      .floating-mini-nav {
+        right: 10px;
+        bottom: 10px;
+      }
+      .chapters-popup-menu {
+        right: 10px;
+        bottom: 255px;
+        width: 270px;
+        max-width: calc(100vw - 20px);
+        max-height: 55vh;
+      }
+    }
+
+    [id] {
+      scroll-margin-top: 24px;
+    }
+  
+    .mobile-back-btn {
+      display: none;
+    }
+    .mobile-load-train-btn {
+      display: none;
+    }
+    html.ste-mobile-train-only .mobile-back-btn.visible-back {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 10px) + 10px);
+      right: 66px;
+      z-index: 1200;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(13, 19, 31, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid #d4af37;
+      color: #ffd43b;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      -webkit-tap-highlight-color: transparent;
+    }
+    html.ste-mobile-chapter-mode,
+    html.ste-mobile-chapter-mode body {
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden !important;
+      background: #0d131f !important;
+    }
+    html.ste-mobile-chapter-mode #mobile-rotate-guard,
+    html.ste-mobile-chapter-mode #continuous-stream-sentinel {
+      display: none !important;
+    }
+    html.ste-mobile-chapter-mode .mobile-load-train-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px auto 18px auto;
+      padding: 12px 20px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+      color: #090d16;
+      border: 1px solid #ffe066;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+    }
+
+
+    /* =========================================================================
+       VISUALIZZATORE 3D BARILLET ETA 6498-1 (ESSENZIALE: ESPLOSO + ARMAGÉ)
+       ========================================================================= */
+    .barillet-studio-card {
+      background: #0d131f;
+      border: 1px solid #24324a;
+      border-top: 4px solid #d4af37;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 24px 0;
+      box-shadow: 0 10px 28px rgba(10, 18, 32, 0.25);
+      color: #f1f5f9;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .barillet-studio-card:fullscreen,
+    .barillet-studio-card:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: none !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      border: none !important;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 22px;
+      box-sizing: border-box;
+      background: #0d131f;
+    }
+    .barillet-studio-card:fullscreen #canvas-container-barillet,
+    .barillet-studio-card:-webkit-full-screen #canvas-container-barillet {
+      flex: 1 1 auto;
+      height: auto !important;
+      min-height: 0;
+    }
+    .barillet-studio-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .barillet-studio-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffd43b;
+    }
+    .barillet-studio-hint {
+      margin: 3px 0 0 0;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+    .barillet-controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 768px) {
+      .barillet-controls-row {
+        grid-template-columns: 1fr;
+      }
+      #barillet-fullscreen-btn {
+        display: none !important;
+      }
+    }
+    .barillet-slider-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #131c2e;
+      border: 1px solid #263652;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f3c64f;
+    }
+    .barillet-slider-box input[type="range"] {
+      flex: 1;
+      accent-color: #d4af37;
+      cursor: pointer;
+    }
+    .barillet-slider-val {
+      color: #ffffff;
+      min-width: 38px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    #canvas-container-barillet {
+      width: 100%;
+      height: 450px;
+      background: radial-gradient(circle at center, #1b263b 0%, #090d16 100%);
+      border-radius: 8px;
+      border: 1px solid #1e293b;
+      position: relative;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    #barillet-spec-popup {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 320px;
+      max-width: calc(100% - 28px);
+      background: rgba(13, 19, 31, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid #d4af37;
+      border-left: 5px solid #d4af37;
+      border-radius: 10px;
+      padding: 13px 15px;
+      color: #f8fafc;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      z-index: 26;
+      display: none;
+    }
+    #barillet-spec-popup.visible {
+      display: block;
+    }
+  </style>
+
+  <!-- Rilevamento mobile immediato prima del rendering: nasconde il guardiano di rotazione e isola il solo 3D del treno -->
+  <script>
+    (function () {
+      function detectMobileDevice() {
+        const coarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        const smallScreen = Math.min(window.screen.width || window.innerWidth, window.screen.height || window.innerHeight) <= 768;
+        const uaMobile = /Android|iPhone|iPod|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent || '');
+        const touchCapable = ('ontouchstart' in window) || (navigator.maxTouchPoints && navigator.maxTouchPoints > 0);
+        return Boolean((uaMobile || (coarsePointer && touchCapable)) && (smallScreen || uaMobile));
+      }
+
+      window.__STE_IS_MOBILE__ = detectMobileDevice();
+      const hashLower = (window.location.hash || '').toLowerCase();
+      const searchLower = (window.location.search || '').toLowerCase();
+      const isDirectTrainLink = hashLower.includes('canvas-container-train') ||
+        hashLower.includes('train-3d-section') ||
+        searchLower.includes('view=train') ||
+        searchLower.includes('mode=train');
+
+      window.__STE_MOBILE_DIRECT_TRAIN__ = Boolean(window.__STE_IS_MOBILE__ && isDirectTrainLink);
+      window.__STE_MOBILE_DEFER_TRAIN__ = Boolean(window.__STE_IS_MOBILE__ && !isDirectTrainLink);
+
+      if (window.__STE_IS_MOBILE__) {
+        document.documentElement.classList.remove('ste-portrait-locked');
+        if (window.__STE_MOBILE_DIRECT_TRAIN__) {
+          document.documentElement.classList.add('ste-mobile-train-only');
+        } else {
+          document.documentElement.classList.add('ste-mobile-chapter-mode');
+        }
+      }
+    })();
+  </script>
+
+  <!-- Import Map unico per Three.js r160 -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Unica casetta in alto a destra su mobile per tornare alla Home -->
+  <a href="index.html" class="mobile-home-btn" title="Accueil" aria-label="Retour à l'accueil">🏠</a>
+  <button type="button" class="mobile-back-btn" id="mobile-back-btn" title="Retour au chapitre" aria-label="Retour au chapitre">←</button>
+
+  <div id="mobile-rotate-guard" aria-live="polite">
+    <div class="rotate-guard-card">
+      <div class="rotate-guard-icon">↻</div>
+      <div class="rotate-guard-title">Tournez votre appareil à l'horizontale</div>
+      <div class="rotate-guard-text">Le mode paysage est recommandé pour consulter les schémas et vues 3D sur mobile.</div>
+    </div>
+  </div>
+
+  <div class="header-card">
+    <div class="header-left-block">
+      <div class="badge">Haute Horlogerie — Brevet Fédéral</div>
+      <h1>Le Mouvement à Remontage Manuel</h1>
+      <p class="subtitle">Cours d'expertise horlogère — Énergie, Barillet &amp; Train de Rouage</p>
+    </div>
+
+    <div class="header-right-block">
+      <a href="index.html" class="header-logo-link" title="Accueil Swiss Time Expert">
+        <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
+      </a>
+
+      <div class="header-controls">
+        <div class="lang-switcher">
+          <a href="#" class="lang-btn active">FR</a>
+          <a href="../EN/_001A-Mouvement_Manuel.html" class="lang-btn">EN</a>
+          <a href="../DE/_001A-Mouvement_Manuel.html" class="lang-btn">DE</a>
+        </div>
+
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Basculer entre thème sombre et clair">Light</button>
+
+        <div class="dropdown">
+          <button class="dropbtn">☰ Menu</button>
+          <div class="dropdown-content">
+            <a href="_001A-Mouvement_Manuel.html">1. Le Mouvement à Remontage Manuel</a>
+            <a href="_002-la-montre-automatique.html">2. La Montre Automatique</a>
+            <a href="_003-Horloge_Electronique.html">3. L'Horloge Électronique &amp; Quartz</a>
+            <a href="_004-Complications.html">4. Les Complications</a>
+            <a href="_005-Familles_Matieres.html">5. Les Familles de Matières</a>
+            <a href="_006-Fhasses_Fabrication.html">6. Phases et Technologies de Fabrication</a>
+            <a href="_007-Habillage.html">7. L'Habillage de la Montre</a>
+            <a href="_008-Histoire_Mesure_Temps.html">8. Histoire de la Mesure du Temps</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notebook-container" id="notebook-main">
+    
+    <div class="notebook-header">
+      <div class="notebook-title-cell">
+        <h2 class="handwritten-heading">Le Mouvement Mécanique : Énergie, Barillet &amp; Chaîne Cinématique</h2>
+      </div>
+      <div class="tag-chic">✍️ Notes de Cours &amp; Schémas</div>
+    </div>
+
+    <div class="handwritten-body" id="course-content-area">
+
+      <nav class="quick-section-bar" aria-label="Navigation rapide du chapitre">
+        <span class="quick-section-label">Repères :</span>
+        <a href="#p1" class="quick-section-link">Schéma Bloc</a>
+        <a href="#eta-6498-section" class="quick-section-link">ETA 6498-1 (3D)</a>
+        <a href="#atlas-cinematique-section" class="quick-section-link">Cinématique &amp; Rayons X</a>
+        <a href="#barillet" class="quick-section-link">Barillet</a>
+        <a href="#croix-de-malte" class="quick-section-link">Croix de Malte &amp; Fusée</a>
+        <a href="#p4" class="quick-section-link" data-jump-part="0">Nivaflex®</a>
+        <a href="#p5" class="quick-section-link" data-jump-part="0">Transmission &amp; Rouages</a>
+        <a href="#banc-essai" class="quick-section-link" data-jump-part="0">Banc d'Essai</a>
+      </nav>
+
+      <h2 id="p1">1. Schéma Bloc du Mouvement Mécanique</h2>
+      <p>Le schéma bloc définit l'architecture fonctionnelle fondamentale de la montre mécanique à remontage manuel. L'énergie accumulée est transmise, distribuée et régulée de façon continue :</p>
+
+      <style>
+        .ste-container { max-width: 1000px; margin: 0 auto; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+        .ste-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .ste-card { background-color: #f8f9fa; padding: 18px; border-radius: 6px; border-top: 4px solid #1a365d; box-shadow: 0 2px 4px rgba(0,0,0,0.04); }
+        .ste-step { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #6c757d; letter-spacing: 1px; margin-bottom: 6px; }
+        .ste-title { font-size: 1.05rem; font-weight: bold; color: #1a365d; margin: 0 0 10px 0; line-height: 1.25; }
+        .ste-text { font-size: 0.85rem; line-height: 1.55; color: #333; margin: 0; text-align: left; }
+        @media (max-width: 768px) { .ste-grid { grid-template-columns: 1fr; gap: 15px; } }
+      </style>
+
+      <!-- 1. MODELLO 3D INTERATTIVO DEL TRENO IN ALTO -->
+      <div class="ste-container">
+        <div class="train-studio-card" id="train-3d-section">
+          <div class="train-studio-header">
+            <div>
+              <h3 class="train-studio-title">⚙️ Chaîne Cinématique Interactive 3D — Finition Haute Horlogerie</h3>
+              <p class="train-studio-hint" id="train-mode-hint">Clic sur une pièce : fiche technique • Glisser : pivoter • Boutons 🔍 + / − : zoom</p>
+            </div>
+            <button type="button" class="mobile-load-train-btn" id="mobile-load-train-btn">⚙️ Charger le train du temps (3D)</button>
+          </div>
+
+          <div id="canvas-container-train">
+            <div id="train-loader">
+              <div class="train-spinner"></div>
+              <div id="train-loader-text">Chargement en cours...</div>
+            </div>
+
+            <div id="train-spec-popup" role="dialog" aria-live="polite">
+              <div class="train-popup-top">
+                <span class="train-popup-badge">Fiche Composant</span>
+                <button type="button" class="train-popup-close" id="train-popup-close" aria-label="Fermer">✕</button>
+              </div>
+              <div class="train-popup-title" id="train-popup-name">—</div>
+              <div class="train-popup-row">
+                <span class="train-popup-key">Nombre de dents (Z)</span>
+                <span class="train-popup-val" id="train-popup-teeth">—</span>
+              </div>
+              <div class="train-popup-row">
+                <span class="train-popup-key">Matériau &amp; Finition</span>
+                <span class="train-popup-val" id="train-popup-material">—</span>
+              </div>
+              <div class="train-popup-row">
+                <span class="train-popup-key">Fonction</span>
+                <span class="train-popup-val" id="train-popup-role">—</span>
+              </div>
+            </div>
+
+            <div class="train-hud-dock">
+              <button type="button" class="train-btn active" id="train-tool-orbit" title="Pivoter le modèle">⟳ Pivoter</button>
+              <button type="button" class="train-btn" id="train-tool-pan" title="Déplacer latéralement">✋ Déplacer</button>
+              <span class="train-hud-sep"></span>
+              <button type="button" class="train-btn" id="train-zoom-in" title="Zoom avant (maintenir appuyé)">🔍 +</button>
+              <button type="button" class="train-btn" id="train-zoom-out" title="Zoom arrière (maintenir appuyé)">🔍 −</button>
+              <span class="train-hud-sep"></span>
+              <button type="button" class="train-btn active" id="train-autorotate-btn" title="Rotation automatique">↻ Auto</button>
+              <button type="button" class="train-btn" id="train-reset-btn" title="Recentrer la vue">Centrer</button>
+              <button type="button" class="train-btn" id="train-fullscreen-btn" title="Plein écran">⛶ Plein Écran</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="ste-grid">
+          <div class="ste-card">
+            <div class="ste-step">Étape 1 : Énergie</div>
+            <h3 class="ste-title">Le Ressort &amp; Le Barillet</h3>
+            <p class="ste-text">Le moteur de la montre. Le ressort-moteur, logé à l'intérieur du tambour (1), emmagasine l'énergie mécanique lors de l'armage.</p>
+          </div>
+          <div class="ste-card">
+            <div class="ste-step">Étape 2 : Transmission</div>
+            <h3 class="ste-title">Le Rouage de Finissage</h3>
+            <p class="ste-text">La démultiplication de la force. Le train d'engrenages (2) achemine l'énergie.</p>
+          </div>
+          <div class="ste-card">
+            <div class="ste-step">Étape 3 : Distribution</div>
+            <h3 class="ste-title">L'Échappement</h3>
+            <p class="ste-text">Le convertisseur cinématique. La roue d'échappement (3) transforme le mouvement rotatif continu en impulsions.</p>
+          </div>
+          <div class="ste-card">
+            <div class="ste-step">Étape 4 : Régulation</div>
+            <h3 class="ste-title">L'Oscillateur</h3>
+            <p class="ste-text">Le cœur isochrone. L'ensemble balancier-spiral (4) dicte le rythme absolu.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1B. FINESTRA ESTERNA VUE ÉCLATÉE 3D "PANINO" — CALIBRE ETA 6498-1 -->
+      <div class="eta-embed-card" id="eta-6498-section">
+        <div class="eta-embed-top">
+          <div>
+            <h3 class="eta-embed-title">🔧 Vue Éclatée Interactive 3D — Calibre ETA 6498-1 (Architecture Savonnette / Montre-Bracelet)</h3>
+            <p class="eta-embed-sub">Ouverture par strates ("panino") • Rubis d'ancre et d'impulsion solidaires • Vis extraites vers l'extérieur</p>
+          </div>
+          <button type="button" id="eta-fullscreen-btn" class="eta-open-link" style="cursor:pointer;">⛶ Plein Écran</button>
+        </div>
+
+        <div class="eta-specs-strip">
+          <span class="eta-spec-pill">Ø 36,60 mm (16 ½''')</span>
+          <span class="eta-spec-pill">Hauteur : 4,50 mm</span>
+          <span class="eta-spec-pill">18'000 A/h (2,5 Hz)</span>
+          <span class="eta-spec-pill">Réserve : 46 h</span>
+          <span class="eta-spec-pill">17 Rubis</span>
+          <span class="eta-spec-pill">Levée : 44° • ETACHRON &amp; INCABLOC</span>
+        </div>
+
+        <iframe
+          src="explose-eta6498.html"
+          class="eta-iframe"
+          title="Vue Éclatée Interactive 3D — Calibre ETA 6498-1"
+          allow="fullscreen"
+          loading="lazy">
+        </iframe>
+
+        <div class="eta-credits-box">
+          <strong>Note d'architecture &amp; Crédits :</strong> La famille <strong>ETA 6497-1</strong> (<em>Lépine</em>, tige et petite seconde à 180°) et <strong>ETA 6498-1</strong> (<em>Savonnette</em>, tige à 3 h et petite seconde à 6 h à 90°) partage les mêmes composants fonctionnels, cotes et règles de lubrification. Modèle CAD de référence <em>ETA 6498-1 Complete Watch Movement</em> disponible sur
+          <a href="https://grabcad.com/library/eta-6498-1-complete-watch-movement-1" target="_blank" rel="noopener noreferrer">GrabCAD (bibliothèque communautaire)</a>.
+          Intégration interactive 3D et fiches pédagogiques réalisées pour <strong>Swiss Time Expert</strong>.
+        </div>
+      </div>
+
+      <!-- 2. ATELIER INTERACTIF D'ASSEMBLAGE PAR CYCLES -->
+      <div class="atelier-embed-card" id="atelier-assemblage-section">
+        <div class="atelier-embed-top">
+          <div>
+            <h3 class="atelier-embed-title">🛠️ Exercice Pratique 3D — Assemblage du Mouvement par Cycles (ETA 6498-1)</h3>
+            <p class="atelier-embed-sub">Prenez chaque composant sur l'établi (doigt ou souris) et assemblez-le sur la platine : les vis s'aimantent automatiquement.</p>
+          </div>
+          <a href="assemblage-eta6498.html" target="_blank" rel="noopener noreferrer" class="atelier-open-link">↗ Ouvrir l'atelier en pleine page</a>
+        </div>
+
+        <iframe
+          src="assemblage-eta6498.html"
+          class="atelier-iframe"
+          title="Atelier Virtuel 3D — Assemblage Interactif Calibre ETA 6498-1"
+          allow="fullscreen"
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <details class="image-popover">
+        <summary>📷 FEUILLET MANUSCRIT ORIGINAL (01-02) — Schéma Bloc &amp; Introduction</summary>
+        <div class="img-container"><img src="../01-02 Scema Bloc-Energie-Trasmission-Distribution-Regulation.jpg" alt="Fiche 01-02"></div>
+      </details>
+
+      <!-- 1C. FINESTRA ESTERNA ATLAS CINÉMATIQUE & RAYONS X — CALIBRE ETA 6498-1 -->
+      <div class="eta-embed-card" id="atlas-cinematique-section">
+        <div class="eta-embed-top">
+          <div>
+            <h3 class="eta-embed-title">🩻 Vue Rayons X &amp; Cinématique — Calibre ETA 6498-1</h3>
+            <p class="eta-embed-sub">Vue rayons X des platines • Marche au ralenti, échappement TIC/TAC, remontage et mise à l'heure</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <a href="atlas/atlas-cornice-eta6498.html" target="_blank" rel="noopener noreferrer" class="eta-open-link">↗ Pleine page</a>
+            <button type="button" id="atlas-fullscreen-btn" class="eta-open-link" style="cursor:pointer;">⛶ Plein Écran</button>
+          </div>
+        </div>
+
+        <iframe
+          src="atlas/atlas-cornice-eta6498.html"
+          class="eta-iframe"
+          style="height: 680px;"
+          title="Vue Rayons X & Cinématique — Calibre ETA 6498-1"
+          allow="fullscreen"
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <h2 id="barillet">2. Organe Moteur (Énergie) : Le Barillet &amp; Systèmes de Remontage</h2>
+      <p>Le barillet est le composant central du stockage d'énergie potentielle du mouvement mécanique. L'ensemble est constitué de quatre éléments fondamentaux :</p>
+      <ul>
+        <li><strong>Le Tambour :</strong> Boîte cylindrique abritant le ressort et portant la denture extérieure qui engrène avec le pignon de centre.</li>
+        <li><strong>Le Ressort-moteur :</strong> Lame élastique enroulée à l'intérieur, dont l'extrémité extérieure est fixée à la paroi du tambour.</li>
+        <li><strong>L'Arbre de barillet :</strong> Axe pivotant entre le pont et la platine, muni d'une bonde avec crochet pour l'attache intérieure du ressort.</li>
+        <li><strong>Le Couvercle :</strong> Élément de fermeture qui assure le guidage axial de l'arbre et protège le mécanisme des poussières.</li>
+      </ul>
+
+      <!-- 3. MODULE 3D BARILLET INTERACTIF (FICHIER EXTERNE barillet-eta6498.js) -->
+      <div class="barillet-studio-card" id="barillet-3d-section">
+        <div class="barillet-studio-top">
+          <div>
+            <h3 class="barillet-studio-title">🌀 Vue Éclatée Interactive 3D — Le Barillet (ETA 6498-1)</h3>
+            <p class="barillet-studio-hint" id="barillet-mode-hint">Glisser : pivoter • Vue Éclatée : ouvrir les 4 pièces • Armage Ressort : enroulement de la molla</p>
+          </div>
+        </div>
+
+        <div class="barillet-controls-row">
+          <div class="barillet-slider-box">
+            <span>⚙️ Vue Éclatée :</span>
+            <input type="range" id="barillet-explode-slider" min="0" max="1" step="0.01" value="0.55">
+            <span class="barillet-slider-val" id="barillet-explode-val">55%</span>
+          </div>
+          <div class="barillet-slider-box">
+            <span>🔑 Armage Ressort :</span>
+            <input type="range" id="barillet-wind-slider" min="0" max="1" step="0.01" value="0.45">
+            <span class="barillet-slider-val" id="barillet-wind-val">45%</span>
+          </div>
+          <div style="display:flex; gap:6px; justify-content:flex-end;">
+            <button type="button" class="train-btn active" id="barillet-autorotate-btn" title="Rotation automatique">↻ Auto</button>
+            <button type="button" class="train-btn" id="barillet-fullscreen-btn" title="Plein écran">⛶ Plein Écran</button>
+          </div>
+        </div>
+
+        <div id="canvas-container-barillet">
+          <div id="barillet-spec-popup" role="dialog" aria-live="polite">
+            <div class="train-popup-top">
+              <span class="train-popup-badge">Composant du Barillet</span>
+              <button type="button" class="train-popup-close" id="barillet-popup-close" aria-label="Fermer">✕</button>
+            </div>
+            <div class="train-popup-title" id="barillet-popup-name">—</div>
+            <div class="train-popup-row">
+              <span class="train-popup-key">Cotes / Spéc.</span>
+              <span class="train-popup-val" id="barillet-popup-spec">—</span>
+            </div>
+            <div class="train-popup-row">
+              <span class="train-popup-key">Matériau</span>
+              <span class="train-popup-val" id="barillet-popup-material">—</span>
+            </div>
+            <div class="train-popup-row">
+              <span class="train-popup-key">Fonction</span>
+              <span class="train-popup-val" id="barillet-popup-role">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="img-caption" style="margin-top: 12px; color: #cbd5e1;">
+          📷 MODÈLE 3D INTERACTIF — Tambour (80 dents), Ressort-moteur Nivaflex®, Arbre avec bonde &amp; Couvercle.
+        </div>
+      </div>
+
+      <!-- BLOCCO DI APPROFONDIMENTO TECNICO CON LA BARRA ORO A SINISTRA -->
+      <div class="tech-doc-box">
+        <h3>2.1 Généralités et Rôle de l'Accumulateur d'Énergie</h3>
+        <p>Dans l'architecture d'un mouvement mécanique, l'énergie initiale est apportée par l'utilisateur lorsqu'il manipule la couronne de remontoir pour armer le ressort de barillet. Le système fonctionne ainsi comme un accumulateur d'énergie cinétique convertie en énergie potentielle élastique.</p>
+        <p>La chaîne fonctionnelle classique de l'horlogerie se décompose en cinq grands sous-ensembles :</p>
+        <ul>
+          <li><strong>Source d'énergie :</strong> Armage manuel ou automatique.</li>
+          <li><strong>Accumulateur :</strong> Barillet et son ressort.</li>
+          <li><strong>Comptage et Transmission :</strong> Rouage.</li>
+          <li><strong>Distribution :</strong> Échappement.</li>
+          <li><strong>Régulation &amp; Affichage :</strong> Organe réglant et affichage de l'heure.</li>
+        </ul>
+
+        <h3>2.2 Principe Physique, Géométrie et Cinématique du Ressort</h3>
+        <h4>2.2.1 Évolution géométrique et restitution d'énergie</h4>
+        <p>Le ressort se présente sous la forme d'une lame à section rectangulaire. En cherchant à reprendre sa forme initiale après avoir été enroulé serré autour de la bonde de l'arbre, il produit le couple nécessaire au fonctionnement du mouvement.</p>
+        <p>Historiquement, la géométrie du ressort a évolué d'un enroulement spiralé classique vers la forme en S inversé (ou bride à retour), optimisée en fonction de la limite d'élasticité du matériau pour garantir une restitution d'énergie plus linéaire. La denture périphérique du tambour transmet directement ce couple au rouage de minuterie et de moyenne.</p>
+
+        <h4>2.2.2 Nombre de tours et états de développement</h4>
+        <p>Pour modéliser le comportement du ressort, on distingue trois états fondamentaux de développement :</p>
+        <ul>
+          <li><strong>N'' :</strong> Nombre de tours du ressort entièrement armé (enroulé serré autour de la bonde).</li>
+          <li><strong>N' :</strong> Nombre de tours du ressort détendu à l'intérieur du tambour (en appui contre la paroi interne R).</li>
+          <li><strong>N₀ :</strong> Nombre de tours théorique du ressort à l'état libre (détendu hors du barillet).</li>
+        </ul>
+        <p>La différence entre l'espace de la bonde (r) et le rayon interne du tambour (R) est calculée pour réserver environ 50 % de surface occupée et 50 % de surface libre, maximisant ainsi la capacité d'accumulation d'énergie.</p>
+        <p><strong>Formules fondamentales de développement :</strong></p>
+        <ul>
+          <li>Nombre de tours de développement total (ΔN_t) : <div class="formula-math">ΔN_t = N'' - N₀</div></li>
+          <li>Nombre de tours utiles dans le barillet (ΔN_u) : <div class="formula-math">ΔN_u = N'' - N'</div></li>
+        </ul>
+
+        <h3>2.3 Paramètres de Conception et Formules d'Ingénierie</h3>
+        <h4>2.3.1 Longueur théorique du ressort</h4>
+        <p>La longueur active <em>L</em> du ressort dépend de la géométrie du tambour et de la bonde :</p>
+        <div class="formula-math">L ≈ (R² - r²) / (2 · e)</div>
+        <p><em>(Note empirique d'atelier : pour optimiser l'énergie réelle, cette longueur théorique est généralement majorée de 10 % à 33 % selon les dimensions du mouvement).</em></p>
+
+        <h4>2.3.2 Moment de force maximal (M_opmax)</h4>
+        <p>Lorsque le ressort est complètement armé autour de la bonde, le moment de force maximal se calcule via l'expression :</p>
+        <div class="formula-math">M_opmax = (E · h · e³) / (12 · L) · 2π · ΔN_t</div>
+        <p><strong>Où :</strong></p>
+        <ul>
+          <li><strong>E</strong> = Module d'élasticité du matériau (2,2 × 10⁵ à 2,3 × 10⁵ MPa ou N·mm⁻²).</li>
+          <li><strong>h</strong> = Hauteur (largeur) de la lame du ressort [mm].</li>
+          <li><strong>e</strong> = Épaisseur de la lame [mm].</li>
+          <li><strong>L</strong> = Longueur du ressort [mm].</li>
+          <li><strong>Δ N_t</strong> = Nombre de tours de développement total.</li>
+        </ul>
+
+        <h4>2.3.3 Propriétés de la Matière</h4>
+        <p>Les ressorts modernes de haute horlogerie utilisent des alliages à durcissement structural à base de cobalt, nickel et chrome (ex. Nivaflex). Ces matériaux amagnétiques offrent une ductilité élevée, une résistance à la corrosion et supportent de fortes contraintes élastiques sans déformation plastique permanente.</p>
+        <p><strong>Tension limite admissible (σ_max) :</strong> Comprise entre 2840 MPa et 3340 MPa selon les grades.</p>
+      </div>
+
+      <h2 id="croix-de-malte">3. Fixation du Ressort &amp; Régulation de Couple</h2>
+      <div class="img-always-visible">
+        <img src="../croix-de-malte.png" alt="Principe de fonctionnement de la Croix de Malte">
+        <div class="img-caption">📷 SCHÉMA TECHNIQUE — La Croix de Malte : blocage de la rotation pour l'exploitation de la plage de couple linéaire.</div>
+      </div>
+
+      <details class="image-popover">
+        <summary>📷 FEUILLET MANUSCRIT ORIGINAL (01-03) — Fixation du Ressort, Croix de Malte &amp; Fusée</summary>
+        <div class="img-container"><img src="../01-03 Energie - Le Ressort (F4.4P46).jpg" alt="Fiche 01-03"></div>
+      </details>
+
+      <!-- FUSÉE-CHAÎNE -->
+      <div style="display: flex; gap: 20px; align-items: center; background: #fff; padding: 20px; border: 1px solid #dcdcdc; border-radius: 8px; margin-top: 25px; margin-bottom: 25px;">
+        <div style="flex: 0 0 45%;">
+          <img src="../fusee-chaine.png" alt="Système Fusée-Chaîne" style="width: 100%; height: auto; border-radius: 4px;">
+        </div>
+        <div style="flex: 1;">
+          <h4 style="margin-top: 0; color: #2c4d75; font-size: 16px;">Force Constante : La Fusée-Chaîne</h4>
+          <p style="font-size: 14px; margin-bottom: 10px;">
+            Ce mécanisme historique agit comme une boîte de vitesses à variation continue pour compenser la perte de couple du ressort moteur au fur et à mesure de son désarmage.
+          </p>
+          <ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.5;">
+            <li><strong>Armage maximal :</strong> Le ressort est fort, la chaîne tire sur le <em>petit diamètre</em> de la fusée (bras de levier court).</li>
+            <li><strong>Désarmage :</strong> Le ressort s'affaiblit, la chaîne tire sur le <em>grand diamètre</em> de la fusée (bras de levier long), égalisant ainsi parfaitement la force transmise à l'échappement.</li>
+          </ul>
+        </div>
+      </div>
+      
+    </div> 
+  </div> 
+
+  <div id="continuous-stream-sentinel" aria-hidden="true" style="height: 1px; width: 100%;"></div>
+
+  <!-- Menu flottant à scomparsa en bas à droite : Freccetta + Accueil + Chapitres 1..12 + Liens 3D -->
+  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation flottante">
+    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Réduire / Afficher le menu">▶</button>
+    <div class="mini-nav-panel" id="mini-nav-panel">
+      <a href="index.html" class="mini-nav-btn home-btn">🏠 Accueil</a>
+      <button type="button" class="mini-nav-btn" id="chapters-menu-btn" aria-expanded="false" aria-controls="chapters-popup-menu">📖 Chapitres 1–12</button>
+      <div class="mini-nav-sep"></div>
+      <a href="#train-3d-section" class="mini-nav-btn">⚙️ Train 3D</a>
+      <a href="#eta-6498-section" class="mini-nav-btn">🔧 Éclaté 3D</a>
+      <a href="#atelier-assemblage-section" class="mini-nav-btn">🛠️ Atelier 3D</a>
+      <a href="#atlas-cinematique-section" class="mini-nav-btn">⚡ Cinématique 3D</a>
+      <div class="mini-nav-sep"></div>
+      <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Haut</button>
+    </div>
+  </nav>
+
+  <!-- Pop-up sottomenu Chapitres 1..12 -->
+  <div class="chapters-popup-menu" id="chapters-popup-menu" role="region" aria-label="Liste des chapitres 1 à 12">
+    <div class="chapters-popup-header">
+      <span>Module 01 — Chapitres 1 à 12</span>
+      <button type="button" class="chapters-popup-close" id="chapters-popup-close" aria-label="Fermer le menu des chapitres">✕</button>
+    </div>
+    <div class="chapters-popup-list" id="chapters-popup-list">
+      <a href="#p1" data-jump-part="0">1. Schéma Bloc du Mouvement Mécanique</a>
+      <a href="#barillet" data-jump-part="0">2. Le Barillet &amp; Systèmes de Remontage</a>
+      <a href="#croix-de-malte" data-jump-part="0">3. Fixation du Ressort, Croix de Malte &amp; Fusée</a>
+      <a href="#p4" data-jump-part="0">4. Alliages de Ressort (Nivaflex®)</a>
+      <a href="#p5" data-jump-part="0">5. Transmission &amp; Train de Rouage</a>
+      <a href="#p5-2" data-jump-part="0">6. Rapports de Transmission &amp; Calculs</a>
+      <a href="#p7" data-jump-part="1">7. Échappement à Ancre Suisse</a>
+      <a href="#p8" data-jump-part="1">8. Organe Réglant (Balancier &amp; Spiral)</a>
+      <a href="#p9" data-jump-part="1">9. Isochronisme &amp; Réglage</a>
+      <a href="#p10" data-jump-part="2">10. Courbe du Spiral &amp; Raquetterie</a>
+      <a href="#p11" data-jump-part="2">11. Remontage &amp; Mise à l'Heure</a>
+      <a href="#p12" data-jump-part="2">12. Couronne de Charge &amp; Finitions</a>
+    </div>
+  </div>
+  
+  <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
+
+  <!-- Script sélecteur de thème (Dark par défaut, bascule Light / Dark) -->
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ste_theme_mode';
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+
+      function applyTheme(mode) {
+        if (mode === 'light') {
+          root.setAttribute('data-theme', 'light');
+          if (btn) {
+            btn.textContent = 'Dark';
+            btn.setAttribute('aria-label', 'Passer au thème sombre');
+          }
+        } else {
+          root.removeAttribute('data-theme');
+          if (btn) {
+            btn.textContent = 'Light';
+            btn.setAttribute('aria-label', 'Passer au thème clair');
+          }
+        }
+      }
+
+      const savedMode = localStorage.getItem(STORAGE_KEY) || 'dark';
+      applyTheme(savedMode);
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const nextMode = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          localStorage.setItem(STORAGE_KEY, nextMode);
+          applyTheme(nextMode);
+        });
+      }
+    })();
+  </script>
+
+  <!-- Script unico Three.js r160 -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const isMobileMode = Boolean(window.__STE_IS_MOBILE__);
+    const TRAIN_MODEL_URL = '../Train_fix.main_design.glb';
+    const trainContainer = document.getElementById('canvas-container-train');
+    let sharedEnvMap = null;
+
+    if (trainContainer) {
+      const sceneTrain = new THREE.Scene();
+
+      const cameraTrain = new THREE.PerspectiveCamera(
+        isMobileMode ? 44 : 38,
+        (trainContainer.clientWidth || window.innerWidth) / (trainContainer.clientHeight || window.innerHeight),
+        0.01,
+        1000
+      );
+      const trainInitialCamPos = isMobileMode
+        ? new THREE.Vector3(0, 0.8, 5.2)
+        : new THREE.Vector3(0, 1.4, 4.2);
+      cameraTrain.position.copy(trainInitialCamPos);
+
+      const rendererTrain = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      rendererTrain.setSize(
+        trainContainer.clientWidth || window.innerWidth,
+        trainContainer.clientHeight || window.innerHeight
+      );
+      rendererTrain.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      rendererTrain.toneMapping = THREE.ACESFilmicToneMapping;
+      rendererTrain.toneMappingExposure = 1.22;
+      trainContainer.appendChild(rendererTrain.domElement);
+
+      const pmremTrain = new THREE.PMREMGenerator(rendererTrain);
+      sharedEnvMap = pmremTrain.fromScene(new RoomEnvironment(), 0.04).texture;
+      sceneTrain.environment = sharedEnvMap;
+      sceneTrain.environmentIntensity = 0.72;
+
+      const hemiLight = new THREE.HemisphereLight(0xffffff, 0x64748b, 1.55);
+      sceneTrain.add(hemiLight);
+
+      const frontKeyLight = new THREE.DirectionalLight(0xfffdf7, 1.55);
+      frontKeyLight.position.set(4, 6, 8);
+      sceneTrain.add(frontKeyLight);
+
+      const frontFillLight = new THREE.DirectionalLight(0xeef6ff, 0.95);
+      frontFillLight.position.set(-5, -2, 6);
+      sceneTrain.add(frontFillLight);
+
+      const backKeyLight = new THREE.DirectionalLight(0xfffdf7, 1.65);
+      backKeyLight.position.set(-4, 6, -8);
+      sceneTrain.add(backKeyLight);
+
+      const backFillLight = new THREE.DirectionalLight(0xfff3d1, 1.05);
+      backFillLight.position.set(5, -2, -6);
+      sceneTrain.add(backFillLight);
+
+      const sideFillLight = new THREE.DirectionalLight(0xf1f5f9, 0.85);
+      sideFillLight.position.set(0, -6, 0);
+      sceneTrain.add(sideFillLight);
+
+      const controlsTrain = new OrbitControls(cameraTrain, rendererTrain.domElement);
+      controlsTrain.enableDamping = true;
+      controlsTrain.dampingFactor = 0.06;
+      controlsTrain.enableRotate = true;
+      controlsTrain.enablePan = true;
+      controlsTrain.enableZoom = true;
+      controlsTrain.autoRotate = !isMobileMode;
+      controlsTrain.autoRotateSpeed = 1.35;
+
+      const toolOrbitBtn = document.getElementById('train-tool-orbit');
+      const toolPanBtn = document.getElementById('train-tool-pan');
+      const zoomInBtn = document.getElementById('train-zoom-in');
+      const zoomOutBtn = document.getElementById('train-zoom-out');
+      const modeHintEl = document.getElementById('train-mode-hint');
+
+      function setBlenderTool(tool) {
+        if (!toolOrbitBtn || !toolPanBtn) return;
+        toolOrbitBtn.classList.toggle('active', tool === 'orbit');
+        toolPanBtn.classList.toggle('active', tool === 'pan');
+        trainContainer.classList.toggle('mode-pan', tool === 'pan');
+
+        if (tool === 'orbit') {
+          controlsTrain.enableRotate = true;
+          controlsTrain.enablePan = true;
+          controlsTrain.mouseButtons = {
+            LEFT: THREE.MOUSE.ROTATE,
+            MIDDLE: THREE.MOUSE.DOLLY,
+            RIGHT: THREE.MOUSE.PAN
+          };
+          if (modeHintEl) {
+            modeHintEl.textContent = 'Clic sur une pièce : fiche technique • Glisser : pivoter • Boutons 🔍 + / − : zoom';
+          }
+        } else {
+          controlsTrain.enableRotate = false;
+          controlsTrain.enablePan = true;
+          controlsTrain.mouseButtons = {
+            LEFT: THREE.MOUSE.PAN,
+            MIDDLE: THREE.MOUSE.DOLLY,
+            RIGHT: THREE.MOUSE.PAN
+          };
+          if (modeHintEl) {
+            modeHintEl.textContent = 'Mode Déplacer actif : glisser pour déplacer la vue latéralement';
+          }
+        }
+      }
+
+      if (toolOrbitBtn && toolPanBtn) {
+        toolOrbitBtn.addEventListener('click', () => setBlenderTool('orbit'));
+        toolPanBtn.addEventListener('click', () => setBlenderTool('pan'));
+        setBlenderTool('orbit');
+      }
+
+      function applyCameraZoom(scaleFactor) {
+        const offset = cameraTrain.position.clone().sub(controlsTrain.target);
+        const newDist = THREE.MathUtils.clamp(offset.length() * scaleFactor, 0.7, 16.0);
+        offset.setLength(newDist);
+        cameraTrain.position.copy(controlsTrain.target).add(offset);
+        controlsTrain.update();
+      }
+
+      let zoomHoldInterval = null;
+      function bindZoomButton(btn, scaleFactor) {
+        if (!btn) return;
+        const startZoom = (e) => {
+          e.preventDefault();
+          applyCameraZoom(scaleFactor);
+          clearInterval(zoomHoldInterval);
+          zoomHoldInterval = setInterval(() => applyCameraZoom(scaleFactor), 65);
+        };
+        const stopZoom = () => {
+          clearInterval(zoomHoldInterval);
+          zoomHoldInterval = null;
+        };
+        btn.addEventListener('pointerdown', startZoom);
+        btn.addEventListener('pointerup', stopZoom);
+        btn.addEventListener('pointerleave', stopZoom);
+        btn.addEventListener('pointercancel', stopZoom);
+      }
+
+      bindZoomButton(zoomInBtn, 0.88);
+      bindZoomButton(zoomOutBtn, 1.14);
+
+      const trainPickableMeshes = [];
+      let trainSelectedMeshes = [];
+
+      const trainLoaderEl = document.getElementById('train-loader');
+      const trainLoaderText = document.getElementById('train-loader-text');
+      const popupEl = document.getElementById('train-spec-popup');
+      const popupNameEl = document.getElementById('train-popup-name');
+      const popupTeethEl = document.getElementById('train-popup-teeth');
+      const popupMatEl = document.getElementById('train-popup-material');
+      const popupRoleEl = document.getElementById('train-popup-role');
+      const popupCloseBtn = document.getElementById('train-popup-close');
+
+      function getFullHierarchyName(mesh) {
+        let full = '';
+        let cur = mesh;
+        while (cur) {
+          if (cur.name) full += ' ' + cur.name;
+          cur = cur.parent;
+        }
+        return full;
+      }
+
+      function isBarrelAssemblyMesh(mesh) {
+        const h = getFullHierarchyName(mesh);
+        return /tamburo|tambour|barillet|barrel|bride\s*fix|gola\s*coperchio|corona.*80|couronne.*80|m015/i.test(h);
+      }
+
+      const TRAIN_SPECS_FR = [
+        {
+          match: /corona.*80|couronne.*80|m015/i,
+          name: 'Couronne Dentée de Barillet',
+          teeth: '80 dents (module 0,15 • angle 20°)',
+          material: 'Laiton horloger doré (CuZn37)',
+          role: 'Entraînement du pignon de centre par le barillet'
+        },
+        {
+          match: /tamburo|tambour|barillet|barrel|bride\s*fix|gola\s*coperchio/i,
+          name: 'Tambour de Barillet',
+          teeth: null,
+          material: 'Laiton horloger doré (CuZn37)',
+          role: 'Logement et restitution du couple du ressort-moteur'
+        },
+        {
+          match: /arbre|albero|shaft|asse/i,
+          name: 'Arbre de Barillet',
+          teeth: null,
+          material: 'Acier trempé poli',
+          role: 'Pivotement du tambour et armage intérieur du ressort-moteur'
+        },
+        {
+          match: /centro|centre|center|grande\s*moyenne/i,
+          name: 'Roue de Centre (Grande Moyenne à 5 bras)',
+          teeth: '64 dents',
+          material: 'Laiton doré & pignon acier trempé',
+          role: 'Transmission principale du couple et entraînement de la minuterie'
+        },
+        {
+          match: /troisi[eè]me|terza|third|petite\s*moyenne/i,
+          name: 'Roue de Troisième (Petite Moyenne)',
+          teeth: '60 dents',
+          material: 'Laiton doré & pignon acier poli',
+          role: 'Démultiplication intermédiaire de la vitesse de rotation'
+        },
+        {
+          match: /seconde|seconda|fourth|second/i,
+          name: 'Roue de Seconde',
+          teeth: '60 dents',
+          material: 'Laiton doré & pignon acier poli',
+          role: 'Affichage de la seconde et liaison avec le pignon d’échappement'
+        },
+        {
+          match: /[eé]chappement|scappamento|escape/i,
+          name: "Roue d'Échappement",
+          teeth: '15 dents',
+          material: 'Acier trempé haute dureté',
+          role: 'Distribution séquentielle des impulsions aux levées de l’ancre'
+        },
+        {
+          match: /paletta\s*entrata|palette\s*entr[eé]e|entrata/i,
+          name: "Palette d'Entrée (Levée en Rubis)",
+          teeth: null,
+          material: 'Rubis synthétique (Corindon Al₂O₃)',
+          role: 'Verrouillage et réception d’impulsion sur la branche d’entrée de l’ancre'
+        },
+        {
+          match: /paletta\s*uscita|palette\s*sortie|uscita/i,
+          name: 'Palette de Sortie (Levée en Rubis)',
+          teeth: null,
+          material: 'Rubis synthétique (Corindon Al₂O₃)',
+          role: 'Verrouillage et réception d’impulsion sur la branche de sortie de l’ancre'
+        },
+        {
+          match: /ancre|ancora|pallet|palette|lev[eé]e/i,
+          name: 'Ancre Suisse',
+          teeth: null,
+          material: 'Acier poli-miroir & Rubis synthétique',
+          role: 'Conversion du mouvement alternatif du balancier en pas réguliers'
+        },
+        {
+          match: /balancier|bilanciere|balance/i,
+          name: 'Balancier Annulaire',
+          teeth: null,
+          material: 'Alliage amagnétique doré & axe acier',
+          role: 'Oscillateur isochrone dictant la fréquence du mouvement'
+        },
+        {
+          match: /spiral|spirale|hairspring/i,
+          name: 'Spiral Régulateur',
+          teeth: null,
+          material: 'Alliage auto-compensateur bleui',
+          role: 'Couple de rappel élastique assurant l’isochronisme du balancier'
+        },
+        {
+          match: /aiguille|lancetta|hand|index/i,
+          name: 'Aiguille / Index Indicateur',
+          teeth: null,
+          material: 'Acier bleui à la flamme',
+          role: 'Lecture visuelle de la rotation des secondes'
+        },
+        {
+          match: /pignon|pignone|pinion/i,
+          name: 'Pignon de Finissage',
+          teeth: '8 à 10 ailes',
+          material: 'Acier trempé poli',
+          role: 'Transmission du couple de la roue menante vers le mobile suivant'
+        },
+        {
+          match: /rubis|rubino|ruby|pierre|jewel/i,
+          name: 'Coussinet / Pierre Rubis',
+          teeth: null,
+          material: 'Rubis synthétique (Corindon Al₂O₃)',
+          role: 'Réduction minimale des frottements sur les pivots'
+        }
+      ];
+
+      function formatFrenchComponentLabel(rawText) {
+        let s = ' ' + (rawText || 'Mobile du train de rouage')
+          .replace(/\.(glb|gltf|blend|step|stp|sldprt|sldasm)$/i, '')
+          .replace(/\s*\.\d+$/, '')
+          .replace(/[_-]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim() + ' ';
+
+        const replacements = [
+          [/\btamburo\b/gi, 'Tambour'],
+          [/\bcorona\b/gi, 'Couronne'],
+          [/\bdenti\b/gi, 'dents'],
+          [/\bdente\b/gi, 'dent'],
+          [/\bfermo\b/gi, 'arrêt'],
+          [/\bgola\b/gi, 'gorge'],
+          [/\bcoperchio\b/gi, 'couvercle'],
+          [/\bottone\d*\b/gi, 'laiton'],
+          [/\bgiallo\b/gi, 'doré'],
+          [/\brazze\b/gi, 'bras'],
+          [/\bondulate\b/gi, 'ondulés'],
+          [/\bcentro\b/gi, 'de centre'],
+          [/\bpaletta\b/gi, 'Palette'],
+          [/\bentrata\b/gi, "d'entrée"],
+          [/\buscita\b/gi, 'de sortie'],
+          [/\brubino\b/gi, 'rubis'],
+          [/\briferimento\d*\b/gi, ''],
+          [/\balbero\b/gi, 'Arbre'],
+          [/\basse\b/gi, 'Axe'],
+          [/\bmolla\b/gi, 'Ressort'],
+          [/\bruota\b/gi, 'Roue'],
+          [/\baiguille\b/gi, 'Aiguille'],
+          [/\blancetta\b/gi, 'Aiguille'],
+          [/\bbarrel\b/gi, 'Barillet'],
+          [/\bdrum\b/gi, 'Tambour'],
+          [/\bcover\b/gi, 'Couvercle'],
+          [/\bshaft\b/gi, 'Arbre'],
+          [/\bwheel\b/gi, 'Roue'],
+          [/\bpinion\b/gi, 'Pignon'],
+          [/\bspring\b/gi, 'Ressort'],
+          [/\bbrass\b/gi, 'Laiton'],
+          [/\bsteel\b/gi, 'Acier'],
+          [/\bruby\b/gi, 'Rubis'],
+          [/\bteeth\b/gi, 'dents'],
+          [/\btooth\b/gi, 'dent'],
+          [/\bcon\b/gi, 'avec'],
+          [/\bdi\b/gi, 'de'],
+          [/\be\b/gi, 'et'],
+          [/\bper\b/gi, 'pour'],
+          [/\bsu\b/gi, 'sur'],
+          [/\bdegli\b/gi, 'des'],
+          [/\bdelle\b/gi, 'des'],
+          [/\bdel\b/gi, 'du'],
+          [/\bdella\b/gi, 'de la'],
+          [/\bacciaio\b/gi, 'acier'],
+          [/\bponte\b/gi, 'Pont'],
+          [/\bplatina\b/gi, 'Platine'],
+          [/\bvite\b/gi, 'Vis'],
+          [/\bviti\b/gi, 'Vis'],
+          [/\bperno\b/gi, 'Pivot'],
+          [/\bspina\b/gi, 'Goupille'],
+          [/\bghiera\b/gi, 'Bague']
+        ];
+
+        for (const [re, frReplacement] of replacements) {
+          s = s.replace(re, frReplacement);
+        }
+
+        s = s
+          .replace(/\bm\d{3,4}\b/gi, '')
+          .replace(/\b20°\d+\b/gi, '')
+          .replace(/\bobject\d*\b/gi, 'Composant du train de rouage')
+          .replace(/\bmesh\d*\b/gi, 'Composant du train de rouage')
+          .replace(/\s*—\s*(laiton|brass|ottone)\s*$/i, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        return s ? s.charAt(0).toUpperCase() + s.slice(1) : 'Mobile du train de rouage';
+      }
+
+      function detectMaterialLabel(mesh) {
+        const matName = (mesh.material?.name || '').toLowerCase();
+        if (matName.includes('ottone') || matName.includes('brass') || matName.includes('laiton') || matName.includes('gold')) {
+          return 'Laiton doré (CuZn)';
+        }
+        if (matName.includes('azzurr') || matName.includes('blue') || matName.includes('bleui')) {
+          return 'Acier bleui thermiquement';
+        }
+        if (matName.includes('rubin') || matName.includes('ruby') || matName.includes('rubis')) {
+          return 'Rubis synthétique (Corindon)';
+        }
+        if (matName.includes('acciaio') || matName.includes('steel') || matName.includes('acier') || matName.includes('rodiat')) {
+          return 'Acier trempé rhodié';
+        }
+        if (mesh.material?.color) {
+          const c = mesh.material.color;
+          if (c.r > 0.55 && c.g < 0.2 && c.b < 0.2) return 'Rubis synthétique (Corindon)';
+          if (c.b > 0.45 && c.r < 0.25) return 'Acier bleui thermiquement';
+          if (c.r > 0.65 && c.g > 0.45 && c.b < 0.35) return 'Laiton doré (CuZn)';
+        }
+        return 'Acier horloger trempé';
+      }
+
+      function resolveTrainComponentInfo(mesh) {
+        const fullHierarchyName = getFullHierarchyName(mesh);
+        const explicitTeethMatch = fullHierarchyName.match(/(?:\bz\s*(\d{1,3})\b|\b(\d{1,3})\s*(?:dents|denti|teeth)\b)/i);
+        const explicitTeeth = explicitTeethMatch ? `${explicitTeethMatch[1] || explicitTeethMatch[2]} dents` : null;
+
+        for (const spec of TRAIN_SPECS_FR) {
+          if (spec.match.test(fullHierarchyName)) {
+            return {
+              name: spec.name,
+              teeth: explicitTeeth || spec.teeth,
+              material: spec.material,
+              role: spec.role
+            };
+          }
+        }
+
+        const frenchName = formatFrenchComponentLabel(mesh.name || mesh.parent?.name);
+        const isGearLike = /roue|ruota|wheel|pignon|pignone|pinion|couronne|corona|tamburo|tambour|dent/i.test(fullHierarchyName);
+        return {
+          name: frenchName,
+          teeth: explicitTeeth || (isGearLike ? 'Non précisé' : null),
+          material: detectMaterialLabel(mesh),
+          role: 'Transmission cinématique du train de rouage'
+        };
+      }
+
+      function clearTrainSelection() {
+        for (const item of trainSelectedMeshes) {
+          if (item.mesh && item.mesh.material && 'emissive' in item.mesh.material) {
+            item.mesh.material.emissive.copy(item.prevEmissive);
+            item.mesh.material.emissiveIntensity = item.prevEmissiveIntensity;
+          }
+        }
+        trainSelectedMeshes = [];
+        if (popupEl) popupEl.classList.remove('visible');
+      }
+
+      function highlightSingleMesh(mesh) {
+        if (!mesh || !mesh.material || !('emissive' in mesh.material)) return;
+        mesh.material = mesh.material.clone();
+        trainSelectedMeshes.push({
+          mesh,
+          prevEmissive: mesh.material.emissive.clone(),
+          prevEmissiveIntensity: mesh.material.emissiveIntensity ?? 1
+        });
+        mesh.material.emissive.setHex(0xd4af37);
+        mesh.material.emissiveIntensity = 0.58;
+      }
+
+      function selectTrainMesh(mesh) {
+        clearTrainSelection();
+
+        const info = resolveTrainComponentInfo(mesh);
+        if (popupNameEl) popupNameEl.textContent = info.name;
+        if (popupTeethEl) {
+          const teethRow = popupTeethEl.closest('.train-popup-row');
+          if (info.teeth) {
+            popupTeethEl.textContent = info.teeth;
+            if (teethRow) teethRow.style.display = '';
+          } else {
+            popupTeethEl.textContent = '';
+            if (teethRow) teethRow.style.display = 'none';
+          }
+        }
+        if (popupMatEl) popupMatEl.textContent = info.material;
+        if (popupRoleEl) popupRoleEl.textContent = info.role;
+        if (popupEl) popupEl.classList.add('visible');
+
+        highlightSingleMesh(mesh);
+      }
+
+      if (popupCloseBtn) {
+        popupCloseBtn.addEventListener('click', clearTrainSelection);
+      }
+
+      const trainLoader = new GLTFLoader();
+      let trainModelStarted = false;
+      const backBtnEl = document.getElementById('mobile-back-btn');
+      const loadTrainBtnEl = document.getElementById('mobile-load-train-btn');
+
+      function activateMobileTrainView(showBackButton) {
+        document.documentElement.classList.remove('ste-mobile-chapter-mode');
+        document.documentElement.classList.add('ste-mobile-train-only');
+        if (backBtnEl) {
+          backBtnEl.classList.toggle('visible-back', Boolean(showBackButton));
+        }
+        resizeTrainViewer();
+      }
+
+      function returnToMobileChapterView() {
+        document.documentElement.classList.remove('ste-mobile-train-only');
+        document.documentElement.classList.add('ste-mobile-chapter-mode');
+        if (backBtnEl) {
+          backBtnEl.classList.remove('visible-back');
+        }
+        const secEl = document.getElementById('train-3d-section');
+        if (secEl) secEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      if (backBtnEl) {
+        backBtnEl.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          returnToMobileChapterView();
+        });
+      }
+
+      function startTrainModelLoad() {
+        if (trainModelStarted) return;
+        trainModelStarted = true;
+        if (trainLoaderEl) {
+          trainLoaderEl.style.display = 'flex';
+          trainLoaderEl.style.opacity = '1';
+        }
+        trainLoader.load(
+          TRAIN_MODEL_URL,
+        (gltf) => {
+          const trainRoot = gltf.scene;
+          window.__trainRootRef = trainRoot;
+
+          // Su mobile orientiamo il treno già in verticale per sfruttare lo schermo portrait
+          if (isMobileMode) {
+            trainRoot.rotation.z = Math.PI / 2;
+            trainRoot.updateMatrixWorld(true);
+          }
+
+          const box = new THREE.Box3().setFromObject(trainRoot);
+          const center = box.getCenter(new THREE.Vector3());
+          const size = box.getSize(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+
+          trainRoot.scale.setScalar((isMobileMode ? 2.85 : 3.3) / maxDim);
+          trainRoot.updateMatrixWorld(true);
+          box.setFromObject(trainRoot);
+          box.getCenter(center);
+          trainRoot.position.sub(center);
+
+          sceneTrain.add(trainRoot);
+
+          trainRoot.traverse((child) => {
+            if (child.isMesh) {
+              if (child.material) {
+                if ('roughness' in child.material && child.material.roughness < 0.34) {
+                  child.material.roughness = 0.34;
+                }
+                if ('envMapIntensity' in child.material) {
+                  child.material.envMapIntensity = 0.52;
+                }
+                child.material.needsUpdate = true;
+              }
+              trainPickableMeshes.push(child);
+            }
+          });
+
+          cameraTrain.position.copy(trainInitialCamPos);
+          controlsTrain.target.set(0, 0, 0);
+          controlsTrain.update();
+
+          if (trainLoaderEl) {
+            trainLoaderEl.style.opacity = '0';
+            setTimeout(() => trainLoaderEl.remove(), 350);
+          }
+        },
+        (xhr) => {
+          if (trainLoaderText) {
+            if (xhr.lengthComputable && xhr.total > 0) {
+              const pct = Math.min(100, Math.max(0, Math.round((xhr.loaded / xhr.total) * 100)));
+              trainLoaderText.textContent = pct < 100 ? `Chargement en cours (${pct}%)...` : 'Finalisation du modèle...';
+            } else {
+              trainLoaderText.textContent = 'Chargement en cours...';
+            }
+          }
+        },
+          (err) => {
+            console.error('Erreur chargement Train GLB:', err);
+            if (trainLoaderText) {
+              trainLoaderText.innerHTML = 'Erreur de chargement de "Train_fix.main_design.glb".';
+            }
+          }
+        );
+      }
+
+      if (loadTrainBtnEl) {
+        loadTrainBtnEl.addEventListener('click', function () {
+          activateMobileTrainView(true);
+          startTrainModelLoad();
+        });
+      }
+
+      if (!window.__STE_MOBILE_DEFER_TRAIN__) {
+        startTrainModelLoad();
+      } else if (trainLoaderEl) {
+        trainLoaderEl.style.display = 'none';
+      }
+
+      const trainRaycaster = new THREE.Raycaster();
+      const trainPointer = new THREE.Vector2();
+      let trainDownPos = { x: 0, y: 0 };
+
+      rendererTrain.domElement.addEventListener('pointerdown', (ev) => {
+        if (ev.button !== 0) return;
+        trainDownPos = { x: ev.clientX, y: ev.clientY };
+      });
+
+      rendererTrain.domElement.addEventListener('pointerup', (ev) => {
+        if (ev.button !== 0) return;
+        const dist = Math.hypot(ev.clientX - trainDownPos.x, ev.clientY - trainDownPos.y);
+        if (dist > 6) return;
+
+        if (trainPickableMeshes.length === 0) {
+          clearTrainSelection();
+          return;
+        }
+
+        const rect = rendererTrain.domElement.getBoundingClientRect();
+        trainPointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+        trainPointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+
+        trainRaycaster.setFromCamera(trainPointer, cameraTrain);
+        const hits = trainRaycaster.intersectObjects(trainPickableMeshes, false);
+        if (hits.length > 0) {
+          selectTrainMesh(hits[0].object);
+        } else {
+          clearTrainSelection();
+        }
+      });
+
+      document.addEventListener('pointerdown', (ev) => {
+        if (!popupEl || !popupEl.classList.contains('visible')) return;
+        if (popupEl.contains(ev.target)) return;
+        if (!trainContainer.contains(ev.target)) {
+          clearTrainSelection();
+        }
+      });
+
+      const autoRotateBtn = document.getElementById('train-autorotate-btn');
+      if (autoRotateBtn) {
+        autoRotateBtn.addEventListener('click', () => {
+          controlsTrain.autoRotate = !controlsTrain.autoRotate;
+          autoRotateBtn.classList.toggle('active', controlsTrain.autoRotate);
+        });
+      }
+
+      const resetBtn = document.getElementById('train-reset-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          cameraTrain.position.copy(trainInitialCamPos);
+          controlsTrain.target.set(0, 0, 0);
+          setBlenderTool('orbit');
+          controlsTrain.update();
+        });
+      }
+
+      const fsBtn = document.getElementById('train-fullscreen-btn');
+
+      function toggleTrainFullscreen() {
+        if (!document.fullscreenElement) {
+          trainContainer.requestFullscreen?.().catch((e) => console.warn(e));
+        } else {
+          document.exitFullscreen?.();
+        }
+      }
+
+      if (fsBtn) {
+        fsBtn.addEventListener('click', toggleTrainFullscreen);
+      }
+
+      function resizeTrainViewer() {
+        if (!trainContainer) return;
+        const isFs = Boolean(document.fullscreenElement);
+        if (fsBtn) {
+          fsBtn.textContent = isFs ? '✕ Quitter' : '⛶ Plein Écran';
+          fsBtn.classList.toggle('active', isFs);
+        }
+
+        const w = trainContainer.clientWidth || window.innerWidth;
+        const h = trainContainer.clientHeight || window.innerHeight;
+        cameraTrain.aspect = w / h;
+        cameraTrain.updateProjectionMatrix();
+        rendererTrain.setSize(w, h);
+
+        if (isMobileMode && window.__trainRootRef) {
+          window.__trainRootRef.rotation.z = Math.PI / 2;
+          window.__trainRootRef.updateMatrixWorld(true);
+        }
+      }
+
+      document.addEventListener('fullscreenchange', resizeTrainViewer);
+      window.addEventListener('resize', resizeTrainViewer);
+
+      function animateTrain() {
+        requestAnimationFrame(animateTrain);
+        controlsTrain.update();
+        rendererTrain.render(sceneTrain, cameraTrain);
+      }
+      animateTrain();
+    }
+
+    // Fullscreen sulla stessa pagina per la finestra Vue Éclatée ETA 6498-1
+    const etaCard = document.getElementById('eta-6498-section');
+    const etaFsBtn = document.getElementById('eta-fullscreen-btn');
+    if (etaCard && etaFsBtn) {
+      etaFsBtn.addEventListener('click', () => {
+        if (document.fullscreenElement !== etaCard) {
+          etaCard.requestFullscreen?.().catch((e) => console.warn(e));
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        const isFs = document.fullscreenElement === etaCard;
+        etaFsBtn.textContent = isFs ? '✕ Quitter' : '⛶ Plein Écran';
+        etaFsBtn.style.background = isFs ? '#b8860b' : '';
+        etaFsBtn.style.color = isFs ? '#ffffff' : '';
+      });
+    }
+
+    // Fullscreen sulla stessa pagina per la finestra Mouvement Animé & Rayons X ETA 6498-1
+    const atlasCard = document.getElementById('atlas-cinematique-section');
+    const atlasFsBtn = document.getElementById('atlas-fullscreen-btn');
+    if (atlasCard && atlasFsBtn) {
+      atlasFsBtn.addEventListener('click', () => {
+        if (document.fullscreenElement !== atlasCard) {
+          atlasCard.requestFullscreen?.().catch((e) => console.warn(e));
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        const isFs = document.fullscreenElement === atlasCard;
+        atlasFsBtn.textContent = isFs ? '✕ Quitter' : '⛶ Plein Écran';
+        atlasFsBtn.style.background = isFs ? '#b8860b' : '';
+        atlasFsBtn.style.color = isFs ? '#ffffff' : '';
+      });
+    }
+  </script>
+
+  <!-- Script menu flottante a scomparsa + sottomenu capitoli 1..12 -->
+  <script>
+    (function () {
+
+      const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
+      const miniNav = document.getElementById('floating-mini-nav');
+      const navToggleBtn = document.getElementById('mini-nav-toggle');
+      const headerEl = document.querySelector('.header-card');
+      const topBtn = document.getElementById('scroll-top-btn');
+      const chaptersBtn = document.getElementById('chapters-menu-btn');
+      const chaptersPopup = document.getElementById('chapters-popup-menu');
+      const chaptersCloseBtn = document.getElementById('chapters-popup-close');
+
+      function closeChaptersMenu() {
+        if (chaptersPopup) chaptersPopup.classList.remove('open');
+        if (chaptersBtn) chaptersBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      function setCollapsedState(collapsed) {
+        if (!miniNav || !navToggleBtn) return;
+        miniNav.classList.toggle('collapsed', collapsed);
+        navToggleBtn.textContent = collapsed ? '◀' : '▶';
+        navToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        navToggleBtn.setAttribute('aria-label', collapsed ? 'Afficher le menu flottant' : 'Réduire le menu flottant');
+        if (collapsed) closeChaptersMenu();
+      }
+
+      setCollapsedState(localStorage.getItem(NAV_STATE_KEY) === '1');
+
+      if (navToggleBtn) {
+        navToggleBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const nextCollapsed = !miniNav.classList.contains('collapsed');
+          localStorage.setItem(NAV_STATE_KEY, nextCollapsed ? '1' : '0');
+          setCollapsedState(nextCollapsed);
+        });
+      }
+
+      function updateMiniNav() {
+        if (!miniNav) return;
+        const threshold = headerEl ? headerEl.offsetHeight : 180;
+        miniNav.classList.toggle('visible', window.scrollY > threshold);
+      }
+
+      if (topBtn) {
+        topBtn.addEventListener('click', function () {
+          closeChaptersMenu();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      if (chaptersBtn && chaptersPopup) {
+        chaptersBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const willOpen = !chaptersPopup.classList.contains('open');
+          chaptersPopup.classList.toggle('open', willOpen);
+          chaptersBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+      }
+
+      if (chaptersCloseBtn) {
+        chaptersCloseBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          closeChaptersMenu();
+        });
+      }
+
+      document.addEventListener('click', function (ev) {
+        if (!chaptersPopup || !chaptersPopup.classList.contains('open')) return;
+        if (!chaptersPopup.contains(ev.target) && ev.target !== chaptersBtn) {
+          closeChaptersMenu();
+        }
+      });
+
+      window.addEventListener('scroll', updateMiniNav, { passive: true });
+      window.addEventListener('resize', updateMiniNav);
+      updateMiniNav();
+    })();
+  </script>
+
+  <!-- Motore di lettura continua (disattivato in modalità mobile solo-treno per tenere la pagina leggera e pulita) -->
+  <script>
+    (function () {
+      if (window.__STE_IS_MOBILE__) return;
+
+      const PARTS = [
+        { file: '_001B-Mouvement_Manuel.html' },
+        { file: '_001C-Mouvement_Manuel.html' },
+        { file: '_001D-Mouvement_Manuel.html' }
+      ];
+
+      const contentArea = document.getElementById('course-content-area');
+      const sentinel = document.getElementById('continuous-stream-sentinel');
+      let nextIndex = 0;
+      let isLoading = false;
+
+      function executeEmbeddedScripts(container) {
+        const scripts = Array.from(container.querySelectorAll('script'));
+        scripts.forEach(function (oldScript) {
+          const srcAttr = oldScript.getAttribute('src') || '';
+          if (srcAttr.includes('script.js') || srcAttr.includes('_ricerca.js')) {
+            oldScript.remove();
+            return;
+          }
+          const newScript = document.createElement('script');
+          if (oldScript.type) newScript.type = oldScript.type;
+          if (srcAttr) {
+            newScript.src = srcAttr;
+          } else {
+            newScript.textContent = oldScript.textContent;
+          }
+          oldScript.replaceWith(newScript);
+        });
+
+        if (typeof window.calculateRouage === 'function') {
+          window.calculateRouage();
+        }
+      }
+
+      async function loadNextPart() {
+        if (isLoading || nextIndex >= PARTS.length || !contentArea) return false;
+        isLoading = true;
+        const part = PARTS[nextIndex];
+
+        try {
+          const response = await fetch(part.file, { cache: 'no-cache' });
+          if (!response.ok) {
+            nextIndex = PARTS.length;
+            isLoading = false;
+            return false;
+          }
+
+          const htmlText = await response.text();
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(htmlText, 'text/html');
+
+          const incomingBody = doc.querySelector('#course-content-area') || doc.querySelector('.handwritten-body');
+
+          if (!incomingBody) {
+            nextIndex++;
+            isLoading = false;
+            return false;
+          }
+
+          const dupQuickBar = incomingBody.querySelector('.quick-section-bar');
+          if (dupQuickBar) dupQuickBar.remove();
+          const dupHead = incomingBody.querySelector('.handwritten-heading');
+          if (dupHead && dupHead.parentElement) dupHead.parentElement.remove();
+
+          const sectionWrap = document.createElement('section');
+          sectionWrap.className = 'continuous-chapter-part';
+          sectionWrap.setAttribute('data-source-file', part.file);
+
+          if (nextIndex > 0) {
+            const divider = document.createElement('div');
+            divider.className = 'continuous-chapter-divider';
+            sectionWrap.appendChild(divider);
+          }
+
+          while (incomingBody.firstChild) {
+            sectionWrap.appendChild(incomingBody.firstChild);
+          }
+
+          const trailingScripts = Array.from(doc.body.querySelectorAll('script')).filter(function (s) {
+            const src = s.getAttribute('src') || '';
+            return !src && !s.textContent.includes('floating-mini-nav') && !s.textContent.includes('ste_theme_mode');
+          });
+          trailingScripts.forEach(function (s) {
+            sectionWrap.appendChild(s.cloneNode(true));
+          });
+
+          contentArea.appendChild(sectionWrap);
+          executeEmbeddedScripts(sectionWrap);
+
+          nextIndex++;
+          isLoading = false;
+          return true;
+        } catch (err) {
+          console.info('Chargement continu en attente de serveur HTTP/GitHub Pages :', err);
+          isLoading = false;
+          return false;
+        }
+      }
+
+      if ('IntersectionObserver' in window && sentinel) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              loadNextPart();
+            }
+          });
+        }, { rootMargin: '600px 0px' });
+        observer.observe(sentinel);
+      }
+
+      window.__steLoadUpToPart = async function (neededIndex) {
+        while (nextIndex <= neededIndex && nextIndex < PARTS.length) {
+          const ok = await loadNextPart();
+          if (!ok) break;
+        }
+      };
+
+      window.addEventListener('load', function () {
+        setTimeout(async function () {
+          await window.__steLoadUpToPart(2);
+        }, 450);
+      });
+
+      document.addEventListener('click', async function (ev) {
+        const link = ev.target.closest('a[data-jump-part]');
+        if (!link) return;
+        const hash = link.getAttribute('href');
+        if (!hash || !hash.startsWith('#')) return;
+
+        const popupEl = document.getElementById('chapters-popup-menu');
+        const chapBtn = document.getElementById('chapters-menu-btn');
+        if (popupEl) popupEl.classList.remove('open');
+        if (chapBtn) chapBtn.setAttribute('aria-expanded', 'false');
+
+        let targetEl = document.querySelector(hash);
+        if (!targetEl) {
+          ev.preventDefault();
+          const neededIndex = Number(link.getAttribute('data-jump-part') || 0);
+          await window.__steLoadUpToPart(neededIndex);
+          targetEl = document.querySelector(hash);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            const fallbackFile = PARTS[neededIndex] ? PARTS[neededIndex].file : '_001B-Mouvement_Manuel.html';
+            window.location.href = fallbackFile + hash;
+          }
+        }
+      });
+    })();
+  </script>
+  <script src="../_ricerca.js"></script>
+  <script type="module" src="./barillet-eta6498.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>
