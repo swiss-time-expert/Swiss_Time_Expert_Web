@@ -2866,9 +2866,15 @@
         if (typeof window.calculateRouage === 'function') {
           window.calculateRouage();
         }
-        if (typeof window.__initOrganeReglant3D === 'function') {
-          window.__initOrganeReglant3D();
-        }
+        (function tryStartOrgane(attempts) {
+          if (typeof window.__initOrganeReglant3D === 'function') {
+            window.__initOrganeReglant3D();
+            return;
+          }
+          if (attempts > 0) {
+            setTimeout(function () { tryStartOrgane(attempts - 1); }, 150);
+          }
+        })(20);
       }
 
       async function loadNextPart() {
