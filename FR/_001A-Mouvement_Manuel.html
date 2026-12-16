@@ -2848,6 +2848,11 @@
       function executeEmbeddedScripts(container) {
         const scripts = Array.from(container.querySelectorAll('script'));
         scripts.forEach(function (oldScript) {
+          const typeAttr = (oldScript.getAttribute('type') || '').trim().toLowerCase();
+          if (typeAttr === 'importmap') {
+            oldScript.remove();
+            return;
+          }
           const srcAttr = oldScript.getAttribute('src') || '';
           if (srcAttr.includes('script.js') || srcAttr.includes('_ricerca.js')) {
             oldScript.remove();
@@ -2873,6 +2878,8 @@
           }
           if (attempts > 0) {
             setTimeout(function () { tryStartOrgane(attempts - 1); }, 150);
+          } else if (document.getElementById('canvas-container-balance')) {
+            console.warn('Swiss Time Expert: __initOrganeReglant3D non rilevato — verificare che organe-reglant-eta6498.js sia presente nella cartella FR/ sul server.');
           }
         })(20);
       }
