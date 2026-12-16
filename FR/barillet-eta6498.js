@@ -427,21 +427,34 @@ if (container) {
   const barResetBtn = dockEl.querySelector('#bar-reset-btn');
   const barFsBtn = dockEl.querySelector('#bar-fs-btn');
 
-  function setBarTool(mode) {
+  let currentBarTool = 'orbit';
+  let pivotStepAngle = 0;
+
+  function setBarTool(mode, triggerPivotStep = false) {
+    currentBarTool = mode;
     const isPan = mode === 'pan';
     barOrbitBtn?.classList.toggle('active', !isPan);
     barPanBtn?.classList.toggle('active', isPan);
+    controls.enabled = true;
     controls.enableRotate = !isPan;
     controls.enablePan = true;
+    controls.enableZoom = true;
     controls.mouseButtons = {
       LEFT: isPan ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE,
       MIDDLE: THREE.MOUSE.DOLLY,
       RIGHT: THREE.MOUSE.PAN
     };
+    if (!isPan && triggerPivotStep) {
+      pivotStepAngle += 0.45;
+      const offset = camera.position.clone().sub(controls.target);
+      offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), 0.45);
+      camera.position.copy(controls.target).add(offset);
+      controls.update();
+    }
   }
 
-  barOrbitBtn?.addEventListener('click', () => setBarTool('orbit'));
-  barPanBtn?.addEventListener('click', () => setBarTool('pan'));
+  barOrbitBtn?.addEventListener('click', () => setBarTool('orbit', true));
+  barPanBtn?.addEventListener('click', () => setBarTool('pan', false));
 
   function zoomBarrel(factor) {
     const offset = camera.position.clone().sub(controls.target);
@@ -495,8 +508,8 @@ if (container) {
     springMesh.geometry.dispose();
     springMesh.geometry = newGeo;
     const currentTurns = getSpringTurns(w);
-    // Rotazione sincronizzata dell'albero con l'estremità interna della molla
-    arbreGroup.rotation.y = currentTurns * Math.PI * 2;
+    // Verso sincronizzato con l'avvolgimento della molla: l'albero ruota nello stesso senso in cui si stringono le spire
+    arbreGroup.rotation.y = -currentTurns * Math.PI * 2;
   }
 
   if (explodeSlider) {
