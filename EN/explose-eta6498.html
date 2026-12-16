@@ -8,18 +8,23 @@
   <link rel="shortcut icon" type="image/png" href="../favicon.png?v=2">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
+    html, body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background: radial-gradient(circle at center, #1b263b 0%, #090d16 100%);
       color: #f8fafc;
       overflow: hidden;
-      height: 100vh;
+      overscroll-behavior: none;
+      height: 100%;
+      height: 100dvh;
       width: 100vw;
+      position: fixed;
+      inset: 0;
     }
     #viewer {
       width: 100%;
       height: 100%;
       display: block;
+      touch-action: none;
     }
     body.mode-pan #viewer {
       cursor: grab;
@@ -56,7 +61,7 @@
       flex-direction: column;
       gap: 8px;
       align-items: center;
-      width: min(560px, calc(100% - 24px));
+      width: min(540px, calc(100% - 24px));
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
       z-index: 10;
     }
@@ -73,6 +78,9 @@
       flex: 1;
       accent-color: #d4af37;
       cursor: pointer;
+      touch-action: pan-x;
+      position: relative;
+      z-index: 15;
     }
     #explodeValue {
       color: #ffffff;
@@ -107,7 +115,62 @@
       color: #ffffff;
       border-color: #f3c64f;
     }
+
+    /* Modalità Mobile Standalone: solo slider Vue Éclatée + tasto Home in alto a destra */
+    .mobile-home-btn {
+      display: none;
+    }
+    html.ste-mobile-explose #status,
+    html.ste-mobile-explose .btn-row {
+      display: none !important;
+    }
+    html.ste-mobile-explose #controls {
+      bottom: calc(env(safe-area-inset-bottom, 16px) + 54px);
+      padding: 13px 16px;
+      width: calc(100% - 28px);
+      touch-action: auto;
+    }
+    html.ste-mobile-explose .slider-row {
+      font-size: 13.5px;
+    }
+    html.ste-mobile-explose .mobile-home-btn {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 10px) + 10px);
+      right: 14px;
+      z-index: 30;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(13, 19, 31, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid #d4af37;
+      color: #ffd43b;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      -webkit-tap-highlight-color: transparent;
+    }
+    html.ste-mobile-explose .mobile-home-btn:active {
+      transform: scale(0.94);
+      background: #19253c;
+    }
   </style>
+  <script>
+    (function () {
+      const coarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      const smallScreen = Math.min(window.screen.width || window.innerWidth, window.screen.height || window.innerHeight) <= 768;
+      const uaMobile = /Android|iPhone|iPod|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent || '');
+      const touchCapable = ('ontouchstart' in window) || (navigator.maxTouchPoints && navigator.maxTouchPoints > 0);
+      const isMobile = Boolean((uaMobile || (coarsePointer && touchCapable)) && (smallScreen || uaMobile));
+      window.__STE_EXPLOSE_MOBILE__ = isMobile;
+      if (isMobile) {
+        document.documentElement.classList.add('ste-mobile-explose');
+      }
+    })();
+  </script>
   <script type="importmap">
     {
       "imports": {
@@ -118,6 +181,7 @@
   </script>
 </head>
 <body>
+  <a href="index.html" class="mobile-home-btn" title="Home" aria-label="Back to home">🏠</a>
   <div id="status">Loading <code>../ETA_6498-1_Movement_parts.glb</code>...</div>
   <div id="viewer"></div>
 
@@ -144,6 +208,8 @@
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
+    const isMobileStandalone = Boolean(window.__STE_EXPLOSE_MOBILE__);
+
     const CANDIDATE_PATHS = [
       '../ETA_6498-1_Movement_parts.glb',
       '/ETA_6498-1_Movement_parts.glb',
@@ -159,8 +225,13 @@
 
     const scene = new THREE.Scene();
 
-    const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.005, 100);
-    const BASE_CAM_DIST = 4.6;
+    const camera = new THREE.PerspectiveCamera(
+      isMobileStandalone ? 42 : 38,
+      window.innerWidth / window.innerHeight,
+      0.005,
+      100
+    );
+    const BASE_CAM_DIST = isMobileStandalone ? 4.9 : 4.6;
     const CAM_DIR = new THREE.Vector3(0.0, 0.25, 1.0).normalize();
     camera.position.copy(CAM_DIR).multiplyScalar(BASE_CAM_DIST);
 
@@ -192,13 +263,22 @@
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.dampingFactor = 0.035;
-    controls.rotateSpeed = 0.75;
+    controls.dampingFactor = 0.04;
+    controls.rotateSpeed = isMobileStandalone ? 0.9 : 0.75;
     controls.zoomSpeed = 1.15;
-    controls.panSpeed = 0.85;
+    controls.panSpeed = isMobileStandalone ? 1.0 : 0.85;
     controls.minDistance = 0.15;
     controls.maxDistance = 25.0;
     controls.target.set(0, 0, 0);
+    if (isMobileStandalone) {
+      controls.enableRotate = true;
+      controls.enablePan = true;
+      controls.enableZoom = true;
+      controls.touches = {
+        ONE: THREE.TOUCH.ROTATE,
+        TWO: THREE.TOUCH.DOLLY_PAN
+      };
+    }
 
     let displayGroup = null;
     let modelRoot = null;
@@ -420,19 +500,24 @@
         );
       }
 
-      const targetDist = Math.max(0.15, BASE_CAM_DIST * (1 + 0.35 * easedT) * userZoomScale);
-      const dir = camera.position.clone().sub(controls.target).normalize();
-      if (dir.lengthSq() < 0.0001) dir.copy(CAM_DIR);
-      camera.position.copy(controls.target).addScaledVector(dir, targetDist);
+      // Su mobile manteniamo fissa la distanza della camera per non rimpicciolire il volume durante lo slider
+      if (!isMobileStandalone) {
+        const targetDist = Math.max(0.15, BASE_CAM_DIST * (1 + 0.35 * easedT) * userZoomScale);
+        const dir = camera.position.clone().sub(controls.target).normalize();
+        if (dir.lengthSq() < 0.0001) dir.copy(CAM_DIR);
+        camera.position.copy(controls.target).addScaledVector(dir, targetDist);
+      }
     }
 
     const slider = document.getElementById('explodeSlider');
     const sliderVal = document.getElementById('explodeValue');
-    slider.addEventListener('input', () => {
-      const rawT = parseFloat(slider.value);
+    function syncExplodeSlider() {
+      const rawT = Math.min(1, Math.max(0, parseFloat(slider.value) || 0));
       sliderVal.textContent = `${Math.round(rawT * 100)}%`;
       applyExplodeState(rawT);
-    });
+    }
+    slider.addEventListener('input', syncExplodeSlider);
+    slider.addEventListener('change', syncExplodeSlider);
 
     const btnRotate = document.getElementById('btnRotate');
     const btnPan = document.getElementById('btnPan');
@@ -486,12 +571,12 @@
           BASE_ROT.z + EXPLODE_ROT_DELTA.z * easedT
         );
       }
-      camera.position.copy(CAM_DIR).multiplyScalar(BASE_CAM_DIST * (1 + 0.35 * easedT));
+      camera.position.copy(CAM_DIR).multiplyScalar(BASE_CAM_DIST * (isMobileStandalone ? 1.0 : (1 + 0.35 * easedT)));
       controls.update();
     };
 
     const btnFullscreen = document.getElementById('btnFullscreen');
-    if (window.self === window.top) {
+    if (window.self === window.top && !isMobileStandalone) {
       btnFullscreen.style.display = 'inline-block';
       btnFullscreen.onclick = () => {
         if (!document.fullscreenElement) {
@@ -512,6 +597,12 @@
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
+
+    document.addEventListener('touchmove', (e) => {
+      if (!document.documentElement.classList.contains('ste-mobile-explose')) return;
+      if (e.target && (e.target.closest('#controls') || e.target.tagName === 'INPUT')) return;
+      e.preventDefault();
+    }, { passive: false });
 
     function animate() {
       requestAnimationFrame(animate);
