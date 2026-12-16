@@ -1865,6 +1865,29 @@
         </div>
       </div>
 
+      <!-- FINESTRA APPROFONDIMENTO 3D RESSORT-MOTEUR (molla-3d.html) SOTTO IL BARILLET -->
+      <div class="eta-embed-card" id="molla-3d-section">
+        <div class="eta-embed-top">
+          <div>
+            <h3 class="eta-embed-title">🌀 Approfondimento 3D — Enroulement &amp; Détente du Ressort-Moteur</h3>
+            <p class="eta-embed-sub">Fenêtre dédiée en auto-enroulement ou réglage manuel • Extrémité externe fixe, bonde centrale menante</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <a href="molla-3d.html" target="_blank" rel="noopener noreferrer" class="eta-open-link">↗ Pleine page</a>
+            <button type="button" id="molla-fullscreen-btn" class="eta-open-link" style="cursor:pointer;">⛶ Plein Écran</button>
+          </div>
+        </div>
+
+        <iframe
+          src="molla-3d.html"
+          class="eta-iframe"
+          style="height: 460px;"
+          title="Approfondissement 3D — Ressort-Moteur"
+          allow="fullscreen"
+          loading="lazy">
+        </iframe>
+      </div>
+
       <!-- BLOCCO DI APPROFONDIMENTO TECNICO CON LA BARRA ORO A SINISTRA -->
       <div class="tech-doc-box">
         <h3>2.1 Généralités et Rôle de l'Accumulateur d'Énergie</h3>
@@ -2725,6 +2748,26 @@
         etaFsBtn.textContent = isFs ? '✕ Quitter' : '⛶ Plein Écran';
         etaFsBtn.style.background = isFs ? '#b8860b' : '';
         etaFsBtn.style.color = isFs ? '#ffffff' : '';
+      });
+    }
+
+    // Fullscreen sulla stessa pagina per la finestra Approfondimento 3D Ressort-Moteur
+    const mollaCard = document.getElementById('molla-3d-section');
+    const mollaFsBtn = document.getElementById('molla-fullscreen-btn');
+    if (mollaCard && mollaFsBtn) {
+      mollaFsBtn.addEventListener('click', () => {
+        if (document.fullscreenElement !== mollaCard) {
+          mollaCard.requestFullscreen?.().catch((e) => console.warn(e));
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        const isFs = document.fullscreenElement === mollaCard;
+        mollaFsBtn.textContent = isFs ? '✕ Quitter' : '⛶ Plein Écran';
+        mollaFsBtn.style.background = isFs ? '#b8860b' : '';
+        mollaFsBtn.style.color = isFs ? '#ffffff' : '';
       });
     }
 
