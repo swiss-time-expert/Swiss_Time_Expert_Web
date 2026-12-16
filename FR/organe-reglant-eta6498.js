@@ -6,11 +6,14 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-const container = document.getElementById('canvas-container-balance');
-const cardEl = document.getElementById('organe-reglant-3d-section');
-const labelsLayer = document.getElementById('bal-labels-layer');
+export function initOrganeReglant3D() {
+  const container = document.getElementById('canvas-container-balance');
+  const cardEl = document.getElementById('organe-reglant-3d-section');
+  const labelsLayer = document.getElementById('bal-labels-layer');
 
-if (container) {
+  if (!container || container.dataset.steBalInit === '1') return;
+  container.dataset.steBalInit = '1';
+
   const lang = (document.documentElement.lang || 'fr').toLowerCase().slice(0, 2);
 
   const I18N = {
@@ -574,3 +577,6 @@ if (container) {
   updateLabelsProjection();
   animate();
 }
+
+window.__initOrganeReglant3D = initOrganeReglant3D;
+initOrganeReglant3D();
