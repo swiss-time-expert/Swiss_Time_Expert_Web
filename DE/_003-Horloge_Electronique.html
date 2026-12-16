@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert - 3. Die Elektronische Uhr & Quarz</title>
+  <title>Swiss Time Expert - 3. Die Elektronische Uhr</title>
 
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="stylesheet" href="../_stile.css">
@@ -31,11 +31,160 @@
     .dropdown-content a:last-child { border-bottom: none; }
     .dropdown-content a:hover { background-color: #e2e6ea; border-radius: 6px; color: #d9534f; }
     .dropdown:hover .dropdown-content { display: block; }
+
+    /* Prevenzione rottura anomala dei titoli e scorrimento libero (verticale e orizzontale) senza blocchi */
+    html, body {
+      overflow-x: auto !important;
+      overflow-y: auto !important;
+      touch-action: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+    .header-card, .header-left-block, .header-right-block,
+    .notebook-container, .notebook-header, .notebook-title-cell,
+    .handwritten-body, h1, h2, h3, h4, p, li, td, th {
+      word-break: normal !important;
+      overflow-wrap: break-word !important;
+      hyphens: none !important;
+      -webkit-hyphens: none !important;
+    }
+    .table-custom {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (max-width: 768px) {
+      .header-card {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 16px !important;
+        gap: 12px !important;
+      }
+      .header-left-block {
+        width: 100% !important;
+        min-width: 0 !important;
+      }
+      .header-left-block h1 {
+        font-size: 1.35rem !important;
+        line-height: 1.25 !important;
+        margin: 6px 0 !important;
+      }
+      .header-right-block {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: flex-start !important;
+      }
+      .header-right-block img {
+        max-height: 44px !important;
+        width: auto !important;
+      }
+      .header-controls {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        margin-top: 10px !important;
+      }
+      .dropdown-content {
+        min-width: 240px !important;
+        max-width: calc(100vw - 32px) !important;
+      }
+      .handwritten-body > div[style*="display: flex"] {
+        flex-direction: column !important;
+        align-items: stretch !important;
+      }
+      .handwritten-body > div[style*="display: flex"] > div {
+        flex: 1 1 auto !important;
+        width: 100% !important;
+      }
+      .btn-nav-row {
+        flex-direction: column !important;
+        gap: 12px !important;
+        align-items: stretch !important;
+      }
+      .btn-nav-row .btn-nav {
+        text-align: center;
+      }
+    }
+
+    /* Menu flottante a scomparsa con freccia in basso a destra */
+    .ste-floating-nav {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 950;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .ste-nav-toggle {
+      background: #0d131f;
+      color: #ffd43b;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      width: 38px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      transition: background 0.15s, color 0.15s;
+      flex-shrink: 0;
+    }
+    .ste-nav-toggle:hover {
+      background: #19253c;
+    }
+    .ste-nav-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+    }
+    .ste-floating-nav.collapsed .ste-nav-panel {
+      display: none;
+    }
+    .ste-nav-btn {
+      background: #131c2e;
+      color: #f8fafc;
+      border: 1px solid #263652;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .ste-nav-btn:hover {
+      background: #19253c;
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    .ste-nav-btn.home-btn {
+      color: #ffd43b;
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+    .ste-nav-sep {
+      height: 1px;
+      background: rgba(148, 163, 184, 0.22);
+      margin: 2px 0;
+    }
+
   </style>
 </head>
 <body>
 
-  <!-- ================= HEADER A DUE COLONNE ================= -->
+  <!-- ================= HEADER ================= -->
   <div class="header-card">
     
     <div class="header-left-block">
@@ -84,38 +233,38 @@
 
     <div class="handwritten-body" id="course-content-area">
 
-      <!-- 1. HISTORIQUE -->
-      <h2 id="e1">1. Geschichte der elektronischen Uhrmacherei</h2>
+      <!-- 1. GESCHICHTE -->
+      <h2 id="e1">1. Geschichte der Elektronischen Uhrmacherei</h2>
       <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 20px;">
         <div style="flex: 1;">
           <ul style="margin-bottom: 0;">
             <li><strong>1940:</strong> Erste Quarzuhr (imposante Größe, vergleichbar mit einem großen Kühlschrank).</li>
             <li><strong>1958:</strong> Elektromechanische Uhr (Hamilton 500).</li>
-            <li><strong>1960:</strong> Stimmgabeluhr mit <strong>300 Hz</strong> Resonator (Bulova Accutron): Der Sekundenzeiger rückt in 300 kleinen Schritten pro Sekunde vor und erweckt den Eindruck einer fließenden Bewegung.</li>
-            <li><strong>1968:</strong> Prototyp Beta 21 (Centre Électronique Horloger - CEH), Schweizer Quarzuhr mit einer Oszillationsfrequenz von <strong>32'768 Hz</strong>.</li>
-            <li><strong>1983:</strong> Einführung der <strong>Swatch®</strong>: vereinfachte Quarzuhr, bei der die Komponenten des Räderwerks und des Gehäuses direkt in den Gehäuseboden integriert und verschweißt sind.</li>
-            <li><strong>1990:</strong> Funkgesteuerte Uhr: tägliche Zeitsynchronisation über Funksignale.</li>
-            <li><strong>2010:</strong> GPS-Uhr (Seiko Astron): durch Satellitensignale automatisch angepasste Quarz-Zeitbasis.</li>
+            <li><strong>1960:</strong> Stimmgabeluhr mit <strong>300 Hz</strong> Resonator (Bulova Accutron): Der Sekundenzeiger bewegt sich in 300 kleinen Schritten pro Sekunde vorwärts und erzeugt die Illusion eines fließenden Gleitens.</li>
+            <li><strong>1968:</strong> Prototyp Beta 21 (Centre Électronique Horloger - CEH), Schweizer Quarzuhr mit einer Schwingungsfrequenz von <strong>32'768 Hz</strong>.</li>
+            <li><strong>1983:</strong> Einführung der <strong>Swatch®</strong>: Vereinfachte Quarzuhr, bei der Räderwerk- und Gehäusebauteile direkt in den Gehäuseboden integriert und verschweißt sind.</li>
+            <li><strong>1990:</strong> Funkuhr: Tägliche Zeitsynchronisation über Funkwellen.</li>
+            <li><strong>2010:</strong> GPS-Uhr (Seiko Astron): Quarz-Zeitbasis, die automatisch über Satellitensignale abgeglichen wird.</li>
           </ul>
         </div>
         <div style="flex: 0 0 28%; text-align: center; background: #fff; padding: 10px; border: 1px solid #dcdcdc; border-radius: 8px;">
           <img src="../Swatch-1985_hg.jpg" alt="Swatch 1985" style="width: 100%; height: auto; border-radius: 4px;">
-          <p style="font-size: 12px; color: #555; margin: 8px 0 0 0;"><i>Revolution 1983: Das in das Swatch-Gehäuse integrierte Werk</i></p>
+          <p style="font-size: 12px; color: #555; margin: 8px 0 0 0;"><i>Revolution 1983: Das direkt in das Swatch-Gehäuse integrierte Uhrwerk</i></p>
         </div>
       </div>
 
       <details class="image-popover">
-        <summary>📷 ORIGINALER HANDSCHRIFTLICHER ZETTEL (01-46) — Geschichte der Elektronischen Uhr & Prinzipien</summary>
+        <summary>📷 ORIGINALER HANDSCHRIFTLICHER ZETTEL (01-46) — Geschichte der Elektronischen Uhr & Grundlagen</summary>
         <div class="img-container">
           <img src="../01-46 Horloge électronique-History.jpg" alt="Blatt 01-46 Geschichte">
         </div>
       </details>
 
-      <!-- 2. ARCHITECTURE ANALOGIQUE VS LCD -->
-      <h2 id="e2">2. Anzeigearchitekturen: Analog vs. LCD-Bildschirm</h2>
+      <!-- 2. ANZEIGEARCHITEKTUREN: ANALOG VS LCD -->
+      <h2 id="e2">2. Anzeigearchitekturen: Analog vs. LCD-Display</h2>
       
       <p style="margin-bottom: 20px; font-size: 15px;">
-        <em>Hinweis: Das Aufkommen des Quarzes betraf nicht nur die Massenishrmacherei[cite: 7]. Bereits in den 1970er Jahren entwickelten die renommiertesten Manufakturen der Haute Horlogerie (Rolex, Omega, Zenith) Quarzkaliber von außergewöhnlicher Veredelung, was den hohen Anspruch dieser Technologie bewies.</em>
+        <em>Hinweis: Der Aufstieg des Quarzes betraf nicht nur die Massenuhrmacherei. Bereits ab den 1970er Jahren entwickelten die renommiertesten Manufakturen der Haute Horlogerie (Rolex, Omega, Zenith) Quarzkaliber von außergewöhnlicher Finissierung und bewiesen damit den hohen Stellenwert dieser Technologie.</em>
       </p>
 
       <div style="display: flex; gap: 20px; align-items: flex-start; margin-bottom: 20px;">
@@ -128,144 +277,144 @@
         </div>
         
         <div style="flex: 1;">
-          <h3 style="margin-top: 0;">1. Quarzuhr mit analoger Anzeige (Zeiger)</h3>
+          <h3 style="margin-top: 0;">1° Quarzuhr mit Analoganzeige (Zeiger)</h3>
           <p>
-            Die Energie stammt aus der Batterie und speist den <strong>integrierten Schaltkreis (IC)</strong>. Der IC regt den <strong>Quarz</strong> an, der mit <strong>32'768 Hz</strong> schwingt. Der IC teilt diese Frequenz und sendet pro Sekunde einen bipolaren elektrischen Impuls an die <strong>Spule</strong>. Die Spule magnetisiert den <strong>Stator</strong>, der den <strong>Rotor</strong> um eine halbe Drehung (180°) dreht und so das Räderwerk sowie den Sekundenzeiger antreibt.
+            Die Energie stammt aus der Batterie und versorgt den <strong>Integrierten Schaltkreis (IC)</strong>. Der IC regt den <strong>Quarz</strong> an, der mit <strong>32'768 Hz</strong> schwingt. Der IC teilt diese Frequenz und sendet einmal pro Sekunde einen bipolaren elektrischen Impuls an die <strong>Spule</strong>. Die Spule magnetisiert den <strong>Stator</strong>, wodurch der <strong>Rotor</strong> um eine halbe Umdrehung (180°) gedreht wird und das Räderwerk sowie den Sekundenzeiger antreibt.
           </p>
-          <h3>2. Vollständig elektronische Quarzuhr (LCD/LED-Anzeige)</h3>
+          <h3>2° Rein Elektronische Quarzuhr (LCD-/LED-Anzeige)</h3>
           <p style="margin-bottom: 0;">
-            <strong>Keine beweglichen mechanischen Teile!</strong> Der IC steuert direkt die Zeitbasis und steuert die Segmente des Bildschirms (Flüssigkristalle oder Leuchtdioden) an, mit der Möglichkeit einer Hintergrundbeleuchtung und der Anzeige mehrerer Funktionen auf Abruf.
+            <strong>Keine beweglichen mechanischen Teile!</strong> Der IC steuert direkt die Zeitbasis und schaltet die Segmente des Displays (Flüssigkristalle oder Leuchtdioden), mit optionaler Hintergrundbeleuchtung und abrufbaren Multifunktionsanzeigen.
           </p>
         </div>
       </div>
 
-      <!-- 3. COMPOSANTS : CIRCUIT, QUARTZ & PIÉZO-ÉLECTRICITÉ -->
-      <h2 id="e3">3. Schlüsselkomponenten: Gedruckte Schaltung, integrierter Schaltkreis & Quarz</h2>
+      <!-- 3. BAUTEILE: LEITERPLATTE, IC & QUARZ -->
+      <h2 id="e3">3. Schlüsselkomponenten: Leiterplatte, Integrierter Schaltkreis & Quarz</h2>
       
       <div style="background: #fff; padding: 15px; border: 1px solid #dcdcdc; border-radius: 8px; margin-bottom: 20px; text-align: center;">
          <img src="../eta-955-esploso.jpg" alt="Kaliber ETA 955.412" style="width: 100%; max-width: 750px; height: auto; border-radius: 4px;">
-         <p style="font-size: 13.5px; color: #555; margin: 10px 0 0 0; font-style: italic;">Explosionszeichnung Kaliber ETA-ESA 955.412: Deutliche Trennung zwischen mechanischer Platine, elektronischem Schaltkreis (blau), Spule (Kupfer) und Zeigerräderwerk.</p>
-         <p style="font-size: 11px; color: #999; margin: 8px 0 0 0;">* Bild: Gemeinfrei (CC0). ETA ist eine eingetragene Marke der Swatch Group SA. Verwendung ausschließlich zu Bildungszwecken.</p>
+         <p style="font-size: 13.5px; color: #555; margin: 10px 0 0 0; font-style: italic;">Explosionsdarstellung des Kalibers ETA-ESA 955.412: klare Trennung zwischen mechanischer Platine, elektronischem Schaltkreis (blau), Spule (Kupfer) und Zeiträderwerk.</p>
+         <p style="font-size: 11px; color: #999; margin: 8px 0 0 0;">* Bild: Gemeinfrei (CC0). ETA ist eine eingetragene Marke der Swatch Group AG. Verwendung ausschließlich zu Lehrzwecken.</p>
       </div>
 
       <ul>
-        <li><strong>1. Gedruckte Schaltung (PCB):</strong> Hergestellt aus <strong>Epoxidharz</strong> (isoliermaterial). Sie dient als Tragstruktur und integriert die leiterbahnen aus Kupfer.</li>
-        <li><strong>2. Integrierter Schaltkreis (IC):</strong> Aus reinem <strong>Silizium</strong> gefertigt. Seine 4 Werkstattfunktionen:
+        <li><strong>1° Leiterplatte (PCB):</strong> Gefertigt aus <strong>Epoxidharz</strong> (isolierendes Material). Sie dient als Trägerstruktur und integriert die Leiterbahnen aus Kupfer.</li>
+        <li><strong>2° Integrierter Schaltkreis (IC):</strong> Hergestellt aus reinem <strong>Silizium</strong>. Seine 4 Werkstattfunktionen:
           <ol>
-            <li>Den Quarzresonator speisen.</li>
-            <li>Die Schwingungen zählen und teilen (Hz).</li>
+            <li>Den Quarzresonator mit Energie versorgen.</li>
+            <li>Die Schwingungen (Hz) teilen und zählen.</li>
             <li>Jede Sekunde den Antriebsimpuls an die Spule abgeben.</li>
-            <li>Zusatzfunktionen steuern (Kalender, Thermokompensation etc.).</li>
+            <li>Zusatzfunktionen steuern (Kalender, Thermokompensation usw.).</li>
           </ol>
         </li>
-        <li><strong>3. Die Stimmgabel-Quarzkristall:</strong>
+        <li><strong>3° Stimmgabelquarz:</strong>
           <ul>
-            <li><strong>Material:</strong> Synthetischer Quarz, zugeschnitten in Form einer Miniatur-Stimmgabel.</li>
+            <li><strong>Material:</strong> Synthetischer Quarz, geschnitten in Form einer Miniatur-Stimmgabel.</li>
             <li><strong>Piezoelektrischer Effekt:</strong> 
               • Unter mechanischem Druck ➔ Entstehung einer elektrischen Spannung an den Enden.<br>
-              • Umgekehrt, unter elektrischer Spannung ➔ Verformung und kontinuierliche mechanische Schwingung bei <strong>32'768 Hz</strong>.
+              • Umgekehrt, unter elektrischer Spannung ➔ Kontinuierliche mechanische Verformung und Schwingung bei <strong>32'768 Hz</strong>.
             </li>
             <li><strong>Empfindlichkeiten & Verhalten:</strong><br>
-              • <em>Magnetismus:</em> Quarz ist 100% unempfindlich gegenüber magnetischen Feldern (nur der Schrittmotor kann gestört werden).<br>
+              • <em>Magnetismus:</em> Der Quarz ist zu 100 % unempfindlich gegenüber Magnetfeldern (nur der Schrittmotor kann gestört werden).<br>
               • <em>Stöße:</em> Unempfindlich.<br>
-              • <em>Temperatur:</em> Präzise kalibriert für maximale Genauigkeit bei <strong>25°C</strong>. Jede thermische Abweichung (Kälte oder Hitze) führt zu einem Frequenzverlust, der einen <strong>Nachgang</strong> der Uhr verursacht.
+              • <em>Temperatur:</em> Präzise kalibriert für höchste Ganggenauigkeit bei <strong>25°C</strong>. Jede Temperaturabweichung (Kälte oder Wärme) führt zu einem Frequenzabfall und damit zu einem <strong>Nachgehen</strong> der Uhr.
             </li>
           </ul>
         </li>
       </ul>
       
       <details class="image-popover">
-        <summary>📷 ORIGINALER HANDSCHRIFTLICHER ZETTEL (01-48) — Gedruckte Schaltung, IC-Funktionen, Piezoelektrischer Effekt & Temperatur</summary>
+        <summary>📷 ORIGINALER HANDSCHRIFTLICHER ZETTEL (01-48) — Leiterplatte, IC-Funktionen, Piezoelektrischer Effekt & Temperatur</summary>
         <div class="img-container">
-          <img src="../01-48 Horloge électronique-Montre a Quarz(P342).jpg" alt="Blatt 01-48 Komponenten">
+          <img src="../01-48 Horloge électronique-Montre a Quarz(P342).jpg" alt="Blatt 01-48 Bauteile">
         </div>
       </details>
 
-      <!-- 4. CHRONOMÈTRE À QUARTZ & THERMO-COMPENSATION -->
-      <h2 id="e4">4. Quarz-Chronometer & Thermokompensation (COSC-Zertifizierung)</h2>
+      <!-- 4. QUARZCHRONOMETER & THERMOKOMPENSATION -->
+      <h2 id="e4">4. Quarzchronometer & Thermokompensation (COSC-Zertifizierung)</h2>
       <p>
-        Um die zertifizierte chronometrische Präzision (COSC Quartz) zu erreichen, verfügt das Kaliber über einen Temperatursensor:
+        Um die zertifizierte chronometrische Präzision (COSC Quarz) zu erreichen, integriert das Kaliber einen Temperatursensor:
       </p>
       <ul>
-        <li><strong>Prinzip:</strong> Ein in den IC integriertes Thermometer misst kontinuierlich die Temperatur des Kalibers (zwischen -10°C und +60°C). Der IC berechnet die thermische Abweichung des Quarzes und passt das Zählen der Antriebsimpulse an (durch Inhibierung).</li>
-        <li><strong>Leistung:</strong> Ein thermokompensiertes Werk ist <strong>etwa 20-mal präziser</strong> als ein Standard-Quarzuhrwerk.</li>
+        <li><strong>Prinzip:</strong> Ein im IC integriertes Thermometer misst kontinuierlich die Temperatur des Kalibers (zwischen -10°C und +60°C). Der IC berechnet die thermische Drift des Quarzes und korrigiert die Zählung der Antriebsimpulse (durch Inhibition).</li>
+        <li><strong>Leistung:</strong> Ein thermokompensiertes Uhrwerk ist <strong>etwa 20-mal präziser</strong> als ein Standard-Quarzwerk.</li>
       </ul>
 
-      <!-- 5. LA PILE HORLOGÈRE ET FONCTION EOL -->
-      <h2 id="e5">5. Die Uhrenbatterie & EOL-Warnfunktion (End of Life)</h2>
+      <!-- 5. DIE UHRENBATTERIE UND EOL-FUNKTION -->
+      <h2 id="e5">5. Die Uhrenbatterie & EOL-Warnfunktion</h2>
       <ul>
-        <li><strong>Elektrochemisches Prinzip:</strong> Stromerzeugung durch irreversible Redoxreaktion zwischen zwei Metallen:
+        <li><strong>Elektrochemisches Prinzip:</strong> Stromerzeugung durch eine irreversible Redoxreaktion zwischen zwei Metallen.
           <ul>
-            <li><strong>Silberoxid (1.55 V):</strong> Standard für Armbanduhren (sehr flache Entladekurve).</li>
-            <li><strong>Lithium (3.0 V):</strong> Große Kapazität, großer Durchmesser und flaches Format.</li>
+            <li><strong>Silberoxid (1.55 V):</strong> Standard bei Armbanduhren (sehr flache Entladekurve).</li>
+            <li><strong>Lithium (3.0 V):</strong> Hohe Kapazität, großer Durchmesser und flache Bauform.</li>
           </ul>
         </li>
-        <li><strong>Werkstattregeln für den Umgang:</strong>
+        <li><strong>Werkstattregeln für die Handhabung:</strong>
           <ul>
-            <li><strong>NIEMALS mit bloßen Händen!</strong> Zwingend Kunststoff- oder isolierte Pinzetten verwenden (Gefahr von Mikrokurzschlüssen, säurehaltigen Fettablagerungen und Oxidation der Kontakte).</li>
+            <li><strong>NIEMALS mit bloßen Fingern anfassen!</strong> Zwingend Kunststoff- oder isolierte Pinzetten verwenden (Gefahr von Mikrokurzschlüssen, säurehaltigen Hautfettablagerungen und Korrosion der Kontakte).</li>
             <li>Trocken bei Raumtemperatur lagern.</li>
-            <li>Längere Lagerung von Uhren: <strong>Krone gezogen</strong>, um die Stromversorgung des Motors zu unterbrechen.</li>
+            <li>Längere Lagerung von Uhren: <strong>Aufzugswelle gezogen</strong>, um die Stromzufuhr zum Motor zu unterbrechen.</li>
           </ul>
         </li>
         <li><strong>EOL-Funktion (End of Life):</strong>
           <ul>
-            <li>Wenn die Spannung von 1.55 V auf ca. 1.20 V abfällt, rückt der Sekundenzeiger in <strong>4-Sekunden-Schritten</strong> vor, um den Benutzer zu warnen.</li>
-            <li>Es verbleiben ca. 2 Wochen bis 1 Monat Gangreserve vor dem vollständigen Stillstand (0.9 V).</li>
-            <li><em>Obligatorische Funktion bei Taucheruhren (lebenswichtige Sicherheit).</em></li>
+            <li>Sinkt die Spannung von 1.55 V auf etwa 1.20 V ab, springt der Sekundenzeiger in <strong>4-Sekunden-Sprüngen</strong>, um den Träger zu warnen.</li>
+            <li>Es verbleiben noch etwa 2 Wochen bis 1 Monat Gangreserve bis zum vollständigen Stillstand (0.9 V).</li>
+            <li><em>Pflichtfunktion bei Taucheruhren (lebenswichtige Sicherheit).</em></li>
           </ul>
         </li>
       </ul>
 
       <details class="image-popover">
-        <summary>📷 ORIGINALER HANDSCHRIFTLICHER ZETTEL (01-49) — Batteriemerkmale, Handhabung & EOL-Entladekurve</summary>
+        <summary>📷 ORIGINALER HANDSCHRIFTLICHER ZETTEL (01-49) — Batterieeigenschaften, Handhabung & EOL-Entladekurve</summary>
         <div class="img-container">
           <img src="../01-49 Horloge électronique-Montre a Quarz.jpg" alt="Blatt 01-49 Batterien">
         </div>
       </details>
 
-      <!-- 6. MOTEUR PAS À PAS ET ROUAGE -->
-      <h2 id="e6">6. Lavet-Schrittmotor & Zeigerräderwerk</h2>
+      <!-- 6. SCHRITTMOTOR UND RÄDERWERK -->
+      <h2 id="e6">6. Lavet-Schrittmotor & Gehwerksräderwerk</h2>
       <p>
-        Der elektromotorische Lavet-Motor wandelt jeden elektrischen Impuls des IC in eine mechanische Verschiebung um:
+        Der elektromechanische Lavet-Motor wandelt jeden elektrischen Impuls des ICs in eine mechanische Drehbewegung um:
       </p>
 
       <div style="display: flex; gap: 20px; margin-bottom: 25px;">
          <div style="flex: 1; text-align: center; background: #fff; padding: 15px; border: 1px solid #dcdcdc; border-radius: 8px;">
-            <img src="../Lavet-schema.png" alt="Lavet-Schema" style="width: 100%; max-width: 250px; height: auto;">
-            <p style="font-size: 13px; color: #555; margin: 10px 0 0 0;"><i>Rotationskinematik des magnetisierten Rotors</i></p>
+            <img src="../Lavet-schema.png" alt="Lavet Schema" style="width: 100%; max-width: 250px; height: auto;">
+            <p style="font-size: 13px; color: #555; margin: 10px 0 0 0;"><i>Drehkinematik des magnetisierten Rotors</i></p>
          </div>
          <div style="flex: 1; text-align: center; background: #fff; padding: 15px; border: 1px solid #dcdcdc; border-radius: 8px;">
-            <img src="../Quartz_Clock_Motor.jpg" alt="Lavet-Spule" style="width: 100%; max-width: 250px; height: auto; border-radius: 4px; object-fit: cover;">
+            <img src="../Quartz_Clock_Motor.jpg" alt="Lavet Spule" style="width: 100%; max-width: 250px; height: auto; border-radius: 4px; object-fit: cover;">
             <p style="font-size: 13px; color: #555; margin: 10px 0 0 0;"><i>Stator und Spule aus reinem Kupferdraht</i></p>
          </div>
       </div>
 
       <ul>
-        <li><strong>1. Spule:</strong> Isolierter, gewickelter Kupferdraht, der beim Durchgang des Impulses ein Magnetfeld erzeugt.</li>
-        <li><strong>2. Stator:</strong> Bauteil aus Weicheisen, das die Magnetfeldlinien zum Rotor leitet und bündelt.</li>
-        <li><strong>3. Rotor:</strong> Trieb verbunden mit einem bipolaren Permanentmagneten (Nord/Süd). Das Magnetfeld dreht ihn um eine <strong>halbe Umdrehung (180°) pro Sekunde</strong>.</li>
-        <li><strong>4. Reduktionsräderwerk:</strong>
+        <li><strong>1° Spule:</strong> Gewickelter, isolierter Kupferdraht, der beim Durchfluss des Impulses ein Magnetfeld erzeugt.</li>
+        <li><strong>2° Stator:</strong> Bauteil aus Weicheisen, das die magnetischen Feldlinien zum Rotor leitet und bündelt.</li>
+        <li><strong>3° Rotor:</strong> Trieb verbunden mit einem bipolaren Permanentmagneten (Nord/Süd). Das Magnetfeld dreht ihn um eine <strong>halbe Umdrehung (180°) pro Sekunde</strong>.</li>
+        <li><strong>4° Untersetzungsräderwerk:</strong>
           <br>
-          <b>Rotortrieb ➔ 1. Rad || Trieb des 1. Rads ➔ 2. Rad (Sekunde) ➔ 3. Rad ➔ Minutenrohr (Minutenanzeige)</b>
+          <b>Rotortrieb ➔ 1. Rad || Trieb des 1. Rades ➔ 2. Rad (Sekunde) ➔ 3. Rad ➔ Minutenrohr (Minutenanzeige)</b>
           <br>
-          <em>Materialien:</em> Räder aus Messing, Triebe aus gehärtetem Stahl.
+          <em>Werkstoffe:</em> Räder aus Messing, Triebe aus gehärtetem Stahl.
         </li>
       </ul>
 
       <details class="image-popover">
-        <summary>📷 ORIGINALER HANDSCHRIFTLICHER ZETTEL (01-52) — Anatomie des Schrittmotors (Spule, Stator, Rotor) & Räderwerk</summary>
+        <summary>📷 ORIGINALER HANDSCHRIFTLICHER ZETTEL (01-52) — Aufbau des Schrittmotors (Spule, Stator, Rotor) & Räderwerk</summary>
         <div class="img-container">
           <img src="../01-52 Horloge électronique-Montre a Quarz-Moteur-Rouage.jpg" alt="Blatt 01-52 Motor und Räderwerk">
         </div>
       </details>
 
-      <!-- 7. AFFICHAGE, AUTOQUARTZ & SYNTHÈSE -->
-      <h2 id="e7">7. Zeigerausgleich, Hybridsysteme & Werkstattbilanz</h2>
+      <!-- 7. ZEIGERAUSWUCHTUNG, AUTOQUARTZ & ZUSAMMENFASSUNG -->
+      <h2 id="e7">7. Auswuchten der Zeiger, Hybridsysteme & Werkstattbilanz</h2>
       <ul>
-        <li><strong>Ausgleich des Sekundenzeigers:</strong> Wegen des sehr geringen verfügbaren Motordrehmoments muss der Sekundenzeiger zwingend ein ausgeglichenes Gegengewicht besitzen, um einen übermäßigen Energieverbrauch zu verhindern.</li>
-        <li><strong>Hybriduhrwerke (Autoquartz / Kinetic):</strong>
+        <li><strong>Auswuchten des Sekundenzeigers:</strong> Aufgrund des sehr geringen verfügbaren Motordrehmoments muss der Sekundenzeiger zwingend ein ausgewuchtetes Gegengewicht besitzen, um einen übermäßigen Energieverbrauch zu vermeiden.</li>
+        <li><strong>Hybridwerke (Autoquartz / Kinetic):</strong>
           <ul>
-            <li>Kombination aus Quarz und wiederaufladbarem Akkumulator, der über eine mechanische Schwungmasse mittels Mikrogenerator (Dynamo) gespeist wird.</li>
+            <li>Kombination aus einem Quarzwerk und einem wiederaufladbaren Akkumulator, der über einen Mikrogenerator (Dynamo) von einer mechanischen Schwungmasse gespeist wird.</li>
             <li>Beispiele: <i>Seiko Kinetic (Kinetic Direct Drive)</i> und <i>ETA Autoquartz (Swatch Group)</i>.</li>
           </ul>
         </li>
@@ -274,32 +423,32 @@
       <table class="table-custom">
         <thead>
           <tr>
-            <th>Vorteile des Quarzes</th>
-            <th>Nachteile des Quarzes</th>
+            <th>Vorteile von Quarz</th>
+            <th>Nachteile von Quarz</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>• Außergewöhnliche Präzision (30-mal höher als beim mechanischen Werk)</td>
+            <td>• Außergewöhnliche Ganggenauigkeit (30-mal präziser als ein mechanisches Werk)</td>
             <td>• Abhängigkeit vom regelmäßigen Batteriewechsel</td>
           </tr>
           <tr>
             <td>• Sehr wettbewerbsfähige Herstellungskosten</td>
-            <td>• Empfindlichkeit des Ganges gegenüber Temperaturschwankungen (ohne Thermokompensation)</td>
+            <td>• Temperaturempfindlichkeit des Gangs (ohne Thermokompensation)</td>
           </tr>
           <tr>
             <td>• Geringer Platzbedarf (ultraflache und kompakte Kaliber)</td>
-            <td>• Begrenzte Lebensdauer elektronischer Komponenten langfristig</td>
+            <td>• Begrenzte langfristige Lebensdauer der elektronischen Bauteile</td>
           </tr>
           <tr>
-            <td>• Unempfindlich gegen mechanische Stöße und direkten Magnetismus</td>
-            <td>• Fehlender Traditions- und Sonderechtheitswert (kein mechanischer Edelstatus)</td>
+            <td>• Unempfindlich gegenüber mechanischen Stößen und direktem Magnetismus</td>
+            <td>• Fehlender Sammlerwert und traditionelle mechanische Handwerkskunst</td>
           </tr>
         </tbody>
       </table>
 
       <details class="image-popover">
-        <summary>📷 ORIGINALER HANDSCHRIFTLICHER ZETTEL (01-53) — Zeigerausgleich, Autoquartz-Systeme & Werkstattüberlegungen</summary>
+        <summary>📷 ORIGINALER HANDSCHRIFTLICHER ZETTEL (01-53) — Zeigerauswuchtung, Autoquartz-Systeme & Werkstattbetrachtungen</summary>
         <div class="img-container">
           <img src="../01-53 Horloge électronique-Montre a Quarz-Consideration.jpg" alt="Blatt 01-53 Betrachtungen">
         </div>
@@ -336,9 +485,25 @@
     
   </div>
   
+
+  <!-- Menü flottante a scomparsa con freccia in basso a destra -->
+  <nav class="ste-floating-nav" id="ste-floating-nav" aria-label="Schwebende Navigation">
+    <button type="button" class="ste-nav-toggle" id="ste-nav-toggle" aria-expanded="true" aria-label="Menü ein- oder ausblenden" title="Menü ein- / ausblenden">▶</button>
+    <div class="ste-nav-panel" id="ste-nav-panel">
+      <a href="index.html" class="ste-nav-btn home-btn">🏠 Startseite</a>
+      <a href="#e1" class="ste-nav-btn">1. Geschichte</a>
+      <a href="#e2" class="ste-nav-btn">2. Analog / LCD</a>
+      <a href="#e3" class="ste-nav-btn">3. Quarz &amp; IC</a>
+      <a href="#e5" class="ste-nav-btn">5. Batterie &amp; EOL</a>
+      <a href="#e6" class="ste-nav-btn">6. Lavet-Motor</a>
+      <div class="ste-nav-sep"></div>
+      <button type="button" class="ste-nav-btn" id="ste-scroll-top">↑ Nach oben</button>
+    </div>
+  </nav>
+
   <footer>© 2026 Swiss Time Expert. Alle Rechte vorbehalten.</footer>
   
-  <!-- SCHUTZ-SKRIPT -->
+  <!-- SCHUTZSKRIPT -->
   <script>
     document.addEventListener('contextmenu', event => event.preventDefault());
     document.onkeydown = function(e) {
@@ -347,5 +512,35 @@
       }
     };
   </script>
-<script src="../script.js"></script>n</body>
+
+  <script>
+    (function () {
+      const nav = document.getElementById('ste-floating-nav');
+      const toggleBtn = document.getElementById('ste-nav-toggle');
+      const topBtn = document.getElementById('ste-scroll-top');
+      if (!nav || !toggleBtn) return;
+
+      function setCollapsed(collapsed) {
+        nav.classList.toggle('collapsed', collapsed);
+        toggleBtn.textContent = collapsed ? '◀' : '▶';
+        toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+      }
+
+      setCollapsed(false);
+
+      toggleBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setCollapsed(!nav.classList.contains('collapsed'));
+      });
+
+      if (topBtn) {
+        topBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+
+<script src="../script.js"></script>
+</body>
 </html>

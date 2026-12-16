@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../_stile.css">
 
   <style>
-    /* Forced alignment */
+    /* Allineamento forzato */
     .header-card, .notebook-container {
       max-width: 1100px !important;
       margin: 0 auto !important;
@@ -17,7 +17,7 @@
       box-sizing: border-box;
     }
 
-    /* Language and Menu Styles */
+    /* Stili Lingue e Menu */
     .lang-switcher { display: flex; gap: 8px; margin-right: 15px; }
     .lang-btn { background: rgba(255,255,255,0.15); color: #fff; text-decoration: none; padding: 5px 12px; border-radius: 6px; font-weight: 700; font-size: 9pt; border: 1px solid rgba(255,255,255,0.3); transition: all 0.2s; }
     .lang-btn:hover { background: rgba(255,255,255,0.3); }
@@ -31,6 +31,147 @@
     .dropdown-content a:last-child { border-bottom: none; }
     .dropdown-content a:hover { background-color: #e2e6ea; border-radius: 6px; color: #d9534f; }
     .dropdown:hover .dropdown-content { display: block; }
+
+    /* Prevenzione rottura anomala dei titoli e scorrimento libero (verticale e orizzontale) senza blocchi */
+    html, body {
+      overflow-x: auto !important;
+      overflow-y: auto !important;
+      touch-action: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+    .header-card, .header-left-block, .header-right-block,
+    .notebook-container, .notebook-header, .notebook-title-cell,
+    .handwritten-body, h1, h2, h3, h4, p, li, td, th {
+      word-break: normal !important;
+      overflow-wrap: break-word !important;
+      hyphens: none !important;
+      -webkit-hyphens: none !important;
+    }
+    .table-custom {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (max-width: 768px) {
+      .header-card {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 16px !important;
+        gap: 12px !important;
+      }
+      .header-left-block {
+        width: 100% !important;
+        min-width: 0 !important;
+      }
+      .header-left-block h1 {
+        font-size: 1.35rem !important;
+        line-height: 1.25 !important;
+        margin: 6px 0 !important;
+      }
+      .header-right-block {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: flex-start !important;
+      }
+      .header-right-block img {
+        max-height: 44px !important;
+        width: auto !important;
+      }
+      .header-controls {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        margin-top: 10px !important;
+      }
+      .dropdown-content {
+        min-width: 240px !important;
+        max-width: calc(100vw - 32px) !important;
+      }
+      .btn-nav-row {
+        flex-direction: column !important;
+        gap: 12px !important;
+        align-items: stretch !important;
+      }
+      .btn-nav-row .btn-nav {
+        text-align: center;
+      }
+    }
+
+    /* Menu flottante a scomparsa con freccia in basso a destra */
+    .ste-floating-nav {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 950;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .ste-nav-toggle {
+      background: #0d131f;
+      color: #ffd43b;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      width: 38px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      transition: background 0.15s, color 0.15s;
+      flex-shrink: 0;
+    }
+    .ste-nav-toggle:hover {
+      background: #19253c;
+    }
+    .ste-nav-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+    }
+    .ste-floating-nav.collapsed .ste-nav-panel {
+      display: none;
+    }
+    .ste-nav-btn {
+      background: #131c2e;
+      color: #f8fafc;
+      border: 1px solid #263652;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .ste-nav-btn:hover {
+      background: #19253c;
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    .ste-nav-btn.home-btn {
+      color: #ffd43b;
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+    .ste-nav-sep {
+      height: 1px;
+      background: rgba(148, 163, 184, 0.22);
+      margin: 2px 0;
+    }
+
   </style>
 </head>
 <body>
@@ -40,20 +181,20 @@
     <div class="header-left-block">
       <div class="badge">Haute Horlogerie — Federal Diploma</div>
       <h1>2. The Automatic Watch</h1>
-      <p class="subtitle">Watchmaking Expertise Course — Oscillating Weights & Reversers</p>
+      <p class="subtitle">Horological Expertise Course — Oscillating Weights & Reversing Wheels</p>
       
       <div class="header-controls">
         <div class="dropdown">
           <button class="dropbtn">☰ Main Menu</button>
           <div class="dropdown-content">
-            <a href="_001A-Mouvement_Manuel.html">1. The Manual Winding Movement</a>
+            <a href="_001A-Mouvement_Manuel.html">1. The Manual-Winding Movement</a>
             <a href="_002-la-montre-automatique.html">2. The Automatic Watch</a>
-            <a href="_003-Horloge_Electronique.html">3. The Electronic & Quartz Clock</a>
+            <a href="_003-Horloge_Electronique.html">3. The Electronic & Quartz Watch</a>
             <a href="_004-Complications.html">4. Complications</a>
-            <a href="_005-Familles_Matieres.html">5. Material Families</a>
-            <a href="_006-Fhasses_Fabrication.html">6. Manufacturing Phases and Technologies</a>
-            <a href="_007-Habillage.html">7. The Habillage (Watch Exterior)</a>
-            <a href="#">8. History of Time Measurement</a>
+            <a href="_005-Familles_Matieres.html">5. Families of Materials</a>
+            <a href="_006-Fhasses_Fabrication.html">6. Manufacturing Phases & Technologies</a>
+            <a href="_007-Habillage.html">7. Watch Exterior (Habillage)</a>
+            <a href="_008-Histoire_Mesure_Temps.html">8. History of Time Measurement</a>
           </div>
         </div>
         <div class="lang-switcher">
@@ -73,7 +214,7 @@
     
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Module 02: The Automatic Watch</h2>
+        <h2 class="handwritten-heading">Module 02 : The Automatic Watch</h2>
       </div>
       <div class="tag-chic">⚡ Winding & Kinematics</div>
     </div>
@@ -83,116 +224,116 @@
       <!-- 1. HISTORY -->
       <h2 id="a1">1. History of Automatic Winding</h2>
       <ul>
-        <li><strong>1770 — The Origins (Shaking and Perpetual Watches):</strong> Initiated by master watchmaker <em>Abraham-Louis Perrelet</em>, then developed by Hubert Sarton, Abraham-Louis Breguet, and the Berthoud brothers. At that time, pocket watch winding was performed using a winding key[cite: 9].</li>
-        <li><strong>1845 — Invention of the Crown:</strong> Development of the combined system for manual winding and keyless time-setting[cite: 9].</li>
-        <li><strong>1923 — 1st Automatic Wristwatch (John Harwood):</strong> Use of a limited-rotation weight (with bumpers / hammer). Major drawback: micro-screws would unscrew under the repeated effect of shocks. Time-setting was then performed by rotating the bezel[cite: 9].</li>
-        <li><strong>1926 — Movado Ermeto:</strong> Introduction of the ingenious sliding-case system where each opening and closing movement winds the mainspring[cite: 9].</li>
+        <li><strong>1770 — The Origins (Pedometer & Perpetual Pocket Watches):</strong> Initiated by master watchmaker <em>Abraham-Louis Perrelet</em>, and later refined by Hubert Sarton, Abraham-Louis Breguet, and the Berthoud brothers. At that time, pocket watches were wound using a winding key.</li>
+        <li><strong>1845 — Invention of the Crown:</strong> Development of the combined keyless winding and hand-setting system.</li>
+        <li><strong>1923 — 1st Automatic Wristwatch (John Harwood):</strong> Use of an oscillating weight with <i>limited rotation</i> (against bumper springs / hammer automatic). Main drawback: micro-screws loosened due to repeated impacts. Time-setting was performed at the time by rotating the bezel.</li>
+        <li><strong>1926 — Movado Ermeto:</strong> Introduction of the ingenious sliding-case system, where every opening and closing motion winds the mainspring.</li>
       </ul>
       <details class="image-popover">
-        <summary>📷 ORIGINAL HANDWRITTEN NOTE (01-54) — History & Types of Mechanisms</summary>
+        <summary>📷 ORIGINAL HANDWRITTEN SHEET (01-54) — History & Mechanism Types</summary>
         <div class="img-container"><img src="../01-54 La Montre Automatique - Historique.jpg" alt="Sheet 01-54"></div>
       </details>
 
       <!-- 2. TYPES OF MECHANISMS -->
       <h2 id="a2">2. Types of Automatic Winding Mechanisms</h2>
       <ul>
-        <li><strong>1° Central Rotor (Suspended Weight):</strong>
+        <li><strong>1. Central Rotor (Suspended Oscillating Weight):</strong>
           <ul>
-            <li>Large turning diameter ensuring high winding torque[cite: 9].</li>
-            <li>Modular additional mechanism: easy design and adaptable onto a basic mechanical movement[cite: 9].</li>
-            <li>Traditional positioning on the <strong>bridge side</strong>[cite: 9].</li>
+            <li>Large rotational diameter ensures high winding torque.</li>
+            <li>Modular add-on unit: simple construction and adaptable to a base mechanical movement.</li>
+            <li>Traditionally positioned on the <strong>bridge side</strong>.</li>
           </ul>
         </li>
-        <li><strong>2° Off-Center Rotor (Micro-Rotor / Integrated Mechanism):</strong>
+        <li><strong>2. Off-Center Rotor (Microrotor / Integrated Mechanism):</strong>
           <ul>
-            <li>Emblematic example: the prestigious <em>Patek Philippe 240</em> caliber[cite: 9].</li>
-            <li>Mechanism fully embedded and integrated into the thickness of the mainplate and bridges[cite: 9].</li>
-            <li>Oscillating weight struck in <strong>22K Gold</strong> (heavy and noble material) to maximize weight and inertia within a restricted diameter[cite: 9].</li>
-            <li>Ideal architecture for <strong>ultra-thin watches</strong>: the weight adds no axial thickness and allows the beauty of the movement to be admired[cite: 9].</li>
+            <li>Emblematic example: the prestigious <em>Patek Philippe Caliber 240</em>.</li>
+            <li>Mechanism fully recessed and integrated within the thickness of the mainplate and bridges.</li>
+            <li>Oscillating weight crafted from <strong>22K Gold</strong> (a heavy, noble material) to maximize mass and inertia within a compact diameter.</li>
+            <li>Ideal architecture for <strong>ultra-thin watches</strong>: the rotor adds no extra axial height and leaves the beauty of the movement unobstructed.</li>
           </ul>
         </li>
       </ul>
       <div class="img-always-visible">
-        <img src="../Movimento_carica_automatica.jpg" alt="Mechanical movement with automatic winding - Central rotor">
-        <div class="img-caption">📷 WORKSHOP VIEW — Automatic movement with central oscillating weight on ball bearings and winding gear train[cite: 9].</div>
+        <img src="../Movimento_carica_automatica.jpg" alt="Mechanical Automatic Movement - Central Rotor">
+        <div class="img-caption">📷 WORKSHOP VIEW — Automatic movement with ball-bearing central oscillating weight and winding gear train.</div>
       </div>
 
       <!-- 3. THE OSCILLATING WEIGHT -->
-      <h2 id="a3">3. Parts: The Oscillating Weight (Materials & Fastenings)</h2>
+      <h2 id="a3">3. Components: The Oscillating Weight (Materials & Mounting)</h2>
       <table class="table-custom">
         <thead>
-          <tr><th>Structure</th><th>Material</th><th>Specifications & Workshop Constraints</th></tr>
+          <tr><th>Structure</th><th>Material</th><th>Specifics & Workshop Standards</th></tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>A) Monometallic</strong></td>
-            <td>22K Gold or Sintered Tungsten</td>
-            <td>• <strong>22K Gold:</strong> Reserved for ultra-high-end[cite: 9].<br>• <strong>Tungsten:</strong> Heavy and dense, but more rigid/brittle[cite: 9].</td>
+            <td>22K Gold or sintered Tungsten</td>
+            <td>• <strong>22K Gold:</strong> Reserved for ultra-high-end watchmaking.<br>• <strong>Tungsten:</strong> Heavy and dense, yet stiffer/more brittle.</td>
           </tr>
           <tr>
             <td><strong>B) Bimetallic</strong><br><i>(Industry Standard)</i></td>
-            <td>Brass Center + Outer Tungsten Segment</td>
-            <td>• <strong>Center (Brass):</strong> Flexible and easy to machine[cite: 9].<br>• <strong>Exterior (Tungsten):</strong> Offset heavy crown to maximize inertia[cite: 9].</td>
+            <td>Brass center + Tungsten outer segment</td>
+            <td>• <strong>Center (Brass):</strong> Flexible and easy to machine.<br>• <strong>Outer Rim (Tungsten):</strong> Heavy peripheral mass to maximize rotational inertia.</td>
           </tr>
         </tbody>
       </table>
       <div class="formula-box">
-        🔩 <strong>Fastening:</strong> Assembly is performed by <b>mechanical crimping</b>, <b>technical screwing/gluing</b>, or <b>precision welding</b>[cite: 9].
+        🔩 <strong>Mounting:</strong> Assembly is secured via <b>mechanical staking/riveting</b>, <b>technical screwing/bonding</b>, or <b>precision welding</b>.
       </div>
 
-      <!-- 4. REVERSERS (INTRO) -->
-      <h2 id="a4">4. The Reversers: The Kinematic Core of Winding</h2>
+      <!-- 4. REVERSING WHEELS (INTRO) -->
+      <h2 id="a4">4. Reversing Wheels: The Kinematic Heart of Winding</h2>
       <p>
-        The oscillating weight moves freely in both directions of rotation. However, the mainspring can only be wound in a single direction. The <strong>reverser</strong> is the mechanism responsible for rectifying this bidirectional motion[cite: 9].
+        The oscillating weight moves freely in both directions of rotation. However, the mainspring can only be wound in a single direction. The <strong>reversing wheel (reverser system)</strong> is the mechanism that rectifies this bidirectional motion into unidirectional winding.
       </p>
 
-      <!-- 5. TYPOLOGY OF REVERSERS -->
-      <h2 id="a5">5. Typology and Role of Reversers</h2>
+      <!-- 5. TYPOLOGY OF REVERSING WHEELS -->
+      <h2 id="a5">5. Typology and Role of Reversing Wheels</h2>
       <p>
-        Subjected to more than <strong>10 million stresses per year</strong>, they must operate with minimal friction[cite: 9].
+        They endure over <strong>10 million cycles per year</strong> and must operate with minimal friction.
       </p>
       <ul>
-        <li><strong>Unidirectional System (1 Reverser):</strong> The weight drives the gear train in only one direction. In the other, it spins freely. <em>Example: ETA 7750</em>[cite: 9].</li>
-        <li><strong>Bidirectional System (2 Reversers):</strong> The weight winds the spring regardless of its direction of rotation. <em>Example: ETA 2824-2</em>[cite: 9].</li>
+        <li><strong>Unidirectional System (1 Reversing Wheel):</strong> The weight drives the winding train in only one direction and freewheels in the other. <em>Example: ETA 7750</em>.</li>
+        <li><strong>Bidirectional System (2 Reversing Wheels):</strong> The weight winds the mainspring regardless of its direction of rotation. <em>Example: ETA 2824-2</em>.</li>
       </ul>
       <div class="formula-box" style="background-color: #f8f9fa; border-left: 4px solid #d9534f; padding: 15px; margin: 20px 0;">
-        🚴‍♂️ <strong>Workshop Analogy (All-Wheel Drive Bicycle):</strong> <br>
-        When the rotor turns in one direction, one reverser meshes and the other switches to freewheel. When the rotor reverses its course, the roles are reversed. Only one reverser works at a time, which <strong>halves direct stresses</strong>[cite: 9].
+        🚴‍♂️ <strong>Workshop Analogy (All-Wheel-Drive Bicycle):</strong> <br>
+        When the rotor turns in one direction, one reversing wheel engages while the other disengages into freewheel. When the rotor reverses direction, their roles swap. Only one reversing wheel works at a time, cutting <strong>direct mechanical wear in half</strong>.
       </div>
       <details class="image-popover">
-        <summary>📷 ORIGINAL HANDWRITTEN NOTE — Reversers & Wheels</summary>
+        <summary>📷 ORIGINAL HANDWRITTEN SHEET — Reversing Wheels & Pinions</summary>
         <div class="img-container"><img src="../04-01 Inverseurs Notes.jpg" alt="Handwritten Notes 04-01"></div>
       </details>
 
-      <!-- 6. REDUCTION WHEEL -->
-      <h2 id="a6">6. The Reduction Wheel (Gear Reduction)</h2>
+      <!-- 6. REDUCTION GEAR TRAIN -->
+      <h2 id="a6">6. The Reduction Gear Train</h2>
       <ul>
-        <li><strong>The Principle:</strong> Rotation speed is reduced to achieve a proportional increase in winding torque[cite: 9].</li>
-        <li><strong>The Reduction Ratio (1/150):</strong> It takes an average of <strong>150 complete turns of the weight</strong> to make the barrel arbor complete <strong>1 single turn</strong>[cite: 9].</li>
+        <li><strong>The Principle:</strong> Rotational speed is stepped down to achieve a proportional multiplication of winding torque.</li>
+        <li><strong>The Reduction Ratio (1/150):</strong> On average, <strong>150 full revolutions of the oscillating weight</strong> are required to turn the barrel arbor by <strong>1 single revolution</strong>.</li>
       </ul>
 
-      <!-- 7. THE BRIDGE & DISENGAGEMENT -->
-      <h2 id="a7">7. The Automatic Bridge & Manual Disengagement</h2>
+      <!-- 7. AUTOMATIC FRAMEWORK & MANUAL DISENGAGEMENT -->
+      <h2 id="a7">7. Automatic Framework & Manual Disengagement</h2>
       <p>
-        The "Automatic bridge" is the structural module (bridges) that encloses the reversers and reduction. It is often an <strong>additional part added to the basic movement</strong>[cite: 9].
+        The "automatic framework" is the structural module (bridges) housing the reversing wheels and reduction train. It is frequently designed as an <strong>add-on module mounted onto the base movement</strong>.
       </p>
-      <p>A safety system isolates the two winding sources[cite: 9]:</p>
+      <p>A safety decoupling system isolates the two winding sources from one another:</p>
       <ul>
-        <li><strong>Automatic:</strong> Energy goes to the ratchet wheel without turning the crown on the wrist[cite: 9].</li>
-        <li><strong>Manual:</strong> Force is "disengaged" at the reversers to prevent the weight from spinning at very high speed[cite: 9].</li>
+        <li><strong>Automatic Winding:</strong> Energy flows to the ratchet wheel without spinning the crown on the wrist.</li>
+        <li><strong>Manual Winding:</strong> Power is "disengaged" at the reversing wheels so the oscillating weight is not spun at dangerous high speeds.</li>
       </ul>
 
-      <!-- 8. THE SLIDING BRIDLE -->
-      <h2 id="a8">8. Over-tension Safety: The Sliding Bridle</h2>
+      <!-- 8. SLIPPING BRIDLE -->
+      <h2 id="a8">8. Over-Tension Protection: The Slipping Bridle</h2>
       <p>
-        To prevent mainspring breakage when maximum load is reached on the wrist, the Sliding Bridle is used[cite: 9].
+        To prevent the mainspring from breaking once full tension is reached on the wrist, a <em>slipping bridle</em> is used.
       </p>
       <ul>
-        <li><strong>Operation:</strong> It is a spring blade fixed to the end of the mainspring that presses against the inner wall of the drum[cite: 9].</li>
-        <li><strong>The Slipping (Click Click):</strong> The wall features notches coated with <strong>black graphite grease</strong>. As soon as maximum tension is reached, the bridle "slips" by jumping from recess to recess, dissipating the over-tension[cite: 9].</li>
+        <li><strong>How It Works:</strong> A spring blade attached to the outer end of the mainspring presses outward against the inner wall of the barrel drum.</li>
+        <li><strong>Slipping Action (Click-Click):</strong> The inner drum wall features notches lubricated with <strong>black graphite grease</strong>. Once maximum tension is reached, the bridle "slips" from notch to notch, safely releasing excess torque.</li>
       </ul>
       <details class="image-popover">
-        <summary>📷 ORIGINAL HANDWRITTEN NOTE — Automatic Bridge & Sliding Bridle</summary>
+        <summary>📷 ORIGINAL HANDWRITTEN SHEET — Automatic Framework & Slipping Bridle</summary>
         <div class="img-container"><img src="../04-02 Inverseurs Notes.jpg" alt="Handwritten Notes 04-02"></div>
       </details>
     </div>
@@ -202,16 +343,16 @@
   <div style="margin-top: 40px; padding-top: 24px; border-top: 2px dashed #b0c4de; text-align: center;">
     
     <p style="font-family: 'Kalam', cursive, sans-serif; font-size: 15pt; color: #900c3f; font-weight: 700; margin-bottom: 20px;">
-      🏁 End of Module 02: The foundations of the automatic watch are laid, but the true exploration is only just beginning[cite: 9].
+      🏁 End of Module 02: The foundations of the automatic watch are in place, yet the real journey of discovery is just beginning.
     </p>
 
     <!-- EXPERT SUPPORT BOX -->
     <div style="background-color: #f4f7fa; border: 1px solid #c8d7e6; border-radius: 8px; padding: 20px; max-width: 650px; margin: 0 auto 28px auto; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
       <p style="font-family: 'Inter', sans-serif; font-size: 11pt; color: #1b365d; margin: 0 0 8px 0; font-weight: 700;">
-        The watchmaking universe is infinite... Let's continue the discussion![cite: 9]
+        The horological universe is infinite... Let's continue the conversation!
       </p>
       <p style="font-family: 'Inter', sans-serif; font-size: 9.5pt; color: #5a6b7c; margin: 0 0 16px 0; line-height: 1.5;">
-        This manual brings together the fundamental principles of automatic winding, but it would be impossible to summarize all the richness of this field in a few chapters. I encourage you to pursue your own research. If during your learning journey you have questions, doubts, or simply wish to share a discovery, my door remains wide open. Write to me at <strong>swisstime.expert@gmail.com</strong>[cite: 9].
+        This manual brings together the core principles of automatic winding, though it would be impossible to capture the full richness of this craft in just a few chapters. I encourage you to pursue your own research. If you have questions or doubts along the way, or simply wish to share a discovery, my door is always open. Write to me at <strong>swisstime.expert@gmail.com</strong>.
       </p>
       <a href="mailto:swisstime.expert@gmail.com" style="display: inline-block; background-color: #d9534f; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 9.5pt; font-weight: 600; transition: background-color 0.2s;">
         ✉️ Contact the Expert
@@ -221,13 +362,57 @@
     <!-- NAVIGATION BUTTONS -->
     <div class="btn-nav-row" style="justify-content: center; gap: 20px;">
       <a href="index.html" class="btn-nav" style="background-color: #5a6b7c; color: white; padding: 12px 24px; font-size: 11pt;">📋 Return to Index</a>
-      <a href="_003-Horloge_Electronique.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Proceed to Module 03: Electronic & Quartz ➔</a>
+      <a href="_003-Horloge_Electronique.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Proceed to Module 03 : Electronics & Quartz ➔</a>
     </div>
     
   </div>
   
-  <footer>© 2026 Swiss Time Expert. All rights reserved.[cite: 9]</footer>
+
+  <!-- Collapsible floating menu with arrow at bottom-right -->
+  <nav class="ste-floating-nav" id="ste-floating-nav" aria-label="Floating Navigation">
+    <button type="button" class="ste-nav-toggle" id="ste-nav-toggle" aria-expanded="true" aria-label="Collapse or expand floating menu" title="Collapse / Expand menu">▶</button>
+    <div class="ste-nav-panel" id="ste-nav-panel">
+      <a href="index.html" class="ste-nav-btn home-btn">🏠 Home</a>
+      <a href="#a1" class="ste-nav-btn">1. History</a>
+      <a href="#a2" class="ste-nav-btn">2. Winding Types</a>
+      <a href="#a3" class="ste-nav-btn">3. Oscillating Weight</a>
+      <a href="#a5" class="ste-nav-btn">5. Reversing Wheels</a>
+      <a href="#a8" class="ste-nav-btn">8. Slipping Bridle</a>
+      <div class="ste-nav-sep"></div>
+      <button type="button" class="ste-nav-btn" id="ste-scroll-top">↑ Top</button>
+    </div>
+  </nav>
+
+  <footer>© 2026 Swiss Time Expert. All rights reserved.</footer>
   
 <script src="../script.js"></script>
+
+  <script>
+    (function () {
+      const nav = document.getElementById('ste-floating-nav');
+      const toggleBtn = document.getElementById('ste-nav-toggle');
+      const topBtn = document.getElementById('ste-scroll-top');
+      if (!nav || !toggleBtn) return;
+
+      function setCollapsed(collapsed) {
+        nav.classList.toggle('collapsed', collapsed);
+        toggleBtn.textContent = collapsed ? '◀' : '▶';
+        toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+      }
+
+      setCollapsed(false);
+
+      toggleBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setCollapsed(!nav.classList.contains('collapsed'));
+      });
+
+      if (topBtn) {
+        topBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

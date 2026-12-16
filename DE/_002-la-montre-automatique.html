@@ -31,6 +31,147 @@
     .dropdown-content a:last-child { border-bottom: none; }
     .dropdown-content a:hover { background-color: #e2e6ea; border-radius: 6px; color: #d9534f; }
     .dropdown:hover .dropdown-content { display: block; }
+
+    /* Prevenzione rottura anomala dei titoli e scorrimento libero (verticale e orizzontale) senza blocchi */
+    html, body {
+      overflow-x: auto !important;
+      overflow-y: auto !important;
+      touch-action: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+    .header-card, .header-left-block, .header-right-block,
+    .notebook-container, .notebook-header, .notebook-title-cell,
+    .handwritten-body, h1, h2, h3, h4, p, li, td, th {
+      word-break: normal !important;
+      overflow-wrap: break-word !important;
+      hyphens: none !important;
+      -webkit-hyphens: none !important;
+    }
+    .table-custom {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (max-width: 768px) {
+      .header-card {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 16px !important;
+        gap: 12px !important;
+      }
+      .header-left-block {
+        width: 100% !important;
+        min-width: 0 !important;
+      }
+      .header-left-block h1 {
+        font-size: 1.35rem !important;
+        line-height: 1.25 !important;
+        margin: 6px 0 !important;
+      }
+      .header-right-block {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: flex-start !important;
+      }
+      .header-right-block img {
+        max-height: 44px !important;
+        width: auto !important;
+      }
+      .header-controls {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        margin-top: 10px !important;
+      }
+      .dropdown-content {
+        min-width: 240px !important;
+        max-width: calc(100vw - 32px) !important;
+      }
+      .btn-nav-row {
+        flex-direction: column !important;
+        gap: 12px !important;
+        align-items: stretch !important;
+      }
+      .btn-nav-row .btn-nav {
+        text-align: center;
+      }
+    }
+
+    /* Menu flottante a scomparsa con freccia in basso a destra */
+    .ste-floating-nav {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 950;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .ste-nav-toggle {
+      background: #0d131f;
+      color: #ffd43b;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      width: 38px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      transition: background 0.15s, color 0.15s;
+      flex-shrink: 0;
+    }
+    .ste-nav-toggle:hover {
+      background: #19253c;
+    }
+    .ste-nav-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+    }
+    .ste-floating-nav.collapsed .ste-nav-panel {
+      display: none;
+    }
+    .ste-nav-btn {
+      background: #131c2e;
+      color: #f8fafc;
+      border: 1px solid #263652;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .ste-nav-btn:hover {
+      background: #19253c;
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    .ste-nav-btn.home-btn {
+      color: #ffd43b;
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+    .ste-nav-sep {
+      height: 1px;
+      background: rgba(148, 163, 184, 0.22);
+      margin: 2px 0;
+    }
+
   </style>
 </head>
 <body>
@@ -226,7 +367,52 @@
     
   </div>
   
+
+  <!-- Menü flottante a scomparsa con freccia in basso a destra -->
+  <nav class="ste-floating-nav" id="ste-floating-nav" aria-label="Schwebende Navigation">
+    <button type="button" class="ste-nav-toggle" id="ste-nav-toggle" aria-expanded="true" aria-label="Menü ein- oder ausblenden" title="Menü ein- / ausblenden">▶</button>
+    <div class="ste-nav-panel" id="ste-nav-panel">
+      <a href="index.html" class="ste-nav-btn home-btn">🏠 Startseite</a>
+      <a href="#a1" class="ste-nav-btn">1. Geschichte</a>
+      <a href="#a2" class="ste-nav-btn">2. Aufzugtypen</a>
+      <a href="#a3" class="ste-nav-btn">3. Schwungmasse</a>
+      <a href="#a5" class="ste-nav-btn">5. Wendelräder</a>
+      <a href="#a8" class="ste-nav-btn">8. Gleitfeder</a>
+      <div class="ste-nav-sep"></div>
+      <button type="button" class="ste-nav-btn" id="ste-scroll-top">↑ Nach oben</button>
+    </div>
+  </nav>
+
   <footer>© 2026 Swiss Time Expert. Alle Rechte vorbehalten.</footer>
   
-<script src="../script.js"></script>n</body>
+<script src="../script.js"></script>
+
+  <script>
+    (function () {
+      const nav = document.getElementById('ste-floating-nav');
+      const toggleBtn = document.getElementById('ste-nav-toggle');
+      const topBtn = document.getElementById('ste-scroll-top');
+      if (!nav || !toggleBtn) return;
+
+      function setCollapsed(collapsed) {
+        nav.classList.toggle('collapsed', collapsed);
+        toggleBtn.textContent = collapsed ? '◀' : '▶';
+        toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+      }
+
+      setCollapsed(false);
+
+      toggleBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setCollapsed(!nav.classList.contains('collapsed'));
+      });
+
+      if (topBtn) {
+        topBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+</body>
 </html>
