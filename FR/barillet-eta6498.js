@@ -290,20 +290,20 @@ if (container) {
   const springThick = 0.022;
 
   function getSpringTurns(windRatio) {
-    // Fisica "barrel held": a 0% poche spire rilassate attorno alla bonde; a 100% spire avvolte e compattate verso l'interno
-    return THREE.MathUtils.lerp(3.8, 9.2, windRatio);
+    // Più lunga e con più giri già a riposo (0%), e con un incremento marcato di spire avvolte quando si carica (100%)
+    return THREE.MathUtils.lerp(7.2, 10.8, windRatio);
   }
 
   function buildMainspringGeometry(windRatio) {
-    // - L'estremità esterna (t = 1) resta sempre ancorata alla parete interna del tamburo (rOuterFixed = 1.15).
-    // - L'estremità interna (t = 0) è solidale alla bonde e ruota avvolgendo le spire: a 0% la spirale è più aperta/rilasciata,
-    //   a 100% le spire si avvolgono strette attorno al centro mentre l'ultimo giro esterno (~180°) resta sempre all'esterno.
+    // - L'ultimo tratto esterno (~180°, t vicino a 1) resta sempre ancorato e schiacciato contro la parete del tamburo (rOuterFixed = 1.156).
+    // - A 0% (scarica): più lunga e aperta verso l'esterno (spire più ampie e schiacciate verso la parete esterna).
+    // - A 100% (carica): si stringe e si chiude molto più compatta verso l'interno attorno alla bonde, mantenendo sempre fermo l'ultimo giro esterno.
     const turns = getSpringTurns(windRatio);
-    const rInner = THREE.MathUtils.lerp(0.52, 0.34, windRatio);
-    const rOuterFixed = 1.15;
-    const steps = 460;
+    const rInner = THREE.MathUtils.lerp(0.42, 0.345, windRatio);
+    const rOuterFixed = 1.156;
+    const steps = 480;
 
-    const outerHoldFraction = Math.min(0.14, 0.5 / turns);
+    const outerHoldFraction = Math.min(0.13, 0.5 / turns);
     const tStartHold = 1 - outerHoldFraction;
 
     const outerPts = [];
@@ -315,13 +315,14 @@ if (container) {
 
       let r;
       if (t >= tStartHold) {
-        // Ultimo tratto esterno (~180°): rimane sempre fermo contro la parete interna del tamburo
+        // Ultimo tratto esterno (~180°): rimane sempre alla stessa dimensione schiacciata contro il tamburo
         r = rOuterFixed;
       } else {
         const u = t / tStartHold; // 0 = bonde centrale, 1 = verso la parete esterna
-        // A windRatio = 0: profilo più aperto/rilassato (esponente minore); a windRatio = 1: avvolgimento compatto
-        const profileExp = THREE.MathUtils.lerp(0.68, 1.35, windRatio);
-        const outerLimit = rOuterFixed - THREE.MathUtils.lerp(0.02, 0.035, windRatio);
+        // A 0% (scarica): esponente basso -> spire che si aprono subito verso l'esterno e restano ampie
+        // A 100% (carica): esponente alto -> spire interne molto più strette e ravvicinate verso il centro
+        const profileExp = THREE.MathUtils.lerp(0.55, 1.85, windRatio);
+        const outerLimit = rOuterFixed - THREE.MathUtils.lerp(0.012, 0.025, windRatio);
         r = THREE.MathUtils.lerp(rInner, outerLimit, Math.pow(u, profileExp));
       }
 
