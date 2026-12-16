@@ -1326,9 +1326,10 @@
       }
       .chapters-popup-menu {
         right: 10px;
-        bottom: 245px;
+        bottom: 255px;
         width: 270px;
         max-width: calc(100vw - 20px);
+        max-height: 55vh;
       }
     }
 
@@ -1371,8 +1372,6 @@
       background: #0d131f !important;
     }
     html.ste-mobile-chapter-mode #mobile-rotate-guard,
-    html.ste-mobile-chapter-mode .floating-mini-nav,
-    html.ste-mobile-chapter-mode .chapters-popup-menu,
     html.ste-mobile-chapter-mode #continuous-stream-sentinel {
       display: none !important;
     }
@@ -1395,7 +1394,7 @@
 
 
     /* =========================================================================
-       VISUALIZZATORE 3D BARILLET ETA 6498-1 (DARK STUDIO)
+       VISUALIZZATORE 3D BARILLET ETA 6498-1 (ESSENZIALE: ESPLOSO + ARMAGÉ)
        ========================================================================= */
     .barillet-studio-card {
       background: #0d131f;
@@ -1407,6 +1406,26 @@
       box-shadow: 0 10px 28px rgba(10, 18, 32, 0.25);
       color: #f1f5f9;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .barillet-studio-card:fullscreen,
+    .barillet-studio-card:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: none !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      border: none !important;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 22px;
+      box-sizing: border-box;
+      background: #0d131f;
+    }
+    .barillet-studio-card:fullscreen #canvas-container-barillet,
+    .barillet-studio-card:-webkit-full-screen #canvas-container-barillet {
+      flex: 1 1 auto;
+      height: auto !important;
+      min-height: 0;
     }
     .barillet-studio-top {
       display: flex;
@@ -1427,15 +1446,19 @@
       font-size: 0.8rem;
       color: #cbd5e1;
     }
-    .barillet-sliders-grid {
+    .barillet-controls-row {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr 1fr auto;
       gap: 10px;
+      align-items: center;
       margin-bottom: 12px;
     }
-    @media (max-width: 680px) {
-      .barillet-sliders-grid {
+    @media (max-width: 768px) {
+      .barillet-controls-row {
         grid-template-columns: 1fr;
+      }
+      #barillet-fullscreen-btn {
+        display: none !important;
       }
     }
     .barillet-slider-box {
@@ -1469,20 +1492,7 @@
       border: 1px solid #1e293b;
       position: relative;
       overflow: hidden;
-      touch-action: none;
-    }
-    #canvas-container-barillet.mode-pan {
-      cursor: grab;
-    }
-    #canvas-container-barillet.mode-pan:active {
-      cursor: grabbing;
-    }
-    #canvas-container-barillet:fullscreen,
-    #canvas-container-barillet:-webkit-full-screen {
-      width: 100vw !important;
-      height: 100vh !important;
-      border-radius: 0;
-      border: none;
+      touch-action: pan-y;
     }
     #barillet-spec-popup {
       position: absolute;
@@ -1504,7 +1514,6 @@
     #barillet-spec-popup.visible {
       display: block;
     }
-
   </style>
 
   <!-- Rilevamento mobile immediato prima del rendering: nasconde il guardiano di rotazione e isola il solo 3D del treno -->
@@ -1808,11 +1817,11 @@
         <div class="barillet-studio-top">
           <div>
             <h3 class="barillet-studio-title">🌀 Vue Éclatée Interactive 3D — Le Barillet (ETA 6498-1)</h3>
-            <p class="barillet-studio-hint" id="barillet-mode-hint">Clic sur une pièce : fiche technique • Glisser : pivoter • Slider : vue éclatée</p>
+            <p class="barillet-studio-hint" id="barillet-mode-hint">Glisser : pivoter • Vue Éclatée : ouvrir les 4 pièces • Armage Ressort : enroulement de la molla</p>
           </div>
         </div>
 
-        <div class="barillet-sliders-grid">
+        <div class="barillet-controls-row">
           <div class="barillet-slider-box">
             <span>⚙️ Vue Éclatée :</span>
             <input type="range" id="barillet-explode-slider" min="0" max="1" step="0.01" value="0.55">
@@ -1822,6 +1831,10 @@
             <span>🔑 Armage Ressort :</span>
             <input type="range" id="barillet-wind-slider" min="0" max="1" step="0.01" value="0.45">
             <span class="barillet-slider-val" id="barillet-wind-val">45%</span>
+          </div>
+          <div style="display:flex; gap:6px; justify-content:flex-end;">
+            <button type="button" class="train-btn active" id="barillet-autorotate-btn" title="Rotation automatique">↻ Auto</button>
+            <button type="button" class="train-btn" id="barillet-fullscreen-btn" title="Plein écran">⛶ Plein Écran</button>
           </div>
         </div>
 
@@ -1844,18 +1857,6 @@
               <span class="train-popup-key">Fonction</span>
               <span class="train-popup-val" id="barillet-popup-role">—</span>
             </div>
-          </div>
-
-          <div class="train-hud-dock">
-            <button type="button" class="train-btn active" id="barillet-tool-orbit" title="Pivoter">⟳ Pivoter</button>
-            <button type="button" class="train-btn" id="barillet-tool-pan" title="Déplacer">✋ Déplacer</button>
-            <span class="train-hud-sep"></span>
-            <button type="button" class="train-btn" id="barillet-zoom-in" title="Zoom avant">🔍 +</button>
-            <button type="button" class="train-btn" id="barillet-zoom-out" title="Zoom arrière">🔍 −</button>
-            <span class="train-hud-sep"></span>
-            <button type="button" class="train-btn active" id="barillet-autorotate-btn" title="Rotation automatique">↻ Auto</button>
-            <button type="button" class="train-btn" id="barillet-reset-btn" title="Recentrer">Centrer</button>
-            <button type="button" class="train-btn" id="barillet-fullscreen-btn" title="Plein écran">⛶ Plein Écran</button>
           </div>
         </div>
 
@@ -2751,7 +2752,6 @@
   <!-- Script menu flottante a scomparsa + sottomenu capitoli 1..12 -->
   <script>
     (function () {
-      if (window.__STE_IS_MOBILE__) return;
 
       const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
       const miniNav = document.getElementById('floating-mini-nav');

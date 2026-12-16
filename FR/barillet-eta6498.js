@@ -8,14 +8,14 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const container = document.getElementById('canvas-container-barillet');
+const cardEl = document.getElementById('barillet-3d-section');
 
 if (container) {
   const lang = (document.documentElement.lang || 'fr').toLowerCase().slice(0, 2);
 
   const I18N = {
     fr: {
-      hintOrbit: 'Clic sur une pièce : fiche technique • Glisser : pivoter • Slider : vue éclatée',
-      hintPan: 'Mode Déplacer actif : glisser pour déplacer latéralement',
+      hint: 'Glisser : pivoter • Vue Éclatée : ouvrir les 4 pièces • Armage Ressort : enroulement de la molla',
       fsEnter: '⛶ Plein Écran',
       fsExit: '✕ Quitter',
       parts: {
@@ -46,8 +46,7 @@ if (container) {
       }
     },
     en: {
-      hintOrbit: 'Click a part: technical sheet • Drag: rotate • Slider: exploded view',
-      hintPan: 'Pan mode active: drag to move laterally',
+      hint: 'Drag: rotate • Exploded View: open the 4 parts • Mainspring Winding: coil tightening',
       fsEnter: '⛶ Fullscreen',
       fsExit: '✕ Exit',
       parts: {
@@ -78,8 +77,7 @@ if (container) {
       }
     },
     de: {
-      hintOrbit: 'Klick auf ein Bauteil: Datenblatt • Ziehen: Drehen • Regler: Explosionsansicht',
-      hintPan: 'Verschiebemodus aktiv: Ziehen zum seitlichen Verschieben',
+      hint: 'Ziehen: Drehen • Explosionsansicht: 4 Teile öffnen • Federaufzug: Wicklung der Zugfeder',
       fsEnter: '⛶ Vollbild',
       fsExit: '✕ Beenden',
       parts: {
@@ -116,7 +114,7 @@ if (container) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(
     36,
-    (container.clientWidth || 800) / (container.clientHeight || 460),
+    (container.clientWidth || 800) / (container.clientHeight || 450),
     0.05,
     100
   );
@@ -124,7 +122,7 @@ if (container) {
   camera.position.copy(initialCamPos);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setSize(container.clientWidth || 800, container.clientHeight || 460);
+  renderer.setSize(container.clientWidth || 800, container.clientHeight || 450);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
@@ -135,7 +133,6 @@ if (container) {
   scene.environmentIntensity = 0.72;
   pmrem.dispose();
 
-  // Illuminazione equilibrata da studio orologiero
   const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x475569, 1.35);
   scene.add(hemiLight);
 
@@ -156,12 +153,11 @@ if (container) {
   controls.dampingFactor = 0.06;
   controls.enablePan = true;
   controls.enableZoom = true;
-  controls.minDistance = 1.4;
-  controls.maxDistance = 12.0;
+  controls.minDistance = 1.5;
+  controls.maxDistance = 11.0;
   controls.autoRotate = true;
   controls.autoRotateSpeed = 1.15;
 
-  // Materiali horlogerie
   const brassMat = new THREE.MeshStandardMaterial({
     color: 0xd9a83e,
     metalness: 0.82,
@@ -178,11 +174,11 @@ if (container) {
     roughness: 0.20
   });
   const springBlueMat = new THREE.MeshStandardMaterial({
-    color: 0x2563eb,
-    emissive: 0x0b1f4d,
-    emissiveIntensity: 0.25,
-    metalness: 0.82,
-    roughness: 0.24,
+    color: 0x3b82f6,
+    emissive: 0x1d4ed8,
+    emissiveIntensity: 0.35,
+    metalness: 0.75,
+    roughness: 0.22,
     side: THREE.DoubleSide
   });
 
@@ -195,9 +191,7 @@ if (container) {
     pickableMeshes.push(mesh);
   }
 
-  // =========================================================================
-  // 1. TAMBOUR DE BARILLET (Base + parete cilindrica + 80 denti esterni)
-  // =========================================================================
+  // 1. TAMBOUR DE BARILLET (80 denti)
   const tambourGroup = new THREE.Group();
   rootGroup.add(tambourGroup);
 
@@ -206,7 +200,6 @@ if (container) {
   const drumH = 0.44;
   const bottomThick = 0.07;
 
-  // Fondo del tamburo con foro centrale per l'albero
   const bottomShape = new THREE.Shape();
   bottomShape.absarc(0, 0, drumOuterR, 0, Math.PI * 2, false);
   const bottomHole = new THREE.Path();
@@ -227,7 +220,6 @@ if (container) {
   tambourGroup.add(bottomMesh);
   registerPartMesh(bottomMesh, 'tambour');
 
-  // Parete cilindrica cava del tamburo
   const wallShape = new THREE.Shape();
   wallShape.absarc(0, 0, drumOuterR, 0, Math.PI * 2, false);
   const wallHole = new THREE.Path();
@@ -245,7 +237,6 @@ if (container) {
   tambourGroup.add(wallMesh);
   registerPartMesh(wallMesh, 'tambour');
 
-  // Corona esterna dentata (80 denti) attorno al tamburo
   const numTeeth = 80;
   const toothRootR = drumOuterR - 0.01;
   const toothTipR = drumOuterR + 0.095;
@@ -284,31 +275,28 @@ if (container) {
   tambourGroup.add(gearMesh);
   registerPartMesh(gearMesh, 'tambour');
 
-  // =========================================================================
   // 2. RESSORT-MOTEUR (Lama elastica a spirale dinamica con l'armage)
-  // =========================================================================
   const ressortGroup = new THREE.Group();
   rootGroup.add(ressortGroup);
 
   const springHeight = 0.28;
-  const springThick = 0.018;
-  let springMesh = null;
+  const springThick = 0.022;
 
   function buildMainspringGeometry(windRatio) {
-    // windRatio: 0 = détendu (contro parete esterna), 1 = armé (serrato attorno alla bonde)
-    const turns = THREE.MathUtils.lerp(5.2, 8.6, windRatio);
-    const rInner = THREE.MathUtils.lerp(0.46, 0.35, windRatio);
-    const rOuter = THREE.MathUtils.lerp(1.13, 0.92, windRatio);
-    const steps = 320;
+    // Fisica reale dell'armage: l'estremità esterna (t = 1) resta agganciata alla parete del tamburo (angolo = 0),
+    // mentre la bonde centrale (t = 0) ruota trascinando e avvolgendo le spire verso il centro.
+    const turns = THREE.MathUtils.lerp(4.5, 8.8, windRatio);
+    const rInner = THREE.MathUtils.lerp(0.44, 0.34, windRatio);
+    const rOuter = THREE.MathUtils.lerp(1.15, 0.88, windRatio);
+    const steps = 360;
 
     const outerPts = [];
     const innerPts = [];
 
     for (let i = 0; i <= steps; i++) {
       const t = i / steps;
-      const angle = t * turns * Math.PI * 2;
-      // Curva leggermente non lineare per simulare la distribuzione reale delle spire
-      const radialT = Math.pow(t, THREE.MathUtils.lerp(0.85, 1.18, windRatio));
+      const angle = -(1 - t) * turns * Math.PI * 2;
+      const radialT = Math.pow(t, THREE.MathUtils.lerp(0.82, 1.22, windRatio));
       const r = THREE.MathUtils.lerp(rInner, rOuter, radialT);
       const cosA = Math.cos(angle);
       const sinA = Math.sin(angle);
@@ -335,80 +323,50 @@ if (container) {
     return geo;
   }
 
-  springMesh = new THREE.Mesh(buildMainspringGeometry(0.45), springBlueMat);
+  const springMesh = new THREE.Mesh(buildMainspringGeometry(0.45), springBlueMat);
   ressortGroup.add(springMesh);
   registerPartMesh(springMesh, 'ressort');
 
-  // =========================================================================
-  // 3. ARBRE DE BARILLET (Perno inferiore, bonde con gancio, quadro superiore)
-  // =========================================================================
+  // 3. ARBRE DE BARILLET
   const arbreGroup = new THREE.Group();
   rootGroup.add(arbreGroup);
 
-  // Perno inferiore
-  const lowerPivot = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.11, 0.11, 0.34, 32),
-    steelMat
-  );
+  const lowerPivot = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.34, 32), steelMat);
   lowerPivot.position.y = -0.32;
   arbreGroup.add(lowerPivot);
   registerPartMesh(lowerPivot, 'arbre');
 
-  // Spalla inferiore
-  const lowerCollar = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.21, 0.21, 0.10, 36),
-    steelMat
-  );
+  const lowerCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.10, 36), steelMat);
   lowerCollar.position.y = -0.17;
   arbreGroup.add(lowerCollar);
   registerPartMesh(lowerCollar, 'arbre');
 
-  // Bonde centrale (tamburo interno su cui si aggancia la molla)
-  const bondeMesh = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.33, 0.33, 0.30, 40),
-    steelMat
-  );
+  const bondeMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.30, 40), steelMat);
   bondeMesh.position.y = 0.0;
   arbreGroup.add(bondeMesh);
   registerPartMesh(bondeMesh, 'arbre');
 
-  // Gancio della bonde (crochet)
-  const hookMesh = new THREE.Mesh(
-    new THREE.BoxGeometry(0.08, 0.12, 0.06),
-    steelMat
-  );
+  const hookMesh = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.12, 0.06), steelMat);
   hookMesh.position.set(0.34, 0.0, 0);
   arbreGroup.add(hookMesh);
   registerPartMesh(hookMesh, 'arbre');
 
-  // Spalla superiore e quadro di carica (carré d'arbre)
-  const upperCollar = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.20, 0.20, 0.16, 36),
-    steelMat
-  );
+  const upperCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.16, 36), steelMat);
   upperCollar.position.y = 0.22;
   arbreGroup.add(upperCollar);
   registerPartMesh(upperCollar, 'arbre');
 
-  const squareDrive = new THREE.Mesh(
-    new THREE.BoxGeometry(0.23, 0.18, 0.23),
-    steelMat
-  );
+  const squareDrive = new THREE.Mesh(new THREE.BoxGeometry(0.23, 0.18, 0.23), steelMat);
   squareDrive.position.y = 0.38;
   arbreGroup.add(squareDrive);
   registerPartMesh(squareDrive, 'arbre');
 
-  const upperTip = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.08, 0.08, 0.14, 28),
-    steelMat
-  );
+  const upperTip = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.14, 28), steelMat);
   upperTip.position.y = 0.53;
   arbreGroup.add(upperTip);
   registerPartMesh(upperTip, 'arbre');
 
-  // =========================================================================
-  // 4. COUVERCLE DE BARILLET (Chiusura superiore con smusso e foro centrale)
-  // =========================================================================
+  // 4. COUVERCLE DE BARILLET
   const couvercleGroup = new THREE.Group();
   rootGroup.add(couvercleGroup);
 
@@ -432,9 +390,7 @@ if (container) {
   couvercleGroup.add(coverMesh);
   registerPartMesh(coverMesh, 'couvercle');
 
-  // =========================================================================
-  // STATO ESPLOSO & ARMAGE INTERATTIVI
-  // =========================================================================
+  // SLIDER VUE ÉCLATÉE & ARMAGÉ RESSORT
   const explodeSlider = document.getElementById('barillet-explode-slider');
   const explodeValEl = document.getElementById('barillet-explode-val');
   const windSlider = document.getElementById('barillet-wind-slider');
@@ -442,11 +398,19 @@ if (container) {
 
   function applyExplode(t) {
     const eased = t * t * (3 - 2 * t);
-    // Apertura verticale a strati ("sandwich" verticale lungo l'asse dell'albero)
-    tambourGroup.position.y = -0.78 * eased;
+    tambourGroup.position.y = -0.82 * eased;
     ressortGroup.position.y = -0.10 * eased;
-    arbreGroup.position.y = 0.62 * eased;
-    couvercleGroup.position.y = 1.25 * eased;
+    arbreGroup.position.y = 0.64 * eased;
+    couvercleGroup.position.y = 1.28 * eased;
+  }
+
+  function applyWind(w) {
+    if (windValEl) windValEl.textContent = `${Math.round(w * 100)}%`;
+    const newGeo = buildMainspringGeometry(w);
+    springMesh.geometry.dispose();
+    springMesh.geometry = newGeo;
+    const currentTurns = THREE.MathUtils.lerp(4.5, 8.8, w);
+    arbreGroup.rotation.y = currentTurns * Math.PI * 2;
   }
 
   if (explodeSlider) {
@@ -463,19 +427,17 @@ if (container) {
   }
 
   if (windSlider) {
+    const initWind = parseFloat(windSlider.value);
+    if (!Number.isNaN(initWind)) {
+      applyWind(initWind);
+    }
     windSlider.addEventListener('input', () => {
       const w = parseFloat(windSlider.value) || 0;
-      if (windValEl) windValEl.textContent = `${Math.round(w * 100)}%`;
-      const newGeo = buildMainspringGeometry(w);
-      springMesh.geometry.dispose();
-      springMesh.geometry = newGeo;
-      arbreGroup.rotation.y = -w * Math.PI * 4;
+      applyWind(w);
     });
   }
 
-  // =========================================================================
-  // SELEZIONE PEZZI & SCHEDA TECNICA
-  // =========================================================================
+  // SCHEDA TECNICA AL CLIC SULLA PARTE
   const popupEl = document.getElementById('barillet-spec-popup');
   const popupNameEl = document.getElementById('barillet-popup-name');
   const popupSpecEl = document.getElementById('barillet-popup-spec');
@@ -483,7 +445,6 @@ if (container) {
   const popupRoleEl = document.getElementById('barillet-popup-role');
   const popupCloseBtn = document.getElementById('barillet-popup-close');
 
-  let highlightedGroup = null;
   const savedEmissives = [];
 
   function clearHighlight() {
@@ -494,7 +455,6 @@ if (container) {
       }
     }
     savedEmissives.length = 0;
-    highlightedGroup = null;
     if (popupEl) popupEl.classList.remove('visible');
   }
 
@@ -511,7 +471,6 @@ if (container) {
     };
     const grp = groupMap[partKey];
     if (grp) {
-      highlightedGroup = grp;
       grp.traverse((child) => {
         if (child.isMesh && child.material && 'emissive' in child.material) {
           child.material = child.material.clone();
@@ -521,7 +480,7 @@ if (container) {
             intensity: child.material.emissiveIntensity ?? 1
           });
           child.material.emissive.setHex(0xd4af37);
-          child.material.emissiveIntensity = 0.48;
+          child.material.emissiveIntensity = 0.45;
         }
       });
     }
@@ -563,45 +522,8 @@ if (container) {
     }
   });
 
-  // =========================================================================
-  // PULSANTI CONTROLLO (Pivoter, Déplacer, Zoom, Auto, Centrer, Plein Écran)
-  // =========================================================================
-  const orbitBtn = document.getElementById('barillet-tool-orbit');
-  const panBtn = document.getElementById('barillet-tool-pan');
-  const zoomInBtn = document.getElementById('barillet-zoom-in');
-  const zoomOutBtn = document.getElementById('barillet-zoom-out');
   const autoBtn = document.getElementById('barillet-autorotate-btn');
-  const resetBtn = document.getElementById('barillet-reset-btn');
   const fsBtn = document.getElementById('barillet-fullscreen-btn');
-  const hintEl = document.getElementById('barillet-mode-hint');
-
-  function setTool(mode) {
-    if (orbitBtn) orbitBtn.classList.toggle('active', mode === 'orbit');
-    if (panBtn) panBtn.classList.toggle('active', mode === 'pan');
-    container.classList.toggle('mode-pan', mode === 'pan');
-    if (mode === 'orbit') {
-      controls.enableRotate = true;
-      controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
-      if (hintEl) hintEl.textContent = T.hintOrbit;
-    } else {
-      controls.enableRotate = false;
-      controls.mouseButtons.LEFT = THREE.MOUSE.PAN;
-      if (hintEl) hintEl.textContent = T.hintPan;
-    }
-  }
-
-  if (orbitBtn) orbitBtn.addEventListener('click', () => setTool('orbit'));
-  if (panBtn) panBtn.addEventListener('click', () => setTool('pan'));
-
-  function zoomStep(factor) {
-    const offset = camera.position.clone().sub(controls.target);
-    const dist = THREE.MathUtils.clamp(offset.length() * factor, 1.4, 12.0);
-    offset.setLength(dist);
-    camera.position.copy(controls.target).add(offset);
-    controls.update();
-  }
-  if (zoomInBtn) zoomInBtn.addEventListener('click', () => zoomStep(0.84));
-  if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => zoomStep(1.18));
 
   if (autoBtn) {
     autoBtn.addEventListener('click', () => {
@@ -610,19 +532,10 @@ if (container) {
     });
   }
 
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      camera.position.copy(initialCamPos);
-      controls.target.set(0, 0, 0);
-      setTool('orbit');
-      controls.update();
-    });
-  }
-
-  if (fsBtn) {
+  if (fsBtn && cardEl) {
     fsBtn.addEventListener('click', () => {
       if (!document.fullscreenElement) {
-        container.requestFullscreen?.().catch((e) => console.warn(e));
+        cardEl.requestFullscreen?.().catch((e) => console.warn(e));
       } else {
         document.exitFullscreen?.();
       }
@@ -630,13 +543,13 @@ if (container) {
   }
 
   function resizeViewer() {
-    const isFs = document.fullscreenElement === container;
+    const isFs = document.fullscreenElement === cardEl;
     if (fsBtn) {
       fsBtn.textContent = isFs ? T.fsExit : T.fsEnter;
       fsBtn.classList.toggle('active', isFs);
     }
     const w = container.clientWidth || window.innerWidth;
-    const h = container.clientHeight || window.innerHeight;
+    const h = container.clientHeight || 450;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
