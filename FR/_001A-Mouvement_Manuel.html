@@ -1392,7 +1392,6 @@
       box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
     }
 
-
     /* =========================================================================
        VISUALIZZATORE 3D BARILLET ETA 6498-1 (ESSENZIALE: ESPLOSO + ARMAGÉ)
        ========================================================================= */
@@ -1516,7 +1515,6 @@
     }
   </style>
 
-  <!-- Rilevamento mobile immediato prima del rendering: nasconde il guardiano di rotazione e isola il solo 3D del treno -->
   <script>
     (function () {
       function detectMobileDevice() {
@@ -1549,7 +1547,6 @@
     })();
   </script>
 
-  <!-- Import Map unico per Three.js r160 -->
   <script type="importmap">
     {
       "imports": {
@@ -1561,7 +1558,6 @@
 </head>
 <body>
 
-  <!-- Unica casetta in alto a destra su mobile per tornare alla Home -->
   <a href="index.html" class="mobile-home-btn" title="Accueil" aria-label="Retour à l'accueil">🏠</a>
   <button type="button" class="mobile-back-btn" id="mobile-back-btn" title="Retour au chapitre" aria-label="Retour au chapitre">←</button>
 
@@ -1612,7 +1608,6 @@
   </div>
 
   <div class="notebook-container" id="notebook-main">
-    
     <div class="notebook-header">
       <div class="notebook-title-cell">
         <h2 class="handwritten-heading">Le Mouvement Mécanique : Énergie, Barillet &amp; Chaîne Cinématique</h2>
@@ -1621,7 +1616,6 @@
     </div>
 
     <div class="handwritten-body" id="course-content-area">
-
       <nav class="quick-section-bar" aria-label="Navigation rapide du chapitre">
         <span class="quick-section-label">Repères :</span>
         <a href="#p1" class="quick-section-link">Schéma Bloc</a>
@@ -1647,7 +1641,6 @@
         @media (max-width: 768px) { .ste-grid { grid-template-columns: 1fr; gap: 15px; } }
       </style>
 
-      <!-- 1. MODELLO 3D INTERATTIVO DEL TRENO IN ALTO -->
       <div class="ste-container">
         <div class="train-studio-card" id="train-3d-section">
           <div class="train-studio-header">
@@ -1722,7 +1715,6 @@
         </div>
       </div>
 
-      <!-- 1B. FINESTRA ESTERNA VUE ÉCLATÉE 3D "PANINO" — CALIBRE ETA 6498-1 -->
       <div class="eta-embed-card" id="eta-6498-section">
         <div class="eta-embed-top">
           <div>
@@ -1741,13 +1733,7 @@
           <span class="eta-spec-pill">Levée : 44° • ETACHRON &amp; INCABLOC</span>
         </div>
 
-        <iframe
-          src="explose-eta6498.html"
-          class="eta-iframe"
-          title="Vue Éclatée Interactive 3D — Calibre ETA 6498-1"
-          allow="fullscreen"
-          loading="lazy">
-        </iframe>
+        <iframe src="explose-eta6498.html" class="eta-iframe" title="Vue Éclatée Interactive 3D — Calibre ETA 6498-1" allow="fullscreen" loading="lazy"></iframe>
 
         <div class="eta-credits-box">
           <strong>Note d'architecture &amp; Crédits :</strong> La famille <strong>ETA 6497-1</strong> (<em>Lépine</em>, tige et petite seconde à 180°) et <strong>ETA 6498-1</strong> (<em>Savonnette</em>, tige à 3 h et petite seconde à 6 h à 90°) partage les mêmes composants fonctionnels, cotes et règles de lubrification. Modèle CAD de référence <em>ETA 6498-1 Complete Watch Movement</em> disponible sur
@@ -1756,7 +1742,6 @@
         </div>
       </div>
 
-      <!-- 2. ATELIER INTERACTIF D'ASSEMBLAGE PAR CYCLES -->
       <div class="atelier-embed-card" id="atelier-assemblage-section">
         <div class="atelier-embed-top">
           <div>
@@ -1766,13 +1751,7 @@
           <a href="assemblage-eta6498.html" target="_blank" rel="noopener noreferrer" class="atelier-open-link">↗ Ouvrir l'atelier en pleine page</a>
         </div>
 
-        <iframe
-          src="assemblage-eta6498.html"
-          class="atelier-iframe"
-          title="Atelier Virtuel 3D — Assemblage Interactif Calibre ETA 6498-1"
-          allow="fullscreen"
-          loading="lazy">
-        </iframe>
+        <iframe src="assemblage-eta6498.html" class="atelier-iframe" title="Atelier Virtuel 3D — Assemblage Interactif Calibre ETA 6498-1" allow="fullscreen" loading="lazy"></iframe>
       </div>
 
       <details class="image-popover">
@@ -1780,7 +1759,6 @@
         <div class="img-container"><img src="../01-02 Scema Bloc-Energie-Trasmission-Distribution-Regulation.jpg" alt="Fiche 01-02"></div>
       </details>
 
-      <!-- 1C. FINESTRA ESTERNA ATLAS CINÉMATIQUE & RAYONS X — CALIBRE ETA 6498-1 -->
       <div class="eta-embed-card" id="atlas-cinematique-section">
         <div class="eta-embed-top">
           <div>
@@ -1793,14 +1771,7 @@
           </div>
         </div>
 
-        <iframe
-          src="atlas/atlas-cornice-eta6498.html"
-          class="eta-iframe"
-          style="height: 680px;"
-          title="Vue Rayons X & Cinématique — Calibre ETA 6498-1"
-          allow="fullscreen"
-          loading="lazy">
-        </iframe>
+        <iframe src="atlas/atlas-cornice-eta6498.html" class="eta-iframe" style="height: 680px;" title="Vue Rayons X & Cinématique — Calibre ETA 6498-1" allow="fullscreen" loading="lazy"></iframe>
       </div>
 
       <h2 id="barillet">2. Organe Moteur (Énergie) : Le Barillet &amp; Systèmes de Remontage</h2>
@@ -1812,7 +1783,6 @@
         <li><strong>Le Couvercle :</strong> Élément de fermeture qui assure le guidage axial de l'arbre et protège le mécanisme des poussières.</li>
       </ul>
 
-      <!-- 3. MODULE 3D BARILLET INTERACTIF (FICHIER EXTERNE barillet-eta6498.js) -->
       <div class="barillet-studio-card" id="barillet-3d-section">
         <div class="barillet-studio-top">
           <div>
@@ -1865,7 +1835,6 @@
         </div>
       </div>
 
-      <!-- BLOCCO DI APPROFONDIMENTO TECNICO CON LA BARRA ORO A SINISTRA -->
       <div class="tech-doc-box">
         <h3>2.1 Généralités et Rôle de l'Accumulateur d'Énergie</h3>
         <p>Dans l'architecture d'un mouvement mécanique, l'énergie initiale est apportée par l'utilisateur lorsqu'il manipule la couronne de remontoir pour armer le ressort de barillet. Le système fonctionne ainsi comme un accumulateur d'énergie cinétique convertie en énergie potentielle élastique.</p>
@@ -1931,7 +1900,6 @@
         <div class="img-container"><img src="../01-03 Energie - Le Ressort (F4.4P46).jpg" alt="Fiche 01-03"></div>
       </details>
 
-      <!-- FUSÉE-CHAÎNE -->
       <div style="display: flex; gap: 20px; align-items: center; background: #fff; padding: 20px; border: 1px solid #dcdcdc; border-radius: 8px; margin-top: 25px; margin-bottom: 25px;">
         <div style="flex: 0 0 45%;">
           <img src="../fusee-chaine.png" alt="Système Fusée-Chaîne" style="width: 100%; height: auto; border-radius: 4px;">
@@ -1947,13 +1915,11 @@
           </ul>
         </div>
       </div>
-      
     </div> 
   </div> 
 
   <div id="continuous-stream-sentinel" aria-hidden="true" style="height: 1px; width: 100%;"></div>
 
-  <!-- Menu flottant à scomparsa en bas à droite : Freccetta + Accueil + Chapitres 1..12 + Liens 3D -->
   <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation flottante">
     <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Réduire / Afficher le menu">▶</button>
     <div class="mini-nav-panel" id="mini-nav-panel">
@@ -1969,7 +1935,6 @@
     </div>
   </nav>
 
-  <!-- Pop-up sottomenu Chapitres 1..12 -->
   <div class="chapters-popup-menu" id="chapters-popup-menu" role="region" aria-label="Liste des chapitres 1 à 12">
     <div class="chapters-popup-header">
       <span>Module 01 — Chapitres 1 à 12</span>
@@ -1993,7 +1958,6 @@
   
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
 
-  <!-- Script sélecteur de thème (Dark par défaut, bascule Light / Dark) -->
   <script>
     (function () {
       const STORAGE_KEY = 'ste_theme_mode';
@@ -2029,7 +1993,6 @@
     })();
   </script>
 
-  <!-- Script unico Three.js r160 -->
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -2195,11 +2158,6 @@
           cur = cur.parent;
         }
         return full;
-      }
-
-      function isBarrelAssemblyMesh(mesh) {
-        const h = getFullHierarchyName(mesh);
-        return /tamburo|tambour|barillet|barrel|bride\s*fix|gola\s*coperchio|corona.*80|couronne.*80|m015/i.test(h);
       }
 
       const TRAIN_SPECS_FR = [
@@ -2462,7 +2420,6 @@
 
       function selectTrainMesh(mesh) {
         clearTrainSelection();
-
         const info = resolveTrainComponentInfo(mesh);
         if (popupNameEl) popupNameEl.textContent = info.name;
         if (popupTeethEl) {
@@ -2478,13 +2435,10 @@
         if (popupMatEl) popupMatEl.textContent = info.material;
         if (popupRoleEl) popupRoleEl.textContent = info.role;
         if (popupEl) popupEl.classList.add('visible');
-
         highlightSingleMesh(mesh);
       }
 
-      if (popupCloseBtn) {
-        popupCloseBtn.addEventListener('click', clearTrainSelection);
-      }
+      if (popupCloseBtn) popupCloseBtn.addEventListener('click', clearTrainSelection);
 
       const trainLoader = new GLTFLoader();
       let trainModelStarted = false;
@@ -2494,18 +2448,14 @@
       function activateMobileTrainView(showBackButton) {
         document.documentElement.classList.remove('ste-mobile-chapter-mode');
         document.documentElement.classList.add('ste-mobile-train-only');
-        if (backBtnEl) {
-          backBtnEl.classList.toggle('visible-back', Boolean(showBackButton));
-        }
+        if (backBtnEl) backBtnEl.classList.toggle('visible-back', Boolean(showBackButton));
         resizeTrainViewer();
       }
 
       function returnToMobileChapterView() {
         document.documentElement.classList.remove('ste-mobile-train-only');
         document.documentElement.classList.add('ste-mobile-chapter-mode');
-        if (backBtnEl) {
-          backBtnEl.classList.remove('visible-back');
-        }
+        if (backBtnEl) backBtnEl.classList.remove('visible-back');
         const secEl = document.getElementById('train-3d-section');
         if (secEl) secEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
@@ -2526,68 +2476,61 @@
         }
         trainLoader.load(
           TRAIN_MODEL_URL,
-        (gltf) => {
-          const trainRoot = gltf.scene;
-          window.__trainRootRef = trainRoot;
+          (gltf) => {
+            const trainRoot = gltf.scene;
+            window.__trainRootRef = trainRoot;
 
-          // Su mobile orientiamo il treno già in verticale per sfruttare lo schermo portrait
-          if (isMobileMode) {
-            trainRoot.rotation.z = Math.PI / 2;
+            if (isMobileMode) {
+              trainRoot.rotation.z = Math.PI / 2;
+              trainRoot.updateMatrixWorld(true);
+            }
+
+            const box = new THREE.Box3().setFromObject(trainRoot);
+            const center = box.getCenter(new THREE.Vector3());
+            const size = box.getSize(new THREE.Vector3());
+            const maxDim = Math.max(size.x, size.y, size.z) || 1;
+
+            trainRoot.scale.setScalar((isMobileMode ? 2.85 : 3.3) / maxDim);
             trainRoot.updateMatrixWorld(true);
-          }
+            box.setFromObject(trainRoot);
+            box.getCenter(center);
+            trainRoot.position.sub(center);
 
-          const box = new THREE.Box3().setFromObject(trainRoot);
-          const center = box.getCenter(new THREE.Vector3());
-          const size = box.getSize(new THREE.Vector3());
-          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+            sceneTrain.add(trainRoot);
 
-          trainRoot.scale.setScalar((isMobileMode ? 2.85 : 3.3) / maxDim);
-          trainRoot.updateMatrixWorld(true);
-          box.setFromObject(trainRoot);
-          box.getCenter(center);
-          trainRoot.position.sub(center);
-
-          sceneTrain.add(trainRoot);
-
-          trainRoot.traverse((child) => {
-            if (child.isMesh) {
-              if (child.material) {
-                if ('roughness' in child.material && child.material.roughness < 0.34) {
-                  child.material.roughness = 0.34;
+            trainRoot.traverse((child) => {
+              if (child.isMesh) {
+                if (child.material) {
+                  if ('roughness' in child.material && child.material.roughness < 0.34) child.material.roughness = 0.34;
+                  if ('envMapIntensity' in child.material) child.material.envMapIntensity = 0.52;
+                  child.material.needsUpdate = true;
                 }
-                if ('envMapIntensity' in child.material) {
-                  child.material.envMapIntensity = 0.52;
-                }
-                child.material.needsUpdate = true;
+                trainPickableMeshes.push(child);
               }
-              trainPickableMeshes.push(child);
-            }
-          });
+            });
 
-          cameraTrain.position.copy(trainInitialCamPos);
-          controlsTrain.target.set(0, 0, 0);
-          controlsTrain.update();
+            cameraTrain.position.copy(trainInitialCamPos);
+            controlsTrain.target.set(0, 0, 0);
+            controlsTrain.update();
 
-          if (trainLoaderEl) {
-            trainLoaderEl.style.opacity = '0';
-            setTimeout(() => trainLoaderEl.remove(), 350);
-          }
-        },
-        (xhr) => {
-          if (trainLoaderText) {
-            if (xhr.lengthComputable && xhr.total > 0) {
-              const pct = Math.min(100, Math.max(0, Math.round((xhr.loaded / xhr.total) * 100)));
-              trainLoaderText.textContent = pct < 100 ? `Chargement en cours (${pct}%)...` : 'Finalisation du modèle...';
-            } else {
-              trainLoaderText.textContent = 'Chargement en cours...';
+            if (trainLoaderEl) {
+              trainLoaderEl.style.opacity = '0';
+              setTimeout(() => trainLoaderEl.remove(), 350);
             }
-          }
-        },
+          },
+          (xhr) => {
+            if (trainLoaderText) {
+              if (xhr.lengthComputable && xhr.total > 0) {
+                const pct = Math.min(100, Math.max(0, Math.round((xhr.loaded / xhr.total) * 100)));
+                trainLoaderText.textContent = pct < 100 ? `Chargement en cours (${pct}%)...` : 'Finalisation du modèle...';
+              } else {
+                trainLoaderText.textContent = 'Chargement en cours...';
+              }
+            }
+          },
           (err) => {
             console.error('Erreur chargement Train GLB:', err);
-            if (trainLoaderText) {
-              trainLoaderText.innerHTML = 'Erreur de chargement de "Train_fix.main_design.glb".';
-            }
+            if (trainLoaderText) trainLoaderText.innerHTML = 'Erreur de chargement de "Train_fix.main_design.glb".';
           }
         );
       }
@@ -2610,39 +2553,28 @@
       let trainDownPos = { x: 0, y: 0 };
 
       rendererTrain.domElement.addEventListener('pointerdown', (ev) => {
-        if (ev.button !== 0) return;
-        trainDownPos = { x: ev.clientX, y: ev.clientY };
+        if (ev.button === 0) trainDownPos = { x: ev.clientX, y: ev.clientY };
       });
 
       rendererTrain.domElement.addEventListener('pointerup', (ev) => {
-        if (ev.button !== 0) return;
-        const dist = Math.hypot(ev.clientX - trainDownPos.x, ev.clientY - trainDownPos.y);
-        if (dist > 6) return;
-
+        if (ev.button !== 0 || Math.hypot(ev.clientX - trainDownPos.x, ev.clientY - trainDownPos.y) > 6) return;
         if (trainPickableMeshes.length === 0) {
           clearTrainSelection();
           return;
         }
-
         const rect = rendererTrain.domElement.getBoundingClientRect();
         trainPointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
         trainPointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
-
         trainRaycaster.setFromCamera(trainPointer, cameraTrain);
         const hits = trainRaycaster.intersectObjects(trainPickableMeshes, false);
-        if (hits.length > 0) {
-          selectTrainMesh(hits[0].object);
-        } else {
-          clearTrainSelection();
-        }
+        if (hits.length > 0) selectTrainMesh(hits[0].object);
+        else clearTrainSelection();
       });
 
       document.addEventListener('pointerdown', (ev) => {
         if (!popupEl || !popupEl.classList.contains('visible')) return;
         if (popupEl.contains(ev.target)) return;
-        if (!trainContainer.contains(ev.target)) {
-          clearTrainSelection();
-        }
+        if (!trainContainer.contains(ev.target)) clearTrainSelection();
       });
 
       const autoRotateBtn = document.getElementById('train-autorotate-btn');
@@ -2664,18 +2596,11 @@
       }
 
       const fsBtn = document.getElementById('train-fullscreen-btn');
-
       function toggleTrainFullscreen() {
-        if (!document.fullscreenElement) {
-          trainContainer.requestFullscreen?.().catch((e) => console.warn(e));
-        } else {
-          document.exitFullscreen?.();
-        }
+        if (!document.fullscreenElement) trainContainer.requestFullscreen?.().catch((e) => console.warn(e));
+        else document.exitFullscreen?.();
       }
-
-      if (fsBtn) {
-        fsBtn.addEventListener('click', toggleTrainFullscreen);
-      }
+      if (fsBtn) fsBtn.addEventListener('click', toggleTrainFullscreen);
 
       function resizeTrainViewer() {
         if (!trainContainer) return;
@@ -2684,13 +2609,11 @@
           fsBtn.textContent = isFs ? '✕ Quitter' : '⛶ Plein Écran';
           fsBtn.classList.toggle('active', isFs);
         }
-
         const w = trainContainer.clientWidth || window.innerWidth;
         const h = trainContainer.clientHeight || window.innerHeight;
         cameraTrain.aspect = w / h;
         cameraTrain.updateProjectionMatrix();
         rendererTrain.setSize(w, h);
-
         if (isMobileMode && window.__trainRootRef) {
           window.__trainRootRef.rotation.z = Math.PI / 2;
           window.__trainRootRef.updateMatrixWorld(true);
@@ -2708,18 +2631,13 @@
       animateTrain();
     }
 
-    // Fullscreen sulla stessa pagina per la finestra Vue Éclatée ETA 6498-1
     const etaCard = document.getElementById('eta-6498-section');
     const etaFsBtn = document.getElementById('eta-fullscreen-btn');
     if (etaCard && etaFsBtn) {
       etaFsBtn.addEventListener('click', () => {
-        if (document.fullscreenElement !== etaCard) {
-          etaCard.requestFullscreen?.().catch((e) => console.warn(e));
-        } else {
-          document.exitFullscreen?.();
-        }
+        if (document.fullscreenElement !== etaCard) etaCard.requestFullscreen?.().catch((e) => console.warn(e));
+        else document.exitFullscreen?.();
       });
-
       document.addEventListener('fullscreenchange', () => {
         const isFs = document.fullscreenElement === etaCard;
         etaFsBtn.textContent = isFs ? '✕ Quitter' : '⛶ Plein Écran';
@@ -2728,18 +2646,13 @@
       });
     }
 
-    // Fullscreen sulla stessa pagina per la finestra Mouvement Animé & Rayons X ETA 6498-1
     const atlasCard = document.getElementById('atlas-cinematique-section');
     const atlasFsBtn = document.getElementById('atlas-fullscreen-btn');
     if (atlasCard && atlasFsBtn) {
       atlasFsBtn.addEventListener('click', () => {
-        if (document.fullscreenElement !== atlasCard) {
-          atlasCard.requestFullscreen?.().catch((e) => console.warn(e));
-        } else {
-          document.exitFullscreen?.();
-        }
+        if (document.fullscreenElement !== atlasCard) atlasCard.requestFullscreen?.().catch((e) => console.warn(e));
+        else document.exitFullscreen?.();
       });
-
       document.addEventListener('fullscreenchange', () => {
         const isFs = document.fullscreenElement === atlasCard;
         atlasFsBtn.textContent = isFs ? '✕ Quitter' : '⛶ Plein Écran';
@@ -2749,10 +2662,8 @@
     }
   </script>
 
-  <!-- Script menu flottante a scomparsa + sottomenu capitoli 1..12 -->
   <script>
     (function () {
-
       const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
       const miniNav = document.getElementById('floating-mini-nav');
       const navToggleBtn = document.getElementById('mini-nav-toggle');
@@ -2818,9 +2729,7 @@
 
       document.addEventListener('click', function (ev) {
         if (!chaptersPopup || !chaptersPopup.classList.contains('open')) return;
-        if (!chaptersPopup.contains(ev.target) && ev.target !== chaptersBtn) {
-          closeChaptersMenu();
-        }
+        if (!chaptersPopup.contains(ev.target) && ev.target !== chaptersBtn) closeChaptersMenu();
       });
 
       window.addEventListener('scroll', updateMiniNav, { passive: true });
@@ -2829,11 +2738,8 @@
     })();
   </script>
 
-  <!-- Motore di lettura continua (disattivato in modalità mobile solo-treno per tenere la pagina leggera e pulita) -->
   <script>
     (function () {
-      if (window.__STE_IS_MOBILE__) return;
-
       const PARTS = [
         { file: '_001B-Mouvement_Manuel.html' },
         { file: '_001C-Mouvement_Manuel.html' },
@@ -2907,7 +2813,6 @@
           const doc = parser.parseFromString(htmlText, 'text/html');
 
           const incomingBody = doc.querySelector('#course-content-area') || doc.querySelector('.handwritten-body');
-
           if (!incomingBody) {
             nextIndex++;
             isLoading = false;
@@ -2957,9 +2862,7 @@
       if ('IntersectionObserver' in window && sentinel) {
         const observer = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              loadNextPart();
-            }
+            if (entry.isIntersecting) loadNextPart();
           });
         }, { rootMargin: '600px 0px' });
         observer.observe(sentinel);
