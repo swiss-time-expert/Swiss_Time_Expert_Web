@@ -55,6 +55,42 @@
     .tech-doc-box h3:first-child { margin-top: 0; }
     .tech-doc-box h4 { color: #2980b9; margin-top: 15px; font-size: 1.05em; }
 
+    /* Mobile optimization for 3D escapement controls (prevents invasive overlays) */
+    @media (max-width: 768px) {
+      #escapement-model {
+        height: 300px !important;
+      }
+      #canvas-container-escapement {
+        height: 360px !important;
+      }
+      #canvas-container-escapement .esc-hud-dock {
+        bottom: 8px !important;
+        left: 8px !important;
+        right: 8px !important;
+        transform: none !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        justify-content: flex-start !important;
+        padding: 5px 8px !important;
+        gap: 5px !important;
+        max-width: none !important;
+        scrollbar-width: none !important;
+      }
+      #canvas-container-escapement .esc-hud-dock::-webkit-scrollbar {
+        display: none !important;
+      }
+      #canvas-container-escapement .esc-btn {
+        padding: 5px 9px !important;
+        font-size: 0.72rem !important;
+        flex: 0 0 auto !important;
+      }
+      #canvas-container-escapement .esc-hud-sep,
+      #esc-fullscreen-btn {
+        display: none !important;
+      }
+    }
+
     /* Mobile Table Optimization & Dark Atelier Theme */
     .table-responsive {
       width: 100%;
@@ -492,7 +528,7 @@
       </p>
 
       <div class="img-always-visible">
-        <img src="../Balancier-spiral_parties_2.jpg" alt="Detailed anatomy of the balance-spring and its components">
+        <img src="../organreglanten.jpeg" alt="Detailed anatomy of the regulating organ: Stud, Regulator, Collet, Pivot, Hairspring, Balance rim, Balance arm, Double roller, Impulse jewel" style="width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #263652; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);">
         <div class="img-caption">📷 WORKSHOP TECHNICAL TABLE — Functional anatomy of the regulator and balance-spring assembly.</div>
       </div>
 
