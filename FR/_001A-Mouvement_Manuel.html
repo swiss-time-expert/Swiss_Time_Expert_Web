@@ -1665,6 +1665,36 @@
         .ste-title { font-size: 1.05rem; font-weight: bold; color: #1a365d; margin: 0 0 10px 0; line-height: 1.25; }
         .ste-text { font-size: 0.85rem; line-height: 1.55; color: #333; margin: 0; text-align: left; }
         @media (max-width: 768px) { .ste-grid { grid-template-columns: 1fr; gap: 15px; } }
+        a.ste-card {
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          border: 2px solid #d4af37 !important;
+          border-radius: 8px;
+          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(212, 175, 55, 0.25);
+          transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+        }
+        a.ste-card:hover,
+        a.ste-card:focus-visible {
+          transform: translateY(-8px) scale(1.03);
+          border-color: #ffd43b !important;
+          background-color: #fffdf5;
+          box-shadow: 0 18px 34px rgba(0, 0, 0, 0.32), 0 0 22px rgba(212, 175, 55, 0.55);
+          outline: none;
+        }
+        .ste-card-ref {
+          margin-top: auto;
+          padding-top: 12px;
+          font-size: 0.8rem;
+          font-weight: 800;
+          color: #9a6b00;
+          letter-spacing: 0.02em;
+          transition: transform 0.22s ease, color 0.22s ease;
+        }
+        a.ste-card:hover .ste-card-ref {
+          color: #b8860b;
+          transform: translateX(3px);
+        }
       </style>
 
       <!-- 1. MODELLO 3D INTERATTIVO DEL TRENO IN ALTO -->
@@ -1719,26 +1749,30 @@
         </div>
         
         <div class="ste-grid">
-          <div class="ste-card">
+          <a href="#p1" data-jump-part="0" class="ste-card">
             <div class="ste-step">Étape 1 : Énergie</div>
             <h3 class="ste-title">Le Ressort &amp; Le Barillet</h3>
             <p class="ste-text">Le moteur de la montre. Le ressort-moteur, logé à l'intérieur du tambour (1), emmagasine l'énergie mécanique lors de l'armage.</p>
-          </div>
-          <div class="ste-card">
+            <div class="ste-card-ref">Chap. 1–4 →</div>
+          </a>
+          <a href="_001B-Mouvement_Manuel.html#p5" data-jump-part="0" class="ste-card">
             <div class="ste-step">Étape 2 : Transmission</div>
             <h3 class="ste-title">Le Rouage de Finissage</h3>
             <p class="ste-text">La démultiplication de la force. Le train d'engrenages (2) achemine l'énergie.</p>
-          </div>
-          <div class="ste-card">
+            <div class="ste-card-ref">Chap. 5–6 →</div>
+          </a>
+          <a href="_001C-Mouvement_Manuel.html#p7" data-jump-part="1" class="ste-card">
             <div class="ste-step">Étape 3 : Distribution</div>
             <h3 class="ste-title">L'Échappement</h3>
             <p class="ste-text">Le convertisseur cinématique. La roue d'échappement (3) transforme le mouvement rotatif continu en impulsions.</p>
-          </div>
-          <div class="ste-card">
+            <div class="ste-card-ref">Chap. 7 →</div>
+          </a>
+          <a href="_001C-Mouvement_Manuel.html#p8" data-jump-part="1" class="ste-card">
             <div class="ste-step">Étape 4 : Régulation</div>
             <h3 class="ste-title">L'Oscillateur</h3>
             <p class="ste-text">Le cœur isochrone. L'ensemble balancier-spiral (4) dicte le rythme absolu.</p>
-          </div>
+            <div class="ste-card-ref">Chap. 8–12 →</div>
+          </a>
         </div>
       </div>
 
@@ -3138,8 +3172,10 @@
       document.addEventListener('click', async function (ev) {
         const link = ev.target.closest('a[data-jump-part]');
         if (!link) return;
-        const hash = link.getAttribute('href');
-        if (!hash || !hash.startsWith('#')) return;
+        const rawHref = link.getAttribute('href') || '';
+        const hashIdx = rawHref.indexOf('#');
+        if (hashIdx === -1) return;
+        const hash = rawHref.slice(hashIdx);
 
         const popupEl = document.getElementById('chapters-popup-menu');
         const chapBtn = document.getElementById('chapters-menu-btn');
