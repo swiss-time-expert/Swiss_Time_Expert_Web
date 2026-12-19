@@ -1673,14 +1673,21 @@
           border-radius: 8px;
           box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(212, 175, 55, 0.25);
           transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+          -webkit-tap-highlight-color: transparent;
         }
-        a.ste-card:hover,
-        a.ste-card:focus-visible {
-          transform: translateY(-8px) scale(1.03);
+        @media (hover: hover) and (pointer: fine) {
+          a.ste-card:hover,
+          a.ste-card:focus-visible {
+            transform: translateY(-8px) scale(1.03);
+            border-color: #ffd43b !important;
+            background-color: #fffdf5;
+            box-shadow: 0 18px 34px rgba(0, 0, 0, 0.32), 0 0 22px rgba(212, 175, 55, 0.55);
+            outline: none;
+          }
+        }
+        a.ste-card:active {
+          transform: scale(0.98);
           border-color: #ffd43b !important;
-          background-color: #fffdf5;
-          box-shadow: 0 18px 34px rgba(0, 0, 0, 0.32), 0 0 22px rgba(212, 175, 55, 0.55);
-          outline: none;
         }
         .ste-card-ref {
           margin-top: auto;
@@ -3177,6 +3184,14 @@
         if (hashIdx === -1) return;
         const hash = rawHref.slice(hashIdx);
 
+        // Sempre preveniamo la navigazione rigida quando siamo su _001A per gestire scroll e mobile correttamente
+        ev.preventDefault();
+        link.blur();
+
+        // Sblocchiamo eventuali stati di overflow:hidden rimasti attivi su mobile
+        document.documentElement.classList.remove('ste-mobile-train-only');
+        document.body.style.overflow = '';
+
         const popupEl = document.getElementById('chapters-popup-menu');
         const chapBtn = document.getElementById('chapters-menu-btn');
         if (popupEl) popupEl.classList.remove('open');
@@ -3184,16 +3199,20 @@
 
         let targetEl = document.querySelector(hash);
         if (!targetEl) {
-          ev.preventDefault();
           const neededIndex = Number(link.getAttribute('data-jump-part') || 0);
           await window.__steLoadUpToPart(neededIndex);
           targetEl = document.querySelector(hash);
-          if (targetEl) {
-            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          } else {
-            const fallbackFile = PARTS[neededIndex] ? PARTS[neededIndex].file : '_001B-Mouvement_Manuel.html';
-            window.location.href = fallbackFile + hash;
+        }
+
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (history.replaceState) {
+            history.replaceState(null, '', hash);
           }
+        } else {
+          const neededIndex = Number(link.getAttribute('data-jump-part') || 0);
+          const fallbackFile = PARTS[neededIndex] ? PARTS[neededIndex].file : '_001B-Mouvement_Manuel.html';
+          window.location.href = fallbackFile + hash;
         }
       });
     })();
