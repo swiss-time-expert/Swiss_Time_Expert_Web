@@ -277,38 +277,70 @@
     }
     @keyframes escSpin { to { transform: rotate(360deg); } }
 
-    /* Ottimizzazione mobile per i controlli 3D Échappement (evita tasti invasivi sovrapposti) */
+    /* Tasto Home nascosto su desktop e visibile solo in fullscreen mobile */
+    #esc-home-btn {
+      display: none !important;
+      text-decoration: none !important;
+    }
+
+    /* Fullscreen fallback CSS (compatibilità iOS Safari e mobile) */
+    #canvas-container-escapement.esc-mobile-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      z-index: 9999 !important;
+      border-radius: 0 !important;
+      border: none !important;
+      margin: 0 !important;
+    }
+
+    /* Ottimizzazione mobile pulita per i controlli 3D Échappement */
     @media (max-width: 768px) {
       #canvas-container-escapement {
         height: 360px !important;
       }
       #canvas-container-escapement .esc-hud-dock {
-        bottom: 8px !important;
-        left: 8px !important;
-        right: 8px !important;
-        transform: none !important;
+        bottom: 12px !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
         flex-wrap: nowrap !important;
-        overflow-x: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-        justify-content: flex-start !important;
-        padding: 5px 8px !important;
-        gap: 5px !important;
-        max-width: none !important;
-        scrollbar-width: none !important;
+        justify-content: center !important;
+        padding: 6px 10px !important;
+        gap: 8px !important;
+        max-width: calc(100% - 20px) !important;
       }
-      #canvas-container-escapement .esc-hud-dock::-webkit-scrollbar {
-        display: none !important;
-      }
-      #canvas-container-escapement .esc-btn {
-        padding: 5px 9px !important;
-        font-size: 0.72rem !important;
-        flex: 0 0 auto !important;
-      }
-      #canvas-container-escapement .esc-hud-sep {
+      /* In vista normale mobile: mostra SOLO Plein Écran */
+      #canvas-container-escapement .esc-hud-dock .esc-btn:not(#esc-fullscreen-btn),
+      #canvas-container-escapement .esc-hud-dock .esc-hud-sep {
         display: none !important;
       }
       #esc-fullscreen-btn {
-        display: none !important;
+        display: inline-flex !important;
+        padding: 7px 14px !important;
+        font-size: 0.8rem !important;
+      }
+
+      /* Una volta in Plein Écran su mobile: mostra SOLO Exit e Home */
+      #canvas-container-escapement.esc-mobile-fullscreen .esc-hud-dock,
+      #canvas-container-escapement:fullscreen .esc-hud-dock,
+      #canvas-container-escapement:-webkit-full-screen .esc-hud-dock {
+        bottom: auto !important;
+        top: calc(env(safe-area-inset-top, 12px) + 12px) !important;
+        left: auto !important;
+        right: 12px !important;
+        transform: none !important;
+        background: rgba(13, 19, 31, 0.92) !important;
+        padding: 6px 8px !important;
+        gap: 8px !important;
+      }
+      #canvas-container-escapement.esc-mobile-fullscreen #esc-home-btn,
+      #canvas-container-escapement:fullscreen #esc-home-btn,
+      #canvas-container-escapement:-webkit-full-screen #esc-home-btn {
+        display: inline-flex !important;
+        color: #ffd43b !important;
+        border-color: #d4af37 !important;
       }
     }
 
@@ -676,6 +708,7 @@
             <span class="esc-hud-sep"></span>
             <button type="button" class="esc-btn" id="esc-reset-btn" title="Recentrer la vue">Centrer</button>
             <button type="button" class="esc-btn" id="esc-fullscreen-btn" title="Plein écran">⛶ Plein Écran</button>
+            <a href="index.html" class="esc-btn" id="esc-home-btn" title="Accueil">🏠 Home</a>
           </div>
         </div>
 
@@ -1114,18 +1147,40 @@
         controls.update();
       });
 
+      function isMobileEscFs() {
+        return escContainer.classList.contains('esc-mobile-fullscreen');
+      }
+
       fsBtn?.addEventListener('click', () => {
-        if (!document.fullscreenElement) {
-          escContainer.requestFullscreen?.().catch((e) => console.warn(e));
-        } else {
+        const isNativeFs = Boolean(document.fullscreenElement === escContainer);
+        if (isNativeFs) {
           document.exitFullscreen?.();
+          return;
+        }
+        if (isMobileEscFs()) {
+          escContainer.classList.remove('esc-mobile-fullscreen');
+          document.body.style.overflow = '';
+          onResize();
+          return;
+        }
+        const isMobileViewport = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+        if (isMobileViewport || !escContainer.requestFullscreen) {
+          escContainer.classList.add('esc-mobile-fullscreen');
+          document.body.style.overflow = 'hidden';
+          onResize();
+        } else {
+          escContainer.requestFullscreen().catch(() => {
+            escContainer.classList.add('esc-mobile-fullscreen');
+            document.body.style.overflow = 'hidden';
+            onResize();
+          });
         }
       });
 
       function onResize() {
-        const isFs = Boolean(document.fullscreenElement);
+        const isFs = Boolean(document.fullscreenElement === escContainer || isMobileEscFs());
         if (fsBtn) {
-          fsBtn.textContent = isFs ? '✕ Quitter' : '⛶ Plein Écran';
+          fsBtn.textContent = isFs ? '✕ Exit' : '⛶ Plein Écran';
           fsBtn.classList.toggle('active', isFs);
         }
         const w = escContainer.clientWidth || window.innerWidth;
