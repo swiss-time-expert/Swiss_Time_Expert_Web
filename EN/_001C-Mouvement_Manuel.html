@@ -3,32 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert — Distribution, Swiss Lever Escapement &amp; Regulating Organ</title>
+  <title>Swiss Time Expert — Distribution, Lever Escapement & Regulating Organ</title>
   
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="stylesheet" href="../_stile.css">
   
   <style>
-    /* Forced alignment to synchronize Header, Notebook and Footer during zoom */
-    .header-card, .notebook-container, .btn-nav-row, footer {
+    /* Allineamento forzato per sincronizzare Header e Notebook durante lo zoom */
+    .header-card, .notebook-container {
       max-width: 1100px !important;
-      margin-left: auto !important;
-      margin-right: auto !important;
+      margin: 0 auto !important;
       width: 100%;
       box-sizing: border-box;
     }
-    footer {
-      padding-left: 12px;
-      padding-right: 12px;
-    }
 
-    /* Language Switcher Styles */
+    /* Stili per le Lingue */
     .lang-switcher { display: flex; gap: 8px; margin-right: 15px; }
     .lang-btn { background: rgba(255,255,255,0.15); color: #fff; text-decoration: none; padding: 5px 12px; border-radius: 6px; font-weight: 700; font-size: 9pt; border: 1px solid rgba(255,255,255,0.3); transition: all 0.2s; }
     .lang-btn:hover { background: rgba(255,255,255,0.3); }
     .lang-btn.active { background: #d9534f; border-color: #d9534f; box-shadow: 0 0 10px rgba(217, 83, 79, 0.5); pointer-events: none; }
 
-    /* Dropdown Menu */
+    /* Menu a Tendina */
     .dropdown { position: relative; display: inline-block; margin-right: 15px; }
     .dropbtn { background: rgba(255,255,255,0.15); color: #fff; text-decoration: none; padding: 6px 14px; border-radius: 6px; font-weight: 700; font-size: 10pt; border: 1px solid rgba(255,255,255,0.3); cursor: pointer; transition: all 0.2s; }
     .dropbtn:hover { background: rgba(255,255,255,0.3); }
@@ -38,7 +33,7 @@
     .dropdown-content a:hover { background-color: #e2e6ea; border-radius: 6px; color: #d9534f; }
     .dropdown:hover .dropdown-content { display: block; }
 
-    /* Technical documentation box with gold left border */
+    /* Box di approfondimento con barra oro a sinistra */
     .tech-doc-box { 
       background: #f8f9fa; 
       border-left: 5px solid #b8860b; 
@@ -54,59 +49,61 @@
     .tech-doc-box h3 { color: #1a365d; margin-top: 20px; font-size: 1.15em; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
     .tech-doc-box h3:first-child { margin-top: 0; }
     .tech-doc-box h4 { color: #2980b9; margin-top: 15px; font-size: 1.05em; }
+    .formula-math { font-family: monospace; background: #eef2f7; padding: 4px 8px; border-radius: 4px; display: inline-block; font-weight: bold; color: #1a365d; }
 
-    /* Mobile optimization for 3D escapement controls (prevents invasive overlays) */
-    @media (max-width: 768px) {
-      #escapement-model {
-        height: 300px !important;
-      }
-      #canvas-container-escapement {
-        height: 360px !important;
-      }
-      #canvas-container-escapement .esc-hud-dock {
-        bottom: 8px !important;
-        left: 8px !important;
-        right: 8px !important;
-        transform: none !important;
-        flex-wrap: nowrap !important;
-        overflow-x: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-        justify-content: flex-start !important;
-        padding: 5px 8px !important;
-        gap: 5px !important;
-        max-width: none !important;
-        scrollbar-width: none !important;
-      }
-      #canvas-container-escapement .esc-hud-dock::-webkit-scrollbar {
-        display: none !important;
-      }
-      #canvas-container-escapement .esc-btn {
-        padding: 5px 9px !important;
-        font-size: 0.72rem !important;
-        flex: 0 0 auto !important;
-      }
-      #canvas-container-escapement .esc-hud-sep,
-      #esc-fullscreen-btn {
-        display: none !important;
-      }
-    }
-
-    /* Mobile Table Optimization & Dark Atelier Theme */
+    /* Ottimizzazione Tabella Mobile */
     .table-responsive {
       width: 100%;
       max-width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       margin: 20px 0;
+      border: 1px solid #dcdcdc;
+      border-radius: 6px;
+      background: #fff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+    }
+
+    .table-custom, .timeline-table {
+      width: 100%;
+      min-width: 580px;
+      margin: 0 !important;
+    }
+
+    /* Stile Pulsante Atelier / Test */
+    .atelier-btn {
+      display: inline-block;
+      background: #1a365d;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.95em;
+      margin-top: 15px;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .atelier-btn:hover {
+      background: #b8860b;
+      transform: translateY(-1px);
+    }
+
+    /* Allineamento sincronizzato con il resto del capitolo */
+    .header-card, .notebook-container, footer {
+      max-width: 1100px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* Dark Atelier per tabelle e box interni chiari in _001C */
+    .table-responsive {
       background: #0d131f !important;
       border: 1px solid #d4af37 !important;
       border-radius: 10px !important;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35) !important;
-    }
-    .table-custom {
-      width: 100%;
-      min-width: 580px;
-      margin: 0 !important;
     }
     .table-responsive .table-custom th {
       background: #19253c !important;
@@ -121,12 +118,6 @@
     .table-responsive .table-custom tr:nth-child(even) td {
       background: #131c2e !important;
     }
-    html[data-theme="light"] .table-responsive {
-      background: #ffffff !important;
-      border-color: #b8860b !important;
-    }
-
-    /* Dark Atelier contrast for inner cards and formulas */
     .tech-doc-box div[style*="background: #fff"],
     .tech-doc-box div[style*="background:#fff"] {
       background: #131c2e !important;
@@ -139,43 +130,223 @@
     .tech-doc-box div[style*="background: #fff"] span[style*="font-size: 13px"] {
       color: #cbd5e1 !important;
     }
+    html[data-theme="light"] .table-responsive {
+      background: #ffffff !important;
+      border-color: #b8860b !important;
+    }
     html[data-theme="light"] .tech-doc-box div[style*="background: #fff"],
     html[data-theme="light"] .tech-doc-box div[style*="background:#fff"] {
       background: #ffffff !important;
       color: #1e293b !important;
     }
-    .formula-math {
-      font-family: monospace;
-      font-weight: bold;
-      display: inline-block;
-      padding: 4px 10px;
+
+    /* Visualizzatore 3D Échappement — Dark Atelier */
+    .esc-studio-card {
       background: #0d131f !important;
-      color: #ffd43b !important;
-      border: 1px solid rgba(212, 175, 55, 0.35) !important;
+      border: 1px solid #24324a !important;
+      border-radius: 10px !important;
+      padding: 16px !important;
+      margin: 24px 0 !important;
+      box-shadow: 0 10px 28px rgba(10, 18, 32, 0.35) !important;
+      color: #f1f5f9 !important;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    }
+    .esc-studio-header {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 10px !important;
+      margin-bottom: 12px !important;
+    }
+    .esc-studio-title {
+      margin: 0 !important;
+      font-size: 1.05rem !important;
+      font-weight: 700 !important;
+      color: #f3c64f !important;
+      border: none !important;
+      padding: 0 !important;
+    }
+    .esc-studio-hint {
+      margin: 3px 0 0 0 !important;
+      font-size: 0.8rem !important;
+      color: #cbd5e1 !important;
+    }
+    #canvas-container-escapement {
+      width: 100% !important;
+      height: 500px !important;
+      background: radial-gradient(circle at center, #1b263b 0%, #090d16 100%) !important;
+      border-radius: 8px !important;
+      border: 1px solid #1e293b !important;
+      position: relative !important;
+      overflow: hidden !important;
+    }
+    #canvas-container-escapement.mode-pan { cursor: grab !important; }
+    #canvas-container-escapement.mode-pan:active { cursor: grabbing !important; }
+    #canvas-container-escapement:fullscreen,
+    #canvas-container-escapement:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      border-radius: 0 !important;
+      border: none !important;
+    }
+    #canvas-container-escapement .esc-hud-dock {
+      position: absolute !important;
+      bottom: 14px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 6px !important;
+      width: auto !important;
+      background: rgba(13, 19, 31, 0.88) !important;
+      backdrop-filter: blur(8px) !important;
+      border: 1px solid rgba(212, 175, 55, 0.45) !important;
+      border-radius: 10px !important;
+      padding: 7px 10px !important;
+      z-index: 25 !important;
+      max-width: calc(100% - 24px) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+    }
+    #canvas-container-escapement .esc-hud-sep {
+      width: 1px !important;
+      height: 20px !important;
+      background: rgba(148, 163, 184, 0.25) !important;
+      margin: 0 2px !important;
+    }
+    #canvas-container-escapement .esc-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: auto !important;
+      background: rgba(30, 41, 59, 0.92) !important;
+      color: #f8fafc !important;
+      border: 1px solid #3b4c66 !important;
+      padding: 6px 11px !important;
       border-radius: 6px !important;
+      font-size: 0.8rem !important;
+      font-weight: 600 !important;
+      line-height: 1.2 !important;
+      cursor: pointer !important;
+      user-select: none !important;
+      white-space: nowrap !important;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s !important;
+    }
+    #canvas-container-escapement .esc-btn:hover {
+      background: #2c3e55 !important;
+      border-color: #d4af37 !important;
+    }
+    #canvas-container-escapement .esc-btn:active { transform: scale(0.96) !important; }
+    #canvas-container-escapement .esc-btn.active {
+      background: #b8860b !important;
+      border-color: #f3c64f !important;
+      color: #ffffff !important;
+    }
+    .esc-studio-caption {
+      text-align: center;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin: 10px 0 0 0;
+      font-style: italic;
+    }
+    #esc-loader {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 30;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: opacity 0.35s ease;
+    }
+    .esc-spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(255,255,255,0.15);
+      border-top-color: #ffd43b;
+      border-radius: 50%;
+      animation: escSpin 0.85s linear infinite;
+      margin-bottom: 10px;
+    }
+    @keyframes escSpin { to { transform: rotate(360deg); } }
+
+    /* Tasto Home nascosto su desktop e visibile solo in fullscreen mobile */
+    #esc-home-btn {
+      display: none !important;
+      text-decoration: none !important;
     }
 
-    /* Atelier / Test Button Style */
-    .atelier-btn {
-      display: inline-block;
-      background: #1a365d;
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 0.95em;
-      margin-top: 15px;
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      transition: background 0.2s, transform 0.1s;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-    }
-    .atelier-btn:hover {
-      background: #b8860b;
-      transform: translateY(-1px);
+    /* Fullscreen fallback CSS (compatibilità iOS Safari e mobile) */
+    #canvas-container-escapement.esc-mobile-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      z-index: 9999 !important;
+      border-radius: 0 !important;
+      border: none !important;
+      margin: 0 !important;
     }
 
-    /* Balanced Header */
+    /* Ottimizzazione mobile pulita per i controlli 3D Échappement */
+    @media (max-width: 768px) {
+      #canvas-container-escapement {
+        height: 360px !important;
+      }
+      #canvas-container-escapement .esc-hud-dock {
+        bottom: 12px !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        padding: 6px 10px !important;
+        gap: 8px !important;
+        max-width: calc(100% - 20px) !important;
+      }
+      /* In vista normale mobile: mostra SOLO Plein Écran */
+      #canvas-container-escapement .esc-hud-dock .esc-btn:not(#esc-fullscreen-btn),
+      #canvas-container-escapement .esc-hud-dock .esc-hud-sep {
+        display: none !important;
+      }
+      #esc-fullscreen-btn {
+        display: inline-flex !important;
+        padding: 7px 14px !important;
+        font-size: 0.8rem !important;
+      }
+
+      /* Una volta in Plein Écran su mobile: mostra SOLO Exit e Home */
+      #canvas-container-escapement.esc-mobile-fullscreen .esc-hud-dock,
+      #canvas-container-escapement:fullscreen .esc-hud-dock,
+      #canvas-container-escapement:-webkit-full-screen .esc-hud-dock {
+        bottom: auto !important;
+        top: calc(env(safe-area-inset-top, 12px) + 12px) !important;
+        left: auto !important;
+        right: 12px !important;
+        transform: none !important;
+        background: rgba(13, 19, 31, 0.92) !important;
+        padding: 6px 8px !important;
+        gap: 8px !important;
+      }
+      #canvas-container-escapement.esc-mobile-fullscreen #esc-home-btn,
+      #canvas-container-escapement:fullscreen #esc-home-btn,
+      #canvas-container-escapement:-webkit-full-screen #esc-home-btn {
+        display: inline-flex !important;
+        color: #ffd43b !important;
+        border-color: #d4af37 !important;
+      }
+    }
+
+    /* =========================================================================
+       TESTATA BILANCIATA (TITOLI A SX, LOGO + COMANDI A DX) & RESPONSIVE
+       ========================================================================= */
     .header-card {
       display: flex !important;
       flex-direction: row !important;
@@ -251,7 +422,47 @@
     }
 
     /* =========================================================================
-       COLLAPSIBLE FLOATING MENU (BOTTOM-RIGHT): ARROW TOGGLE + HOME + 1..12 + 3D
+       CONTRASTO DARK ATELIER SU SCHEDE, TABELLE E FORMULE (INCLUSO CAP. 10)
+       ========================================================================= */
+    .formula-math {
+      display: block !important;
+      margin: 8px 0 !important;
+      padding: 7px 12px !important;
+      line-height: 1.4 !important;
+      background: #0d131f !important;
+      color: #ffd43b !important;
+      border: 1px solid rgba(212, 175, 55, 0.35) !important;
+      border-radius: 6px !important;
+    }
+
+    .spiral-profile-card {
+      display: flex !important;
+      align-items: center !important;
+      gap: 24px !important;
+      flex-wrap: wrap !important;
+      background: #131c2e !important;
+      border: 1px solid #263652 !important;
+      border-left: 4px solid #d4af37 !important;
+      border-radius: 8px !important;
+      padding: 20px !important;
+      margin: 18px 0 24px 0 !important;
+      color: #e2e8f0 !important;
+    }
+    .spiral-profile-card li {
+      color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] .spiral-profile-card {
+      background: #ffffff !important;
+      border-color: #dcdcdc !important;
+      border-left-color: #b8860b !important;
+      color: #1e293b !important;
+    }
+    html[data-theme="light"] .spiral-profile-card li {
+      color: #1e293b !important;
+    }
+
+    /* =========================================================================
+       MENU FLOTTANTE A SCOMPARSA IN BASSO A DESTRA: FRECCETTA + HOME + 1..12 + 3D
        ========================================================================= */
     .floating-mini-nav {
       position: fixed;
@@ -334,7 +545,7 @@
       margin: 2px 0;
     }
 
-    /* Chapters 1..12 Popup Submenu */
+    /* Pop-up sottomenu Capitoli 1..12 */
     .chapters-popup-menu {
       position: fixed;
       right: 175px;
@@ -413,16 +624,16 @@
 </head>
 <body>
 
-  <!-- ================= TWO-COLUMN HEADER ================= -->
+  <!-- ================= HEADER A DUE COLONNE ================= -->
   <div class="header-card">
     <div class="header-left-block">
       <div class="badge">Haute Horlogerie — Federal Diploma</div>
-      <h1>1C. Distribution and Regulation: The Swiss Lever Escapement</h1>
-      <p class="subtitle">Watchmaking Expertise Course — Distribution &amp; Regulation</p>
+      <h1>Manual-Winding Movement</h1>
+      <p class="subtitle">Watchmaking Expertise Course — Distribution, Escapement &amp; Regulation</p>
     </div>
 
     <div class="header-right-block">
-      <a href="index.html" class="header-logo-link" title="Swiss Time Expert Home">
+      <a href="index.html" class="header-logo-link" title="Accueil Swiss Time Expert">
         <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
       </a>
 
@@ -433,19 +644,19 @@
           <a href="../DE/_001C-Mouvement_Manuel.html" class="lang-btn">DE</a>
         </div>
 
-        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Switch between dark and light theme">Light</button>
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle between dark and light theme">Light</button>
 
         <div class="dropdown">
           <button class="dropbtn">☰ Menu</button>
           <div class="dropdown-content">
-            <a href="_001A-Mouvement_Manuel.html">1. The Manual-Winding Movement</a>
-            <a href="_002-la-montre-automatique.html">2. The Automatic Watch</a>
+            <a href="_001A-Mouvement_Manuel.html">1. Manual-Winding Movement</a>
+            <a href="_002-la-montre-automatique.html">2. Automatic Watch</a>
             <a href="_003-Horloge_Electronique.html">3. Electronic Clock &amp; Quartz</a>
             <a href="_004-Complications.html">4. Complications</a>
             <a href="_005-Familles_Matieres.html">5. Material Families</a>
             <a href="_006-Fhasses_Fabrication.html">6. Manufacturing Phases &amp; Technologies</a>
-            <a href="_007-Habillage.html">7. Watch Exterior (Casing)</a>
-            <a href="_008-Histoire_Mesure_Temps.html">8. History of Time Measurement</a>
+            <a href="_007-Habillage.html">7. Watch Case &amp; Exterior</a>
+            <a href="_008-Histoire_Mesure_Temps.html">8. History of Timekeeping</a>
           </div>
         </div>
       </div>
@@ -457,266 +668,544 @@
     
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Module 01: Escapement &amp; Regulator</h2>
+        <h2 class="handwritten-heading">Distribution &amp; Regulation: Escapement and Balance-Hairspring</h2>
       </div>
-      <div class="tag-chic">✍️ Lecture Notes &amp; Diagrams</div>
+      <div class="tag-chic">✍️ Course Notes &amp; Diagrams</div>
     </div>
 
     <div class="handwritten-body" id="course-content-area">
 
-      <!-- CHAPTER 7 -->
-      <h2 id="p7">7. Distribution: How the Swiss Lever Escapement Works</h2>
+      <!-- CHAPITRE 7 -->
+      <h2 id="p7">7. Distribution: Swiss Lever Escapement Operation</h2>
       <ul>
-        <li><strong>Key Components:</strong> Escape wheel, Swiss lever with pallets (rubies), Roller table with impulse pin (ellipse).</li>
-        <li><strong>Function:</strong> Transform rotation into oscillations and distribute energy.</li>
+        <li><strong>Key Components:</strong> Escape wheel, Swiss lever with pallets, Double roller with impulse pin.</li>
+        <li><strong>Function:</strong> Convert rotation into oscillations and distribute energy.</li>
       </ul>
 
-      <!-- Interactive 3D Model - Escapement IN FIRST POSITION -->
-      <div style="margin: 25px 0; background: #ffffff; padding: 15px; border-radius: 8px; border: 1px solid #dcdcdc; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-        <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
-        <model-viewer 
-          id="escapement-model"
-          src="../swiss_lever_escapement_mechanism.glb" 
-          alt="Swiss Lever Escapement - Swiss Time Expert" 
-          camera-controls 
-          autoplay
-          interaction-prompt="none"
-          shadow-intensity="0"
-          exposure="0.8"
-          environment-image="neutral"
-          style="width: 100%; height: 420px; background-color: #ffffff;">
-        </model-viewer>
-        <div style="text-align: center; margin-top: 10px;">
-          <button id="play-pause-btn" style="background: #1b365d; color: white; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.9em;">⏸️ Pause</button>
+      <!-- Modello 3D Interattivo - Scappamento (Three.js Dark Atelier, avvio dall'alto inclinato) -->
+      <div class="esc-studio-card" id="escapement-studio-card">
+        <div class="esc-studio-header">
+          <div>
+            <h3 class="esc-studio-title">⚙️ Swiss Lever Escapement &amp; Balance-Hairspring (Interactive 3D View)</h3>
+            <p class="esc-studio-hint" id="esc-mode-hint">Drag to rotate • 🔍 + / − buttons: zoom • Center: reset overhead view</p>
+          </div>
         </div>
-        <p style="text-align: center; font-family: inherit; font-size: 0.85em; color: #555; margin-top: 8px; font-style: italic;">
+
+        <div id="canvas-container-escapement">
+          <div id="esc-loader">
+            <div class="esc-spinner"></div>
+            <div id="esc-loader-text">Loading 3D escapement...</div>
+          </div>
+
+          <div class="esc-hud-dock">
+            <button type="button" class="esc-btn active" id="esc-play-btn" title="Play / Pause">⏸ Pause</button>
+            <span class="esc-hud-sep"></span>
+            <button type="button" class="esc-btn active" id="esc-tool-orbit" title="Rotate model">⟳ Rotate</button>
+            <button type="button" class="esc-btn" id="esc-tool-pan" title="Pan view">✋ Pan</button>
+            <span class="esc-hud-sep"></span>
+            <button type="button" class="esc-btn" id="esc-zoom-in" title="Zoom in">🔍 +</button>
+            <button type="button" class="esc-btn" id="esc-zoom-out" title="Zoom out">🔍 −</button>
+            <span class="esc-hud-sep"></span>
+            <button type="button" class="esc-btn" id="esc-reset-btn" title="Reset view">Center</button>
+            <button type="button" class="esc-btn" id="esc-fullscreen-btn" title="Full Screen">⛶ Full Screen</button>
+            <a href="index.html" class="esc-btn" id="esc-home-btn" title="Home">🏠 Home</a>
+          </div>
+        </div>
+
+        <p class="esc-studio-caption">
           Interactive 3D model: drag to rotate. | 3D Model: C. Yamahata (Sketchfab)
         </p>
-        <script>
-          const modelViewer = document.querySelector('#escapement-model');
-          const btn = document.querySelector('#play-pause-btn');
-          modelViewer.addEventListener('load', () => {
-            modelViewer.model.materials.forEach(material => {
-              if (material.pbrMetallicRoughness) {
-                material.pbrMetallicRoughness.setRoughnessFactor(0.65);
-                material.pbrMetallicRoughness.setMetallicFactor(0.2);
-              }
-            });
-            modelViewer.play();
-          });
-          btn.addEventListener('click', () => {
-            if (modelViewer.paused) {
-              modelViewer.play();
-              btn.textContent = '⏸️ Pause';
-            } else {
-              modelViewer.pause();
-              btn.textContent = '▶️ Play';
-            }
-          });
-        </script>
       </div>
 
       <details class="image-popover">
-        <summary>📷 ORIGINAL MANUSCRIPT SHEET (01-07) — Swiss Lever Escapement</summary>
-        <div class="img-container"><img src="../01-07 Regulation-l echappement.jpg" alt="Sheet 01-07"></div>
+        <summary>📷 ORIGINAL HANDWRITTEN SHEET (01-07) — Swiss Lever Escapement</summary>
+        <div class="img-container"><img src="../01-07 Regulation-l echappement.jpg" alt="Fiche 01-07"></div>
       </details>
       
-      <!-- 7B. IN-DEPTH STUDY -->
-      <h2 id="f7b">7B. Technical In-Depth: Functional Anatomy of the Regulator</h2>
+      <!-- 7B. ORGANE RÉGLANT — SCHÉMA ANATOMIQUE (IMAGE HAUTE RÉSOLUTION) -->
+      <h2 id="f7b">7.1 Functional Anatomy of the Regulating Organ</h2>
       <p>
-        The regulator is the isochronous heart of the mechanical watch. It ensures the rigorous slicing of time through regular oscillations. Mastering its sub-assemblies (connections, guides, and impulse) is essential to understanding chronometry.
+        The regulating organ is the isochronous heart of the mechanical watch. It divides time through regular oscillations. Mastering its sub-assemblies (attachments, bearings, and impulse) is essential for understanding chronometry.
       </p>
 
-      <div class="img-always-visible">
-        <img src="../organreglanten.jpeg" alt="Detailed anatomy of the regulating organ: Stud, Regulator, Collet, Pivot, Hairspring, Balance rim, Balance arm, Double roller, Impulse jewel" style="width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #263652; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);">
-        <div class="img-caption">📷 WORKSHOP TECHNICAL TABLE — Functional anatomy of the regulator and balance-spring assembly.</div>
+      <div class="esc-studio-card" id="organe-reglant-3d-section">
+        <div class="esc-studio-header">
+          <div>
+            <h3 class="esc-studio-title">🌀 Regulating Organ — Balance &amp; Hairspring (Complete Anatomy)</h3>
+            <p class="esc-studio-hint">High-resolution diagram of key balance-hairspring assembly components</p>
+          </div>
+        </div>
+
+        <div class="img-always-visible" style="margin: 8px 0 4px 0; text-align: center;">
+          <img src="../organreglantdefr.jpeg" alt="Anatomie fonctionnelle de l'organe réglant : Piton, Raquette, Virole, Pivot, Spiral, Serge du balancier, Bras du balancier, Double plateau, Ellipse" style="width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #263652; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);">
+        </div>
+
+        <p class="esc-studio-caption">
+          TECHNICAL DIAGRAM — Functional anatomy of the regulating organ and balance-hairspring assembly.
+        </p>
       </div>
 
-      <p><strong>Detailed description of the key components of the balance-spring assembly:</strong></p>
+      <p><strong>Detailed description of key balance-hairspring assembly components:</strong></p>
       <ul>
-        <li><strong>1° The Stud:</strong> The fixed anchorage peg that secures the outer end of the hairspring on the balance bridge.</li>
-        <li><strong>2° The Collet (Roller):</strong> Small central metal ring crimped onto the balance staff, securing the inner end of the hairspring.</li>
-        <li><strong>3° The Pivot:</strong> The extremely fine and polished end of the balance staff rotating within jewel bearings.</li>
-        <li><strong>4° The Hairspring:</strong> Elastic spring providing the permanent returning torque.</li>
-        <li><strong>5° The Balance Rim:</strong> The peripheral circular ring whose mass determines the moment of inertia.</li>
-        <li><strong>6° The Balance Arms:</strong> Rigid connecting spokes linking the hub to the rim.</li>
-        <li><strong>7° The Regulator Index:</strong> Mobile regulating organ modifying the active length of the hairspring.</li>
-        <li><strong>8° The Roller Table:</strong> Supporting the safety notch and impulse pin.</li>
-        <li><strong>9° The Impulse Pin (Ellipse):</strong> Ruby cylinder receiving and transmitting the impulse between the lever and balance.</li>
+        <li><strong>Stud (Piton):</strong> Fixed anchor pin securing the outer end of the hairspring to the balance cock.</li>
+        <li><strong>Collet (Virole):</strong> Small central metal ring fitted onto the balance staff, securing the inner end of the hairspring.</li>
+        <li><strong>Pivot:</strong> Ultra-fine, polished tip of the balance staff rotating inside jewel bearings.</li>
+        <li><strong>Hairspring:</strong> Elastic spring providing the isochronous restoring torque.</li>
+        <li><strong>Balance Rim:</strong> Outer circular ring whose mass determines the moment of inertia.</li>
+        <li><strong>Balance Arms:</strong> Rigid spokes connecting the hub to the rim.</li>
+        <li><strong>Index (Raquette):</strong> Movable regulating element adjusting the active length of the hairspring.</li>
+        <li><strong>Double Roller:</strong> Carrying the safety pin/crescent and impulse pin.</li>
+        <li><strong>Impulse Pin (Ellipse):</strong> Synthetic ruby cylinder receiving and transmitting impulse between lever and balance.</li>
       </ul>
 
-      <!-- CHAPTER 7C: INERTIA AND THE TICK-TOCK -->
+      <!-- CAPITOLO 7C: INERZIA E IL TIC-TAC -->
       <div class="tech-doc-box">
-        <h3>7C. Balance Inertia and the Secret of the "Tick-Tock"</h3>
+        <h3>7.2 Balance Inertia and Origin of the “Tick-Tock”</h3>
         
-        <h4 style="margin-top: 0; color: #1a365d; font-size: 15px;">1. Understanding Inertia at the Workshop Bench</h4>
+        <h4 style="margin-top: 0; color: #1a365d; font-size: 15px;">1. Understanding Inertia at the Watchmaker’s Bench</h4>
         <p style="font-size: 14px;">
-          When handling a balance wheel, one immediately perceives its resistance to changing speed: this is <strong>inertia</strong>. 
-          For a watchmaker, inertia (<span class="formula-math">I = m · R²</span>) means that the mass of the balance must not only be heavy, but above all distributed as far as possible from the center (on the rim). 
-          A balance equipped with good inertia acts like a stabilizing flywheel: it is less vulnerable to wrist micro-shocks or gear train jolts.
+          Lorsqu'on manipule un balancier, on perçoit immédiatement sa résistance à changer de vitesse : c'est <strong>l'inertie</strong>. 
+          Pour un horloger, l'inertie (<span class="formula-math">I = m · R²</span>) signifie que la masse du balancier ne doit pas seulement être lourde, elle doit surtout être répartie le plus loin possible du centre (sur la serge). 
+          Un balancier doté d'une bonne inertie se comporte comme un volant stabilisateur : il est moins vulnérable aux micro-chocs du poignet ou aux soubresauts du train de rouage.
         </p>
 
-        <h4 style="margin-top: 15px; color: #2980b9; font-size: 15px;">2. Anatomy of a Beat: Where Does the "Tick-Tock" Come From?</h4>
+        <h4 style="margin-top: 15px; color: #2980b9; font-size: 15px;">2. Anatomy of a Beat: Where Does the “Tick-Tock” Come From?</h4>
         <p style="font-size: 14px;">
-          This characteristic sound, listened to on the timing machine, is not a single noise, but the sum of two ultra-fast mechanical events generated at each vibration/alternation:
+          Ce son caractéristique, que l'on écoute au chronocomparateur, n'est pas un bruit unique, mais la somme de deux événements mécaniques ultra-rapides générés à chaque alternance :
         </p>
         
+        <!-- IMMAGINI AFFIANCATE TIC E TAC -->
         <div style="display: flex; gap: 15px; margin: 20px 0; justify-content: center; flex-wrap: wrap;">
           <div style="flex: 1; min-width: 260px; text-align: center; background: #fff; padding: 10px; border: 1px solid #dcdcdc; border-radius: 6px;">
-            <img src="../tic-scappamento.png" alt="The Tick - Locking on the entry pallet" style="width: 100%; height: auto; border-radius: 4px;">
-            <div style="font-size: 13px; color: #1a365d; font-weight: bold; margin-top: 6px;">1. THE "TICK" (Entry impact)</div>
-            <div style="font-size: 12px; color: #555; font-style: italic;">Locking of the wheel on the entry pallet.</div>
+            <img src="../tic-scappamento.png" alt="Le Tic - Verrouillage sur la lévée d'entrée" style="width: 100%; height: auto; border-radius: 4px;">
+            <div style="font-size: 13px; color: #1a365d; font-weight: bold; margin-top: 6px;">1. THE “TICK” (Entry Impact)</div>
+            <div style="font-size: 12px; color: #555; font-style: italic;">Wheel locking on the entry pallet stone.</div>
           </div>
           <div style="flex: 1; min-width: 260px; text-align: center; background: #fff; padding: 10px; border: 1px solid #dcdcdc; border-radius: 6px;">
-            <img src="../tac-scappamento.png" alt="The Tock - Locking on the exit pallet" style="width: 100%; height: auto; border-radius: 4px;">
-            <div style="font-size: 13px; color: #b8860b; font-weight: bold; margin-top: 6px;">2. THE "TOCK" (Exit impact)</div>
-            <div style="font-size: 12px; color: #555; font-style: italic;">Symmetric locking on the exit pallet.</div>
+            <img src="../tac-scappamento.png" alt="Le Tac - Verrouillage sur la lévée de sortie" style="width: 100%; height: auto; border-radius: 4px;">
+            <div style="font-size: 13px; color: #b8860b; font-weight: bold; margin-top: 6px;">2. THE “TOCK” (Exit Impact)</div>
+            <div style="font-size: 12px; color: #555; font-style: italic;">Symmetrical locking on the exit pallet stone.</div>
           </div>
         </div>
 
         <p style="font-size: 14px; margin-top: 10px;">
-          * <strong>The "Tick" (First impact):</strong> Occurs when the escape wheel tooth rests and locks onto the entry pallet of the lever.<br>
-          * <strong>The "Tock" (Second impact):</strong> Corresponds to the symmetric locking on the exit pallet on the other side of the cycle.<br>
-          Between these two sounds, the impulse pin crosses the fork in absolute silence. Listening to the tick-tock means listening to the "breathing" of the watch: a regular rhythm confirms proper banking/beat setting on the bench!
+          * <strong>Le "Tic" (Premier impact) :</strong> Se produit lorsque la dent de la roue d'échappement vient s'appuyer et se verrouiller sur la lévée d'entrée de l'ancre.<br>
+          * <strong>Le "Tac" (Second impact) :</strong> Correspond au verrouillage symétrique sur la lévée de sortie de l'autre côté du cycle.<br>
+          Entre ces deux sons, l'ellipse traverse la fourchette dans un silence absolu. Écouter le tic-tac, c'est écouter la "respiration" de la montre : un rythme régulier confirme un bon repérage au banc !
         </p>
 
-        <h4 style="margin-top: 15px; color: #b8860b; font-size: 15px;">3. The Harmony of Oscillation: The Formula Demystified</h4>
+        <h4 style="margin-top: 15px; color: #b8860b; font-size: 15px;">3. Oscillation Harmony: The Formula Demystified</h4>
         <p style="font-size: 14px;">
-          The period of a balance wheel (<span class="formula-math">T = 2π · √(I / C)</span>) is simply understood like a scale:
-          <strong>I</strong> represents weight and its distribution (balance inertia), while <strong>C</strong> represents spring force (hairspring stiffness). 
-          To adjust the watch, the watchmaker either acts on the regulator index (to modify the active length of the hairspring <i>C</i>) or on the balance screws/weights (to modify inertia <i>I</i>).
+          La période d'un balancier (<span class="formula-math">T = 2π · √(I / C)</span>) se comprend simplement comme une balance :
+          <strong>I</strong> représente le poids et sa distribution (l'inertie du balancier), tandis que <strong>C</strong> représente la force du ressort (la raideur du spiral). 
+          Pour régler la montre, l'horloger agit soit sur la raquette (pour modifier la longueur active du spiral <i>C</i>), soit sur les masselottes du balancier (pour modifier l'inertie <i>I</i>).
         </p>
       </div>
       
-      <!-- CHAPTER 8 -->
-      <h2 id="p8">8. Regulation and Frequency: The Balance-Spring and Vibrations per Hour (vph)</h2>
+      <!-- CHAPITRE 8 -->
+      <h2 id="p8">8. Regulation &amp; Frequency: Balance-Hairspring and Vibrations per Hour (vph)</h2>
       
+      <!-- TABELLA RESPONSIVE -->
       <div class="table-responsive">
         <table class="table-custom">
-          <thead><tr><th>Frequency (vph)</th><th>Caliber Type</th><th>Example</th><th>(Hz)</th><th>Vibrations/Sec</th></tr></thead>
+          <thead><tr><th>Frequency (vph)</th><th>Caliber Type</th><th>Example</th><th>(Hz)</th><th>Beats/Sec</th></tr></thead>
           <tbody>
-            <tr><td><strong>18,000 vph</strong></td><td>Historical / Pocket</td><td>ETA 6497-1</td><td>2.5 Hz</td><td>5 tics/sec</td></tr>
-            <tr><td><strong>21,600 vph</strong></td><td>Intermediate</td><td>ETA 6497-2</td><td>3.0 Hz</td><td>6 tics/sec</td></tr>
-            <tr><td><strong>28,800 vph</strong></td><td>Modern standard</td><td>ETA 2824-2</td><td>4.0 Hz</td><td>8 tics/sec</td></tr>
-            <tr><td><strong>36,000 vph</strong></td><td>High Frequency</td><td>Zenith El Primero</td><td>5.0 Hz</td><td>10 tics/sec</td></tr>
+            <tr><td><strong>18'000 Ah</strong></td><td>Vintage / Pocket</td><td>ETA 6497-1</td><td>2.5 Hz</td><td>5 ticks/sec</td></tr>
+            <tr><td><strong>21'600 Ah</strong></td><td>Intermediate</td><td>ETA 6497-2</td><td>3.0 Hz</td><td>6 ticks/sec</td></tr>
+            <tr><td><strong>28'800 Ah</strong></td><td>Modern Standard</td><td>ETA 2824-2</td><td>4.0 Hz</td><td>8 ticks/sec</td></tr>
+            <tr><td><strong>36'000 Ah</strong></td><td>High Frequency</td><td>Zenith El Primero</td><td>5.0 Hz</td><td>10 ticks/sec</td></tr>
           </tbody>
         </table>
       </div>
 
-      <!-- IN-DEPTH 8A: HERTZ AND FREQUENCIES -->
+      <!-- APPROFONDISSEMENT 8A: HERTZ E FREQUENZE (SUBITO DOPO LA TABELLA) -->
       <div class="tech-doc-box">
-        <h3>8A. Frequency and Chronometry: Understanding Hertz, Vibrations and Their Stakes</h3>
+        <h3>8.1 Frequency &amp; Chronometry: Hertz, Beats and Trade-Offs</h3>
         
         <p style="font-size: 14px;">
-          In watchmaking terminology, we constantly juggle between <strong>Vibrations per hour (vph)</strong>, <strong>Hertz (Hz)</strong>, and the number of audible beats. Let's clarify to dispel any confusion:
+          Dans le langage horloger, on jongle constamment entre les <strong>Alternances par heure (Ah)</strong>, les <strong>Hertz (Hz)</strong> et le nombre de battements audibles. Faisons le point pour dissiper toute confusion :
         </p>
 
         <ul style="margin: 0 0 15px 20px; padding: 0; font-size: 14px; line-height: 1.5;">
-          <li><strong>The Hertz (Hz):</strong> Represents a complete oscillation (round trip) per second. <em>1 Hz = 1 cycle/second</em>.</li>
-          <li><strong>The Vibration / Semi-oscillation:</strong> Each forward or backward movement of the balance releases an escape impulse. Since a complete cycle includes a forward and a backward movement, <strong>1 Hz produces exactly 2 vibrations</strong> (a "tick" and a "tock").</li>
-          <li><em>Concrete example:</em> A standard modern movement oscillating at <strong>4 Hz</strong> performs 4 cycles per second, i.e., <strong>8 vibrations per second</strong> (4 × 2 = 8), yielding 28,800 vibrations per hour (8 × 3600 sec).</li>
+          <li><strong>Le Hertz (Hz) :</strong> Représente une oscillation complète (aller-retour) par seconde. <em>1 Hz = 1 cycle/seconde</em>.</li>
+          <li><strong>L'Alternance (semi-oscillation) :</strong> Chaque aller ou chaque retour du balancier libère un impact de l'échappement. Comme un cycle complet comprend un aller et un retour, <strong>1 Hz produit exactement 2 alternances</strong> (un "tic" et un "tac").</li>
+          <li><em>Exemple concret :</em> Un mouvement moderne standard oscillant à <strong>4 Hz</strong> effectue 4 cycles par seconde, soit <strong>8 alternances par seconde</strong> (4 × 2 = 8), ce qui donne 28'800 alternances par heure (8 × 3600 sec).</li>
         </ul>
 
-        <h4 style="margin-top: 15px; color: #1a365d; font-size: 15px;">Advantages and Disadvantages: Choosing the Frequency</h4>
+        <h4 style="margin-top: 15px; color: #1a365d; font-size: 15px;">Avantages et Inconvénients : Le Choix de la Fréquence</h4>
         <p style="font-size: 14px;">
-          The choice of a caliber's frequency is never a matter of chance; it results from a sharp technical compromise between chronometric stability, power reserve, and mechanical wear:
+          Le choix de la fréquence d'un calibre n'est jamais le fruit du hasard ; il résulte d'un compromis technique pointu entre stabilité chronométrique, autonomie et usure mécanique :
         </p>
 
         <div style="display: flex; gap: 15px; margin-top: 10px; flex-wrap: wrap;">
           <div style="flex: 1; min-width: 250px; background: #fff; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px;">
-            <strong style="color: #2980b9;">📉 Low Frequencies (e.g., 18,000 vph / 2.5 Hz)</strong><br>
+            <strong style="color: #2980b9;">📉 Basses Fréquences (ex: 18'000 Ah / 2.5 Hz)</strong><br>
             <span style="font-size: 13px;">
-              <em>Advantages:</em> Less friction, reduced wear on wheel trains, and excellent power reserve (the gear train consumes less energy). Visually, the slow oscillation of the large balance wheel is a magnificent spectacle in traditional Haute Horlogerie.<br>
-              <em>Disadvantages:</em> More sensitive to shocks and wrist movements; a micro-shock disturbs the watch's rate more heavily.
+              <em>Avantages :</em> Moins de frottements, usure réduite des mobiles et excellente réserve de marche (le train d'engrenages consomme moins d'énergie). Visuellement, l'oscillation lente du grand balancier est un spectacle magnifique en Haute Horlogerie traditionnelle.<br>
+              <em>Inconvénients :</em> Plus sensibles aux chocs et aux mouvements du poignet ; un micro-choc perturbe davantage la marche de la montre.
             </span>
           </div>
           
           <div style="flex: 1; min-width: 250px; background: #fff; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px;">
-            <strong style="color: #b8860b;">📈 High Frequencies (e.g., 36,000 vph / 5 Hz)</strong><br>
+            <strong style="color: #b8860b;">📈 Hautes Fréquences (ex: 36'000 Ah / 5 Hz)</strong><br>
             <span style="font-size: 13px;">
-              <em>Advantages:</em> Exceptional chronometric stability. Thanks to high speed and high inertia, the balance recovers its equilibrium position blindingly fast after a disturbance. Essential for measuring short fractions of time (high-precision chronographs).<br>
-              <em>Disadvantages:</em> Increased energy consumption (requires powerful mainsprings), heavily stressed lubrication, and accelerated mechanical wear without modern materials (silicon, surface treatments).
+              <em>Avantages :</em> Stabilité chronométrique exceptionnelle. Grâce à la vitesse et à l'inertie élevée, le balancier récupère sa position d'équilibre de manière fulgurante après une perturbation. Indispensable pour mesurer des fractions courtes de temps (chronographes haute précision).<br>
+              <em>Inconvénients :</em> Consommation d'énergie accrue (nécessite des ressorts-moteurs puissants), lubrification plus sollicitée et usure mécanique accélérée sans des matériaux modernes (silicium, traitements de surface).
             </span>
           </div>
         </div>
 
         <div style="margin-top: 20px; text-align: center;">
-          <a href="_001B-Mouvement_Manuel.html#banc-essai" class="atelier-btn">🔬 View Test Bench &amp; Frequency Table</a>
+          <a href="_001B-Mouvement_Manuel.html#banc-essai" class="atelier-btn">🔬 Open Test Bench &amp; Frequencies</a>
         </div>
       </div>
 
       <details class="image-popover">
-        <summary>📷 ORIGINAL MANUSCRIPT SHEET (01-08) — Balance-Spring</summary>
-        <div class="img-container"><img src="../01-08 Regulation-Le balancier Spiral.jpg" alt="Sheet 01-08"></div>
+        <summary>📷 ORIGINAL HANDWRITTEN SHEET (01-08) — Balance-Hairspring</summary>
+        <div class="img-container"><img src="../01-08 Regulation-Le balancier Spiral.jpg" alt="Fiche 01-08"></div>
       </details>
       
-      <!-- SCALE IMAGE BALANCE / MATCH -->
+      <!-- IMAGE ÉCHELLE BALANCIER / AIGUILLE (UNICA) -->
       <div class="img-always-visible">
-        <img src="../Balance_wheels.jfif" alt="Scale comparison of a balance-spring next to a matchstick head">
-        <div class="img-caption">📷 SCALE COMPARISON — The regulator organ (bridge, balance wheel, and hairspring) next to a matchstick head, illustrating the extreme miniaturization of horological micromechanics.</div>
+        <img src="../balancierago.jpeg" alt="Balance-hairspring scale compared to a sewing needle eye">
+        <div class="img-caption">📷 SCALE COMPARISON — Regulating organ (cock, balance and hairspring) beside a needle eye, illustrating extreme watchmaking miniaturization.</div>
       </div>
      
-      <!-- CHAPTER 9 -->
-      <h2 id="p9">9. The Regulator: Balance Anatomy and Shock Protection Systems</h2>
-      <p>The major evolution lies in the protection of pivots (0.07mm) against mechanical shocks.</p>
-      <div class="img-always-visible"><img src="../Incabloc_01.jpg" alt="Incabloc anatomy"></div>
-      <div class="img-always-visible"><img src="../Incabloc_02.jpg" alt="Incabloc assembly"></div>
-      <div class="img-always-visible"><img src="../Incabloc_03.jpg" alt="Incabloc dynamics"></div>
+      <!-- CHAPITRE 9 -->
+      <h2 id="p9">9. Regulating Organ: Balance Anatomy &amp; Shock-Protection Systems</h2>
+      <p>The major evolution lies in protecting pivots (0.07 mm) against mechanical shocks.</p>
+      <div class="img-always-visible"><img src="../Incabloc_01.jpg" alt="Anatomie Incabloc"></div>
+      <div class="img-always-visible"><img src="../Incabloc_02.jpg" alt="Montage Incabloc"></div>
+      <div class="img-always-visible"><img src="../Incabloc_03.jpg" alt="Dynamique Incabloc"></div>
       <ul>
-        <li><strong>Link Components:</strong> Collet, Stud, Regulator Index.</li>
+        <li><strong>Attachment Components:</strong> Collet, Stud, Index.</li>
       </ul>
       <details class="image-popover">
-        <summary>📷 ORIGINAL MANUSCRIPT SHEET (01-09) — Balance Components</summary>
-        <div class="img-container"><img src="../01-09 Regulation-Le balancier Spiral.jpg" alt="Sheet 01-09"></div>
+        <summary>📷 ORIGINAL HANDWRITTEN SHEET (01-09) — Balance Components</summary>
+        <div class="img-container"><img src="../01-09 Regulation-Le balancier Spiral.jpg" alt="Fiche 01-09"></div>
       </details>
 
     </div>
   </div>
-  
-  <div class="btn-nav-row" style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #b0c4de; justify-content: flex-end;">
-    <a href="_001D-Mouvement_Manuel.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Continue Reading ➔</a>
-  </div>
 
-  <!-- Collapsible floating menu (bottom-right): Arrow toggle + Home + Chapters 1..12 + 3D links -->
-  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Floating navigation">
-    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Collapse floating menu" title="Hide / Show menu">▶</button>
+  <!-- Menu flottant à scomparsa en bas à droite : Freccetta + Accueil + Chapitres 1..12 + Liens 3D -->
+  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation flottante">
+    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Collapse or expand floating menu" title="Collapse / Expand menu">▶</button>
     <div class="mini-nav-panel" id="mini-nav-panel">
       <a href="index.html" class="mini-nav-btn home-btn">🏠 Home</a>
       <button type="button" class="mini-nav-btn" id="chapters-menu-btn" aria-expanded="false" aria-controls="chapters-popup-menu">📖 Chapters 1–12</button>
       <div class="mini-nav-sep"></div>
-      <a href="_001A-Mouvement_Manuel.html#train-3d-section" class="mini-nav-btn">⚙️ Train 3D</a>
-      <a href="_001A-Mouvement_Manuel.html#eta-6498-section" class="mini-nav-btn">🔧 Exploded 3D</a>
-      <a href="_001A-Mouvement_Manuel.html#atelier-assemblage-section" class="mini-nav-btn">🛠️ Bench 3D</a>
+      <a href="_001A-Mouvement_Manuel.html#train-3d-section" class="mini-nav-btn">⚙️ 3D Train</a>
+      <a href="_001A-Mouvement_Manuel.html#eta-6498-section" class="mini-nav-btn">🔧 3D Exploded</a>
+      <a href="_001A-Mouvement_Manuel.html#atelier-assemblage-section" class="mini-nav-btn">🛠️ 3D Atelier</a>
       <div class="mini-nav-sep"></div>
       <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Top</button>
     </div>
   </nav>
 
-  <!-- Chapters 1..12 Popup Submenu -->
-  <div class="chapters-popup-menu" id="chapters-popup-menu" role="region" aria-label="Chapters 1 to 12 list">
+  <!-- Pop-up sottomenu Chapitres 1..12 -->
+  <div class="chapters-popup-menu" id="chapters-popup-menu" role="region" aria-label="Liste des chapitres 1 à 12">
     <div class="chapters-popup-header">
       <span>Module 01 — Chapters 1 to 12</span>
       <button type="button" class="chapters-popup-close" id="chapters-popup-close" aria-label="Close chapters menu">✕</button>
     </div>
     <div class="chapters-popup-list" id="chapters-popup-list">
-      <a href="_001A-Mouvement_Manuel.html#p1">1. Block Diagram of the Mechanical Movement</a>
-      <a href="_001A-Mouvement_Manuel.html#barillet">2. The Barrel &amp; Winding Systems</a>
-      <a href="_001A-Mouvement_Manuel.html#croix-de-malte">3. Mainspring Fixation, Maltese Cross &amp; Fusee</a>
-      <a href="_001B-Mouvement_Manuel.html#p4">4. Mainspring Alloys (Nivaflex®)</a>
+      <a href="_001A-Mouvement_Manuel.html#p1">1. Mechanical Movement Block Diagram</a>
+      <a href="_001A-Mouvement_Manuel.html#barillet">2. Barrel &amp; Winding Systems</a>
+      <a href="_001A-Mouvement_Manuel.html#croix-de-malte">3. Mainspring Attachment, Maltese Cross &amp; Fusee</a>
+      <a href="_001A-Mouvement_Manuel.html#p4">4. Mainspring Alloys (Nivaflex®)</a>
       <a href="_001B-Mouvement_Manuel.html#p5">5. Transmission &amp; Going Train</a>
       <a href="_001B-Mouvement_Manuel.html#p5-2">6. Gear Ratios &amp; Calculations</a>
       <a href="#p7">7. Swiss Lever Escapement</a>
       <a href="#p8">8. Regulating Organ (Balance &amp; Hairspring)</a>
-      <a href="#p9">9. Isochronism &amp; Shock Protection</a>
-      <a href="_001D-Mouvement_Manuel.html#p10">10. Hairspring Terminal Curve &amp; Regulator</a>
-      <a href="_001D-Mouvement_Manuel.html#p11">11. Display &amp; Motion Work</a>
-      <a href="_001D-Mouvement_Manuel.html#p12">12. Winding Crown &amp; Yoke Kinematics</a>
+      <a href="#p9">9. Isochronism &amp; Poising</a>
+      <a href="#p10">10. Hairspring Curves &amp; Index</a>
+      <a href="_001D-Mouvement_Manuel.html#p11">11. Winding &amp; Setting</a>
+      <a href="_001D-Mouvement_Manuel.html#p12">12. Winding Crown &amp; Finishing</a>
     </div>
   </div>
-  
+
   <footer>© 2026 Swiss Time Expert. All rights reserved.</footer>
 
-  <!-- Theme Switcher Script -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const ESC_MODEL_URL = '../swiss_lever_escapement_mechanism.glb';
+    const escContainer = document.getElementById('canvas-container-escapement');
+    const escLoaderEl = document.getElementById('esc-loader');
+    const escLoaderText = document.getElementById('esc-loader-text');
+
+    if (escContainer) {
+      const scene = new THREE.Scene();
+
+      const defaultCamPos = new THREE.Vector3(0.0, 2.25, 1.65);
+      const defaultTarget = new THREE.Vector3(0.0, -0.05, 0.0);
+
+      const camera = new THREE.PerspectiveCamera(
+        38,
+        escContainer.clientWidth / escContainer.clientHeight,
+        0.01,
+        1000
+      );
+      camera.position.copy(defaultCamPos);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(escContainer.clientWidth, escContainer.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.45;
+      escContainer.appendChild(renderer.domElement);
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environmentIntensity = 1.35;
+
+      scene.add(new THREE.AmbientLight(0xffffff, 1.85));
+      const keyLight = new THREE.DirectionalLight(0xfff7e6, 3.1);
+      keyLight.position.set(3.5, 8, 4.5);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0xbcd6ff, 1.9);
+      rimLight.position.set(-4.5, 6, -4);
+      scene.add(rimLight);
+
+      const topDownLight = new THREE.DirectionalLight(0xffffff, 1.8);
+      topDownLight.position.set(0, 10, 0.5);
+      scene.add(topDownLight);
+
+      const frontFill = new THREE.PointLight(0xffe9bd, 1.7, 16);
+      frontFill.position.set(0, 2.2, 2.5);
+      scene.add(frontFill);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.target.copy(defaultTarget);
+      controls.update();
+
+      let isPaused = false;
+      let mixer = null;
+      let escRoot = null;
+
+      function tuneWatchmakingMaterials(root) {
+        root.traverse((child) => {
+          if (!child.isMesh || !child.material) return;
+          const mats = Array.isArray(child.material) ? child.material : [child.material];
+          mats.forEach((m) => {
+            if (!m) return;
+            const nameLower = ((child.name || '') + ' ' + (m.name || '')).toLowerCase();
+            if (m.color) {
+              const { r, g, b } = m.color;
+              if (r > 0.45 && g < 0.25 && b < 0.25 || /ruby|rubis|pallet|jewel|impulse/i.test(nameLower)) {
+                m.color.setHex(0xd61c2e);
+                if ('metalness' in m) m.metalness = 0.1;
+                if ('roughness' in m) m.roughness = 0.16;
+              } else if (r > 0.55 && g > 0.35 && b < 0.35 || /balance|brass|laiton|gold|serge/i.test(nameLower)) {
+                m.color.setHex(0xd99b43);
+                if ('metalness' in m) m.metalness = 0.85;
+                if ('roughness' in m) m.roughness = 0.24;
+              } else {
+                m.color.offsetHSL(0, 0, 0.08);
+                if ('metalness' in m) m.metalness = 0.78;
+                if ('roughness' in m) m.roughness = 0.26;
+              }
+            }
+            if ('envMapIntensity' in m) m.envMapIntensity = 1.4;
+            m.needsUpdate = true;
+          });
+        });
+      }
+
+      const loader = new GLTFLoader();
+      loader.load(
+        ESC_MODEL_URL,
+        (gltf) => {
+          escRoot = gltf.scene;
+          tuneWatchmakingMaterials(escRoot);
+
+          const box = new THREE.Box3().setFromObject(escRoot);
+          const center = box.getCenter(new THREE.Vector3());
+          const size = box.getSize(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+
+          escRoot.scale.setScalar(3.35 / maxDim);
+          box.setFromObject(escRoot);
+          box.getCenter(center);
+          escRoot.position.sub(center);
+
+          scene.add(escRoot);
+
+          if (gltf.animations && gltf.animations.length > 0) {
+            mixer = new THREE.AnimationMixer(escRoot);
+            gltf.animations.forEach((clip) => {
+              const action = mixer.clipAction(clip);
+              action.play();
+            });
+          }
+
+          onResize();
+          camera.position.copy(defaultCamPos);
+          controls.target.copy(defaultTarget);
+          controls.update();
+
+          if (escLoaderEl) {
+            escLoaderEl.style.opacity = '0';
+            setTimeout(() => escLoaderEl.remove(), 350);
+          }
+        },
+        (xhr) => {
+          if (xhr.total > 0 && escLoaderText) {
+            escLoaderText.textContent = `Chargement : ${Math.round((xhr.loaded / xhr.total) * 100)}%`;
+          }
+        },
+        (err) => {
+          console.error('Erreur chargement Échappement GLB:', err);
+          if (escLoaderText) {
+            escLoaderText.textContent = 'Modèle 3D en attente de chargement.';
+          }
+        }
+      );
+
+      const playBtn = document.getElementById('esc-play-btn');
+      const orbitBtn = document.getElementById('esc-tool-orbit');
+      const panBtn = document.getElementById('esc-tool-pan');
+      const zoomInBtn = document.getElementById('esc-zoom-in');
+      const zoomOutBtn = document.getElementById('esc-zoom-out');
+      const resetBtn = document.getElementById('esc-reset-btn');
+      const fsBtn = document.getElementById('esc-fullscreen-btn');
+      const hintEl = document.getElementById('esc-mode-hint');
+
+      if (playBtn) {
+        playBtn.addEventListener('click', () => {
+          isPaused = !isPaused;
+          playBtn.textContent = isPaused ? '▶ Play' : '⏸ Pause';
+          playBtn.classList.toggle('active', !isPaused);
+        });
+      }
+
+      function setMode(mode) {
+        orbitBtn.classList.toggle('active', mode === 'orbit');
+        panBtn.classList.toggle('active', mode === 'pan');
+        escContainer.classList.toggle('mode-pan', mode === 'pan');
+        if (mode === 'orbit') {
+          controls.enableRotate = true;
+          controls.enablePan = true;
+          controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
+          if (hintEl) hintEl.textContent = 'Drag to rotate • 🔍 + / − buttons: zoom • Center: reset overhead view';
+        } else {
+          controls.enableRotate = false;
+          controls.enablePan = true;
+          controls.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
+          if (hintEl) hintEl.textContent = 'Mode Déplacer actif : glisser pour déplacer latéralement';
+        }
+      }
+      orbitBtn?.addEventListener('click', () => setMode('orbit'));
+      panBtn?.addEventListener('click', () => setMode('pan'));
+
+      function zoomStep(factor) {
+        const offset = camera.position.clone().sub(controls.target);
+        const nextLen = THREE.MathUtils.clamp(offset.length() * factor, 0.45, 7.5);
+        offset.setLength(nextLen);
+        camera.position.copy(controls.target).add(offset);
+        controls.update();
+      }
+      let zoomTimer = null;
+      function bindHoldZoom(btn, factor) {
+        if (!btn) return;
+        const start = (e) => {
+          e.preventDefault();
+          zoomStep(factor);
+          clearInterval(zoomTimer);
+          zoomTimer = setInterval(() => zoomStep(factor), 65);
+        };
+        const stop = () => { clearInterval(zoomTimer); zoomTimer = null; };
+        btn.addEventListener('pointerdown', start);
+        btn.addEventListener('pointerup', stop);
+        btn.addEventListener('pointerleave', stop);
+        btn.addEventListener('pointercancel', stop);
+      }
+      bindHoldZoom(zoomInBtn, 0.88);
+      bindHoldZoom(zoomOutBtn, 1.14);
+
+      resetBtn?.addEventListener('click', () => {
+        camera.position.copy(defaultCamPos);
+        controls.target.copy(defaultTarget);
+        setMode('orbit');
+        controls.update();
+      });
+
+      function isMobileEscFs() {
+        return escContainer.classList.contains('esc-mobile-fullscreen');
+      }
+
+      fsBtn?.addEventListener('click', () => {
+        const isNativeFs = Boolean(document.fullscreenElement === escContainer);
+        if (isNativeFs) {
+          document.exitFullscreen?.();
+          return;
+        }
+        if (isMobileEscFs()) {
+          escContainer.classList.remove('esc-mobile-fullscreen');
+          document.body.style.overflow = '';
+          onResize();
+          return;
+        }
+        const isMobileViewport = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+        if (isMobileViewport || !escContainer.requestFullscreen) {
+          escContainer.classList.add('esc-mobile-fullscreen');
+          document.body.style.overflow = 'hidden';
+          onResize();
+        } else {
+          escContainer.requestFullscreen().catch(() => {
+            escContainer.classList.add('esc-mobile-fullscreen');
+            document.body.style.overflow = 'hidden';
+            onResize();
+          });
+        }
+      });
+
+      function onResize() {
+        const isFs = Boolean(document.fullscreenElement === escContainer || isMobileEscFs());
+        if (fsBtn) {
+          fsBtn.textContent = isFs ? '✕ Exit' : '⛶ Full Screen';
+          fsBtn.classList.toggle('active', isFs);
+        }
+        const w = escContainer.clientWidth || window.innerWidth;
+        const h = escContainer.clientHeight || window.innerHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+      document.addEventListener('fullscreenchange', onResize);
+      window.addEventListener('resize', onResize);
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const delta = clock.getDelta();
+        if (!isPaused && mixer) {
+          mixer.update(delta);
+        }
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+  </script>
+
   <script>
     (function () {
       const STORAGE_KEY = 'ste_theme_mode';
@@ -742,7 +1231,7 @@
     })();
   </script>
 
-  <!-- Collapsible Floating Menu + Chapters 1..12 Submenu Script -->
+  <!-- Script menu flottante à scomparsa + sottomenu capitoli 1..12 -->
   <script>
     (function () {
       const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
@@ -764,7 +1253,7 @@
         miniNav.classList.toggle('collapsed', collapsed);
         navToggleBtn.textContent = collapsed ? '◀' : '▶';
         navToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-        navToggleBtn.setAttribute('aria-label', collapsed ? 'Expand floating menu' : 'Collapse floating menu');
+        navToggleBtn.setAttribute('aria-label', collapsed ? 'Afficher le menu flottant' : 'Réduire le menu flottant');
         if (collapsed) closeChaptersMenu();
       }
 

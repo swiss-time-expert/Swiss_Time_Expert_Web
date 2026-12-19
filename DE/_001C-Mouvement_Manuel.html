@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert — Hemmung, Schweizer Ankerhemmung &amp; Regulierorgan</title>
+  <title>Swiss Time Expert — Verteilung, Ankerhemmung & Gangregler</title>
   
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="stylesheet" href="../_stile.css">
@@ -277,38 +277,70 @@
     }
     @keyframes escSpin { to { transform: rotate(360deg); } }
 
-    /* Ottimizzazione mobile per i controlli 3D Échappement (evita tasti invasivi sovrapposti) */
+    /* Tasto Home nascosto su desktop e visibile solo in fullscreen mobile */
+    #esc-home-btn {
+      display: none !important;
+      text-decoration: none !important;
+    }
+
+    /* Fullscreen fallback CSS (compatibilità iOS Safari e mobile) */
+    #canvas-container-escapement.esc-mobile-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      z-index: 9999 !important;
+      border-radius: 0 !important;
+      border: none !important;
+      margin: 0 !important;
+    }
+
+    /* Ottimizzazione mobile pulita per i controlli 3D Échappement */
     @media (max-width: 768px) {
       #canvas-container-escapement {
         height: 360px !important;
       }
       #canvas-container-escapement .esc-hud-dock {
-        bottom: 8px !important;
-        left: 8px !important;
-        right: 8px !important;
-        transform: none !important;
+        bottom: 12px !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
         flex-wrap: nowrap !important;
-        overflow-x: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-        justify-content: flex-start !important;
-        padding: 5px 8px !important;
-        gap: 5px !important;
-        max-width: none !important;
-        scrollbar-width: none !important;
+        justify-content: center !important;
+        padding: 6px 10px !important;
+        gap: 8px !important;
+        max-width: calc(100% - 20px) !important;
       }
-      #canvas-container-escapement .esc-hud-dock::-webkit-scrollbar {
-        display: none !important;
-      }
-      #canvas-container-escapement .esc-btn {
-        padding: 5px 9px !important;
-        font-size: 0.72rem !important;
-        flex: 0 0 auto !important;
-      }
-      #canvas-container-escapement .esc-hud-sep {
+      /* In vista normale mobile: mostra SOLO Plein Écran */
+      #canvas-container-escapement .esc-hud-dock .esc-btn:not(#esc-fullscreen-btn),
+      #canvas-container-escapement .esc-hud-dock .esc-hud-sep {
         display: none !important;
       }
       #esc-fullscreen-btn {
-        display: none !important;
+        display: inline-flex !important;
+        padding: 7px 14px !important;
+        font-size: 0.8rem !important;
+      }
+
+      /* Una volta in Plein Écran su mobile: mostra SOLO Exit e Home */
+      #canvas-container-escapement.esc-mobile-fullscreen .esc-hud-dock,
+      #canvas-container-escapement:fullscreen .esc-hud-dock,
+      #canvas-container-escapement:-webkit-full-screen .esc-hud-dock {
+        bottom: auto !important;
+        top: calc(env(safe-area-inset-top, 12px) + 12px) !important;
+        left: auto !important;
+        right: 12px !important;
+        transform: none !important;
+        background: rgba(13, 19, 31, 0.92) !important;
+        padding: 6px 8px !important;
+        gap: 8px !important;
+      }
+      #canvas-container-escapement.esc-mobile-fullscreen #esc-home-btn,
+      #canvas-container-escapement:fullscreen #esc-home-btn,
+      #canvas-container-escapement:-webkit-full-screen #esc-home-btn {
+        display: inline-flex !important;
+        color: #ffd43b !important;
+        border-color: #d4af37 !important;
       }
     }
 
@@ -595,13 +627,13 @@
   <!-- ================= HEADER A DUE COLONNE ================= -->
   <div class="header-card">
     <div class="header-left-block">
-      <div class="badge">Haute Horlogerie — Eidgenössischer Fachausweis</div>
+      <div class="badge">Haute Horlogerie — Eidg. Fachausweis</div>
       <h1>Das Handaufzugswerk</h1>
-      <p class="subtitle">Uhrmacher-Fachkurs — Hemmung, Kraftverteilung &amp; Regulierung</p>
+      <p class="subtitle">Uhrmacher-Fachkurs — Verteilung, Hemmung &amp; Regulierung</p>
     </div>
 
     <div class="header-right-block">
-      <a href="index.html" class="header-logo-link" title="Startseite Swiss Time Expert">
+      <a href="index.html" class="header-logo-link" title="Swiss Time Expert Startseite">
         <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
       </a>
 
@@ -620,10 +652,10 @@
             <a href="_001A-Mouvement_Manuel.html">1. Das Handaufzugswerk</a>
             <a href="_002-la-montre-automatique.html">2. Die Automatikuhr</a>
             <a href="_003-Horloge_Electronique.html">3. Elektronische Uhr &amp; Quarz</a>
-            <a href="_004-Complications.html">4. Die Komplikationen</a>
-            <a href="_005-Familles_Matieres.html">5. Werkstofffamilien</a>
+            <a href="_004-Complications.html">4. Komplikationen</a>
+            <a href="_005-Familles_Matieres.html">5. Werkstoffgruppen</a>
             <a href="_006-Fhasses_Fabrication.html">6. Fertigungsphasen &amp; Technologien</a>
-            <a href="_007-Habillage.html">7. Das Uhrengehäuse &amp; Äußeres</a>
+            <a href="_007-Habillage.html">7. Gehäuse &amp; Aussenteile</a>
             <a href="_008-Histoire_Mesure_Temps.html">8. Geschichte der Zeitmessung</a>
           </div>
         </div>
@@ -636,7 +668,7 @@
     
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Kraftverteilung &amp; Regulierung: Hemmung und Unruh-Spirale</h2>
+        <h2 class="handwritten-heading">Verteilung &amp; Regulierung: Ankerhemmung und Unruh-Spirale</h2>
       </div>
       <div class="tag-chic">✍️ Kursnotizen &amp; Schemata</div>
     </div>
@@ -644,10 +676,10 @@
     <div class="handwritten-body" id="course-content-area">
 
       <!-- CHAPITRE 7 -->
-      <h2 id="p7">7. Kraftverteilung: Funktionsweise der Schweizer Ankerhemmung</h2>
+      <h2 id="p7">7. Verteilung: Funktion der Schweizer Ankerhemmung</h2>
       <ul>
-        <li><strong>Schlüsselkomponenten:</strong> Hemmungsrad, Schweizer Anker mit Rubinen, Doppelrolle mit Hebestein (Ellipse).</li>
-        <li><strong>Funktion:</strong> Drehbewegung in Schwingungen umwandeln und die Energie dosiert weitergeben.</li>
+        <li><strong>Hauptbauteile:</strong> Hemmungsrad, Schweizer Anker mit Paletten, Doppelroller mit Hebelstein.</li>
+        <li><strong>Funktion:</strong> Umwandlung der Drehbewegung in Schwingungen und Energieverteilung.</li>
       </ul>
 
       <!-- Modello 3D Interattivo - Scappamento (Three.js Dark Atelier, avvio dall'alto inclinato) -->
@@ -655,7 +687,7 @@
         <div class="esc-studio-header">
           <div>
             <h3 class="esc-studio-title">⚙️ Schweizer Ankerhemmung &amp; Unruh-Spirale (Interaktive 3D-Ansicht)</h3>
-            <p class="esc-studio-hint" id="esc-mode-hint">Ziehen: Drehen • Tasten 🔍 + / −: Zoom • Zentrieren: Draufsicht</p>
+            <p class="esc-studio-hint" id="esc-mode-hint">Ziehen: drehen • 🔍 + / − Tasten: Zoom • Zentrieren: Draufsicht zurücksetzen</p>
           </div>
         </div>
 
@@ -669,13 +701,14 @@
             <button type="button" class="esc-btn active" id="esc-play-btn" title="Start / Pause">⏸ Pause</button>
             <span class="esc-hud-sep"></span>
             <button type="button" class="esc-btn active" id="esc-tool-orbit" title="Modell drehen">⟳ Drehen</button>
-            <button type="button" class="esc-btn" id="esc-tool-pan" title="Seitlich verschieben">✋ Bewegen</button>
+            <button type="button" class="esc-btn" id="esc-tool-pan" title="Ansicht verschieben">✋ Verschieben</button>
             <span class="esc-hud-sep"></span>
-            <button type="button" class="esc-btn" id="esc-zoom-in" title="Vergrößern">🔍 +</button>
-            <button type="button" class="esc-btn" id="esc-zoom-out" title="Verkleinern">🔍 −</button>
+            <button type="button" class="esc-btn" id="esc-zoom-in" title="Hineinzoomen">🔍 +</button>
+            <button type="button" class="esc-btn" id="esc-zoom-out" title="Herauszoomen">🔍 −</button>
             <span class="esc-hud-sep"></span>
             <button type="button" class="esc-btn" id="esc-reset-btn" title="Ansicht zentrieren">Zentrieren</button>
             <button type="button" class="esc-btn" id="esc-fullscreen-btn" title="Vollbild">⛶ Vollbild</button>
+            <a href="index.html" class="esc-btn" id="esc-home-btn" title="Startseite">🏠 Start</a>
           </div>
         </div>
 
@@ -685,60 +718,60 @@
       </div>
 
       <details class="image-popover">
-        <summary>📷 ORIGINAL-MANUSKRIPTBLATT (01-07) — Schweizer Ankerhemmung</summary>
+        <summary>📷 ORIGINAL-HANDSCHRIFTBLATT (01-07) — Schweizer Ankerhemmung</summary>
         <div class="img-container"><img src="../01-07 Regulation-l echappement.jpg" alt="Fiche 01-07"></div>
       </details>
       
       <!-- 7B. ORGANE RÉGLANT — SCHÉMA ANATOMIQUE (IMAGE HAUTE RÉSOLUTION) -->
-      <h2 id="f7b">7.1 Funktionelle Anatomie des Regulierorgans</h2>
+      <h2 id="f7b">7.1 Funktionsanatomie des Gangreglers</h2>
       <p>
-        Das Regulierorgan ist das isochrone Herz der mechanischen Uhr. Es teilt die Zeit durch gleichmäßige Schwingungen exakt ein. Das Verständnis seiner Baugruppen (Befestigung, Lagerung und Impulsgebung) ist für die Chronometrie unerlässlich.
+        Der Gangregler ist das isochrone Herz der mechanischen Uhr. Er unterteilt die Zeit durch regelmässige Schwingungen. Die Beherrschung seiner Baugruppen (Befestigung, Lagerung und Impuls) ist für die Chronometrie entscheidend.
       </p>
 
       <div class="esc-studio-card" id="organe-reglant-3d-section">
         <div class="esc-studio-header">
           <div>
-            <h3 class="esc-studio-title">🌀 Regulierorgan — Unruh &amp; Spirale (Vollständige Anatomie)</h3>
-            <p class="esc-studio-hint">Hochauflösendes Schema der Hauptkomponenten der Unruh-Spiral-Baugruppe</p>
+            <h3 class="esc-studio-title">🌀 Gangregler — Unruh &amp; Spirale (Vollständige Anatomie)</h3>
+            <p class="esc-studio-hint">Hochauflösendes Schema der Hauptbauteile der Unruh-Spirale-Einheit</p>
           </div>
         </div>
 
         <div class="img-always-visible" style="margin: 8px 0 4px 0; text-align: center;">
-          <img src="../organreglantde.jpeg" alt="Funktionelle Anatomie des Regulierorgans: Spiralklötzchen, Rücker, Spiralrolle, Unruhzapfen, Spiralfeder, Unruhreif, Unruhschenkel, Doppelrolle, Hebestein (Ellipse)" style="width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #263652; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);">
+          <img src="../organreglantdefr.jpeg" alt="Anatomie fonctionnelle de l'organe réglant : Piton, Raquette, Virole, Pivot, Spiral, Serge du balancier, Bras du balancier, Double plateau, Ellipse" style="width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #263652; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);">
         </div>
 
         <p class="esc-studio-caption">
-          TECHNISCHES SCHEMA — Funktionelle Anatomie des Regulierorgans und der Unruh-Spiral-Baugruppe.
+          TECHNISCHES SCHEMA — Funktionsanatomie des Gangreglers und der Unruh-Spirale-Einheit.
         </p>
       </div>
 
-      <p><strong>Detaillierte Beschreibung der Hauptkomponenten der Unruh-Spiral-Baugruppe:</strong></p>
+      <p><strong>Detaillierte Beschreibung der Hauptbauteile der Unruh-Spirale-Einheit:</strong></p>
       <ul>
-        <li><strong>Spiralklötzchen (Piton):</strong> Fester Verankerungsstift, der das äußere Ende der Spiralfeder am Unruhkloben fixiert.</li>
-        <li><strong>Spiralrolle (Virole):</strong> Kleiner zentraler Metallring auf der Unruhwelle, der das innere Ende der Spiralfeder hält.</li>
-        <li><strong>Unruhzapfen (Pivot):</strong> Äußerst feines, poliertes Ende der Unruhwelle, das in Lagersteinen (Rubinen) läuft.</li>
-        <li><strong>Spiralfeder (Spiral):</strong> Elastische Feder, die das isochrone Rückstellmoment erzeugt.</li>
-        <li><strong>Unruhreif (Serge):</strong> Äußerer kreisförmiger Ring, dessen Masse das Trägheitsmoment bestimmt.</li>
-        <li><strong>Unruhschenkel (Bras):</strong> Steife Verbindungsstege zwischen der Nabe und dem Unruhreif.</li>
-        <li><strong>Rücker (Raquette):</strong> Bewegliches Regulierungselement zur Veränderung der wirksamen Spirallänge.</li>
-        <li><strong>Doppelrolle (Double plateau):</strong> Trägt die Sicherheitsaussparung und den Hebestein (Ellipse).</li>
-        <li><strong>Hebestein (Ellipse):</strong> Synthetischer Rubinstein, der den Impuls zwischen Anker und Unruh überträgt.</li>
+        <li><strong>Spiralklötzchen (Piton):</strong> Fester Ankerpunkt zur Befestigung des äusseren Spiralendes am Unruhkloben.</li>
+        <li><strong>Spiralrolle (Virole):</strong> Kleiner Metallring auf der Unruhwelle zur Aufnahme des inneren Spiralendes.</li>
+        <li><strong>Zapfen (Pivot):</strong> Äusserst feines, poliertes Ende der Unruhwelle in Lagersteinen.</li>
+        <li><strong>Spirale:</strong> Elastische Feder für das isochrone Rückstellmoment.</li>
+        <li><strong>Unruhreif:</strong> Äusserer Kreisring, dessen Masse das Trägheitsmoment bestimmt.</li>
+        <li><strong>Unruhschenkel:</strong> Starre Speichen zwischen Nabe und Reif.</li>
+        <li><strong>Rücker (Raquette):</strong> Bewegliches Regulierorgan zur Veränderung der aktiven Spirallänge.</li>
+        <li><strong>Doppelroller:</strong> Träger von Sicherheitsrolle und Hebelstein.</li>
+        <li><strong>Hebelstein (Ellipse):</strong> Synthetischer Rubinzylinder zur Impulsübertragung zwischen Anker und Unruh.</li>
       </ul>
 
       <!-- CAPITOLO 7C: INERZIA E IL TIC-TAC -->
       <div class="tech-doc-box">
-        <h3>7.2 Trägheitsmoment der Unruh und Ursprung des „Tick-Tack“</h3>
+        <h3>7.2 Trägheit der Unruh und Ursprung des „Tick-Tack“</h3>
         
         <h4 style="margin-top: 0; color: #1a365d; font-size: 15px;">1. Trägheit an der Werkbank verstehen</h4>
         <p style="font-size: 14px;">
-          Wenn man eine Unruh bewegt, spürt man sofort ihren Widerstand gegen Geschwindigkeitsänderungen: das ist die <strong>Trägheit</strong>. 
-          Für einen Uhrmacher bedeutet Trägheit (<span class="formula-math">I = m · R²</span>), dass die Masse der Unruh möglichst weit vom Zentrum entfernt (im Unruhreif) konzentriert sein muss. 
-          Eine Unruh mit guter Trägheit wirkt wie ein stabilisierendes Schwungrad und ist weniger anfällig für Mikrostöße am Handgelenk oder Schwankungen im Räderwerk.
+          Lorsqu'on manipule un balancier, on perçoit immédiatement sa résistance à changer de vitesse : c'est <strong>l'inertie</strong>. 
+          Pour un horloger, l'inertie (<span class="formula-math">I = m · R²</span>) signifie que la masse du balancier ne doit pas seulement être lourde, elle doit surtout être répartie le plus loin possible du centre (sur la serge). 
+          Un balancier doté d'une bonne inertie se comporte comme un volant stabilisateur : il est moins vulnérable aux micro-chocs du poignet ou aux soubresauts du train de rouage.
         </p>
 
-        <h4 style="margin-top: 15px; color: #2980b9; font-size: 15px;">2. Anatomie eines Schlages: Woher kommt das „Tick-Tack“?</h4>
+        <h4 style="margin-top: 15px; color: #2980b9; font-size: 15px;">2. Anatomie eines Schlags: Woher kommt das „Tick-Tack“?</h4>
         <p style="font-size: 14px;">
-          Dieses charakteristische Geräusch auf der Zeitwaage besteht aus zwei extrem schnellen mechanischen Ereignissen bei jeder Halbschwingung:
+          Ce son caractéristique, que l'on écoute au chronocomparateur, n'est pas un bruit unique, mais la somme de deux événements mécaniques ultra-rapides générés à chaque alternance :
         </p>
         
         <!-- IMMAGINI AFFIANCATE TIC E TAC -->
@@ -746,12 +779,12 @@
           <div style="flex: 1; min-width: 260px; text-align: center; background: #fff; padding: 10px; border: 1px solid #dcdcdc; border-radius: 6px;">
             <img src="../tic-scappamento.png" alt="Le Tic - Verrouillage sur la lévée d'entrée" style="width: 100%; height: auto; border-radius: 4px;">
             <div style="font-size: 13px; color: #1a365d; font-weight: bold; margin-top: 6px;">1. DAS „TICK“ (Eingangsimpuls)</div>
-            <div style="font-size: 12px; color: #555; font-style: italic;">Ruhefall des Hemmungsrades auf der Eingangspalette.</div>
+            <div style="font-size: 12px; color: #555; font-style: italic;">Sperrung des Rades an der Eingangspalette.</div>
           </div>
           <div style="flex: 1; min-width: 260px; text-align: center; background: #fff; padding: 10px; border: 1px solid #dcdcdc; border-radius: 6px;">
             <img src="../tac-scappamento.png" alt="Le Tac - Verrouillage sur la lévée de sortie" style="width: 100%; height: auto; border-radius: 4px;">
             <div style="font-size: 13px; color: #b8860b; font-weight: bold; margin-top: 6px;">2. DAS „TACK“ (Ausgangsimpuls)</div>
-            <div style="font-size: 12px; color: #555; font-style: italic;">Symmetrischer Ruhefall auf der Ausgangspalette.</div>
+            <div style="font-size: 12px; color: #555; font-style: italic;">Symmetrische Sperrung an der Ausgangspalette.</div>
           </div>
         </div>
 
@@ -761,7 +794,7 @@
           Entre ces deux sons, l'ellipse traverse la fourchette dans un silence absolu. Écouter le tic-tac, c'est écouter la "respiration" de la montre : un rythme régulier confirme un bon repérage au banc !
         </p>
 
-        <h4 style="margin-top: 15px; color: #b8860b; font-size: 15px;">3. L'Harmonie de l'Oscillation : La Formule Démystifiée</h4>
+        <h4 style="margin-top: 15px; color: #b8860b; font-size: 15px;">3. Schwingungsharmonie: Die Formel einfach erklärt</h4>
         <p style="font-size: 14px;">
           La période d'un balancier (<span class="formula-math">T = 2π · √(I / C)</span>) se comprend simplement comme une balance :
           <strong>I</strong> représente le poids et sa distribution (l'inertie du balancier), tandis que <strong>C</strong> représente la force du ressort (la raideur du spiral). 
@@ -770,24 +803,24 @@
       </div>
       
       <!-- CHAPITRE 8 -->
-      <h2 id="p8">8. Regulierung und Frequenz: Unruh-Spirale und Halbschwingungen pro Stunde (A/h)</h2>
+      <h2 id="p8">8. Regulierung &amp; Frequenz: Unruh-Spirale und Halbschwingungen pro Stunde (A/h)</h2>
       
       <!-- TABELLA RESPONSIVE -->
       <div class="table-responsive">
         <table class="table-custom">
-          <thead><tr><th>Frequenz (A/h)</th><th>Kalibertyp</th><th>Beispiel</th><th>(Hz)</th><th>Halbschwingungen/Sek</th></tr></thead>
+          <thead><tr><th>Frequenz (A/h)</th><th>Kalibertyp</th><th>Beispiel</th><th>(Hz)</th><th>Schläge/Sek.</th></tr></thead>
           <tbody>
-            <tr><td><strong>18'000 Ah</strong></td><td>Historique / Poche</td><td>ETA 6497-1</td><td>2.5 Hz</td><td>5 tics/sec</td></tr>
-            <tr><td><strong>21'600 Ah</strong></td><td>Intermédiaire</td><td>ETA 6497-2</td><td>3.0 Hz</td><td>6 tics/sec</td></tr>
-            <tr><td><strong>28'800 Ah</strong></td><td>Standard moderne</td><td>ETA 2824-2</td><td>4.0 Hz</td><td>8 tics/sec</td></tr>
-            <tr><td><strong>36'000 Ah</strong></td><td>Haute Fréquence</td><td>Zenith El Primero</td><td>5.0 Hz</td><td>10 tics/sec</td></tr>
+            <tr><td><strong>18'000 Ah</strong></td><td>Historisch / Taschenuhr</td><td>ETA 6497-1</td><td>2.5 Hz</td><td>5 Ticks/Sek.</td></tr>
+            <tr><td><strong>21'600 Ah</strong></td><td>Mittel</td><td>ETA 6497-2</td><td>3.0 Hz</td><td>6 Ticks/Sek.</td></tr>
+            <tr><td><strong>28'800 Ah</strong></td><td>Moderner Standard</td><td>ETA 2824-2</td><td>4.0 Hz</td><td>8 Ticks/Sek.</td></tr>
+            <tr><td><strong>36'000 Ah</strong></td><td>Hochfrequenz</td><td>Zenith El Primero</td><td>5.0 Hz</td><td>10 Ticks/Sek.</td></tr>
           </tbody>
         </table>
       </div>
 
       <!-- APPROFONDISSEMENT 8A: HERTZ E FREQUENZE (SUBITO DOPO LA TABELLA) -->
       <div class="tech-doc-box">
-        <h3>8.1 Fréquence et Chronométrie : Hertz, Alternances et Enjeux</h3>
+        <h3>8.1 Frequenz &amp; Chronometrie: Hertz, Halbschwingungen und Kompromisse</h3>
         
         <p style="font-size: 14px;">
           Dans le langage horloger, on jongle constamment entre les <strong>Alternances par heure (Ah)</strong>, les <strong>Hertz (Hz)</strong> et le nombre de battements audibles. Faisons le point pour dissiper toute confusion :
@@ -823,32 +856,32 @@
         </div>
 
         <div style="margin-top: 20px; text-align: center;">
-          <a href="_001B-Mouvement_Manuel.html#banc-essai" class="atelier-btn">🔬 Consulter le Banc d'Essai &amp; Fréquences</a>
+          <a href="_001B-Mouvement_Manuel.html#banc-essai" class="atelier-btn">🔬 Prüfstand &amp; Frequenzen öffnen</a>
         </div>
       </div>
 
       <details class="image-popover">
-        <summary>📷 FEUILLET MANUSCRIT ORIGINAL (01-08) — Balancier-Spiral</summary>
+        <summary>📷 ORIGINAL-HANDSCHRIFTBLATT (01-08) — Unruh-Spirale</summary>
         <div class="img-container"><img src="../01-08 Regulation-Le balancier Spiral.jpg" alt="Fiche 01-08"></div>
       </details>
       
-      <!-- IMAGE ÉCHELLE BALANCIER / ALLUMETTE (UNICA) -->
+      <!-- IMAGE ÉCHELLE BALANCIER / AIGUILLE (UNICA) -->
       <div class="img-always-visible">
-        <img src="../Balance_wheels.jfif" alt="Échelle de grandeur d'un balancier-spiral comparé à une tête d'allumette">
-        <div class="img-caption">📷 MISE EN ÉCHELLE — L'organe régulateur (pont, balancier et spiral) à côté d'une tête d'allumette, illustrant l'extrême miniaturisation de la micromécanique horlogère.</div>
+        <img src="../balancierago.jpeg" alt="Grössenvergleich Unruh-Spirale neben einem Nadelöhr">
+        <div class="img-caption">📷 MASSSTABSVERGLEICH — Gangregler (Kloben, Unruh und Spirale) neben einem Nadelöhr als Beispiel extremer Mikromechanik.</div>
       </div>
      
       <!-- CHAPITRE 9 -->
-      <h2 id="p9">9. Das Regulierorgan: Aufbau der Unruh und Stoßsicherungen</h2>
-      <p>Die wichtigste Entwicklung liegt im Schutz der feinen Unruhzapfen (0,07 mm) vor mechanischen Stößen.</p>
+      <h2 id="p9">9. Gangregler: Anatomie der Unruh &amp; Stosssicherungen</h2>
+      <p>Die wesentliche Entwicklung liegt im Schutz der Zapfen (0,07 mm) vor mechanischen Stössen.</p>
       <div class="img-always-visible"><img src="../Incabloc_01.jpg" alt="Anatomie Incabloc"></div>
       <div class="img-always-visible"><img src="../Incabloc_02.jpg" alt="Montage Incabloc"></div>
       <div class="img-always-visible"><img src="../Incabloc_03.jpg" alt="Dynamique Incabloc"></div>
       <ul>
-        <li><strong>Verbindungskomponenten:</strong> Spiralrolle, Spiralklötzchen, Rücker.</li>
+        <li><strong>Verbindungsteile:</strong> Spiralrolle, Spiralklötzchen, Rücker.</li>
       </ul>
       <details class="image-popover">
-        <summary>📷 FEUILLET MANUSCRIT ORIGINAL (01-09) — Composants du Balancier</summary>
+        <summary>📷 ORIGINAL-HANDSCHRIFTBLATT (01-09) — Unruhbauteile</summary>
         <div class="img-container"><img src="../01-09 Regulation-Le balancier Spiral.jpg" alt="Fiche 01-09"></div>
       </details>
 
@@ -857,14 +890,14 @@
 
   <!-- Menu flottant à scomparsa en bas à droite : Freccetta + Accueil + Chapitres 1..12 + Liens 3D -->
   <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation flottante">
-    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Réduire / Afficher le menu">▶</button>
+    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Schwebendes Menü ein- oder ausblenden" title="Menü ein- / ausblenden">▶</button>
     <div class="mini-nav-panel" id="mini-nav-panel">
       <a href="index.html" class="mini-nav-btn home-btn">🏠 Start</a>
       <button type="button" class="mini-nav-btn" id="chapters-menu-btn" aria-expanded="false" aria-controls="chapters-popup-menu">📖 Kapitel 1–12</button>
       <div class="mini-nav-sep"></div>
-      <a href="_001A-Mouvement_Manuel.html#train-3d-section" class="mini-nav-btn">⚙️ Train 3D</a>
-      <a href="_001A-Mouvement_Manuel.html#eta-6498-section" class="mini-nav-btn">🔧 Éclaté 3D</a>
-      <a href="_001A-Mouvement_Manuel.html#atelier-assemblage-section" class="mini-nav-btn">🛠️ Atelier 3D</a>
+      <a href="_001A-Mouvement_Manuel.html#train-3d-section" class="mini-nav-btn">⚙️ Gehwerk 3D</a>
+      <a href="_001A-Mouvement_Manuel.html#eta-6498-section" class="mini-nav-btn">🔧 Explosions 3D</a>
+      <a href="_001A-Mouvement_Manuel.html#atelier-assemblage-section" class="mini-nav-btn">🛠️ Werkstatt 3D</a>
       <div class="mini-nav-sep"></div>
       <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Oben</button>
     </div>
@@ -874,21 +907,21 @@
   <div class="chapters-popup-menu" id="chapters-popup-menu" role="region" aria-label="Liste des chapitres 1 à 12">
     <div class="chapters-popup-header">
       <span>Modul 01 — Kapitel 1 bis 12</span>
-      <button type="button" class="chapters-popup-close" id="chapters-popup-close" aria-label="Fermer le menu des chapitres">✕</button>
+      <button type="button" class="chapters-popup-close" id="chapters-popup-close" aria-label="Kapitelmenü schliessen">✕</button>
     </div>
     <div class="chapters-popup-list" id="chapters-popup-list">
-      <a href="_001A-Mouvement_Manuel.html#p1">1. Schéma Bloc du Mouvement Mécanique</a>
-      <a href="_001A-Mouvement_Manuel.html#barillet">2. Le Barillet &amp; Systèmes de Remontage</a>
-      <a href="_001A-Mouvement_Manuel.html#croix-de-malte">3. Fixation du Ressort, Croix de Malte &amp; Fusée</a>
-      <a href="_001B-Mouvement_Manuel.html#p4">4. Alliages de Ressort (Nivaflex®)</a>
-      <a href="_001B-Mouvement_Manuel.html#p5">5. Transmission &amp; Train de Rouage</a>
-      <a href="_001B-Mouvement_Manuel.html#p5-2">6. Rapports de Transmission &amp; Calculs</a>
-      <a href="#p7">7. Échappement à Ancre Suisse</a>
-      <a href="#p8">8. Organe Réglant (Balancier &amp; Spiral)</a>
-      <a href="#p9">9. Isochronisme &amp; Réglage</a>
-      <a href="#p10">10. Courbe du Spiral &amp; Raquetterie</a>
-      <a href="_001D-Mouvement_Manuel.html#p11">11. Remontage &amp; Mise à l'Heure</a>
-      <a href="_001D-Mouvement_Manuel.html#p12">12. Couronne de Charge &amp; Finitions</a>
+      <a href="_001A-Mouvement_Manuel.html#p1">1. Blockschaltbild des mechanischen Uhrwerks</a>
+      <a href="_001A-Mouvement_Manuel.html#barillet">2. Federhaus &amp; Aufzugssysteme</a>
+      <a href="_001A-Mouvement_Manuel.html#croix-de-malte">3. Federbefestigung, Malteserkreuz &amp; Schnecke</a>
+      <a href="_001A-Mouvement_Manuel.html#p4">4. Zugfederlegierungen &amp; Spiralen</a>
+      <a href="_001B-Mouvement_Manuel.html#p5">5. Übertragung &amp; Räderwerk</a>
+      <a href="_001B-Mouvement_Manuel.html#p5-2">6. Übersetzungen &amp; Berechnungen</a>
+      <a href="#p7">7. Schweizer Ankerhemmung</a>
+      <a href="#p8">8. Gangregler (Unruh &amp; Spirale)</a>
+      <a href="#p9">9. Isochronismus &amp; Regulierung</a>
+      <a href="#p10">10. Spiralkurven &amp; Rücker</a>
+      <a href="_001D-Mouvement_Manuel.html#p11">11. Aufzug &amp; Zeigerstellung</a>
+      <a href="_001D-Mouvement_Manuel.html#p12">12. Aufzugskrone &amp; Finissierung</a>
     </div>
   </div>
 
@@ -1058,7 +1091,7 @@
       if (playBtn) {
         playBtn.addEventListener('click', () => {
           isPaused = !isPaused;
-          playBtn.textContent = isPaused ? '▶ Start' : '⏸ Pause';
+          playBtn.textContent = isPaused ? '▶ Play' : '⏸ Pause';
           playBtn.classList.toggle('active', !isPaused);
         });
       }
@@ -1071,7 +1104,7 @@
           controls.enableRotate = true;
           controls.enablePan = true;
           controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
-          if (hintEl) hintEl.textContent = 'Glisser : pivoter • Boutons 🔍 + / − : zoom • Centrer : retour vue plongeante';
+          if (hintEl) hintEl.textContent = 'Ziehen: drehen • 🔍 + / − Tasten: Zoom • Zentrieren: Draufsicht zurücksetzen';
         } else {
           controls.enableRotate = false;
           controls.enablePan = true;
@@ -1114,16 +1147,38 @@
         controls.update();
       });
 
+      function isMobileEscFs() {
+        return escContainer.classList.contains('esc-mobile-fullscreen');
+      }
+
       fsBtn?.addEventListener('click', () => {
-        if (!document.fullscreenElement) {
-          escContainer.requestFullscreen?.().catch((e) => console.warn(e));
-        } else {
+        const isNativeFs = Boolean(document.fullscreenElement === escContainer);
+        if (isNativeFs) {
           document.exitFullscreen?.();
+          return;
+        }
+        if (isMobileEscFs()) {
+          escContainer.classList.remove('esc-mobile-fullscreen');
+          document.body.style.overflow = '';
+          onResize();
+          return;
+        }
+        const isMobileViewport = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+        if (isMobileViewport || !escContainer.requestFullscreen) {
+          escContainer.classList.add('esc-mobile-fullscreen');
+          document.body.style.overflow = 'hidden';
+          onResize();
+        } else {
+          escContainer.requestFullscreen().catch(() => {
+            escContainer.classList.add('esc-mobile-fullscreen');
+            document.body.style.overflow = 'hidden';
+            onResize();
+          });
         }
       });
 
       function onResize() {
-        const isFs = Boolean(document.fullscreenElement);
+        const isFs = Boolean(document.fullscreenElement === escContainer || isMobileEscFs());
         if (fsBtn) {
           fsBtn.textContent = isFs ? '✕ Beenden' : '⛶ Vollbild';
           fsBtn.classList.toggle('active', isFs);

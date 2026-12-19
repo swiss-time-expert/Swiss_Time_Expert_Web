@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert — Übertragung, Räderwerke &amp; Berechnung des Räderwerks</title>
+  <title>Swiss Time Expert — Übertragung, Räderwerke & Übersetzungsberechnung</title>
   
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="stylesheet" href="../_stile.css">
   
   <style>
-    /* Synchronisierte Ausrichtung mit Teil A */
+    /* Allineamento sincronizzato con la prima parte del capitolo */
     .header-card, .notebook-container, .btn-nav-row, footer {
       max-width: 1100px !important;
       margin-left: auto !important;
@@ -25,7 +25,7 @@
       padding-right: 12px;
     }
 
-    /* Sprachumschalter und Dropdown-Stile */
+    /* Stili per le Lingue e Menu a Tendina */
     .lang-switcher { display: flex; gap: 8px; margin-right: 15px; }
     .lang-btn { background: rgba(255,255,255,0.15); color: #fff; text-decoration: none; padding: 5px 12px; border-radius: 6px; font-weight: 700; font-size: 9pt; border: 1px solid rgba(255,255,255,0.3); transition: all 0.2s; }
     .lang-btn:hover { background: rgba(255,255,255,0.3); }
@@ -40,7 +40,7 @@
     .dropdown-content a:hover { background-color: #e2e6ea; border-radius: 6px; color: #d9534f; }
     .dropdown:hover .dropdown-content { display: block; }
 
-    /* Vertiefungsbox mit Goldbalken links */
+    /* Box di approfondimento con barra oro a sinistra */
     .tech-doc-box { 
       background: #f8f9fa; 
       border-left: 5px solid #b8860b; 
@@ -56,8 +56,11 @@
     .tech-doc-box h3 { color: #1a365d; margin-top: 20px; font-size: 1.15em; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
     .tech-doc-box h3:first-child { margin-top: 0; }
     .tech-doc-box h4 { color: #2980b9; margin-top: 15px; font-size: 1.05em; }
+    .formula-math { font-family: monospace; background: #eef2f7; padding: 8px 12px; border-radius: 4px; display: inline-block; font-weight: bold; color: #1a365d; margin: 8px 0; }
 
-    /* Schnellnavigation */
+    /* =========================================================================
+       BARRA RAPIDA DI SEZIONE
+       ========================================================================= */
     .quick-section-bar {
       display: flex;
       flex-wrap: wrap;
@@ -91,19 +94,24 @@
       border-color: #d4af37;
       color: #ffd43b;
     }
+
     html[data-theme="light"] .quick-section-bar {
       background: #ffffff;
       border-color: #cbd5e1;
       border-left-color: #b8860b;
     }
-    html[data-theme="light"] .quick-section-label { color: #132238; }
+    html[data-theme="light"] .quick-section-label {
+      color: #132238;
+    }
     html[data-theme="light"] .quick-section-link {
       background: #f8fafc;
       color: #132238;
       border-color: #cbd5e1;
     }
 
-    /* Dark Atelier Räderwerk-Labor & Übersetzungstabelle */
+    /* =========================================================================
+       BANC D'ESSAI & RAPPORTS DE TRANSMISSION — STILE DARK ATELIER (BLU NOTTE + ORO)
+       ========================================================================= */
     .lab-interactive-box {
       background: #131c2e !important;
       border: 1px solid #263652 !important;
@@ -241,6 +249,7 @@
       margin-top: 6px;
     }
 
+    /* Box interni dentro .tech-doc-box */
     .tech-doc-box div[style*="background: #fff"],
     .tech-doc-box div[style*="background:#fff"] {
       background: #131c2e !important;
@@ -261,6 +270,7 @@
       color: #1e293b !important;
     }
 
+    /* Tabella dedicata ai rapporti di trasmissione */
     .transmission-ratio-table {
       width: 100%;
       border-collapse: separate;
@@ -336,18 +346,9 @@
       margin: 12px 0 18px 0;
     }
 
-    .formula-math {
-      display: block !important;
-      margin: 8px 0 !important;
-      padding: 7px 12px !important;
-      line-height: 1.4 !important;
-      background: #0d131f !important;
-      color: #ffd43b !important;
-      border: 1px solid rgba(212, 175, 55, 0.35) !important;
-      border-radius: 6px !important;
-    }
-
-    /* Ausgewogene Kopfzeile */
+    /* =========================================================================
+       TESTATA BILANCIATA (TITOLI A SX, LOGO + COMANDI A DX) & RESPONSIVE
+       ========================================================================= */
     .header-card {
       display: flex !important;
       flex-direction: row !important;
@@ -423,7 +424,21 @@
     }
 
     /* =========================================================================
-       EINKLAPPBARES SCHWEBENDES MENÜ (UNTEN RECHTS): PFEIL + STARTSEITE + 1..12 + 3D
+       CONTRASTO DARK ATELIER SU SCHEDE, TABELLE E FORMULE
+       ========================================================================= */
+    .formula-math {
+      display: block !important;
+      margin: 8px 0 !important;
+      padding: 7px 12px !important;
+      line-height: 1.4 !important;
+      background: #0d131f !important;
+      color: #ffd43b !important;
+      border: 1px solid rgba(212, 175, 55, 0.35) !important;
+      border-radius: 6px !important;
+    }
+
+    /* =========================================================================
+       MENU FLOTTANTE A SCOMPARSA IN BASSO A DESTRA: FRECCETTA + HOME + 1..12 + 3D
        ========================================================================= */
     .floating-mini-nav {
       position: fixed;
@@ -506,7 +521,7 @@
       margin: 2px 0;
     }
 
-    /* Kapitel 1..12 Popup-Untermenü */
+    /* Pop-up sottomenu Capitoli 1..12 */
     .chapters-popup-menu {
       position: fixed;
       right: 175px;
@@ -588,12 +603,12 @@
 </head>
 <body>
 
-  <!-- ================= ZWEI-SPALTIGES HEADER ================= -->
+  <!-- ================= HEADER A DUE COLONNE ================= -->
   <div class="header-card">
     <div class="header-left-block">
-      <div class="badge">Haute Horlogerie — Eidgenössischer Fachausweis</div>
-      <h1>1B. Übertragung und Räderwerke : Berechnung des Räderwerks in der Uhrmacherei</h1>
-      <p class="subtitle">Uhrmacher-Fachexpertise — Technische Merkmale</p>
+      <div class="badge">Haute Horlogerie — Eidg. Fachausweis</div>
+      <h1>Das Handaufzugswerk</h1>
+      <p class="subtitle">Uhrmacher-Fachkurs — Nivaflex®-Legierungen &amp; Räderwerk</p>
     </div>
 
     <div class="header-right-block">
@@ -608,10 +623,10 @@
           <a href="#" class="lang-btn active">DE</a>
         </div>
 
-        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Zwischen dunklem und hellem Thema wechseln">Light</button>
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Zwischen dunklem und hellem Design wechseln">Light</button>
 
         <div class="dropdown">
-          <button class="dropbtn">☰ Menü</button>
+          <button class="dropbtn">☰ Menu</button>
           <div class="dropdown-content">
             <a href="_001A-Mouvement_Manuel.html">1. Das Handaufzugswerk</a>
             <a href="_002-la-montre-automatique.html">2. Die Automatikuhr</a>
@@ -619,7 +634,7 @@
             <a href="_004-Complications.html">4. Komplikationen</a>
             <a href="_005-Familles_Matieres.html">5. Werkstoffgruppen</a>
             <a href="_006-Fhasses_Fabrication.html">6. Fertigungsphasen &amp; Technologien</a>
-            <a href="_007-Habillage.html">7. Äussere Bestandteile (Gehäuse)</a>
+            <a href="_007-Habillage.html">7. Gehäuse &amp; Aussenteile</a>
             <a href="_008-Histoire_Mesure_Temps.html">8. Geschichte der Zeitmessung</a>
           </div>
         </div>
@@ -632,130 +647,110 @@
     
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Modul 01 : Zugfederlegierungen, Übertragung &amp; Räderberechnung</h2>
+        <h2 class="handwritten-heading">Federlegierungen, Übertragung &amp; Räderwerk-Berechnungen</h2>
       </div>
-      <div class="tag-chic">✍️ Vorlesungsnotizen &amp; Schemata</div>
+      <div class="tag-chic">✍️ Kursnotizen &amp; Schemata</div>
     </div>
 
     <div class="handwritten-body" id="course-content-area">
 
-      <nav class="quick-section-bar" aria-label="Schnellnavigation des Abschnitts">
-        <span class="quick-section-label">Direkt zu :</span>
-        <a href="#p4" class="quick-section-link">Nivaflex®</a>
+      <nav class="quick-section-bar" aria-label="Abschnitts-Schnellnavigation">
+        <span class="quick-section-label">Direkt zu:</span>
+        <a href="_001A-Mouvement_Manuel.html#p4" class="quick-section-link">Alliages &amp; Nivaflex®</a>
         <a href="#p5" class="quick-section-link">Kinematische Kette</a>
         <a href="#p5-1" class="quick-section-link">Zykloidenprofil</a>
-        <a href="#p5-2" class="quick-section-link">Übersetzungen &amp; Formeln</a>
+        <a href="#p5-2" class="quick-section-link">Übersetzungen &amp; Berechnungen</a>
         <a href="#banc-essai" class="quick-section-link">Prüfstand</a>
       </nav>
 
-      <!-- KAPITEL 4 -->
-      <h2 id="p4">4. Technische Eigenschaften des Nivaflex®-Werkstoffs</h2>
-      <p>Metallurgische Zusammensetzung und Eigenschaften von Legierungen für Triebfedern in der Uhrmacherei :</p>
-      <table class="table-custom">
-        <thead><tr><th>Legierung</th><th>Co</th><th>Ni</th><th>Cr</th><th>Fe</th><th>W</th><th>Mo</th><th>Ti</th><th>Be</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Nivaflex® 45/18</strong></td><td>45%</td><td>21%</td><td>18%</td><td>5%</td><td>4%</td><td>4%</td><td>1%</td><td>0%</td></tr>
-          <tr><td><strong>Nivaflex® 45/5</strong></td><td>45%</td><td>21%</td><td>18%</td><td>5%</td><td>4%</td><td>4%</td><td>1%</td><td>0.2%</td></tr>
-        </tbody>
-      </table>
+      <!-- CHAPITRE 5 -->
+      <h2 id="p5">5. Übertragung: Kinematische Kette &amp; Aufbau des Räderwerks</h2>
       <ul>
-        <li><strong>Physikalische Eigenschaften :</strong> Dichte 8.5 g/cm³, 100% Antimagnetisch.</li>
-        <li><strong>Uhrmacherische Vorzüge :</strong> Vollkommen rostfrei, Härte (830 Vickers), hohe Festigkeit.</li>
-      </ul>
-
-      <!-- KAPITEL 5 -->
-      <h2 id="p5">5. Übertragung : Kinematische Kette &amp; Struktur der Räder</h2>
-      <ul>
-        <li><strong>Kinematische Reihenfolge :</strong><br><b>Federhaus ➔ Zentrumrad ➔ Zwischenrad ➔ Sekundenzahnrad ➔ Hemmung</b></li>
+        <li><strong>Kinematische Reihenfolge:</strong><br><b>Federhaus ➔ Minutenrad ➔ Kleinbodenrad ➔ Sekundenrad ➔ Hemmung</b></li>
       </ul>
       <div class="img-always-visible">
         <div class="interactive-wrapper" style="max-width: 620px;">
-          <img src="../rouage-transmission.png" onerror="this.onerror=null; this.src='../rouage-transmission.jpg';" alt="Räderwerk">
-          <div class="pin-marker" style="top: 48%; left: 83%;">1</div>
-          <div class="pin-marker" style="top: 42%; left: 96%;">2</div>
-          <div class="pin-marker" style="top: 47%; left: 9%;">3</div>
-          <div class="pin-marker" style="top: 86%; left: 23%;">4</div>
-          <div class="pin-marker" style="top: 77%; left: 81%;">5</div>
+          <img src="../trainago.jpeg" alt="Kinematische Kette des Gehwerks (B, 1 bis 5) neben einer Nähnadel" style="width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #263652; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);">
         </div>
         <div class="legend-grid">
           <div class="legend-item"><span class="badge-mini">1</span> B — Federhaus</div>
-          <div class="legend-item"><span class="badge-mini">2</span> C — Zentrumrad</div>
-          <div class="legend-item"><span class="badge-mini">3</span> M — Zwischenrad</div>
-          <div class="legend-item"><span class="badge-mini">4</span> S — Sekundenzahnrad</div>
+          <div class="legend-item"><span class="badge-mini">2</span> C — Minutenrad</div>
+          <div class="legend-item"><span class="badge-mini">3</span> M — Kleinbodenrad</div>
+          <div class="legend-item"><span class="badge-mini">4</span> S — Sekundenrad</div>
           <div class="legend-item"><span class="badge-mini">5</span> E — Hemmungstrieb</div>
         </div>
       </div>
       <ul>
-        <li><strong>Struktur eines Räderwerks :</strong> Radkranz (Messing), Trieb (Stahl). Montage durch Einpressen (Aufnieten/Aufpressen).</li>
-        <li><strong>Verzahnung :</strong> Formfräsen (Zykloidenprofil).</li>
-        <li><strong>Nachbehandlung :</strong> Zapfenpolieren zur Oberflächenverdichtung.</li>
+        <li><strong>Aufbau eines Rades:</strong> Radkranz (Messing), Trieb (Stahl). Presssitzverbindung.</li>
+        <li><strong>Verzahnung:</strong> Formfräsen (Zykloidenprofil).</li>
+        <li><strong>Behandlung:</strong> Zapfenrollen (Polieren) zur Oberflächenverfestigung.</li>
       </ul>
       <details class="image-popover">
-        <summary>📷 ORIGINAL-MANUSKRIPTBLATT (01-05) — Übertragung &amp; Räderwerke</summary>
-        <div class="img-container"><img src="../01-05 Trasmission-Chaine Cinematique Fabrication (P59).jpg" alt="Blatt 01-05"></div>
+        <summary>📷 ORIGINAL-HANDSCHRIFTBLATT (01-05) — Übertragung &amp; Räder</summary>
+        <div class="img-container"><img src="../01-05 Trasmission-Chaine Cinematique Fabrication (P59).jpg" alt="Fiche 01-05"></div>
       </details>
 
-      <!-- VERTIEFUNG: ÜBERTRAGUNGSORGANE & ÜBERSETZUNGSVERHÄLTNISSE -->
+      <!-- APPROFONDIMENTO TECNICO: ORGANES DE TRANSMISSION & RAPPORTS -->
       <div class="tech-doc-box">
-        <h3>5.1 Vertiefte Betrachtung der Räder und Zahnprofile</h3>
-        <p>Die genaue Analyse der Übertragungsorgane zeigt strenge geometrische und tribologische Anforderungen, um einen hohen Wirkungsgrad (meist über 90 % pro Räderstufe) zu erzielen.</p>
+        <h3>5.1 Vertiefte Betrachtung der Räder und der Verzahnung</h3>
+        <p>Die genaue Analyse der Übertragungsorgane zeigt strenge geometrische und tribologische Anforderungen für einen optimalen Wirkungsgrad (in der Regel über 90 % pro Radstufe).</p>
 
-        <h3 id="p5-1">5.1.1 Das Zahnprofil (Zykloidenprofil)</h3>
-        <p>Im Gegensatz zum allgemeinen Maschinenbau, der die Evolventenverzahnung bevorzugt, verwendet die Schweizer Uhrmacherei traditionell das <strong>Zykloidenprofil</strong> (konkret Epizykloide für die Radzähne und Hypozykloide für die Triebflanken). Dies erfüllt spezifische Anforderungen :</p>
+        <h3 id="p5-1">5.1.1 Zahnprofil (Zykloidenprofil)</h3>
+        <p>Im Gegensatz zum Maschinenbau mit Evolventenverzahnung verwendet die Schweizer Uhrmacherei traditionell das <strong>Zykloidenprofil</strong> (insbesondere Epizykloide für die Radzähne und Hypozykloide für die Triebflanken). Dies erfüllt spezifische Anforderungen:</p>
         
         <div class="img-always-visible" style="text-align: center; margin: 25px 0;">
-          <div style="position: relative; display: inline-block; max-width: 580px; width: 100%; background: #fff; padding: 10px; border: 1px solid #dcdcdc; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.04);">
-            <img src="../profil-cycloide.png" alt="3D-Modellierung des Zykloidenprofils" style="width: 100%; height: auto; display: block; border-radius: 4px;">
+          <div style="position: relative; display: inline-block; max-width: 680px; width: 100%;">
+            <img src="../acierlaiton.jpeg" alt="Zykloidenprofil: Messingrad (Epizykloide) im Eingriff mit gehärtetem Stahltrieb (Hypozykloide) und Konstruktionskreisen" style="width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #263652; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);">
           </div>
-          <div class="img-caption" style="font-size: 13px; color: #555; margin-top: 8px; font-style: italic;">📷 3D-WERKSTATTMODELL — Nahaufnahme des Eingriffs: geometrisches Zusammenwirken zwischen Radzähnen und Triebstöcken.</div>
+          <div class="img-caption" style="font-size: 13px; margin-top: 8px; font-style: italic;">📷 ZYKLOIDENPROFIL &amp; GOLDENE REGEL — Eingriff Messingrad (Epizykloide) / gehärteter Stahltrieb (Hypozykloide) mit Konstruktionskreisen (nie derselbe Werkstoff im Kontakt).</div>
         </div>
 
         <ul>
-          <li><strong>Minimale Reibung :</strong> Der zykloidale Eingriff verringert das Gleiten beim Ein- und Austritt der Zähne. Es findet kein Kontakt auf der Zentrallinie statt.</li>
-          <li><strong>Toleranz bei Achsabstandsänderungen :</strong> Zwischenräder laufen ohne zähe Schmierung; das Profil gleicht geringe Achsabstandstoleranzen aus, ohne das Räderwerk zu blockieren.</li>
+          <li><strong>Minimierte Reibung:</strong> Der zykloidale Eingriff reduziert das Gleiten beim Ein- und Auslauf. Es findet kein Kontakt direkt auf der Zentrallinie statt.</li>
+          <li><strong>Toleranz im Eingriffsspiel:</strong> Räderwerke arbeiten bei Zwischenrädern ohne schwere Schmierung; das Profil toleriert leichte Achsabstandsabweichungen ohne Blockieren.</li>
         </ul>
 
-        <h3 id="p5-2">5.1.2 Exakte Berechnung der Übersetzungsverhältnisse</h3>
-        <p>Für eine präzise Kinematik stützt sich die Übersetzungsberechnung auf die exakte Zähnezahl Z der Räder und Triebstockzahl N der Triebe :</p>
+        <h3 id="p5-2">5.1.2 Übersetzungsberechnungen</h3>
+        <p>Für eine präzise kinematische Kette stützt sich die Berechnung auf die exakte Zähnezahl Z der Räder und Triebzähne N:</p>
         <div class="table-scroll-wrap">
           <table class="transmission-ratio-table">
             <thead>
               <tr>
                 <th>Übertragungsstufe</th>
                 <th>Rad / Trieb</th>
-                <th>Zähne / Triebstöcke</th>
+                <th>Zähne / Triebzähne</th>
                 <th>Übersetzung (i)</th>
-                <th>Kinematische Rolle</th>
+                <th>Kinematische Funktion</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Federhaus ➔ Zentrum</strong></td>
-                <td>Trommel / Zentrumtrieb</td>
+                <td><strong>Federhaus ➔ Minutenrad</strong></td>
+                <td>Trommel / Minutentrieb</td>
                 <td>84 / 12</td>
                 <td><strong>7.00</strong></td>
-                <td>Gangreserve : 7 × 6.5 = <strong>45.5 h</strong></td>
+                <td>Gangreserve: 7 × 6.5 = <strong>45.5 h</strong></td>
               </tr>
               <tr>
-                <td><strong>Zentrum ➔ 3. Rad</strong></td>
-                <td>Zentrumrad / 3. Trieb</td>
+                <td><strong>Minutenrad ➔ Kleinbodenrad</strong></td>
+                <td>Minutenrad / 3. Trieb</td>
                 <td>80 / 10</td>
                 <td><strong>8.00</strong></td>
-                <td>Erste Übersetzungsstufe</td>
+                <td>Erste Untersetzung</td>
               </tr>
               <tr>
-                <td><strong>3. Rad ➔ 4. Rad</strong></td>
+                <td><strong>Kleinbodenrad ➔ Sekundenrad</strong></td>
                 <td>3. Rad / 4. Trieb</td>
                 <td>75 / 10</td>
                 <td><strong>7.50</strong></td>
-                <td>Zwischenübersetzung</td>
+                <td>Zwischenübertragung</td>
               </tr>
               <tr>
-                <td><strong>4. Rad ➔ Hemmung</strong></td>
+                <td><strong>Sekundenrad ➔ Hemmung</strong></td>
                 <td>4. Rad / Hemmungstrieb</td>
                 <td>70 / 7</td>
                 <td><strong>10.00</strong></td>
-                <td>Zwischen-Gesamtübersetzung : <strong>600.0</strong></td>
+                <td>Gesamtübersetzung Zwischenräder: <strong>600.0</strong></td>
               </tr>
             </tbody>
           </table>
@@ -763,50 +758,50 @@
 
         <div style="background: #fff; border: 1px solid #dcdcdc; padding: 15px; border-radius: 6px; margin: 15px 0;">
           <h4 style="margin-top: 0; color: #1a365d; font-size: 15px;">Berechnung der theoretischen Gangreserve</h4>
-          <p style="font-size: 14px; margin-bottom: 5px;"><strong>Parameter :</strong> Federhaus = 84 Zähne | Zentrumtrieb = 12 Triebstöcke | Nutzbare Umgänge = 6.5</p>
+          <p style="font-size: 14px; margin-bottom: 5px;"><strong>Parameter:</strong> Federhaus = 84 Zähne | Minutentrieb = 12 Zähne | Nutzumdrehungen = 6.5</p>
           <div class="formula-math">Übersetzung (i) = 84 / 12 = 7</div>
-          <div class="formula-math" style="display: block; margin-top: 5px;">Gesamte Gangreserve = 7 × 6.5 = 45.5 Stunden</div>
+          <div class="formula-math" style="display: block; margin-top: 5px;">Gesamtautonomie = 7 × 6.5 = 45.5 Stunden</div>
         </div>
 
         <div style="background: #fff; border: 1px solid #dcdcdc; padding: 15px; border-radius: 6px; margin: 15px 0;">
-          <h4 style="margin-top: 0; color: #b8860b; font-size: 15px;">Gesamtübersetzung : Vom Zentrumrad zur Hemmung</h4>
+          <h4 style="margin-top: 0; color: #b8860b; font-size: 15px;">Gesamtübersetzung: Vom Minutenrad zur Hemmung</h4>
           <ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.5;">
-            <li>Zentrumrad → 3. Trieb : 80 / 10 = 8</li>
-            <li>3. Rad → 4. Trieb : 75 / 10 = 7.5</li>
-            <li>4. Rad → Hemmungstrieb : 70 / 7 = 10</li>
+            <li>Minutenrad → 3. Trieb: 80 / 10 = 8</li>
+            <li>3. Rad → 4. Trieb: 75 / 10 = 7.5</li>
+            <li>4. Rad → Hemmungstrieb: 70 / 7 = 10</li>
           </ul>
-          <div class="formula-math" style="margin-top: 8px;">Zwischen-Gesamtübersetzung = 8 × 7.5 × 10 = 600</div>
+          <div class="formula-math" style="margin-top: 8px;">Gesamtübersetzung Zwischenräder = 8 × 7.5 × 10 = 600</div>
         </div>
 
-        <!-- VIRTUELLES ATELIER : INTERAKTIVER SIMULATOR -->
+        <!-- ATELIER VIRTUEL : SIMULATEUR INTERACTIF -->
         <div class="lab-interactive-box" id="banc-essai">
-          <h3 style="margin-top:0; color:#1a365d; border-bottom: 2px solid #b8860b; padding-bottom: 8px;">⚙️ Virtuelles Atelier : Prüfstand &amp; Historische Kaliber</h3>
-          <p class="intro" style="font-size: 0.9em; color: #4a5568;">Wählen Sie ein Referenzkaliber oder stellen Sie die Räderwerke frei zusammen. Der Zeiger zeigt sofort die gangtechnische Übereinstimmung an.</p>
+          <h3 style="margin-top:0; color:#1a365d; border-bottom: 2px solid #b8860b; padding-bottom: 8px;">⚙️ Virtuelle Werkstatt: Prüfstand &amp; historische Kaliber</h3>
+          <p class="intro" style="font-size: 0.9em; color: #4a5568;">Wählen Sie ein Referenzkaliber oder stellen Sie das Räderwerk frei zusammen. Der Zeiger zeigt sofort die Gangkonformität.</p>
 
           <div class="gear-row" style="background: #eef2f7; border-color: #cbd5e1;">
-            <span class="gear-label" style="color: #1a365d;">🏛️ Auswahl Referenzkaliber :</span>
+            <span class="gear-label" style="color: #1a365d;">🏛️ Referenzkaliber wählen:</span>
             <select id="presetCalibre" class="gear-select" onchange="applyPreset()" style="background: #fff; color: #1a365d; border-color: #94a3b8;">
-              <option value="custom">-- Freier Modus (Benutzerdefiniert) --</option>
+              <option value="custom">-- Freier Modus (Individuell) --</option>
               <option value="unitas">Standardkaliber 3 Hz (z. B. ETA / Unitas 6498)</option>
               <option value="eta2824">Automatikkaliber 4 Hz (z. B. ETA 2824-2)</option>
               <option value="elprimero">Hochfrequenzkaliber 5 Hz (z. B. Zenith El Primero)</option>
-              <option value="patek">Haute-Horlogerie-Kaliber (Manufaktur-Referenz)</option>
+              <option value="patek">Haute-Horlogerie-Kaliber (Manufaktur-inspiriert)</option>
             </select>
           </div>
 
           <div class="gear-row" style="background: #e8f4fd; border-color: #bbe1fa;">
-            <span class="gear-label" style="color: #1d4ed8;">⚡ Frequenz von Unruh / Hemmung :</span>
+            <span class="gear-label" style="color: #1d4ed8;">⚡ Unruh- / Hemmungsfrequenz:</span>
             <select id="frequence" class="gear-select" onchange="onManualChange()">
-              <option value="18000">18.000 A/h (2.5 Hz)</option>
-              <option value="19800">19.800 A/h (2.75 Hz)</option>
-              <option value="21600" selected>21.600 A/h (3.0 Hz)</option>
-              <option value="28800">28.800 A/h (4.0 Hz)</option>
-              <option value="36000">36.000 A/h (5.0 Hz - El Primero)</option>
+              <option value="18000">18'000 A/h (2.5 Hz)</option>
+              <option value="19800">19'800 A/h (2.75 Hz)</option>
+              <option value="21600" selected>21'600 A/h (3.0 Hz)</option>
+              <option value="28800">28'800 A/h (4.0 Hz)</option>
+              <option value="36000">36'000 A/h (5,0 Hz - El Primero)</option>
             </select>
           </div>
 
           <div class="gear-row">
-            <span class="gear-label">1. Federhaus (Zähne Z1) :</span>
+            <span class="gear-label">1. Federhaus (Zähne Z1):</span>
             <select id="z_barillet" class="gear-select" onchange="onManualChange()">
               <option value="72">72 Zähne</option>
               <option value="78">78 Zähne</option>
@@ -817,16 +812,16 @@
           </div>
 
           <div class="gear-row">
-            <span class="gear-label">2. Zentrumtrieb (Triebstöcke N1) :</span>
+            <span class="gear-label">2. Minutentrieb (Zähne N1):</span>
             <select id="n_centre" class="gear-select" onchange="onManualChange()">
-              <option value="10">10 Triebstöcke</option>
-              <option value="12" selected>12 Triebstöcke</option>
-              <option value="14">14 Triebstöcke</option>
+              <option value="10">10 Zähne</option>
+              <option value="12" selected>12 Zähne</option>
+              <option value="14">14 Zähne</option>
             </select>
           </div>
 
           <div class="gear-row">
-            <span class="gear-label">3. Zentrumrad / 3. Trieb (Z2 / N2) :</span>
+            <span class="gear-label">3. Minutenrad / 3. Trieb (Z2 / N2):</span>
             <div>
               Rad: <input type="number" id="z_centre" value="80" class="gear-input" style="width: 70px;" oninput="onManualChange()"> 
               Trieb: <input type="number" id="n_troisieme" value="10" class="gear-input" style="width: 70px;" oninput="onManualChange()">
@@ -834,7 +829,7 @@
           </div>
 
           <div class="gear-row">
-            <span class="gear-label">4. 3. Rad / 4. Trieb (Z3 / N3) :</span>
+            <span class="gear-label">4. 3. Rad / 4. Trieb (Z3 / N3):</span>
             <div>
               Rad: <input type="number" id="z_troisieme" value="75" class="gear-input" style="width: 70px;" oninput="onManualChange()"> 
               Trieb: <input type="number" id="n_quatrieme" value="10" class="gear-input" style="width: 70px;" oninput="onManualChange()">
@@ -842,7 +837,7 @@
           </div>
 
           <div class="gear-row">
-            <span class="gear-label">5. 4. Rad / Hemmungstrieb (Z4 / N4) :</span>
+            <span class="gear-label">5. 4. Rad / Hemmungstrieb (Z4 / N4):</span>
             <div>
               Rad: <input type="number" id="z_quatrieme" value="70" class="gear-input" style="width: 70px;" oninput="onManualChange()"> 
               Trieb: <input type="number" id="n_echappement" value="7" class="gear-input" style="width: 70px;" oninput="onManualChange()">
@@ -850,33 +845,33 @@
           </div>
 
           <div class="results-box" id="resultsBox" style="background: #eef2f7; border: 1px solid #cbd5e1; padding: 15px; border-radius: 6px; margin-top: 20px;">
-            <h4 style="margin-top: 0; color: #1a365d; font-size: 1.05em; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px;">📊 Ergebnisse &amp; Kontrollzeiger</h4>
+            <h4 style="margin-top: 0; color: #1a365d; font-size: 1.05em; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px;">📊 Ergebnisse &amp; Kontrollanzeige</h4>
             
             <div class="result-line" style="display: flex; justify-content: space-between; margin: 6px 0; font-size: 0.95em;">
-              <span>Übersetzung Federhaus ➔ Zentrum :</span>
+              <span>Übersetzung Federhaus ➔ Minutenrad:</span>
               <span id="res_barillet" class="result-value" style="font-family: monospace; font-weight: bold; padding: 2px 8px; border-radius: 4px; background: #fff; color: #1a365d; border: 1px solid #cbd5e1;">7.00</span>
             </div>
             <div class="result-line" style="display: flex; justify-content: space-between; margin: 6px 0; font-size: 0.95em;">
-              <span>Theoretische Gangreserve :</span>
+              <span>Theoretische Gangreserve:</span>
               <span id="res_autonomie" class="result-value" style="font-family: monospace; font-weight: bold; padding: 2px 8px; border-radius: 4px; background: #fff; color: #1a365d; border: 1px solid #cbd5e1;">45.5 h</span>
             </div>
             <div class="result-line" style="display: flex; justify-content: space-between; margin: 6px 0; font-size: 0.95em;">
-              <span>Zwischen-Gesamtübersetzung :</span>
+              <span>Gesamtübersetzung Zwischenräder:</span>
               <span id="res_global" class="result-value" style="font-family: monospace; font-weight: bold; padding: 2px 8px; border-radius: 4px; background: #fff; color: #1a365d; border: 1px solid #cbd5e1;">600.0</span>
             </div>
             
             <div class="result-line" style="display: flex; justify-content: space-between; margin-top: 10px; border-top: 1px dashed #cbd5e1; padding-top: 10px; font-size: 0.95em;">
-              <span><strong>Reale Umlaufzeit des Sekundenrads :</strong></span>
+              <span><strong>Reale Umlaufzeit der Sekunde:</strong></span>
               <span id="res_temps_tour" class="result-value" style="font-family: monospace; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 1.05em; border: 1px solid #cbd5e1;">60.00 s</span>
             </div>
             
             <div class="result-line" style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 0.95em;">
-              <span>Gangstatus :</span>
-              <span id="res_status" class="status-badge" style="font-size: 0.85em; padding: 4px 10px; border-radius: 4px; font-weight: bold;">Konform (exakt 60s)</span>
+              <span>Gangstatus:</span>
+              <span id="res_status" class="status-badge" style="font-size: 0.85em; padding: 4px 10px; border-radius: 4px; font-weight: bold;">Konform (exakt 60 s)</span>
             </div>
 
             <div class="gauge-container">
-              <div class="gauge-title" style="font-weight: bold; color: #1a365d; font-size: 0.9em; margin-bottom: 8px;">⚖️ Gangabweichungs-Waage</div>
+              <div class="gauge-title" style="font-weight: bold; color: #1a365d; font-size: 0.9em; margin-bottom: 8px;">⚖️ Chronometrische Gangbalance</div>
               <div class="clock-dial" id="dialBox">
                 <div class="dial-mark" style="transform: translateX(-50%) rotate(-60deg);"></div>
                 <div class="dial-mark" style="transform: translateX(-50%) rotate(-30deg);"></div>
@@ -900,40 +895,40 @@
     </div>  
   </div>  
 
-  <!-- Einklappbares schwebendes Menü unten rechts : Pfeil + Startseite + Kapitel 1..12 + 3D -->
-  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Schwebende Navigation">
+  <!-- Menu flottant à scomparsa en bas à droite : Freccetta + Accueil + Chapitres 1..12 + Liens 3D -->
+  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation flottante">
     <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Schwebendes Menü ein- oder ausblenden" title="Menü ein- / ausblenden">▶</button>
     <div class="mini-nav-panel" id="mini-nav-panel">
-      <a href="index.html" class="mini-nav-btn home-btn">🏠 Startseite</a>
+      <a href="index.html" class="mini-nav-btn home-btn">🏠 Start</a>
       <button type="button" class="mini-nav-btn" id="chapters-menu-btn" aria-expanded="false" aria-controls="chapters-popup-menu">📖 Kapitel 1–12</button>
       <div class="mini-nav-sep"></div>
-      <a href="_001A-Mouvement_Manuel.html#train-3d-section" class="mini-nav-btn">⚙️ Räderwerk 3D</a>
+      <a href="_001A-Mouvement_Manuel.html#train-3d-section" class="mini-nav-btn">⚙️ Gehwerk 3D</a>
       <a href="_001A-Mouvement_Manuel.html#eta-6498-section" class="mini-nav-btn">🔧 Explosions 3D</a>
-      <a href="_001A-Mouvement_Manuel.html#atelier-assemblage-section" class="mini-nav-btn">🛠️ Werkbank 3D</a>
+      <a href="_001A-Mouvement_Manuel.html#atelier-assemblage-section" class="mini-nav-btn">🛠️ Werkstatt 3D</a>
       <div class="mini-nav-sep"></div>
       <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Oben</button>
     </div>
   </nav>
 
-  <!-- Kapitel 1..12 Popup-Untermenü -->
-  <div class="chapters-popup-menu" id="chapters-popup-menu" role="region" aria-label="Liste der Kapitel 1 bis 12">
+  <!-- Pop-up sottomenu Chapitres 1..12 -->
+  <div class="chapters-popup-menu" id="chapters-popup-menu" role="region" aria-label="Liste des chapitres 1 à 12">
     <div class="chapters-popup-header">
       <span>Modul 01 — Kapitel 1 bis 12</span>
       <button type="button" class="chapters-popup-close" id="chapters-popup-close" aria-label="Kapitelmenü schliessen">✕</button>
     </div>
     <div class="chapters-popup-list" id="chapters-popup-list">
       <a href="_001A-Mouvement_Manuel.html#p1">1. Blockschaltbild des mechanischen Uhrwerks</a>
-      <a href="_001A-Mouvement_Manuel.html#barillet">2. Das Federhaus &amp; Aufzugssysteme</a>
+      <a href="_001A-Mouvement_Manuel.html#barillet">2. Federhaus &amp; Aufzugssysteme</a>
       <a href="_001A-Mouvement_Manuel.html#croix-de-malte">3. Federbefestigung, Malteserkreuz &amp; Schnecke</a>
-      <a href="#p4">4. Zugfederlegierungen (Nivaflex®)</a>
+      <a href="_001A-Mouvement_Manuel.html#p4">4. Zugfederlegierungen &amp; Spiralen</a>
       <a href="#p5">5. Übertragung &amp; Räderwerk</a>
-      <a href="#p5-2">6. Übersetzungsverhältnisse &amp; Berechnungen</a>
+      <a href="#p5-2">6. Übersetzungen &amp; Berechnungen</a>
       <a href="_001C-Mouvement_Manuel.html#p7">7. Schweizer Ankerhemmung</a>
       <a href="_001C-Mouvement_Manuel.html#p8">8. Gangregler (Unruh &amp; Spirale)</a>
-      <a href="_001C-Mouvement_Manuel.html#p9">9. Isochronismus &amp; Stosssicherung</a>
-      <a href="_001D-Mouvement_Manuel.html#p10">10. Spirale &amp; Reguliervorrichtungen</a>
-      <a href="_001D-Mouvement_Manuel.html#p11">11. Zeigerwerk &amp; Anzeige</a>
-      <a href="_001D-Mouvement_Manuel.html#p12">12. Aufzugskrone &amp; Zeigerstellmechanismus</a>
+      <a href="_001C-Mouvement_Manuel.html#p9">9. Isochronismus &amp; Regulierung</a>
+      <a href="_001D-Mouvement_Manuel.html#p10">10. Spiralkurven &amp; Rücker</a>
+      <a href="_001D-Mouvement_Manuel.html#p11">11. Aufzug &amp; Zeigerstellung</a>
+      <a href="_001D-Mouvement_Manuel.html#p12">12. Aufzugskrone &amp; Finissierung</a>
     </div>
   </div>
   
@@ -965,7 +960,7 @@
   </script>
   <script src="../script.js"></script>
 
-  <!-- Script schwebendes Menü + Kapitel 1..12 Untermenü -->
+  <!-- Script menu flottante à scomparsa + sottomenu capitoli 1..12 -->
   <script>
     (function () {
       const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
@@ -987,7 +982,7 @@
         miniNav.classList.toggle('collapsed', collapsed);
         navToggleBtn.textContent = collapsed ? '◀' : '▶';
         navToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-        navToggleBtn.setAttribute('aria-label', collapsed ? 'Schwebendes Menü einblenden' : 'Schwebendes Menü ausblenden');
+        navToggleBtn.setAttribute('aria-label', collapsed ? 'Afficher le menu flottant' : 'Réduire le menu flottant');
         if (collapsed) closeChaptersMenu();
       }
 
@@ -1132,7 +1127,7 @@
       needleEl.style.transform = `translateX(-50%) rotate(${angleDeg}deg)`;
 
       if (Math.abs(tempsTour - 60.0) < 0.1) {
-        statusEl.innerText = "Konform (exakt 60s)";
+        statusEl.innerText = "Konform (exakt 60 s)";
         statusEl.style.background = "#d1fae5";
         statusEl.style.color = "#065f46";
         timeValEl.style.background = "#d1fae5";
@@ -1140,7 +1135,7 @@
         resultsBoxEl.style.borderColor = "#b8860b";
         resultsBoxEl.style.background = "#f0fdf4";
       } else if (tempsTour < 60.0) {
-        statusEl.innerText = "Vorgang (Zu schnell)";
+        statusEl.innerText = "Vorgang (zu schnell)";
         statusEl.style.background = "#fee2e2";
         statusEl.style.color = "#991b1b";
         timeValEl.style.background = "#fee2e2";
@@ -1148,7 +1143,7 @@
         resultsBoxEl.style.borderColor = "#ef4444";
         resultsBoxEl.style.background = "#fef2f2";
       } else {
-        statusEl.innerText = "Nachgang (Zu langsam)";
+        statusEl.innerText = "Nachgang (zu langsam)";
         statusEl.style.background = "#dbeafe";
         statusEl.style.color = "#1e40af";
         timeValEl.style.background = "#dbeafe";
