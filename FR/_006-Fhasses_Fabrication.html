@@ -1945,60 +1945,76 @@
             // 1. Applica il materiale termico alla vite reale esportata da Blender (testa e fente originali!)
             const realScrewBluing = new THREE.MeshPhysicalMaterial({
               color: 0xeaf0f6,
-              metalness: 0.94,
-              roughness: 0.14,
-              clearcoat: 0.92,
-              clearcoatRoughness: 0.07,
-              iridescence: 0.45,
-              iridescenceIOR: 1.55,
-              envMapIntensity: 2.25,
+              metalness: 0.92,
+              roughness: 0.16,
+              clearcoat: 0.85,
+              clearcoatRoughness: 0.08,
+              iridescence: 0.35,
+              iridescenceIOR: 1.5,
+              envMapIntensity: 2.0,
               side: THREE.DoubleSide
             });
             const threadCoreMat = new THREE.MeshPhysicalMaterial({
               color: 0x5c7296,
-              metalness: 0.90,
-              roughness: 0.30,
-              clearcoat: 0.4,
-              clearcoatRoughness: 0.25,
-              envMapIntensity: 0.5
+              metalness: 0.88,
+              roughness: 0.32,
+              clearcoat: 0.35,
+              clearcoatRoughness: 0.26,
+              envMapIntensity: 0.45
             });
 
+            // Appiattisce la gerarchia del GLB (evita trasformazioni nidificate dell'occurrence)
+            const rawMeshes = [];
+            model.updateMatrixWorld(true);
             model.traverse((child) => {
-              if (child.isMesh) {
-                child.material = realScrewBluing;
+              if (child.isMesh && child.geometry) {
+                const geoClone = child.geometry.clone();
+                geoClone.applyMatrix4(child.matrixWorld);
+                const m = new THREE.Mesh(geoClone, realScrewBluing);
+                rawMeshes.push(m);
               }
             });
 
-            // 2. Misura la vite reale nel suo spazio locale PRIMA di aggiungere il filetto
-            model.updateMatrixWorld(true);
-            const rawBox = new THREE.Box3().setFromObject(model);
+            const headGroup = new THREE.Group();
+            rawMeshes.forEach((m) => headGroup.add(m));
+
+            // Centra la testa reale sull'origine
+            const rawBox = new THREE.Box3().setFromObject(headGroup);
             const rawSize = rawBox.getSize(new THREE.Vector3());
             const rawCenter = rawBox.getCenter(new THREE.Vector3());
+            headGroup.position.sub(rawCenter);
 
-            // Centra il contenuto originale in un wrapper sull'origine
-            const headWrapper = new THREE.Group();
-            while (model.children.length > 0) {
-              headWrapper.add(model.children[0]);
+            // Nel .glb esportato da Blender l'asse della vite è Z (3.6 mm vs 2.5 mm su X/Y):
+            // ruotiamo di +90° su X per portarla verticale lungo Y (testa col taglio in alto)
+            const headAligned = new THREE.Group();
+            headAligned.add(headGroup);
+            if (rawSize.z >= rawSize.x && rawSize.z >= rawSize.y) {
+              headAligned.rotation.x = Math.PI / 2;
+            } else if (rawSize.x >= rawSize.y && rawSize.x >= rawSize.z) {
+              headAligned.rotation.z = -Math.PI / 2;
             }
-            headWrapper.position.sub(rawCenter);
+
+            headAligned.updateMatrixWorld(true);
+            const hBox = new THREE.Box3().setFromObject(headAligned);
+            const hSize = hBox.getSize(new THREE.Vector3());
+            const hCenter = hBox.getCenter(new THREE.Vector3());
+            headAligned.position.sub(hCenter);
+
+            // Normalizza la testa reale a una dimensione comoda (~1.05 unità)
+            const headMax = Math.max(hSize.x, hSize.y, hSize.z) || 1;
+            const headScale = 1.05 / headMax;
+            headAligned.scale.setScalar(headScale);
 
             const screwAssembly = new THREE.Group();
-            screwAssembly.add(headWrapper);
+            screwAssembly.add(headAligned);
 
-            // Allineamento sicuro del Box3 (con guardia se rawBox è vuoto/degenere)
-            const hasValidBox = isFinite(rawSize.x) && isFinite(rawSize.y) && isFinite(rawSize.z) &&
-                                Math.max(rawSize.x, rawSize.y, rawSize.z) > 1e-9;
-            const headSpan = hasValidBox ? Math.max(rawSize.x, rawSize.z, 1e-6) : 0.42;
-            const headH = hasValidBox ? rawSize.y : 0.16;
-
-            // Posiziona la testa di Blender strettamente sopra Y = 0
-            headWrapper.position.y += headH * 0.5;
-
-            const threadRTop = headSpan * 0.24;
+            // Calcola il filetto metrico fine e fitto in proporzione alla testa reale
+            const scaledHeadDia = Math.max(hSize.x * headScale, hSize.z * headScale) || 1.05;
+            const threadRTop = scaledHeadDia * 0.25;
             const threadRBot = threadRTop * 0.94;
-            const threadH = headSpan * 1.15;
-            const turns = 24;
-            const radialSegs = 64;
+            const threadH = scaledHeadDia * 1.35;
+            const turns = 26;
+            const radialSegs = 72;
             const heightSegs = turns * 5;
 
             const threadGeo = new THREE.CylinderGeometry(threadRTop, threadRBot, threadH, radialSegs, heightSegs, true);
@@ -2010,7 +2026,7 @@
               const angle = Math.atan2(z, x);
               const normY = (y + threadH / 2) / threadH;
               const phase = (normY * turns + angle / (Math.PI * 2)) * Math.PI * 2;
-              const ridge = Math.pow(Math.max(0, Math.cos(phase)), 4.2) * (threadRTop * 0.16);
+              const ridge = Math.pow(Math.max(0, Math.cos(phase)), 4.5) * (threadRTop * 0.15);
               const r = Math.hypot(x, z) || 1;
               const scaleR = (r + ridge) / r;
               pos.setX(i, x * scaleR);
@@ -2024,16 +2040,18 @@
               threadCoreMat
             );
             const tipMesh = new THREE.Mesh(
-              new THREE.CylinderGeometry(threadRBot * 0.94, threadRBot * 0.56, threadH * 0.085, 36),
+              new THREE.CylinderGeometry(threadRBot * 0.94, threadRBot * 0.56, threadH * 0.08, 36),
               realScrewBluing
             );
 
-            // Il filetto parte esattamente da Y = 0 e scende verso il basso (zero sovrapposizione con la testa)
-            const attachTopY = 0;
-            const threadY = attachTopY - threadH / 2;
+            // Testa in alto, filetto agganciato subito sotto senza sovrapposizione
+            const headHalfY = (hSize.y * headScale) * 0.5;
+            headAligned.position.y = headHalfY * 0.55;
+            const attachY = headAligned.position.y - headHalfY + 0.02;
+            const threadY = attachY - threadH / 2;
             threadMesh.position.y = threadY;
             coreMesh.position.y = threadY;
-            tipMesh.position.y = attachTopY - threadH - threadH * 0.042;
+            tipMesh.position.y = attachY - threadH - threadH * 0.04;
 
             screwAssembly.add(threadMesh);
             screwAssembly.add(coreMesh);
@@ -2042,8 +2060,7 @@
             screwAssembly.updateMatrixWorld(true);
             const asmBox = new THREE.Box3().setFromObject(screwAssembly);
             if (!asmBox.isEmpty()) {
-              const asmCenter = asmBox.getCenter(new THREE.Vector3());
-              screwAssembly.position.sub(asmCenter);
+              screwAssembly.position.sub(asmBox.getCenter(new THREE.Vector3()));
             }
 
             model.clear();
