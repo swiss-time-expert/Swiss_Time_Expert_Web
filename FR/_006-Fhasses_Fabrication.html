@@ -1267,16 +1267,32 @@
 
       if (type === 'perlage') {
         const perlageLoader = new THREE.TextureLoader();
-        const pTex = perlageLoader.load('../round_brushed.jpg', undefined, undefined, () => {
-          m.map = texPerlage();
+        const m = new THREE.MeshStandardMaterial({
+          color: 0xd8dde6,
+          metalness: 0.88,
+          roughness: 0.58
+        });
+        perlageLoader.load('../round_brushed.jpg', (tex) => {
+          // Crop centrale pulito: esclude la fascia bianca superiore e il bordo inferiore tagliato
+          tex.wrapS = THREE.ClampToEdgeWrapping;
+          tex.wrapT = THREE.ClampToEdgeWrapping;
+          tex.repeat.set(0.82, 0.76);
+          tex.offset.set(0.09, 0.14);
+          tex.anisotropy = 8;
+          m.map = tex;
+          m.bumpMap = tex;
+          m.bumpScale = 0.022;
+          m.roughnessMap = tex;
+          m.needsUpdate = true;
+        }, undefined, () => {
+          const fallback = texPerlage();
+          m.map = fallback;
+          m.bumpMap = fallback;
+          m.bumpScale = 0.02;
+          m.roughnessMap = fallback;
           m.needsUpdate = true;
         });
-        pTex.wrapS = THREE.RepeatWrapping;
-        pTex.wrapT = THREE.RepeatWrapping;
-        pTex.repeat.set(1.5, 1.5);
-        pTex.anisotropy = 4;
-        const m = new THREE.MeshStandardMaterial({ map: pTex, bumpMap: pTex, bumpScale: 0.022, roughnessMap: pTex, metalness: 0.88, roughness: 0.58 });
-        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.2, 64), m));
+        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.2, 128), m));
       } else if (type === 'cotes') {
         const m = new THREE.MeshStandardMaterial({ map: texCotes(), metalness: 0.9, roughness: 0.2 });
         const bridge = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.2, 1.1), m);
@@ -1339,9 +1355,11 @@
           roughness: 0.58
         });
         pLoader.load('../round_brushed.jpg', (tex) => {
-          tex.wrapS = THREE.RepeatWrapping;
-          tex.wrapT = THREE.RepeatWrapping;
-          tex.repeat.set(1.5, 1.5);
+          // Crop centrale pulito: esclude la fascia bianca superiore e il bordo inferiore tagliato
+          tex.wrapS = THREE.ClampToEdgeWrapping;
+          tex.wrapT = THREE.ClampToEdgeWrapping;
+          tex.repeat.set(0.82, 0.76);
+          tex.offset.set(0.09, 0.14);
           tex.anisotropy = 8;
           pMat.map = tex;
           pMat.bumpMap = tex;
