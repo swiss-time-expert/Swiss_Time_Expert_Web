@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert — 6. Swiss Watchmaking Machining, Finishing &amp; Decorations</title>
-  <meta name="description" content="Complete guide to Swiss watchmaking machining: flanks, bevelling (anglage), inward corners, black polish (poli noir), pivot burnishing, surface decorations, UV-LIGA, and RECONIT.">
+  <title>Usinage Horloger Suisse : Finitions, Décorations &amp; Matériaux Spéciaux | Swiss Time Expert</title>
+  <meta name="description" content="Usinage horloger suisse et fabrication de composants horlogers : flancs, anglage, poli noir, perlage, Côtes de Genève, satinage brossé (trait tiré), sablage, roulage des pivots et usinage des matériaux spéciaux (UV-LIGA, silicium, RECONIT).">
   <meta name="robots" content="index, follow">
 
-  <link rel="canonical" href="https://swisstimeexpert.ch/EN/_006-Fhasses_Fabrication.html">
+  <link rel="canonical" href="https://swisstimeexpert.ch/FR/_006-Fhasses_Fabrication.html">
   <link rel="alternate" hreflang="fr" href="https://swisstimeexpert.ch/FR/_006-Fhasses_Fabrication.html">
   <link rel="alternate" hreflang="en" href="https://swisstimeexpert.ch/EN/_006-Fhasses_Fabrication.html">
   <link rel="alternate" hreflang="de" href="https://swisstimeexpert.ch/DE/_006-Fhasses_Fabrication.html">
@@ -21,9 +21,9 @@
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "6. Swiss Watchmaking Machining, Finishing & Decorations",
-    "description": "Guide to Swiss watchmaking machining: bevelling, flanks, black polish, pivot burnishing, surface decorations, UV-LIGA, and RECONIT.",
-    "inLanguage": "en",
+    "headline": "6. Usinage Horloger Suisse, Finitions & Décorations",
+    "description": "Guide d'usinage horloger suisse : anglage, flancs, poli noir, roulage des pivots, décorations de surface, UV-LIGA et RECONIT.",
+    "inLanguage": "fr",
     "publisher": {
       "@type": "Organization",
       "name": "Swiss Time Expert"
@@ -316,6 +316,74 @@
       background-color: #f8fafc;
     }
 
+    .macro-photo-card {
+      width: 100%;
+      background: #0d131f;
+      border: 1px solid #24324a;
+      border-left: 5px solid #d4af37;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 18px 0 28px 0;
+      color: #f8fafc;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      box-sizing: border-box;
+      box-shadow: 0 10px 26px rgba(10, 18, 32, 0.25);
+    }
+    .macro-photo-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .macro-photo-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffd43b;
+    }
+    .macro-photo-wrap {
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #3b4c66;
+      background: #090d16;
+      text-align: center;
+    }
+    .macro-photo-wrap img {
+      display: block;
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+    .macro-photo-caption {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      padding-top: 8px;
+    }
+    .macro-photo-caption strong {
+      color: #ffd43b;
+    }
+    html[data-theme="light"] .macro-photo-card {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      border-left-color: #b8860b;
+      color: #1e293b;
+    }
+    html[data-theme="light"] .macro-photo-title,
+    html[data-theme="light"] .macro-photo-caption strong {
+      color: #1a365d;
+    }
+    html[data-theme="light"] .macro-photo-caption {
+      color: #334155;
+      border-top-color: #e2e8f0;
+    }
+
     .blender-slot-card {
       width: 100%;
       background: #0d131f;
@@ -342,6 +410,30 @@
       font-size: 1rem;
       font-weight: 700;
       color: #ffd43b;
+    }
+    .blender-slot-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .slot-toggle-btn {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #ffd43b;
+      background: #131c2e;
+      border: 1px solid #d4af37;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .slot-toggle-btn:hover {
+      background: #19253c;
+    }
+    .slot-toggle-btn.is-paused {
+      color: #0d131f;
+      background: #ffd43b;
     }
     .blender-slot-badge {
       font-size: 0.75rem;
@@ -372,7 +464,7 @@
       box-sizing: border-box;
     }
 
-    /* Collapsible floating menu in the bottom-right corner */
+    /* Menu flottant à scomparsa in basso a destra */
     .floating-mini-nav {
       position: fixed;
       right: 16px;
@@ -470,37 +562,37 @@
 
   <div class="header-card">
     <div class="header-left-block">
-      <div class="badge">Haute Horlogerie — Federal Diploma</div>
-      <h1>6. Swiss Watchmaking Machining, Finishing &amp; Decorations</h1>
-      <p class="subtitle">Watchmaking expertise course — Swiss watchmaking machining, artisanal finishing, bevelling, black polish &amp; decoration</p>
+      <div class="badge">Haute Horlogerie — Brevet Fédéral</div>
+      <h1>6. Usinage Horloger Suisse, Finitions &amp; Décorations</h1>
+      <p class="subtitle">Cours d'expertise horlogère — Usinage horloger suisse, terminaison artisanale, anglage, poli noir &amp; décoration</p>
     </div>
 
     <div class="header-right-block">
-      <a href="index.html" class="header-logo-link" title="Swiss Time Expert Home">
+      <a href="index.html" class="header-logo-link" title="Accueil Swiss Time Expert">
         <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
       </a>
 
       <div class="header-controls">
         <div class="lang-switcher">
-          <a href="../FR/_006-Fhasses_Fabrication.html" class="lang-btn">FR</a>
-          <a href="_006-Fhasses_Fabrication.html" class="lang-btn active">EN</a>
+          <a href="_006-Fhasses_Fabrication.html" class="lang-btn active">FR</a>
+          <a href="../EN/_006-Fhasses_Fabrication.html" class="lang-btn">EN</a>
           <a href="../DE/_006-Fhasses_Fabrication.html" class="lang-btn">DE</a>
         </div>
 
-        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Switch between dark and light theme">Light</button>
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Basculer entre thème sombre et clair">Light</button>
 
         <div class="dropdown" id="main-dropdown">
           <button type="button" class="dropbtn" id="main-dropbtn" aria-expanded="false" aria-controls="main-dropdown-content">☰ Menu</button>
           <div class="dropdown-content" id="main-dropdown-content">
-            <a href="index.html">🏠 Home — Swiss Time Expert</a>
-            <a href="_001A-Mouvement_Manuel.html">1. Manual-Winding Movement</a>
-            <a href="_002-la-montre-automatique.html">2. The Automatic Watch</a>
-            <a href="_003-Horloge_Electronique.html">3. Electronic &amp; Quartz Clocks</a>
-            <a href="_004-Complications.html">4. Complications</a>
-            <a href="_005-Familles_Matieres.html">5. Material Families</a>
-            <a href="_006-Fhasses_Fabrication.html">6. Swiss Watchmaking Machining, Finishing &amp; Decorations</a>
-            <a href="_007-Habillage.html">7. Watch Case &amp; Exterior (Habillage)</a>
-            <a href="_008-Histoire_Mesure_Temps.html">8. History of Time Measurement</a>
+            <a href="index.html">🏠 Accueil — Swiss Time Expert</a>
+            <a href="_001A-Mouvement_Manuel.html">1. Le Mouvement à Remontage Manuel</a>
+            <a href="_002-la-montre-automatique.html">2. La Montre Automatique</a>
+            <a href="_003-Horloge_Electronique.html">3. L'Horloge Électronique &amp; Quartz</a>
+            <a href="_004-Complications.html">4. Les Complications</a>
+            <a href="_005-Familles_Matieres.html">5. Les Familles de Matières</a>
+            <a href="_006-Fhasses_Fabrication.html">6. Usinage Horloger Suisse, Finitions &amp; Décorations</a>
+            <a href="_007-Habillage.html">7. L'Habillage de la Montre</a>
+            <a href="_008-Histoire_Mesure_Temps.html">8. Histoire de la Mesure du Temps</a>
           </div>
         </div>
       </div>
@@ -511,424 +603,489 @@
 
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Module 06: Swiss Watchmaking Machining, Finishing &amp; Decorations</h2>
+        <h2 class="handwritten-heading">Module 06 : Usinage Horloger Suisse, Finitions &amp; Décorations</h2>
       </div>
-      <div class="tag-chic">⚙️ Swiss Watchmaking Machining, Finishing &amp; Micro-Machining</div>
+      <div class="tag-chic">⚙️ Usinage Horloger Suisse, Terminaison &amp; Micro-Usinage</div>
     </div>
 
     <div class="handwritten-body" id="course-content-area">
 
-      <nav class="quick-section-bar" aria-label="Quick module navigation">
-        <span class="quick-section-label">Sections:</span>
-        <a href="#sec1" class="quick-section-link">1. Bridges &amp; Bevelling</a>
-        <a href="#sec2" class="quick-section-link">2. Wheels &amp; Pivots</a>
-        <a href="#sec3" class="quick-section-link">3. Decorations</a>
-        <a href="#sec4" class="quick-section-link">4. Summary &amp; UV-LIGA</a>
+      <nav class="quick-section-bar" aria-label="Navigation rapide du module">
+        <span class="quick-section-label">Repères :</span>
+        <a href="#sec1" class="quick-section-link">1. Ponts &amp; Anglage</a>
+        <a href="#sec2" class="quick-section-link">2. Mobiles &amp; Pivots</a>
+        <a href="#sec3" class="quick-section-link">3. Décorations</a>
+        <a href="#sec4" class="quick-section-link">4. Synthèse &amp; UV-LIGA</a>
       </nav>
 
       <p>
-        In <strong>Swiss watchmaking machining</strong>, finishing a calibre clearly distinguishes two complementary approaches: <strong>functional finishing</strong>—which removes burrs, safeguards operating clearances, and prepares surfaces for electroplating—and <strong>aesthetic finishing / decoration</strong>, designed to control light reflections across every component of the movement.
+        Dans l'<strong>usinage horloger suisse</strong>, la terminaison d'un calibre distingue clairement deux logiques complémentaires : la <strong>finition fonctionnelle</strong> — qui élimine les bavures, sécurise les jeux de fonctionnement et prépare les surfaces aux traitements galvaniques — et la <strong>finition / décoration esthétique</strong>, conçue pour contrôler les réflexions lumineuses sur chaque composant du mouvement.
       </p>
 
       <div class="toc-box">
-        <div class="toc-title">📑 Module Structure</div>
+        <div class="toc-title">📑 Architecture du Module</div>
         <ul class="toc-grid">
-          <li><a href="#sec1">1. Bridge Preparation &amp; Finishing: Flanks, Bevelling, Black Polish &amp; Bores</a></li>
-          <li><a href="#sec2">2. Finishing Moving Parts &amp; Supplies: Wheels, Pinions, Screws, Pins &amp; Pivots</a></li>
-          <li><a href="#sec3">3. Surface Decorations</a></li>
-          <li><a href="#sec4">4. Workshop Summary, Glossary &amp; Modern Micro-Fabrication</a></li>
+          <li><a href="#sec1">1. Préparation &amp; Finition des Ponts : Flancs, Anglage, Poli Noir &amp; Perçages</a></li>
+          <li><a href="#sec2">2. Terminaison des Mobiles &amp; Fournitures : Roues, Pignons, Vis, Goupilles &amp; Pivots</a></li>
+          <li><a href="#sec3">3. Les Décorations de Surface</a></li>
+          <li><a href="#sec4">4. Synthèse d'Atelier, Lexique &amp; Micro-Fabrication Moderne</a></li>
         </ul>
       </div>
 
       <!-- ===================================================================
-           1. BRIDGE PREPARATION & FINISHING
+           1. PRÉPARATION & FINITION DES PONTS
            =================================================================== -->
-      <h2 id="sec1">1. Bridge Preparation &amp; Finishing: Flanks, Bevelling, Black Polish &amp; Bores</h2>
+      <h2 id="sec1">1. Préparation &amp; Finition des Ponts : Flancs, Anglage, Poli Noir &amp; Perçages</h2>
       <p>
-        On the main plate, bridges, yokes, and steel springs, operations follow a strict sequence: dressing the side walls (flanks) first, breaking and polishing the edges (bevelling / <em>anglage</em>) next, producing planar mirror surfaces (black polish / <em>poli noir</em>), and finishing each housing (bores, recesses / <em>noyures</em>, and oil sinks).
+        Sur la platine, les ponts, les bascules et les ressorts d'acier, les opérations suivent une progression rigoureuse : dresser d'abord les parois latérales (flancs), abattre ensuite les arêtes (anglage), réaliser les surfaces spéculaires planes (poli noir) et parachever chaque logement (perçages, noyures et huiliers).
       </p>
 
-      <h3>1.1 Flanks (Side Dressing &amp; Graining)</h3>
+      <h3>1.1 Les Flancs (Dressage &amp; Satinage Latéral)</h3>
       <p>
-        The <strong>flanks</strong> form the lateral walls of a bridge, yoke, or lever. Their consistency directly determines the quality of the bevel: an uneven or marked side wall compromises the continuity of the chamfer.
+        Les <strong>flancs</strong> forment les parois latérales d'un pont, d'une bascule ou d'un levier. Leur régularité conditionne directement la qualité de l'anglage : une paroi latérale ondulée ou marquée compromet la continuité du chanfrein.
       </p>
       <ul>
-        <li><strong>Geometric and functional requirement:</strong> Complete removal of sprue attachments, burrs, and milling or EDM machining marks, while preserving crisp edges with the top and bottom faces.</li>
-        <li><strong>Types of flank corners:</strong> <em>Inward corner</em> (internal angle dressed with a custom-shaped file, especially critical on intricate stamped or cut parts such as a minute repeater rack), <em>outward corner</em> (sharp external angle), and <em>rounded corner</em>.</li>
+        <li><strong>Exigence géométrique et fonctionnelle :</strong> Élimination complète des attaches de découpe, bavures et stries de fraisage ou d'électroérosion, tout en conservant des arêtes nettes avec les faces supérieure et inférieure.</li>
+        <li><strong>Typologie des coins de flancs :</strong> <em>Coin rentrant</em> (angle intérieur repris à la lime affûtée sur mesure, particulièrement critique sur des organes découpés complexes comme une crémaillère de répétition minutes), <em>coin saillant</em> (angle extérieur vif) et <em>coin arrondi</em>.</li>
       </ul>
       <div class="tech-doc-box">
-        <h3>Workshop Tooling, Files &amp; Graining</h3>
+        <h3>Outillage d'Atelier, Limes &amp; Satinage</h3>
         <ul>
-          <li><strong>Industrial method (blanking / CNC):</strong> Produces uniform flanks in series without sprue marks, yet still requires hand dressing to achieve haute horlogerie standards.</li>
-          <li><strong>Manual filing:</strong> <em>Rat-tail file</em> (round cross-section for tight concave radii), <em>sage-leaf file</em> (wider concave profiles), and <em>flat file</em> (straight or slightly cambered surfaces).</li>
-          <li><strong>Graining and mass finishing:</strong> Smoothing machining marks with a synthetic stone or <em>cabron</em> (wooden stick charged with abrasive, for example around 20–30 µm grit depending on surface condition and alloy such as brass or German silver), or via <em>trovalisation</em> (vibratory tumbling with ceramic or CuBe media and aqueous solution, matching chip geometry and cycle time to part hardness).</li>
+          <li><strong>Méthode industrielle (étampage / CNC) :</strong> Produit des flancs réguliers en série sans attache, mais demande une reprise manuelle pour atteindre un rendu haute horlogerie.</li>
+          <li><strong>Préparation manuelle à la lime :</strong> <em>Lime queue de rat</em> (section ronde pour petits rayons creux), <em>lime feuille de sauge</em> (profils concaves de plus grand rayon) et <em>lime plate</em> (surfaces droites ou légèrement bombées).</li>
+          <li><strong>Satinage et traitement en masse :</strong> Lissage des stries à la pierre synthétique ou au <em>cabron</em> (bâtonnet de bois garni d'abrasif, par exemple en granulométrie 20 à 30 µm selon l'état de surface et l'alliage, comme le laiton ou le maillechort), ou par <em>trovalisation</em> (burattage vibratoire avec médias céramiques ou CuBe et solution aqueuse, en adaptant la géométrie des chips et la durée à la dureté de la pièce).</li>
         </ul>
       </div>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">3D Blender — 1.1 Flanks (Side Dressing &amp; Graining)</div>
-          <span class="blender-slot-badge">3D Slot Ready</span>
+          <div class="blender-slot-title">1.1 Les Flancs (Dressage &amp; Satinage Latéral)</div>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="flancs">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          </div>
         </div>
-        <div class="blender-slot-box" data-glb="">
-          <strong>Dedicated 3D Slot for Flanks</strong>
-          <span>Set <code>data-glb="../your-flanks-model.glb"</code> to enable the interactive view</span>
+        <div class="blender-slot-box" data-demo="flancs" data-glb="../flancs-eta6498.glb">
+          <strong>Aperçu 3D interactif — Les Flancs</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-flancs.glb"</code> pour activer le rendu interactif</span>
         </div>
       </div>
 
-      <h3>1.2 Bevelling / Anglage (Chamfers, Inward &amp; Outward Corners)</h3>
+      <h3>1.2 L'Anglage (Chanfreins, Coins Rentrants &amp; Sortants)</h3>
       <p>
-        An iconic hallmark of Swiss watchmaking finishing, <strong>bevelling</strong> (<em>anglage</em>) breaks and polishes the sharp edge where a component's top face meets its flank to create a uniform chamfer that catches the light.
+        Signature emblématique de la terminaison horlogère suisse, l'<strong>anglage</strong> consiste à abattre et polir l'arête vive à l'intersection de la face supérieure d'un composant et de son flanc afin d'obtenir un chanfrein régulier qui capte la lumière.
       </p>
       <ul>
-        <li><strong>Aesthetic and functional role:</strong> Highlights the bridge outline with an even ribbon of light, removes micro-burrs that could shed into the gear train, and reduces corrosion initiation sites.</li>
-        <li><strong>Artisanal execution:</strong> Roughing with a bevelling file, <em>adoucissage</em> (pre-polishing) with a synthetic stone and abrasive cabron, followed by <em>avivage</em> (brightening) with gentian wood or buff stick and diamond paste.</li>
+        <li><strong>Enjeu esthétique et fonctionnel :</strong> Souligne les contours du pont par un filet lumineux homogène, supprime les micro-bavures susceptibles de se détacher dans le rouage et limite les amorces de corrosion.</li>
+        <li><strong>Exécution artisanale :</strong> Ébauche à la lime à angler, <em>adoucissage</em> à la pierre synthétique et au cabron abrasif, puis <em>avivage</em> au bois de gentiane ou au buffle avec pâte diamantée.</li>
       </ul>
       <div class="tech-doc-box">
-        <h3>The Benchmark of Handwork: Inward and Outward Corners</h3>
+        <h3>Le Test Absolu du Fait-Main : Coins Rentrants et Sortants</h3>
         <ul>
-          <li><strong>Outward corners:</strong> Outer intersection of two bevels meeting in a crisp, symmetrical point.</li>
-          <li><strong>Inward corners:</strong> Internal meeting point of two bevels. A rotary tool leaves a radius dictated by its geometry; only handwork achieves a clean, sharp internal corner.</li>
-          <li><strong>Domed bevelling (<em>anglage bercé</em>):</strong> Slightly convex bevel giving a soft, continuous light reflection across viewing angles.</li>
+          <li><strong>Coins sortants :</strong> Intersection extérieure de deux chanfreins formant une arête vive et symétrique.</li>
+          <li><strong>Coins rentrants :</strong> Point de rencontre vers l'intérieur de deux chanfreins. Un outil rotatif laisse un rayon lié à sa géométrie ; seul le travail manuel permet d'obtenir un angle intérieur franc et propre.</li>
+          <li><strong>Anglage bercé (arrondi) :</strong> Chanfrein légèrement bombé offrant une diffusion douce et continue de la lumière sous différents angles.</li>
+        </ul>
+      </div>
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Macro Réelle — 1.2 L'Anglage (Ponts, Coins Rentrants &amp; Sortants)</div>
+          <span class="blender-slot-badge">Photo d'Archive • Calibre Omega</span>
+        </div>
+        <div class="macro-photo-wrap">
+          <img src="../BwcOmega911a.jpg" alt="Macro horlogère calibre Omega montrant l'anglage des ponts, le trait tiré, les moulures des rubis et les coins rentrants et sortants">
+        </div>
+        <div class="macro-photo-caption">
+          <strong>Observation d'atelier :</strong> Sur le pont central (<em>OMEGA SWISS / SEVENTEEN 17 JEWELS</em>) et le pont de balancier, le chanfrein poli (<strong>anglage</strong>) court de façon continue le long du périmètre, révélant les <strong>coins sortants</strong> et <strong>rentrants</strong> en contraste avec la surface supérieure satinée (<em>trait tiré</em>). On y distingue également les <strong>moulures circulaires</strong> entourant les rubis et les vis (cf. section 1.4).
+        </div>
+      </div>
+
+      <h3>1.3 Le Poli Noir (Polissage Miroir ou Blocage)</h3>
+      <p>
+        Également désigné comme <strong>polissage miroir</strong> ou <strong>blocage</strong>, le <strong>poli noir</strong> constitue l'un des niveaux d'exigence les plus élevés sur les composants d'acier plans (ponts de tourbillon, raquettes, marteaux de répétition, plaques contre-pivot).
+      </p>
+      <ul>
+        <li><strong>Principe optique :</strong> Une surface parfaitement plane et exempte de rayures réfléchit la lumière incidente dans une direction privilégiée : perpendiculaire au faisceau, elle paraît d'un noir profond, puis révèle un reflet argenté pur dès que l'angle d'observation change.</li>
+      </ul>
+      <div class="tech-doc-box">
+        <h3>Planéité Absolue &amp; Support de Polissage</h3>
+        <ul>
+          <li><strong>Préparation mécanique :</strong> Maintenue sur un support à trois appuis, la pièce est travaillée sur abrasif puis dressée par <em>rodage</em> sur lapidaire afin d'éviter tout <em>berçage</em> (arrondi involontaire des bords).</li>
+          <li><strong>Finition sur plaque de zinc :</strong> Polissage manuel à la pâte diamantée très fine sur une plaque en zinc rectifiée et parfaitement propre.</li>
+          <li><strong>Cas particuliers :</strong> Les alliages comme l'Arcap ou le maillechort ne se terminent pas sur plaque de zinc et sont travaillés sur supports d'oxyde d'alumine adaptés.</li>
         </ul>
       </div>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">3D Blender — 1.2 Bevelling (Chamfers, Inward &amp; Outward Corners)</div>
-          <span class="blender-slot-badge">3D Slot Ready</span>
+          <div class="blender-slot-title">1.3 Le Poli Noir (Réflexion Spéculaire &amp; Planéité Absolue)</div>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="polinoir">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          </div>
         </div>
-        <div class="blender-slot-box" data-glb="">
-          <strong>Dedicated 3D Slot for Bevelling</strong>
-          <span>Set <code>data-glb="../your-bevelling-model.glb"</code> to enable the interactive view</span>
-        </div>
-      </div>
-
-      <h3>1.3 Black Polish (Mirror Polishing or Blocage)</h3>
-      <p>
-        Also referred to as <strong>mirror polishing</strong> or <strong>blocage</strong>, <strong>black polish</strong> (<em>poli noir</em>) represents one of the highest surface standards on flat steel components (tourbillon bridges, regulators, repeater hammers, endstone plates).
-      </p>
-      <ul>
-        <li><strong>Optical principle:</strong> A truly flat, scratch-free surface reflects incident light along a narrow angle: perpendicular to the light source it appears deep black, then flashes a pure silver reflection as the viewing angle shifts.</li>
-      </ul>
-      <div class="tech-doc-box">
-        <h3>Absolute Flatness &amp; Polishing Support</h3>
-        <ul>
-          <li><strong>Mechanical preparation:</strong> Held on a three-point support, the part is worked on abrasives and lapped flat on a lapidary plate to prevent <em>berçage</em> (unintended rounding of edges).</li>
-          <li><strong>Finishing on a zinc plate:</strong> Hand-polished with ultra-fine diamond paste on a ground, spotless zinc plate.</li>
-          <li><strong>Special alloys:</strong> Alloys such as Arcap or German silver are not finished on a zinc plate and are worked on suitable alumina-based supports instead.</li>
-        </ul>
-      </div>
-      <div class="blender-slot-card">
-        <div class="blender-slot-top">
-          <div class="blender-slot-title">3D Blender — 1.3 Black Polish (Specular Reflection &amp; Flatness)</div>
-          <span class="blender-slot-badge">3D Slot Ready</span>
-        </div>
-        <div class="blender-slot-box" data-glb="">
-          <strong>Dedicated 3D Slot for Black Polish</strong>
-          <span>Set <code>data-glb="../your-black-polish-model.glb"</code> to enable the interactive view</span>
+        <div class="blender-slot-box" data-demo="polinoir">
+          <strong>Aperçu 3D interactif — Le Poli Noir</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-poli-noir.glb"</code> pour activer le rendu interactif</span>
         </div>
       </div>
 
-      <h3>1.4 Finishing Bores (Moulures, Recesses &amp; Oil Sinks)</h3>
+      <h3>1.4 La Finition des Perçages (Moulures, Noyures &amp; Huiliers)</h3>
       <p>
-        Every hole or pocket machined into a main plate or bridge receives dedicated finishing to remove reaming or milling burrs and frame jewels and screws cleanly.
+        Chaque ouverture usinée dans une platine ou un pont fait l'objet d'une terminaison dédiée afin de supprimer les bavures d'alésage ou de fraisage et d'encadrer proprement les rubis et les vis.
       </p>
       <ul>
-        <li><strong>Moulures:</strong> Polished circular chamfer framing jewel and screw settings, finished with a diamond cutter or burnishing tool (<em>burin</em>) in haute horlogerie.</li>
-        <li><strong>Recesses (<em>noyures</em>):</strong> Cylindrical seats housing wheels, the barrel, or screw heads, often decorated at the bottom with perlage or snailing and deburred at the rim.</li>
-        <li><strong>Oil sinks (<em>huiliers</em>):</strong> Spherical depression around the jewel hole that retains lubricant by capillary action.</li>
+        <li><strong>Moulures :</strong> Chanfrein circulaire poli entourant les logements de rubis et de vis, repris à la fraise diamantée ou au burin poli en haute horlogerie.</li>
+        <li><strong>Noyures :</strong> Chambrages cylindriques recevant les mobiles, le barillet ou les têtes de vis, dont le fond reçoit souvent un perlage ou un colimaçonnage et dont les bords sont ébavurés.</li>
+        <li><strong>Huiliers :</strong> Cuvette sphérique autour de l'orifice du rubis favorisant la rétention du lubrifiant par capillarité.</li>
       </ul>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">3D Blender — 1.4 Finishing Bores (Diamond Moulures &amp; Recesses)</div>
-          <span class="blender-slot-badge">3D Slot Ready</span>
+          <div class="blender-slot-title">1.4 Finition des Perçages (Moulures Diamantées &amp; Noyures)</div>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="percages">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          </div>
         </div>
-        <div class="blender-slot-box" data-glb="">
-          <strong>Dedicated 3D Slot for Bore Finishing</strong>
-          <span>Set <code>data-glb="../your-bores-model.glb"</code> to enable the interactive view</span>
+        <div class="blender-slot-box" data-demo="percages">
+          <strong>Aperçu 3D interactif — Perçages &amp; Moulures</strong>
+          <span>Disque plat perlé satiné avec micro-sillons</span>
         </div>
       </div>
 
       <!-- ===================================================================
-           2. FINISHING MOVING PARTS & SUPPLIES
+           2. TERMINAISON DES MOBILES & FOURNITURES
            =================================================================== -->
-      <h2 id="sec2">2. Finishing Moving Parts &amp; Supplies: Wheels, Pinions, Screws, Pins &amp; Pivots</h2>
+      <h2 id="sec2">2. Terminaison des Mobiles &amp; Fournitures : Roues, Pignons, Vis, Goupilles &amp; Pivots</h2>
       <p>
-        Moving gear-train components and small assembly supplies balance tribological demands (low friction, oil retention, mechanical strength) with geometric cleanliness down to the smallest dimensions.
+        Les organes mobiles du rouage et les petites fournitures d'assemblage concilient impératifs tribologiques (faible frottement, tenue de l'huile, résistance mécanique) et propreté géométrique jusque dans les plus petites dimensions.
       </p>
 
-      <h3>2.1 Wheels &amp; Pinions</h3>
+      <h3>2.1 Les Roues &amp; Pignons</h3>
       <ul>
-        <li><strong>Wheel rims, spokes, and faces:</strong> Circular graining (<em>cerclage</em>) or sunray brushing on gilt or rhodium-plated brass wheel faces; hand bevelling and polishing of spokes and rim on high-grade executions.</li>
-        <li><strong>Wheel teeth:</strong> Epicycloidal cutting with a hob followed by tooth-flank polishing to smooth torque transfer.</li>
-        <li><strong>Pinion leaves and faces:</strong> Polishing pinion leaves with a wooden or alloy wheel charged with fine abrasive to reduce friction against driving teeth, paired with flat, clean end faces.</li>
+        <li><strong>Planches, bras et serge des roues :</strong> Adoucissage circulaire (<em>cerclage</em>) ou soleillage sur les faces de roues en laiton doré ou rhodié ; anglage manuel et polissage des bras et de la serge sur les exécutions soignées.</li>
+        <li><strong>Denture des roues :</strong> Taillage épicycloïdal à la fraise-mère suivi d'un polissage des flancs de dents pour régulariser la transmission du couple.</li>
+        <li><strong>Ailes et faces des pignons :</strong> Polissage des ailes à la meule bois ou alliage chargée d'abrasif fin pour réduire les frottements contre les dents menantes, associé à un dressage plat soigné des faces.</li>
       </ul>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">3D Blender — 2.1 Wheels &amp; Pinions (Cerclage, Bevelled Spokes &amp; Polished Leaves)</div>
-          <span class="blender-slot-badge">3D Slot Ready</span>
+          <div class="blender-slot-title">2.1 Roues &amp; Pignons (Cerclage, Anglage des Bras &amp; Ailes Polies)</div>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="roues">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          </div>
         </div>
-        <div class="blender-slot-box" data-glb="">
-          <strong>Dedicated 3D Slot for Wheels &amp; Pinions</strong>
-          <span>Set <code>data-glb="../your-wheels-pinions-model.glb"</code> to enable the interactive view</span>
+        <div class="blender-slot-box" data-demo="roues" data-glb="../ETA_6498-1_Movement_parts.glb" data-map="./atlas/eta_6498_1_map.json">
+          <strong>Aperçu 3D interactif — Barillet ETA 6498-1</strong>
+          <span>ETA_6498-1_Movement_parts.glb • pivot 180_195_415_barrel_mesh3475</span>
         </div>
       </div>
 
-      <h3>2.2 Watchmaking Screws &amp; Thermal Bluing</h3>
+      <h3>2.2 Les Vis Horlogères &amp; le Bleui Thermique</h3>
       <ul>
-        <li><strong>Screw head and slot:</strong> Flat lapping and black polish on the head, even outer chamfer, and bevelled slot edges to minimize burring during assembly and catch light cleanly.</li>
-        <li><strong>Shank, threads, and tip:</strong> Precision turning, rolled or cut threads, and a polished, smoothly blended lower tip free of sharp edges.</li>
+        <li><strong>Tête et fente de vis :</strong> Dressage plan et poli noir de la tête, chanfrein périphérique régulier et anglage des arêtes de fente pour limiter le risque de bavure au montage et accrocher la lumière.</li>
+        <li><strong>Tige, filetage et bout :</strong> Décolletage précis, filetage roulé ou taillé et extrémité inférieure polie et raccordée sans arête agressive.</li>
       </ul>
       <div class="tech-doc-box">
-        <h3>Controlled Thermal Bluing (~290 °C)</h3>
+        <h3>Bleui Thermique Contrôlé (~290 °C)</h3>
         <p>
-          After careful polishing and thorough degreasing, hardened steel screws are gradually heated toward <strong>290 – 295 °C</strong>: the thin surface oxide film creates a rich blue interference colour while improving corrosion resistance.
+          Après un polissage soigné et un dégraissage complet, les vis en acier trempé sont chauffées progressivement vers <strong>290 – 295 °C</strong> : la mince couche d'oxyde formée en surface produit par interférence une coloration bleu soutenu tout en améliorant la tenue à la corrosion.
         </p>
       </div>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">3D Blender — 2.2 Screws (Black-Polished Head, Bevelled Slot &amp; Thermal Bluing)</div>
-          <span class="blender-slot-badge">3D Slot Ready</span>
+          <div class="blender-slot-title">2.2 Les Vis (Fente Anglée &amp; Bleui Thermique)</div>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="vis">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • Cycle Thermique</span>
+          </div>
         </div>
-        <div class="blender-slot-box" data-glb="">
-          <strong>Dedicated 3D Slot for Watchmaking Screws</strong>
-          <span>Set <code>data-glb="../your-screws-model.glb"</code> to enable the interactive view</span>
+        <div class="blender-slot-box" data-demo="vis" data-glb="../vis-eta6498.glb">
+          <strong>Aperçu 3D interactif — Vis &amp; Bleui Thermique</strong>
+          <span>vis-eta6498.glb • rampe de revenu 20 °C → 295 °C</span>
+        </div>
+        <div class="bluing-hud" id="bluing-hud" style="margin-top:10px;padding:10px 14px;border-radius:8px;background:#131c2e;border:1px solid #263652;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;font-size:0.84rem;color:#e2e8f0;">
+          <div style="flex:1 1 260px;min-width:220px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-weight:700;">
+              <span>🌡️ Température : <span id="bluing-temp-val" style="color:#ffd43b;">20 °C</span></span>
+              <span id="bluing-phase-label" style="color:#cbd5e1;">Acier poli (brut)</span>
+            </div>
+            <div style="position:relative;height:10px;border-radius:999px;overflow:hidden;background:linear-gradient(90deg,#e2e8f0 0%,#f5e6b3 32%,#d49a2a 55%,#a65a28 72%,#7c3aed 84%,#1d4ed8 94%,#1a56db 100%);border:1px solid #3b4c66;">
+              <div id="bluing-temp-marker" style="position:absolute;top:0;bottom:0;left:0%;width:4px;background:#ffffff;box-shadow:0 0 6px #fff;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:#94a3b8;margin-top:3px;">
+              <span>20 °C</span><span>220 °C paille</span><span>260 °C pourpre</span><span>275 °C violet</span><span>295 °C bleu idéal</span>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex:0 0 auto;">
+            <div style="display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:10px;background:#0d131f;border:1px solid #d4af37;">
+              <svg width="38" height="38" viewBox="0 0 40 40" aria-label="Chronographe analogique">
+                <circle cx="20" cy="20" r="17" fill="#0f172a" stroke="#d4af37" stroke-width="1.8"/>
+                <line x1="20" y1="4.5" x2="20" y2="8" stroke="#ffd43b" stroke-width="1.6"/>
+                <line x1="35.5" y1="20" x2="32" y2="20" stroke="#94a3b8" stroke-width="1.3"/>
+                <line x1="20" y1="35.5" x2="20" y2="32" stroke="#94a3b8" stroke-width="1.3"/>
+                <line x1="4.5" y1="20" x2="8" y2="20" stroke="#94a3b8" stroke-width="1.3"/>
+                <line id="chrono-hand-min" x1="20" y1="20" x2="20" y2="11.5" stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round"/>
+                <line id="chrono-hand-sec" x1="20" y1="20" x2="20" y2="7" stroke="#ef4444" stroke-width="1.4" stroke-linecap="round"/>
+                <circle cx="20" cy="20" r="2.2" fill="#ffd43b"/>
+              </svg>
+              <div>
+                <div style="font-size:0.68rem;color:#94a3b8;line-height:1;">Temps au four</div>
+                <div id="bluing-timer-val" style="font-weight:800;color:#ffd43b;font-variant-numeric:tabular-nums;font-size:0.86rem;">00:00</div>
+              </div>
+            </div>
+            <button type="button" id="bluing-reset-btn" class="slot-toggle-btn">Reset</button>
+          </div>
         </div>
       </div>
 
-      <h3>2.3 Pins (Cylindrical &amp; Tapered 1:50)</h3>
+      <h3>2.3 Les Goupilles (Cylindriques &amp; Coniques 1:50)</h3>
       <ul>
-        <li><strong>Cylindrical and tapered pins:</strong> <em>Cylindrical pins</em> provide accurate alignment or location, while <em>taper pins</em> (standard <strong>1:50</strong> taper) provide progressive friction seating and clean removal.</li>
-        <li><strong>Finishing:</strong> <em>Tonnellation</em> (barrel tumbling) for batch surface uniformity, supplemented by hand polishing of tips visible on bridges or the regulator.</li>
+        <li><strong>Goupilles cylindriques et coniques :</strong> Les <em>goupilles cylindriques</em> assurent un guidage ou un positionnement précis, tandis que les <em>goupilles coniques</em> (conicité normalisée <strong>1:50</strong>) offrent un ajustement progressif au chassage et un démontage propre.</li>
+        <li><strong>Terminaison :</strong> <em>Tonnellation</em> pour homogénéiser l'état de surface en série, complétée par un polissage manuel des extrémités visibles sur les ponts ou la raquette.</li>
       </ul>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">3D Blender — 2.3 Pins (Cylindrical, Tapered 1:50 &amp; Polished Tips)</div>
-          <span class="blender-slot-badge">3D Slot Ready</span>
+          <div class="blender-slot-title">2.3 Les Goupilles (Cylindriques, Coniques 1:50 &amp; Bouts Polis)</div>
+          <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
         </div>
-        <div class="blender-slot-box" data-glb="">
-          <strong>Dedicated 3D Slot for Pins</strong>
-          <span>Set <code>data-glb="../your-pins-model.glb"</code> to enable the interactive view</span>
+        <div class="blender-slot-box" data-demo="goupilles">
+          <strong>Aperçu 3D interactif — Goupilles</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-goupilles.glb"</code> pour activer le rendu interactif</span>
         </div>
       </div>
 
-      <h3>2.4 Pivots (Geometries, Burnishing &amp; Poli Flash)</h3>
+      <h3>2.4 Les Pivots (Géométries, Roulage &amp; Poli Flash)</h3>
       <ul>
-        <li><strong>Shouldered cylindrical pivot:</strong> Runs inside the jewel hole while its shoulder (lightly chamfered around ~30° to retain oil) controls endshake; common from the barrel through the seconds wheel.</li>
-        <li><strong>Shoulderless pivot:</strong> Joins the staff via a fillet (<em>tigeron</em>) and takes axial thrust against an endstone; used notably on escape wheels and pallet forks to lower friction.</li>
-        <li><strong>Conical pivot:</strong> Truncated cone tip engaging a jewel or endstone (classic on the balance staff) for high mechanical durability.</li>
+        <li><strong>Pivot cylindrique à portée :</strong> Tourne dans le trou de pierre tandis que sa portée (légèrement chanfreinée à ~30° pour retenir l'huile) contrôle le jeu axial ; courant du barillet jusqu'à la roue de seconde.</li>
+        <li><strong>Pivot sans portée :</strong> Raccordé à l'axe par un congé (<em>tigeron</em>) et prenant appui axial sur un contre-pivot ; utilisé notamment sur échappement et ancre pour réduire les frottements.</li>
+        <li><strong>Pivot conique :</strong> Extrémité tronconique engagée dans un coussinet ou contre-pivot (classique sur l'axe de balancier) pour renforcer la tenue mécanique.</li>
       </ul>
       <div class="tech-doc-box">
-        <h3>Turning, Burnishing &amp; Poli Flash</h3>
+        <h3>Décolletage, Roulage &amp; Poli Flash</h3>
         <ul>
-          <li><strong>Machining and heat treatment:</strong> Turned with a finishing allowance of roughly 0.5 to 0.8 µm prior to hardening and tempering.</li>
-          <li><strong>Burnishing (<em>roulage</em>):</strong> Cold-working the pivot (with a Jacot tool or pivot lathe/bow) against a hard-metal burnisher or notch to densify the steel grain and hold exact diameter.</li>
-          <li><strong>Poli flash:</strong> Brief final pass that removes fine burnishing marks and finishes the pivot tip (slightly convex and blended without scratches) against the synthetic ruby.</li>
+          <li><strong>Usinage et trempe :</strong> Tournage / décolletage avec une surépaisseur de l'ordre de 0,5 à 0,8 µm avant trempe et revenu.</li>
+          <li><strong>Roulage et brunissage :</strong> Écrouissage à froid du pivot (notamment en tac ou sur tour à pivoter avec archet/broche) contre une mola ou une encoche en métal dur, afin de resserrer le grain de l'acier et calibrer le diamètre.</li>
+          <li><strong>Poli flash :</strong> Passe finale rapide qui efface les fines frisures du roulage et soigne l'extrémité du pivot (légèrement convexe et raccordée sans rayure) face au rubis synthétique.</li>
         </ul>
       </div>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">3D Blender — 2.4 Pivots (Shouldered, Shoulderless, Conical &amp; Burnished)</div>
-          <span class="blender-slot-badge">3D Slot Ready</span>
+          <div class="blender-slot-title">2.4 Les Pivots (À Portée, Sans Portée, Conique &amp; Roulage)</div>
+          <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
         </div>
-        <div class="blender-slot-box" data-glb="">
-          <strong>Dedicated 3D Slot for Pivots</strong>
-          <span>Set <code>data-glb="../your-pivots-model.glb"</code> to enable the interactive view</span>
+        <div class="blender-slot-box" data-demo="pivots" data-glb="../ETA_6498-1_Movement_parts.glb" data-map="./atlas/eta_6498_1_map.json" data-pivot-key="201_centre_wheel_mesh1320">
+          <strong>Aperçu 3D interactif — Pivots</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-pivots.glb"</code> pour activer le rendu interactif</span>
         </div>
       </div>
 
       <!-- ===================================================================
-           3. SURFACE DECORATIONS
+           3. LES DÉCORATIONS DE SURFACE
            =================================================================== -->
-      <h2 id="sec3">3. Surface Decorations</h2>
+      <h2 id="sec3">3. Les Décorations de Surface</h2>
       <p>
-        Once surfaces are prepared and edges are treated, <strong>surface decorations</strong> (along with blasting or texturing treatments) bring light to life across the main plate, bridges, winding wheels, and oscillating weight.
+        Une fois les surfaces préparées et les angles traités, les <strong>décorations de surface</strong> (et certains traitements de sablage ou d'état de surface) animent la lumière sur la platine, les ponts, les roues d'armage et la masse oscillante.
       </p>
 
       <h3>3.1 Perlage</h3>
       <p>
-        An overlapping pattern of small circular spots applied with a rotating abrasive peg on the main plate and the floors of recesses.
+        Succession régulière de petits cercles qui se chevauchent partiellement, réalisée à l'aide d'un tampon abrasif rotatif sur la platine et le fond des noyures.
       </p>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">3D Blender — 3.1 Decoration: Perlage</div>
-          <span class="blender-slot-badge">3D Slot Ready</span>
+          <div class="blender-slot-title">3.1 Décoration : Perlage</div>
+          <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
         </div>
-        <div class="blender-slot-box" data-glb="">
-          <strong>Dedicated 3D Slot for Perlage</strong>
-          <span>Set <code>data-glb="../your-perlage-model.glb"</code> to enable the interactive view</span>
+        <div class="blender-slot-box" data-demo="perlage">
+          <strong>Aperçu 3D interactif — Perlage</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-perlage.glb"</code> pour activer le rendu interactif</span>
         </div>
       </div>
 
-      <h3>3.2 Côtes de Genève (Geneva Stripes)</h3>
+      <h3>3.2 Côtes de Genève</h3>
       <p>
-        Parallel bands (straight, circular, or radial) worked across bridges using a cylindrical wheel or diamond tool with combined translation and rotation.
+        Bandes parallèles (droites, circulaires ou rayonnantes) exécutées sur les ponts à l'aide d'une meule cylindrique ou d'un outil diamanté animé d'un mouvement combiné de translation et de rotation.
       </p>
-      <div class="blender-slot-card">
-        <div class="blender-slot-top">
-          <div class="blender-slot-title">3D Blender — 3.2 Decoration: Côtes de Genève</div>
-          <span class="blender-slot-badge">3D Slot Ready</span>
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">3.2 Décoration : Côtes de Genève</div>
+          <span class="blender-slot-badge">Archive • Atelier</span>
         </div>
-        <div class="blender-slot-box" data-glb="">
-          <strong>Dedicated 3D Slot for Côtes de Genève</strong>
-          <span>Set <code>data-glb="../your-geneva-stripes-model.glb"</code> to enable the interactive view</span>
+        <div class="macro-photo-wrap">
+          <img src="../cotesdegeneve.jpeg" alt="Détail d'atelier des Côtes de Genève sur le pont supérieur">
+        </div>
+        <div class="macro-photo-caption">
+          <strong>Aperçu d'atelier :</strong> Bandes parallèles sur le pont (couverture temporaire en attendant le GLB dédié).
         </div>
       </div>
 
-      <h3>3.3 Soleillage (Sunray Brushing)</h3>
+      <h3>3.3 Soleillage</h3>
       <p>
-        Fine straight lines radiating from the centre toward the outer rim of a component (ratchet wheel, crown wheel, oscillating weight), creating a crisp rotating sheen.
+        Fines stries rectilignes partant du centre vers la périphérie d'un composant (rochet, roue de couronne, masse oscillante), produisant un reflet tournant net.
       </p>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">3D Blender — 3.3 Decoration: Soleillage</div>
-          <span class="blender-slot-badge">3D Slot Ready</span>
+          <div class="blender-slot-title">3.3 Décoration : Soleillage</div>
+          <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
         </div>
-        <div class="blender-slot-box" data-glb="">
-          <strong>Dedicated 3D Slot for Soleillage</strong>
-          <span>Set <code>data-glb="../your-sunray-model.glb"</code> to enable the interactive view</span>
+        <div class="blender-slot-box" data-demo="soleillage">
+          <strong>Aperçu 3D interactif — Soleillage</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-soleillage.glb"</code> pour activer le rendu interactif</span>
         </div>
       </div>
 
-      <h3>3.4 Colimaçonnage (Snailing)</h3>
+      <h3>3.4 Colimaçonnage</h3>
       <p>
-        Continuous concentric spiral grooves applied to barrels, ratchet wheels, or recesses through steady radial feed on a rotating part.
+        Sillons en spirale concentrique continue appliqués sur tambours, rochets ou noyures par avance radiale régulière sur une pièce en rotation.
       </p>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">3D Blender — 3.4 Decoration: Colimaçonnage</div>
-          <span class="blender-slot-badge">3D Slot Ready</span>
+          <div class="blender-slot-title">3.4 Décoration : Colimaçonnage</div>
+          <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
         </div>
-        <div class="blender-slot-box" data-glb="">
-          <strong>Dedicated 3D Slot for Colimaçonnage</strong>
-          <span>Set <code>data-glb="../your-snailing-model.glb"</code> to enable the interactive view</span>
+        <div class="blender-slot-box" data-demo="colimaconnage">
+          <strong>Aperçu 3D interactif — Colimaçonnage</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-colimaconnage.glb"</code> pour activer le rendu interactif</span>
         </div>
       </div>
 
-      <h3>3.5 Guilloché, Trait Tiré &amp; Sandblasting</h3>
+      <h3>3.5 Trait Tiré (Satinage Brossé), Sablage &amp; Guillochage</h3>
       <ul>
-        <li><strong>Guilloché:</strong> Repeating geometric engine-turned engraving (barleycorn, hobnail / <em>clous de Paris</em>, radial patterns) cut on a rose engine lathe for dials, cases, or oscillating weights.</li>
-        <li><strong>Trait tiré and sandblasting:</strong> <em>Trait tiré</em> produces a unidirectional linear grain on flat steel faces (levers, springs), whereas <em>sandblasting</em> projects calibrated media for an even matte finish.</li>
+        <li><strong>Trait tiré (Satinage brossé linéaire) :</strong> Fait glisser la pièce de façon parfaitement rectiligne sur une toile émeri ou un papier abrasif calibré afin de créer des stries parallèles fines et unidirectionnelles. C'est la célèbre finition brossée rendue iconique par la lunette octogonale de la <em>Royal Oak</em> d'<strong>Audemars Piguet</strong> (ainsi que sur les leviers, ponts et ressorts d'acier).</li>
+        <li><strong>Sablage :</strong> Projection contrôlée d'un média abrasif calibré (micro-billes ou corindon) pour obtenir un aspect mat velouté, homogène et anti-reflet.</li>
+        <li><strong>Guillochage :</strong> Gravure géométrique répétitive (grain d'orge, clous de Paris, motifs rayonnants) exécutée au tour à guillocher sur cadrans, boîtiers ou masses oscillantes (<em>visuel dédié prévu ultérieurement</em>).</li>
       </ul>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">3D Blender — 3.5 Decoration: Guilloché, Trait Tiré &amp; Sandblasting</div>
-          <span class="blender-slot-badge">3D Slot Ready</span>
+          <div class="blender-slot-title">3.5 Décoration : Guillochage, Trait Tiré &amp; Sablage</div>
+          <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
         </div>
-        <div class="blender-slot-box" data-glb="">
-          <strong>Dedicated 3D Slot for Guilloché</strong>
-          <span>Set <code>data-glb="../your-guilloche-model.glb"</code> to enable the interactive view</span>
+        <div class="blender-slot-box" data-demo="traittire">
+          <strong>Aperçu 3D interactif — Trait Tiré &amp; Sablage</strong>
+          <span>Renseignez <code>data-glb="../votre-modele-guillochage.glb"</code> pour activer le rendu interactif</span>
+        </div>
+      </div>
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Photo d'Archive — 3.5 Squelettage, Gravure &amp; Guillochage (Haute Horlogerie)</div>
+          <span class="blender-slot-badge">Photo Réelle • Audemars Piguet</span>
+        </div>
+        <div class="macro-photo-wrap">
+          <img src="../Audemars-Piguet-Skel.jpg" alt="Montre Audemars Piguet squelette illustrant la gravure manuelle, le squelettage et les décorations de surface en haute horlogerie">
+        </div>
+        <div class="macro-photo-caption">
+          <strong>Observation d'atelier :</strong> Vue d'ensemble d'un calibre <strong>squeletté</strong> Audemars Piguet illustrant l'association du <em>squelettage</em> (ajourage des ponts et de la platine) et des décorations de surface (<strong>gravure / motifs décoratifs</strong> sur l'encadrement doré).
         </div>
       </div>
 
       <!-- ===================================================================
-           4. WORKSHOP SUMMARY, GLOSSARY & MODERN MICRO-FABRICATION
+           4. SYNTHÈSE, LEXIQUE & MICRO-FABRICATION MODERNE
            =================================================================== -->
-      <h2 id="sec4">4. Workshop Summary, Glossary &amp; Modern Micro-Fabrication</h2>
+      <h2 id="sec4">4. Synthèse d'Atelier, Lexique &amp; Micro-Fabrication Moderne</h2>
 
       <table class="tech-table">
         <thead>
           <tr>
-            <th>Domain / Part</th>
-            <th>Preparation Operations</th>
-            <th>Finishing &amp; Workshop Criteria</th>
+            <th>Domaine / Organe</th>
+            <th>Opérations de Préparation</th>
+            <th>Terminaison &amp; Critères d'Atelier</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Flanks</strong></td>
-            <td>Sprue removal, files (flat, sage-leaf, rat-tail)</td>
-            <td>Cabron graining or matched trovalisation, flatness and crisp edges</td>
+            <td><strong>Flancs</strong></td>
+            <td>Suppression des attaches, limes (plate, feuille de sauge, queue de rat)</td>
+            <td>Satinage au cabron ou trovalisation adaptée, planéité et arêtes nettes</td>
           </tr>
           <tr>
-            <td><strong>Bevelling</strong></td>
-            <td>Bevelling file, synthetic stone</td>
-            <td>Adoucissage, wood avivage, clean inward and outward corners</td>
+            <td><strong>Anglage</strong></td>
+            <td>Lime à angler, pierre synthétique</td>
+            <td>Adoucissage, avivage au bois, coins rentrants et sortants réguliers</td>
           </tr>
           <tr>
-            <td><strong>Black Polish</strong></td>
-            <td>Abrasives on fixture, flat lapping on lapidary</td>
-            <td>Diamond paste polishing on zinc plate (no berçage)</td>
+            <td><strong>Poli Noir</strong></td>
+            <td>Abrasifs sur support, rodage plan sur lapidaire</td>
+            <td>Polissage à la pâte diamantée sur plaque de zinc (sans berçage)</td>
           </tr>
           <tr>
-            <td><strong>Bores</strong></td>
-            <td>Reaming, recess milling, oil-sink machining</td>
-            <td>Polished moulures around jewels and screws, decorated recess floors</td>
+            <td><strong>Perçages</strong></td>
+            <td>Alésage, fraisage des noyures, usinage des huiliers</td>
+            <td>Moulures polies autour des rubis et vis, fonds de noyures décorés</td>
           </tr>
           <tr>
-            <td><strong>Wheels &amp; Pinions</strong></td>
-            <td>Epicycloidal cutting, spoke slotting</td>
-            <td>Wheel cerclage, bevelled spokes, polished pinion leaves</td>
+            <td><strong>Roues &amp; Pignons</strong></td>
+            <td>Taillage épicycloïdal, découpe des croisillons</td>
+            <td>Cerclage des roues, anglage des bras, ailes de pignons polies</td>
           </tr>
           <tr>
-            <td><strong>Screws</strong></td>
-            <td>Turning, slotting, threading, flat dressing</td>
-            <td>Black-polished head, bevelled slot edges, thermal bluing around ~290 °C</td>
+            <td><strong>Vis</strong></td>
+            <td>Décolletage, fente, filetage, dressage plat</td>
+            <td>Tête poli noir, arêtes de fente anglées, bleui thermique vers ~290 °C</td>
           </tr>
           <tr>
-            <td><strong>Pins</strong></td>
-            <td>Cylindrical or 1:50 tapered turning</td>
-            <td>Tonnellation and polished visible tips</td>
+            <td><strong>Goupilles</strong></td>
+            <td>Décolletage cylindrique ou conique (1:50)</td>
+            <td>Tonnellation et extrémités visibles polies</td>
           </tr>
           <tr>
             <td><strong>Pivots</strong></td>
-            <td>Turning with allowance (~0.5–0.8 µm), hardening and tempering</td>
-            <td>Burnishing (<em>roulage</em>), poli flash, ~30° chamfered shoulder</td>
+            <td>Décolletage avec surépaisseur (~0,5–0,8 µm), trempe et revenu</td>
+            <td>Roulage, brunissage, poli flash, portée chanfreinée à ~30°</td>
           </tr>
           <tr>
-            <td><strong>Decorations</strong></td>
-            <td>Flat dressing and surface preparation</td>
-            <td>Perlage, Côtes de Genève, soleillage, colimaçonnage, guilloché, trait tiré, sandblasting</td>
+            <td><strong>Décorations</strong></td>
+            <td>Dressage plan et préparation de surface</td>
+            <td>Perlage, Côtes de Genève, soleillage, colimaçonnage, guillochage, trait tiré, sablage</td>
           </tr>
         </tbody>
       </table>
 
       <div class="tech-doc-box">
-        <h3>Workshop Technical Glossary</h3>
+        <h3>Lexique Technique d'Atelier</h3>
         <ul>
-          <li><strong>Adoucissage:</strong> Intermediate fine-abrasion stage preparing a surface prior to final polishing.</li>
-          <li><strong>Avivage:</strong> Final brightening with wood (gentian, boxwood) or buff stick charged with abrasive paste to sharpen lustre.</li>
-          <li><strong>Berçage:</strong> Slight unintended rounding of a flat surface's edges during polishing, avoided in true black polish.</li>
-          <li><strong>Cabron:</strong> Shaped wooden stick charged with abrasive or leather for precision work.</li>
-          <li><strong>Epilamage:</strong> Fluorinated surface treatment that prevents lubricating oils from spreading beyond intended zones.</li>
-          <li><strong>Lapidary:</strong> Flat rotating plate used for lapping and dressing surfaces.</li>
-          <li><strong>Roulage:</strong> Precision cold-working and sizing of pivots after heat treatment.</li>
-          <li><strong>Tonnellation / Trovalisation:</strong> Bulk finishing in a rotating barrel or vibrator with abrasive or polishing media (taking care not to round sharp edges via electrolytic / Maret polishing where an edge is functional or aesthetic).</li>
+          <li><strong>Adoucissage :</strong> Opération intermédiaire d'abrasion fine préparant une surface avant le polissage final.</li>
+          <li><strong>Avivage :</strong> Lustrage final au bois (gentiane, buis) ou au buffle chargé de pâte abrasive pour accentuer l'éclat.</li>
+          <li><strong>Berçage :</strong> Léger arrondi involontaire des bords d'une surface plane lors du polissage, à proscrire pour un vrai poli noir.</li>
+          <li><strong>Cabron :</strong> Bâtonnet de bois profilé garni d'abrasif ou de cuir pour le travail de précision.</li>
+          <li><strong>Épilamage :</strong> Traitement de surface fluoré réduisant l'étalement des huiles hors des zones de lubrification.</li>
+          <li><strong>Lapidaire :</strong> Plateau rotatif plan utilisé pour le rodage et le dressage des surfaces.</li>
+          <li><strong>Roulage :</strong> Écrouissage et calibrage de précision des pivots après traitement thermique.</li>
+          <li><strong>Tonnellation / Trovalisation :</strong> Finition en masse dans un tonneau ou vibrateur avec médias abrasifs ou polissants (en veillant à ne pas émousser les angles vifs par polissage électrolytique / Maret lorsque l'arête est fonctionnelle ou esthétique).</li>
         </ul>
 
-        <h4>Industrial Cycle &amp; Modern Micro-Fabrication</h4>
+        <h4>Cycle Industriel &amp; Micro-Fabrication Moderne</h4>
         <p>
-          <strong>Machining special watchmaking materials</strong> combines high mechanical performance, dimensional stability, and resistance to magnetic fields or wear.
+          L'<strong>usinage des matériaux spéciaux en horlogerie</strong> permet d'allier hautes performances mécaniques, stabilité dimensionnelle et résistance aux champs magnétiques ou à l'usure.
         </p>
         <ul>
-          <li><strong>Three manufacturing stages:</strong> (1) Rough forming (rolling, stamping, blanking) • (2) Dimensional finishing (turning, milling, wire or sinker EDM) • (3) Aesthetic finishes and electroplating treatments (rhodium, gold, ruthenium, nickel plating).</li>
-          <li><strong>Advanced processes and special materials:</strong> <strong>UV-LIGA</strong> / <strong>Mimetal</strong> electroforming (useful for fine geometries, sharp corners, or integrated elastic springs/teeth difficult to wire-EDM), high-density alloys such as <strong>RECONIT</strong> (approx. 16–18.1 g/cm³ for oscillating weights or inertia blocks), <strong>silicon</strong> components (DRIE, non-magnetic and lubrication-free), and precision machining of <strong>synthetic rubies</strong> (slicing, drilling, oliving, and polishing).</li>
+          <li><strong>Trois étapes de fabrication :</strong> (1) Ébauche (laminage, étampage, découpage) • (2) Finition dimensionnelle (décolletage, fraisage, électroérosion à fil ou par enfonçage) • (3) Finitions esthétiques et traitements galvaniques (rhodiage, dorure, ruthénium, nickelage).</li>
+          <li><strong>Procédés de pointe et matériaux spéciaux :</strong> Croissance galvanique <strong>UV-LIGA</strong> / <strong>Mimetal</strong> (utile pour des géométries fines, des angles vifs ou des fonctions intégrées comme des ressorts/dents élastiques difficiles par électroérosion à fil), alliages à haute densité type <strong>RECONIT</strong> (env. 16–18,1 g/cm³ pour masses oscillantes ou balourds), composants en <strong>silicium</strong> (DRIE, amagnétiques et sans lubrification) et usinage de précision des <strong>rubis synthétiques</strong> (découpe, perçage, olivage et polissage).</li>
         </ul>
       </div>
 
     </div>
   </div>
 
-  <!-- Collapsible floating menu in the bottom-right corner -->
-  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Floating navigation">
-    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Collapse or show floating menu" title="Collapse / Show menu">▶</button>
+  <!-- Menu flottant à scomparsa en bas à droite -->
+  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation flottante">
+    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Réduire / Afficher le menu">▶</button>
     <div class="mini-nav-panel" id="mini-nav-panel">
-      <a href="index.html" class="mini-nav-btn home-btn">🏠 Home</a>
-      <a href="#sec1" class="mini-nav-btn">1. Bridges &amp; Bevelling</a>
-      <a href="#sec2" class="mini-nav-btn">2. Wheels &amp; Pivots</a>
-      <a href="#sec3" class="mini-nav-btn">3. Decorations</a>
-      <a href="#sec4" class="mini-nav-btn">4. Summary &amp; UV-LIGA</a>
+      <a href="index.html" class="mini-nav-btn home-btn">🏠 Accueil</a>
+      <a href="#sec1" class="mini-nav-btn">1. Ponts &amp; Anglage</a>
+      <a href="#sec2" class="mini-nav-btn">2. Mobiles &amp; Pivots</a>
+      <a href="#sec3" class="mini-nav-btn">3. Décorations</a>
+      <a href="#sec4" class="mini-nav-btn">4. Synthèse &amp; UV-LIGA</a>
       <div class="mini-nav-sep"></div>
-      <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Top</button>
+      <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Haut</button>
     </div>
   </nav>
 
   <div class="btn-nav-row" style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #b0c4de; justify-content: flex-end;">
-    <a href="_007-Habillage.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Go to Module 07: Watch Case &amp; Exterior ➔</a>
+    <a href="_007-Habillage.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Passer au Module 07 : L'Habillage ➔</a>
   </div>
 
-  <footer>© 2026 Swiss Time Expert. All rights reserved.</footer>
+  <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
 
-  <!-- Reliable dropdown handling on touch/mobile -->
+  <!-- Gestion fiable du menu déroulant sur tactile/mobile -->
   <script>
     (function () {
       const dropdown = document.getElementById('main-dropdown');
@@ -962,7 +1119,7 @@
     })();
   </script>
 
-  <!-- Theme switcher (Dark by default, toggles Light / Dark) -->
+  <!-- Sélecteur de thème (Dark par défaut, bascule Light / Dark) -->
   <script>
     (function () {
       const STORAGE_KEY = 'ste_theme_mode';
@@ -974,13 +1131,13 @@
           root.setAttribute('data-theme', 'light');
           if (btn) {
             btn.textContent = 'Dark';
-            btn.setAttribute('aria-label', 'Switch to dark theme');
+            btn.setAttribute('aria-label', 'Passer au thème sombre');
           }
         } else {
           root.removeAttribute('data-theme');
           if (btn) {
             btn.textContent = 'Light';
-            btn.setAttribute('aria-label', 'Switch to light theme');
+            btn.setAttribute('aria-label', 'Passer au thème clair');
           }
         }
       }
@@ -998,7 +1155,7 @@
     })();
   </script>
 
-  <!-- Collapsible floating menu -->
+  <!-- Menu flottant à scomparsa -->
   <script>
     (function () {
       const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
@@ -1012,7 +1169,7 @@
         miniNav.classList.toggle('collapsed', collapsed);
         navToggleBtn.textContent = collapsed ? '◀' : '▶';
         navToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-        navToggleBtn.setAttribute('aria-label', collapsed ? 'Show floating menu' : 'Collapse floating menu');
+        navToggleBtn.setAttribute('aria-label', collapsed ? 'Afficher le menu flottant' : 'Réduire le menu flottant');
       }
 
       setCollapsedState(localStorage.getItem(NAV_STATE_KEY) === '1');
@@ -1044,60 +1201,1088 @@
     })();
   </script>
 
-  <!-- Loads a .glb only when a slot's data-glb attribute is set -->
+  <!-- Moteur 3D Interactif Swiss Time Expert : pièces inclinées à 30° (ore 2) avec rotation 360° et textures procédurales -->
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-    const slots = [...document.querySelectorAll('.blender-slot-box')].filter(
-      (el) => el.dataset.glb && el.dataset.glb.trim() !== ''
-    );
+    function makeCanvasTex(size, drawFn) {
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const ctx = c.getContext('2d');
+      drawFn(ctx, size);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.anisotropy = 4;
+      return tex;
+    }
 
-    if (slots.length > 0) {
-      const loader = new GLTFLoader();
+    function texPerlage() {
+      return makeCanvasTex(512, (ctx, s) => {
+        ctx.fillStyle = '#c8ced6'; ctx.fillRect(0, 0, s, s);
+        const step = 42, r = 24;
+        for (let y = -r; y <= s + r; y += step * 0.72) {
+          const offset = (Math.round(y / (step * 0.72)) % 2) * (step * 0.5);
+          for (let x = -r; x <= s + r; x += step) {
+            const cx = x + offset;
+            const g = ctx.createRadialGradient(cx, y, 2, cx, y, r);
+            g.addColorStop(0.0, '#f4f7fb');
+            g.addColorStop(0.35, '#9ea8b6');
+            g.addColorStop(0.65, '#edf2f7');
+            g.addColorStop(0.9, '#8b96a6');
+            g.addColorStop(1.0, '#d6dce5');
+            ctx.beginPath(); ctx.arc(cx, y, r, 0, Math.PI * 2);
+            ctx.fillStyle = g; ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1; ctx.stroke();
+          }
+        }
+      });
+    }
+
+    function texCotes() {
+      return makeCanvasTex(512, (ctx, s) => {
+        const bands = 10, bw = s / bands;
+        for (let i = 0; i < bands; i++) {
+          const x = i * bw;
+          const g = ctx.createLinearGradient(x, 0, x + bw, 0);
+          g.addColorStop(0.0, '#9ba5b4');
+          g.addColorStop(0.25, '#eef2f6');
+          g.addColorStop(0.5, '#cbd3de');
+          g.addColorStop(0.75, '#f8fafc');
+          g.addColorStop(1.0, '#8d97a6');
+          ctx.fillStyle = g; ctx.fillRect(x, 0, bw, s);
+          ctx.strokeStyle = 'rgba(40,50,65,0.22)'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, s); ctx.stroke();
+        }
+      });
+    }
+
+    function texSoleillage() {
+      return makeCanvasTex(512, (ctx, s) => {
+        const cx = s / 2, cy = s / 2;
+        ctx.fillStyle = '#d4d9e1'; ctx.fillRect(0, 0, s, s);
+        for (let a = 0; a < 360; a += 1.2) {
+          const rad = a * Math.PI / 180;
+          const v = 185 + Math.sin(a * 4 * Math.PI / 180) * 55;
+          ctx.strokeStyle = `rgb(${v},${v + 2},${v + 6})`;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + Math.cos(rad) * s * 0.72, cy + Math.sin(rad) * s * 0.72);
+          ctx.stroke();
+        }
+      });
+    }
+
+    function texColimaconnage() {
+      return makeCanvasTex(512, (ctx, s) => {
+        const cx = s / 2, cy = s / 2;
+        ctx.fillStyle = '#d0d5dd'; ctx.fillRect(0, 0, s, s);
+        for (let r = 8; r < s * 0.55; r += 4.5) {
+          ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.strokeStyle = (Math.floor(r) % 2 === 0) ? '#f1f5f9' : '#8f9aa8';
+          ctx.lineWidth = 2.1; ctx.stroke();
+        }
+      });
+    }
+
+    function texTraitTire() {
+      return makeCanvasTex(512, (ctx, s) => {
+        ctx.fillStyle = '#b9c1cc'; ctx.fillRect(0, 0, s, s);
+        for (let y = 0; y < s; y += 2) {
+          const shade = 165 + Math.floor(Math.random() * 65);
+          ctx.fillStyle = `rgb(${shade},${shade + 3},${shade + 7})`;
+          ctx.fillRect(0, y, s, 1.5);
+        }
+      });
+    }
+
+    function texPerlageAnisotropyMap() {
+      return makeCanvasTex(512, (ctx, s) => {
+        ctx.fillStyle = '#808080';
+        ctx.fillRect(0, 0, s, s);
+        const step = 48, r = 27;
+        for (let y = -r; y <= s + r; y += step * 0.72) {
+          const offset = (Math.round(y / (step * 0.72)) % 2) * (step * 0.5);
+          for (let x = -r; x <= s + r; x += step) {
+            const cx = x + offset;
+            // Gradiente angolare simulato con settori radiali per variare l'orientamento anisotropo
+            const segments = 24;
+            for (let i = 0; i < segments; i++) {
+              const a0 = (i / segments) * Math.PI * 2;
+              const a1 = ((i + 1) / segments) * Math.PI * 2;
+              const shade = Math.floor(128 + 110 * Math.sin(a0 * 2 + (cx + y) * 0.03));
+              ctx.beginPath();
+              ctx.moveTo(cx, y);
+              ctx.arc(cx, y, r, a0, a1);
+              ctx.closePath();
+              ctx.fillStyle = `rgb(${shade},${shade},${shade})`;
+              ctx.fill();
+            }
+          }
+        }
+      });
+    }
+
+    function buildPerlagePhysicalMaterial(loader, fallbackTexFn) {
+      const anisoRotTex = texPerlageAnisotropyMap();
+      anisoRotTex.wrapS = THREE.RepeatWrapping;
+      anisoRotTex.wrapT = THREE.RepeatWrapping;
+      anisoRotTex.repeat.set(1.4, 1.4);
+
+      const mat = new THREE.MeshPhysicalMaterial({
+        color: 0xd8dde6,
+        metalness: 0.92,
+        roughness: 0.48,
+        anisotropy: 1.0,
+        anisotropyRotation: 0.0,
+        anisotropyMap: anisoRotTex,
+        clearcoat: 0.25,
+        clearcoatRoughness: 0.22,
+        envMapIntensity: 1.65
+      });
+
+      loader.load('../round_brushed.jpg', (tex) => {
+        tex.wrapS = THREE.ClampToEdgeWrapping;
+        tex.wrapT = THREE.ClampToEdgeWrapping;
+        tex.repeat.set(0.82, 0.76);
+        tex.offset.set(0.09, 0.14);
+        tex.anisotropy = 8;
+        mat.map = tex;
+        mat.bumpMap = tex;
+        mat.bumpScale = 0.024;
+        mat.roughnessMap = tex;
+        mat.needsUpdate = true;
+      }, undefined, () => {
+        const fallback = fallbackTexFn();
+        mat.map = fallback;
+        mat.bumpMap = fallback;
+        mat.bumpScale = 0.022;
+        mat.roughnessMap = fallback;
+        mat.needsUpdate = true;
+      });
+
+      return mat;
+    }
+
+    function temperColorForCelsius(t) {
+      // Scala realistica di rinvenimento fermata al blu reale ideale (~295 °C)
+      const stops = [
+        { temp: 20,  hex: 0xeaf0f6, label: 'Acier poli (brut)' },
+        { temp: 180, hex: 0xe4e8ee, label: 'Préchauffage' },
+        { temp: 220, hex: 0xf2de9b, label: 'Jaune paille' },
+        { temp: 240, hex: 0xe0ac42, label: 'Jaune brun' },
+        { temp: 260, hex: 0xb85e26, label: 'Brun / Pourpre' },
+        { temp: 275, hex: 0x7c3aed, label: 'Violet' },
+        { temp: 295, hex: 0x2563eb, label: 'Bleu roi idéal (~295 °C)' }
+      ];
+      const clamped = Math.max(20, Math.min(295, t));
+      let c = new THREE.Color(stops[0].hex);
+      let label = stops[0].label;
+      for (let i = 0; i < stops.length - 1; i++) {
+        const a = stops[i], b = stops[i + 1];
+        if (clamped >= a.temp && clamped <= b.temp) {
+          const f = (clamped - a.temp) / (b.temp - a.temp);
+          c = new THREE.Color(a.hex).lerp(new THREE.Color(b.hex), f);
+          label = f < 0.5 ? a.label : b.label;
+          break;
+        }
+      }
+      return { color: c, label };
+    }
+
+    function buildPiece(type) {
+      const g = new THREE.Group();
+      const steel = new THREE.MeshStandardMaterial({ color: 0xd9dee6, metalness: 0.92, roughness: 0.22 });
+      const gold = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.9, roughness: 0.24 });
+      const ruby = new THREE.MeshPhysicalMaterial({ color: 0xd61c2e, metalness: 0.05, roughness: 0.12, transmission: 0.45, thickness: 0.4 });
+
+      if (type === 'perlage') {
+        const perlageLoader = new THREE.TextureLoader();
+        const m = buildPerlagePhysicalMaterial(perlageLoader, texPerlage);
+        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.2, 128), m));
+      } else if (type === 'cotes') {
+        const m = new THREE.MeshStandardMaterial({ map: texCotes(), metalness: 0.9, roughness: 0.2 });
+        const bridge = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.2, 1.1), m);
+        g.add(bridge);
+      } else if (type === 'soleillage') {
+        const sLoader = new THREE.TextureLoader();
+        const sTex = sLoader.load('../brushed_gears.jpg', undefined, undefined, () => {});
+        sTex.wrapS = THREE.ClampToEdgeWrapping;
+        sTex.wrapT = THREE.ClampToEdgeWrapping;
+        sTex.anisotropy = 8;
+
+        const drumMat = new THREE.MeshPhysicalMaterial({
+          color: 0xe2e8f0,
+          map: sTex,
+          bumpMap: sTex,
+          bumpScale: 0.004,
+          metalness: 0.93,
+          roughness: 0.28,
+          clearcoat: 0.18,
+          clearcoatRoughness: 0.22,
+          envMapIntensity: 1.35
+        });
+
+        const fakeBarrel = new THREE.Group();
+        const r = 1.08;
+        const h = 0.24;
+
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), drumMat);
+        fakeBarrel.add(body);
+
+        // Micro-denti decorativi per richiamare la silhouette di un bariletto senza usare il GLB ETA
+        const teeth = 48;
+        const toothGeo = new THREE.BoxGeometry(0.045, h * 0.72, 0.035);
+        for (let i = 0; i < teeth; i++) {
+          const a = (i / teeth) * Math.PI * 2;
+          const t = new THREE.Mesh(toothGeo, steel);
+          t.position.set(Math.cos(a) * (r + 0.015), 0, Math.sin(a) * (r + 0.015));
+          t.rotation.y = -a;
+          fakeBarrel.add(t);
+        }
+
+        const arbor = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, h + 0.28, 32), steel);
+        fakeBarrel.add(arbor);
+
+        g.add(fakeBarrel);
+      } else if (type === 'colimaconnage') {
+        const m = new THREE.MeshStandardMaterial({ map: texColimaconnage(), metalness: 0.9, roughness: 0.25 });
+        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.2, 64), m));
+      } else if (type === 'traittire') {
+        const m = new THREE.MeshStandardMaterial({ map: texTraitTire(), metalness: 0.88, roughness: 0.3 });
+        const oct = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.12, 0.22, 8), m);
+        g.add(oct);
+      } else if (type === 'polinoir') {
+        // Disco rotondo puro, taglio netto a 90° senza bordi né anelli sporgenti:
+        // base acciaio grigio lucido che diventa nero solo quando l'angolo incrocia la zona scura
+        const diskGeo = new THREE.CylinderGeometry(1.08, 1.08, 0.14, 128);
+        const mirrorSteel = new THREE.MeshPhysicalMaterial({
+          color: 0xe2e8f0,
+          metalness: 1.0,
+          roughness: 0.008,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.005,
+          envMapIntensity: 1.5
+        });
+        const disk = new THREE.Mesh(diskGeo, mirrorSteel);
+        g.add(disk);
+      } else if (type === 'vis') {
+        // Materiale bluage orologiero (ossido termico su acciaio lucidato)
+        const blued = new THREE.MeshPhysicalMaterial({
+          color: 0xeaf0f6,
+          metalness: 0.93,
+          roughness: 0.16,
+          clearcoat: 0.85,
+          clearcoatRoughness: 0.09,
+          envMapIntensity: 1.95
+        });
+        // Intaglio scavato: stesso bluage ma più scuro e opaco in ombra (zero effetto gommapiuma)
+        const slotBlued = new THREE.MeshPhysicalMaterial({
+          color: 0x5c7296,
+          metalness: 0.88,
+          roughness: 0.34,
+          clearcoat: 0.35,
+          clearcoatRoughness: 0.28,
+          envMapIntensity: 0.35
+        });
+
+        const screwGroup = new THREE.Group();
+        // Testa cilindrica pulita a filo col gambo, con fente/taglio passante ben inciso (filetto invariato)
+        const headRadius = 0.34;
+        const headHeight = 0.14;
+        const slotHalfW = 0.052;
+        const slotDepth = 0.074;
+        const headCenterY = 0.45;
+        const baseH = Math.max(0.03, headHeight - slotDepth);
+        const slotStartY = headCenterY - headHeight / 2 + baseH;
+
+        const baseCyl = new THREE.Mesh(
+          new THREE.CylinderGeometry(headRadius, headRadius, baseH, 80),
+          blued
+        );
+        baseCyl.position.y = headCenterY - headHeight / 2 + baseH / 2;
+        screwGroup.add(baseCyl);
+
+        const buildHalfHeadGeo = (dir) => {
+          const segs = 56;
+          const shape = new THREE.Shape();
+          for (let i = 0; i <= segs; i++) {
+            const a = (i / segs) * Math.PI;
+            const x = Math.cos(a) * headRadius * dir;
+            const y = Math.sin(a) * headRadius;
+            if (i === 0) shape.moveTo(x, y);
+            else shape.lineTo(x, y);
+          }
+          shape.closePath();
+
+          const geo = new THREE.ExtrudeGeometry(shape, {
+            depth: slotDepth,
+            bevelEnabled: false,
+            curveSegments: 1
+          });
+          geo.rotateX(-Math.PI / 2);
+          return geo;
+        };
+
+        const halfGeo = buildHalfHeadGeo(1);
+        const halfA = new THREE.Mesh(halfGeo, blued);
+        halfA.position.set(0, slotStartY, slotHalfW);
+        screwGroup.add(halfA);
+
+        const halfB = new THREE.Mesh(halfGeo, blued);
+        halfB.rotation.y = Math.PI;
+        halfB.position.set(0, slotStartY, -slotHalfW);
+        screwGroup.add(halfB);
+
+        const chordHalf = Math.sqrt(Math.max(0.001, headRadius * headRadius - slotHalfW * slotHalfW));
+        const chordLen = chordHalf * 2;
+
+        const slotFloor = new THREE.Mesh(
+          new THREE.BoxGeometry(chordLen, 0.012, slotHalfW * 2),
+          slotBlued
+        );
+        slotFloor.position.set(0, slotStartY + 0.004, 0);
+        screwGroup.add(slotFloor);
+
+        const wallGeo = new THREE.BoxGeometry(chordLen, slotDepth, 0.01);
+        const wallA = new THREE.Mesh(wallGeo, slotBlued);
+        wallA.position.set(0, slotStartY + slotDepth / 2, slotHalfW * 0.96);
+        screwGroup.add(wallA);
+
+        const wallB = new THREE.Mesh(wallGeo, slotBlued);
+        wallB.position.set(0, slotStartY + slotDepth / 2, -slotHalfW * 0.96);
+        screwGroup.add(wallB);
+
+        // Filetto metrico fitto e sottile fino alla base della testa
+        const turns = 26;
+        const threadHeight = 1.04;
+        const radialSegments = 72;
+        const heightSegments = turns * 5;
+        const threadGeo = new THREE.CylinderGeometry(0.155, 0.145, threadHeight, radialSegments, heightSegments, true);
+        const pos = threadGeo.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i);
+          const y = pos.getY(i);
+          const z = pos.getZ(i);
+          const angle = Math.atan2(z, x);
+          const normY = (y + threadHeight / 2) / threadHeight;
+          const phase = (normY * turns + angle / (Math.PI * 2)) * Math.PI * 2;
+          const ridge = Math.pow(Math.max(0, Math.cos(phase)), 4.5) * 0.028;
+          const r = Math.hypot(x, z) || 1;
+          const scaleR = (r + ridge) / r;
+          pos.setX(i, x * scaleR);
+          pos.setZ(i, z * scaleR);
+        }
+        threadGeo.computeVertexNormals();
+        const threads = new THREE.Mesh(threadGeo, blued);
+        threads.position.y = -0.10;
+        screwGroup.add(threads);
+
+        // Nucleo interno scuro sotto il filetto
+        const core = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 1.02, 48), slotBlued);
+        core.position.y = -0.10;
+        screwGroup.add(core);
+
+        // Punta smussata in basso
+        const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.088, 0.085, 40), blued);
+        tip.position.y = -0.65;
+        screwGroup.add(tip);
+
+        screwGroup.scale.setScalar(0.84);
+        g.add(screwGroup);
+        g.userData.bluingMat = blued;
+        g.userData.slotBluingMat = slotBlued;
+      } else if (type === 'roues') {
+        const rLoader = new THREE.TextureLoader();
+        const rTex = rLoader.load('../brushed_gears_yellow.jpg', undefined, undefined, () => {});
+        rTex.wrapS = THREE.ClampToEdgeWrapping;
+        rTex.wrapT = THREE.ClampToEdgeWrapping;
+        rTex.center.set(0.5, 0.5);
+        rTex.anisotropy = 8;
+
+        const rAniso = makeCanvasTex(512, (ctx, s) => {
+          const cx = s / 2, cy = s / 2, r = s * 0.52;
+          ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, s, s);
+          for (let i = 0; i < 64; i++) {
+            const a0 = (i / 64) * Math.PI * 2;
+            const a1 = ((i + 1) / 64) * Math.PI * 2;
+            const shade = Math.floor(128 + 42 * Math.sin(a0 * 3));
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a0, a1); ctx.closePath();
+            ctx.fillStyle = `rgb(${shade},${shade},${shade})`; ctx.fill();
+          }
+        });
+        rAniso.wrapS = THREE.ClampToEdgeWrapping;
+        rAniso.wrapT = THREE.ClampToEdgeWrapping;
+        rAniso.center.set(0.5, 0.5);
+
+        // Cerclage più discreto e naturale (meno marcato rispetto alla v16)
+        const outerFaceMat = new THREE.MeshPhysicalMaterial({
+          color: 0xd8be72,
+          map: rTex,
+          bumpMap: rTex,
+          bumpScale: 0.005,
+          roughness: 0.42,
+          metalness: 0.92,
+          anisotropy: 0.35,
+          anisotropyMap: rAniso,
+          clearcoat: 0.12,
+          clearcoatRoughness: 0.28,
+          envMapIntensity: 1.15
+        });
+
+        const sideEdgeMat = new THREE.MeshStandardMaterial({
+          color: 0xc5a858,
+          metalness: 0.9,
+          roughness: 0.36
+        });
+
+        const barrelGroup = new THREE.Group();
+        const radius = 0.96;
+        const height = 0.32;
+
+        const drumSide = new THREE.Mesh(
+          new THREE.CylinderGeometry(radius, radius, height, 96, 1, true),
+          sideEdgeMat
+        );
+        barrelGroup.add(drumSide);
+
+        const faceGeo = new THREE.CircleGeometry(radius, 96);
+        faceGeo.rotateX(-Math.PI / 2);
+        const topFace = new THREE.Mesh(faceGeo, outerFaceMat);
+        topFace.position.y = height / 2 + 0.001;
+        barrelGroup.add(topFace);
+
+        const botFaceGeo = new THREE.CircleGeometry(radius, 96);
+        botFaceGeo.rotateX(Math.PI / 2);
+        const botFace = new THREE.Mesh(botFaceGeo, outerFaceMat);
+        botFace.position.y = -height / 2 - 0.001;
+        barrelGroup.add(botFace);
+
+        const teethCount = 62;
+        const toothGeo = new THREE.BoxGeometry(0.06, height * 0.9, 0.045);
+        for (let i = 0; i < teethCount; i++) {
+          const ang = (i / teethCount) * Math.PI * 2;
+          const tooth = new THREE.Mesh(toothGeo, sideEdgeMat);
+          tooth.position.set(Math.cos(ang) * (radius + 0.02), 0, Math.sin(ang) * (radius + 0.02));
+          tooth.rotation.y = -ang;
+          barrelGroup.add(tooth);
+        }
+
+        const arbor = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, height + 0.36, 32), steel);
+        barrelGroup.add(arbor);
+
+        g.add(barrelGroup);
+        g.userData.barrelGroup = barrelGroup;
+      } else if (type === 'pivots') {
+        const staff = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 1.6, 32), steel); g.add(staff);
+        const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.45, 24), steel); p1.position.y = 0.95; g.add(p1);
+        const p2 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.45, 24), steel); p2.position.y = -0.95; g.add(p2);
+        const seat = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.14, 32), gold); seat.position.y = 0.15; g.add(seat);
+      } else if (type === 'goupilles') {
+        const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.75, 24), steel);
+        cyl.position.x = -0.4; g.add(cyl);
+        const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.16, 1.75, 24), steel);
+        cone.position.x = 0.4; g.add(cone);
+      } else if (type === 'percages') {
+        const pLoader = new THREE.TextureLoader();
+        const pMat = buildPerlagePhysicalMaterial(pLoader, texPerlage);
+
+        // Disco piatto pulito con effetto perlage anisotropo (senza rubino né cerchi neri)
+        const plate = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.16, 128), pMat);
+        g.add(plate);
+      } else if (type === 'anglage') {
+        // Ponte sagomato con curva, coin sortant e coin rentrant reali + bevel lucido in acciaio/rodio
+        const shape = new THREE.Shape();
+        shape.moveTo(-1.1, -0.45);
+        shape.lineTo(0.25, -0.45);
+        shape.lineTo(0.25, -0.15);   // coin rentrant (angolo interno)
+        shape.lineTo(0.65, -0.15);
+        shape.lineTo(0.65, -0.45);   // coin sortant
+        shape.lineTo(1.1, -0.45);
+        shape.quadraticCurveTo(1.25, 0.0, 0.95, 0.42);
+        shape.lineTo(-0.35, 0.55);
+        shape.quadraticCurveTo(-1.25, 0.35, -1.1, -0.45);
+
+        const extrudeSettings = {
+          depth: 0.18,
+          bevelEnabled: true,
+          bevelSegments: 5,
+          steps: 1,
+          bevelSize: 0.055,
+          bevelThickness: 0.055
+        };
+        const geo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+        geo.rotateX(-Math.PI / 2);
+        geo.center();
+
+        // Finitura dressage sul corpo, chanfrein chiaro e lucido sui bordi smussati
+        const bridgeMat = new THREE.MeshPhysicalMaterial({
+          color: 0xd0d7e2,
+          metalness: 0.95,
+          roughness: 0.24,
+          clearcoat: 0.35,
+          clearcoatRoughness: 0.12
+        });
+        const bridge = new THREE.Mesh(geo, bridgeMat);
+        g.add(bridge);
+
+
+      } else { // flancs
+        const m = new THREE.MeshStandardMaterial({ map: texTraitTire(), metalness: 0.88, roughness: 0.34 });
+        g.add(new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.36, 0.72), m));
+      }
+
+      // Inclinaison fixe à 30° (~ore 2) demandée
+      g.rotation.z = -Math.PI / 6;
+      return g;
+    }
+
+    const gltfLoader = new GLTFLoader();
+
+    function loadGlbIntoGroup(url, targetGroup, camera, controls, slotType = 'flancs') {
+      if (slotType === 'vis') {
+        const procVis = buildPiece('vis');
+        procVis.rotation.z = 0;
+        if (procVis.userData.slotBluingMat) {
+          procVis.userData.slotBluingMat.metalness = 0.94;
+          procVis.userData.slotBluingMat.roughness = 0.19;
+          procVis.userData.slotBluingMat.clearcoat = 0.78;
+          procVis.userData.slotBluingMat.clearcoatRoughness = 0.11;
+          procVis.userData.slotBluingMat.envMapIntensity = 1.35;
+        }
+        targetGroup.add(procVis);
+        targetGroup.userData.bluingMat = procVis.userData.bluingMat;
+        targetGroup.userData.slotBluingMat = procVis.userData.slotBluingMat;
+        camera.near = 0.005;
+        camera.far = 200;
+        camera.position.set(1.35, 1.15, 2.65);
+        camera.updateProjectionMatrix();
+        controls.minDistance = 0.5;
+        controls.maxDistance = 8.0;
+        controls.target.set(0, 0, 0);
+        controls.update();
+        return;
+      }
+      if (slotType === 'pivots') {
+        const pivotLoader = new GLTFLoader();
+        pivotLoader.load(
+          url,
+          (gltf) => {
+            const pivotSteelMat = new THREE.MeshPhysicalMaterial({
+              color: 0xd8dee6,
+              metalness: 0.96,
+              roughness: 0.18,
+              clearcoat: 0.3,
+              envMapIntensity: 1.4
+            });
+            const pivotBrassMat = new THREE.MeshPhysicalMaterial({
+              color: 0xdec474,
+              metalness: 0.93,
+              roughness: 0.34,
+              envMapIntensity: 1.2
+            });
+
+            const matchedPivotNodes = [];
+            gltf.scene.traverse((child) => {
+              if (child.isMesh) {
+                const name = ((child.name || '') + ' ' + (child.parent ? child.parent.name : '')).toLowerCase();
+                const isExcluded =
+                  name.includes('bridge') ||
+                  name.includes('pont') ||
+                  name.includes('screw') ||
+                  name.includes('vis') ||
+                  name.includes('click') ||
+                  name.includes('cliquet');
+                const isCentreWheel =
+                  name.includes('201') ||
+                  name.includes('centre') ||
+                  name.includes('center');
+                if (isCentreWheel && !isExcluded) {
+                  matchedPivotNodes.push(child);
+                }
+              }
+            });
+
+            if (matchedPivotNodes.length === 0) {
+              const fallback = buildPiece('pivots');
+              fallback.rotation.z = 0;
+              targetGroup.add(fallback);
+              targetGroup.userData.pivotGroup = fallback;
+              camera.near = 0.005;
+              camera.far = 200;
+              camera.position.set(0, 0.35, 1.45);
+              camera.updateProjectionMatrix();
+              controls.minDistance = 0.25;
+              controls.maxDistance = 8.0;
+              controls.target.set(0, 0, 0);
+              controls.update();
+              return;
+            }
+
+            const wheelGroup = new THREE.Group();
+matchedPivotNodes.forEach((n) => {
+  const clone = n.clone();
+  clone.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(clone);
+  const size = box.getSize(new THREE.Vector3());
+  const radialSpan = Math.max(size.x, size.z);
+  const heightSpan = size.y;
+
+  clone.traverse((sub) => {
+    if (sub.isMesh) {
+      const subName = ((sub.name || '') + ' ' + (sub.parent ? sub.parent.name : '')).toLowerCase();
+      const looksLikePivotOrPinion =
+        subName.includes('pinion') ||
+        subName.includes('pignon') ||
+        subName.includes('arbor') ||
+        subName.includes('arbre') ||
+        subName.includes('pivot') ||
+        subName.includes('axe') ||
+        subName.includes('staff') ||
+        (radialSpan > 0 && heightSpan / radialSpan > 1.35);
+
+      sub.material = looksLikePivotOrPinion ? pivotSteelMat : pivotBrassMat;
+    }
+  });
+  wheelGroup.add(clone);
+});
+
+            const box = new THREE.Box3().setFromObject(wheelGroup);
+            const size = box.getSize(new THREE.Vector3());
+            const center = box.getCenter(new THREE.Vector3());
+            const maxDim = Math.max(size.x, size.y, size.z) || 1;
+            const scale = 1.65 / maxDim;
+
+            wheelGroup.scale.setScalar(scale);
+            wheelGroup.position.sub(center.multiplyScalar(scale));
+
+            targetGroup.add(wheelGroup);
+            targetGroup.userData.pivotGroup = wheelGroup;
+
+            camera.near = 0.005;
+            camera.far = 200;
+            camera.position.set(0, 0.35, 1.45);
+            camera.updateProjectionMatrix();
+            controls.minDistance = 0.25;
+            controls.maxDistance = 8.0;
+            controls.target.set(0, 0, 0);
+            controls.update();
+          },
+          undefined,
+          (err) => {
+            console.error('Pivots GLB load error:', url, err);
+            const fallback = buildPiece('pivots');
+            fallback.rotation.z = 0;
+            targetGroup.add(fallback);
+            targetGroup.userData.pivotGroup = fallback;
+            camera.near = 0.005;
+            camera.far = 200;
+            camera.position.set(0, 0.35, 1.45);
+            camera.updateProjectionMatrix();
+            controls.minDistance = 0.25;
+            controls.maxDistance = 8.0;
+            controls.target.set(0, 0, 0);
+            controls.update();
+          }
+        );
+        return;
+      }
+
+      const texLoader = new THREE.TextureLoader();
+      const satinTex = texTraitTire();
+      satinTex.repeat.set(3, 3);
+      const perlageRealTex = texLoader.load('../round_brushed.jpg', undefined, undefined, () => {});
+      perlageRealTex.wrapS = THREE.RepeatWrapping;
+      perlageRealTex.wrapT = THREE.RepeatWrapping;
+      perlageRealTex.repeat.set(2, 2);
+      perlageRealTex.anisotropy = 4;
+
+      gltfLoader.load(
+        url,
+        (gltf) => {
+          const model = gltf.scene;
+          const rubyMat = new THREE.MeshPhysicalMaterial({
+            color: 0xd90429,
+            emissive: 0x4a0412,
+            emissiveIntensity: 0.35,
+            metalness: 0.1,
+            roughness: 0.08,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.04,
+            reflectivity: 0.95,
+            side: THREE.DoubleSide
+          });
+
+          const rubyMeshNames = [
+            '105M Barrel bridge-1__Imported1',
+            '110 Train wheel bridge-1__Imported1',
+            '110 Train wheel bridge-1__Imported3',
+            '110 Train wheel bridge-1__Imported4',
+            'mesh4494_mesh',
+            'mesh1953_mesh',
+            'mesh1963_mesh',
+            'mesh1973_mesh'
+          ];
+
+          const brassRadialTex = texLoader.load('../brushed_gears_yellow.jpg', undefined, undefined, () => {});
+          brassRadialTex.wrapS = THREE.ClampToEdgeWrapping;
+          brassRadialTex.wrapT = THREE.ClampToEdgeWrapping;
+          brassRadialTex.center.set(0.5, 0.5);
+          brassRadialTex.anisotropy = 8;
+
+          const brassAnisoMap = makeCanvasTex(512, (ctx, s) => {
+            const cx = s / 2, cy = s / 2, r = s * 0.52;
+            ctx.fillStyle = '#808080';
+            ctx.fillRect(0, 0, s, s);
+            const segments = 128;
+            for (let i = 0; i < segments; i++) {
+              const a0 = (i / segments) * Math.PI * 2;
+              const a1 = ((i + 1) / segments) * Math.PI * 2;
+              const shade = Math.floor(128 + 26 * Math.sin(a0 * 2));
+              ctx.beginPath();
+              ctx.moveTo(cx, cy);
+              ctx.arc(cx, cy, r, a0, a1);
+              ctx.closePath();
+              ctx.fillStyle = `rgb(${shade},${shade},${shade})`;
+              ctx.fill();
+            }
+          });
+          brassAnisoMap.wrapS = THREE.ClampToEdgeWrapping;
+          brassAnisoMap.wrapT = THREE.ClampToEdgeWrapping;
+
+          const brassCerclageMat = new THREE.MeshPhysicalMaterial({
+            color: 0xdec474,
+            map: brassRadialTex,
+            bumpMap: brassRadialTex,
+            bumpScale: 0.0025,
+            roughness: 0.38,
+            metalness: 0.93,
+            anisotropy: 0.18,
+            anisotropyRotation: 0.0,
+            anisotropyMap: brassAnisoMap,
+            clearcoat: 0.08,
+            clearcoatRoughness: 0.32,
+            envMapIntensity: 1.1
+          });
+
+          const pinionSteelMat = new THREE.MeshPhysicalMaterial({
+            color: 0xd8dee6,
+            metalness: 0.96,
+            roughness: 0.18,
+            clearcoat: 0.3,
+            envMapIntensity: 1.4
+          });
+
+          const matchedWheelNodes = [];
+          model.traverse((child) => {
+            if (child.isMesh && child.material) {
+              const name = (child.name || '') + ' ' + (child.parent ? child.parent.name : '');
+              const matName = child.material.name || '';
+              const nameLower = name.toLowerCase();
+              const isRuby = matName.toLowerCase().includes('rubin') ||
+                             matName.toLowerCase().includes('ruby') ||
+                             nameLower.includes('rubin') ||
+                             nameLower.includes('ruby') ||
+                             nameLower.includes('jewel') ||
+                             nameLower.includes('pierre') ||
+                             rubyMeshNames.some((n) => name.includes(n));
+
+              if (slotType === 'roues') {
+                const isBridgeOrFastener =
+                  nameLower.includes('bridge') ||
+                  nameLower.includes('pont') ||
+                  nameLower.includes('105') ||
+                  nameLower.includes('screw') ||
+                  nameLower.includes('vis') ||
+                  nameLower.includes('5415') ||
+                  nameLower.includes('5105') ||
+                  nameLower.includes('click') ||
+                  nameLower.includes('cliquet');
+                const isBarrelPart =
+                  nameLower.includes('barrel') ||
+                  nameLower.includes('barillet') ||
+                  nameLower.includes('180') ||
+                  nameLower.includes('195') ||
+                  nameLower.includes('3475');
+                if (isBarrelPart && !isBridgeOrFastener) {
+                  matchedWheelNodes.push(child);
+                }
+              }
+
+              if (isRuby) {
+                child.material = rubyMat;
+              } else if (slotType === 'roues') {
+                const isPinion =
+                  nameLower.includes('pinion') ||
+                  nameLower.includes('pignon') ||
+                  nameLower.includes('arbor') ||
+                  nameLower.includes('arbre') ||
+                  nameLower.includes('195') ||
+                  nameLower.includes('square') ||
+                  nameLower.includes('carre');
+                child.material = isPinion ? pinionSteelMat : brassCerclageMat;
+              } else {
+                child.material = child.material.clone();
+                if (slotType === 'percages') {
+                  child.material.map = perlageRealTex;
+                  child.material.bumpMap = perlageRealTex;
+                  child.material.bumpScale = 0.005;
+                  child.material.roughness = 0.30;
+                  child.material.metalness = 0.85;
+                  child.material.envMapIntensity = 1.2;
+                } else {
+                  if (!child.material.bumpMap) {
+                    child.material.bumpMap = satinTex;
+                    child.material.bumpScale = 0.006;
+                  }
+                  child.material.roughness = Math.min(0.45, Math.max(0.28, child.material.roughness || 0.36));
+                  child.material.metalness = 0.92;
+                  child.material.envMapIntensity = 1.25;
+                }
+                child.material.needsUpdate = true;
+              }
+            }
+          });
+
+          if (slotType === 'roues' && matchedWheelNodes.length > 0) {
+            const wheelGroup = new THREE.Group();
+            matchedWheelNodes.forEach((n) => {
+              const clone = n.clone();
+              clone.traverse((sub) => {
+                if (sub.isMesh) {
+                  const subName = (sub.name || '').toLowerCase();
+                  const parentName = (sub.parent ? sub.parent.name : '').toLowerCase();
+                  const fullName = subName + ' ' + parentName;
+                  const isSteelPart =
+                    fullName.includes('arbor') ||
+                    fullName.includes('arbre') ||
+                    fullName.includes('pinion') ||
+                    fullName.includes('pignon') ||
+                    fullName.includes('195') ||
+                    fullName.includes('square') ||
+                    fullName.includes('carre');
+                  sub.material = isSteelPart ? pinionSteelMat : brassCerclageMat;
+                }
+              });
+              wheelGroup.add(clone);
+            });
+            model.clear();
+            model.add(wheelGroup);
+          } else if (slotType === 'roues') {
+            model.clear();
+            model.add(buildPiece('roues'));
+          }
+
+          const box = new THREE.Box3().setFromObject(model);
+          const size = box.getSize(new THREE.Vector3());
+          const center = box.getCenter(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+          const scale = 2.15 / maxDim;
+
+          model.scale.setScalar(scale);
+          model.position.sub(center.multiplyScalar(scale));
+          targetGroup.add(model);
+
+          camera.near = 0.005;
+          camera.far = 200;
+          if (slotType === 'roues') {
+            camera.position.set(0.0, 1.55, 2.85);
+          } else {
+            camera.position.set(1.55, 0.42, 1.85);
+          }
+          camera.updateProjectionMatrix();
+          controls.minDistance = 0.5;
+          controls.maxDistance = 8.0;
+          controls.target.set(0, 0, 0);
+          controls.update();
+        },
+        undefined,
+        (err) => {
+          console.error('GLB load error:', url, err);
+          if (slotType === 'roues') {
+            targetGroup.add(buildPiece('roues'));
+          }
+        }
+      );
+    }
+
+    const demoSlots = [...document.querySelectorAll('.blender-slot-box[data-demo]')];
+    if (demoSlots.length > 0) {
       const entries = [];
-
-      slots.forEach((container) => {
+      demoSlots.forEach((container) => {
+        const type = container.dataset.demo;
         const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(35, container.clientWidth / container.clientHeight, 0.01, 100);
-        camera.position.set(0, 1.5, 2.6);
+        const w = container.clientWidth || 640;
+        const h = container.clientHeight || 360;
+        const camera = new THREE.PerspectiveCamera(35, w / h, 0.01, 100);
+        camera.position.set(0, 1.35, 3.05);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setSize(w, h);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.45;
         container.innerHTML = '';
+        container.style.borderStyle = 'solid';
+        container.style.padding = '0';
         container.appendChild(renderer.domElement);
 
         const pmrem = new THREE.PMREMGenerator(renderer);
-        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-        scene.add(new THREE.HemisphereLight(0xffffff, 0x64748b, 1.45));
+        if (type === 'polinoir') {
+          // Light-box invertito per poli noir: cielo grigio acciaio luminoso + un'ampia parete nera assoluta
+          // Quando la normale del lato superiore del disco inclinato ruota verso quella parete, TUTTA la faccia diventa nera
+          const studioScene = new THREE.Scene();
+          studioScene.background = new THREE.Color(0xd1d9e6);
+          const darkWallMat = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
+          const darkWall = new THREE.Mesh(new THREE.PlaneGeometry(18, 12), darkWallMat);
+          darkWall.position.set(0, 4.5, -5.5);
+          darkWall.lookAt(0, 0, 0);
+          studioScene.add(darkWall);
+          scene.environment = pmrem.fromScene(studioScene, 0.015).texture;
+        } else {
+          scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        }
+        if (type === 'polinoir') {
+          scene.add(new THREE.HemisphereLight(0xffffff, 0x0f172a, 0.25));
+          const key = new THREE.DirectionalLight(0xffffff, 0.35);
+          key.position.set(3, 5, 4); scene.add(key);
+        } else {
+          scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.35));
+          const key = new THREE.DirectionalLight(0xfff4d6, 2.4);
+          key.position.set(3, 5, 4); scene.add(key);
+          const rim = new THREE.DirectionalLight(0x93c5fd, 1.4);
+          rim.position.set(-4, 2, -3); scene.add(rim);
+          const graze = new THREE.DirectionalLight(0xffffff, 1.65);
+          graze.position.set(4.5, 0.4, 1.2); scene.add(graze);
+        }
 
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
-        controls.autoRotate = true;
+        controls.enableZoom = true;
+        controls.minDistance = 0.8;
+        controls.maxDistance = 8.0;
 
-        loader.load(container.dataset.glb.trim(), (gltf) => {
-          const root = gltf.scene;
-          const box = new THREE.Box3().setFromObject(root);
-          const maxDim = Math.max(...box.getSize(new THREE.Vector3()).toArray()) || 1;
-          root.scale.setScalar(1.9 / maxDim);
-          const cBox = new THREE.Box3().setFromObject(root);
-          root.position.sub(cBox.getCenter(new THREE.Vector3()));
-          scene.add(root);
+        // Evita lo zoom dell'intera pagina durante il pinch-to-zoom sul touchpad
+        renderer.domElement.addEventListener('wheel', (e) => {
+          if (e.ctrlKey) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+
+        let piece;
+        if (container.dataset.glb) {
+          piece = new THREE.Group();
+          piece.rotation.z = -Math.PI / 6;
+          scene.add(piece);
+          loadGlbIntoGroup(container.dataset.glb, piece, camera, controls, type);
+        } else {
+          piece = buildPiece(type);
+          scene.add(piece);
+        }
+
+        if (container.dataset.map && (type === 'roues' || type === 'pivots')) {
+          fetch(container.dataset.map)
+            .then((res) => res.ok ? res.json() : null)
+            .then((mapData) => {
+              if (type === 'roues') {
+                const pivot = mapData?.pivots?.['180_195_415_barrel_mesh3475'] || mapData?.section_5_train_pivots?.B_barrel_180;
+                if (pivot && piece.userData.barrelGroup) {
+                  piece.userData.barrelGroup.position.set(
+                    pivot.x * 8,
+                    pivot.y * 8,
+                    pivot.z * 8
+                  );
+                }
+             } else if (type === 'pivots') {
+              const pivotKey = container.dataset.pivotKey || '201_centre_wheel_mesh1320';
+              const pivot =
+                mapData?.pivots?.[pivotKey] ||
+                mapData?.pivots?.['201_centre_wheel_mesh1320'] ||
+                mapData?.section_5_train_pivots?.C_centre_wheel_201;
+              const targetPivotGroup = piece.userData.pivotGroup || piece.children?.[0]?.userData?.pivotGroup;
+              if (pivot && targetPivotGroup) {
+                targetPivotGroup.position.set(
+                  pivot.x * 8,
+                  pivot.y * 8,
+                  pivot.z * 8
+                );
+              }
+            }
+          })
+          .catch(() => {});
+      }
+      entries.push({ type, scene, camera, renderer, controls, piece, container, autoRotate: true });
+      });   
+
+      function onResize() {
+        entries.forEach(({ camera, renderer, container }) => {
+          const w = container.clientWidth || 640;
+          const h = container.clientHeight || 360;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
         });
+      }
+      window.addEventListener('resize', onResize);
 
-        entries.push({ scene, camera, renderer, controls });
+      document.querySelectorAll('.slot-toggle-btn[data-toggle-for]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetType = btn.dataset.toggleFor;
+          const entry = entries.find((item) => item.type === targetType);
+          if (!entry) return;
+          entry.autoRotate = !entry.autoRotate;
+          btn.classList.toggle('is-paused', !entry.autoRotate);
+          btn.textContent = entry.autoRotate ? 'Pause' : 'Auto';
+        });
       });
+
+      let bluingStartMs = performance.now();
+      const tempValEl = document.getElementById('bluing-temp-val');
+      const phaseLabelEl = document.getElementById('bluing-phase-label');
+      const markerEl = document.getElementById('bluing-temp-marker');
+      const timerEl = document.getElementById('bluing-timer-val');
+      const secHandEl = document.getElementById('chrono-hand-sec');
+      const minHandEl = document.getElementById('chrono-hand-min');
+      const resetBtn = document.getElementById('bluing-reset-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          bluingStartMs = performance.now();
+        });
+      }
 
       function loop() {
         requestAnimationFrame(loop);
-        entries.forEach(({ scene, camera, renderer, controls }) => {
-          controls.update();
-          renderer.render(scene, camera);
+        const elapsedSec = (performance.now() - bluingStartMs) / 1000;
+        const progress = Math.min(1, elapsedSec / 18); // 18s reali -> 00:00..03:30 simulati, poi resta al blu ideale
+        const currentTemp = 20 + progress * 275;       // 20 °C -> 295 °C (Bleu roi ideale)
+        const simTotalSec = Math.round(progress * 210);
+        const mm = String(Math.floor(simTotalSec / 60)).padStart(2, '0');
+        const ss = String(simTotalSec % 60).padStart(2, '0');
+        const temper = temperColorForCelsius(currentTemp);
+
+        if (tempValEl) tempValEl.textContent = `${Math.round(currentTemp)} °C`;
+        if (phaseLabelEl) phaseLabelEl.textContent = temper.label;
+        if (markerEl) markerEl.style.left = `${Math.min(98, progress * 100)}%`;
+        if (timerEl) timerEl.textContent = `${mm}:${ss}`;
+        if (secHandEl) secHandEl.setAttribute('transform', `rotate(${(simTotalSec % 60) * 6} 20 20)`);
+        if (minHandEl) minHandEl.setAttribute('transform', `rotate(${(simTotalSec / 60) * 30} 20 20)`);
+
+        entries.forEach((entry) => {
+          if (entry.type === 'vis' && entry.piece.userData.bluingMat) {
+            entry.piece.userData.bluingMat.color.copy(temper.color);
+            if (entry.piece.userData.slotBluingMat) {
+              entry.piece.userData.slotBluingMat.color.copy(temper.color).multiplyScalar(0.58);
+            }
+          }
+          if (entry.autoRotate) {
+            entry.piece.rotation.y += 0.009;
+          }
+          entry.controls.update();
+          entry.renderer.render(entry.scene, entry.camera);
         });
       }
       loop();
