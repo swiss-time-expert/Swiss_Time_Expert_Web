@@ -1454,54 +1454,66 @@
 
         const screwGroup = new THREE.Group();
 
-        // Testa cilindrica con vero intaglio scavato (Shape forata + smusso interno discreto)
+        // Testa cilindrica con vero intaglio scavato (due semilune estruse + fondo e pareti in ombra)
         const headRadius = 0.42;
         const headHeight = 0.165;
-        const slotW = headRadius * 2.04;
-        const slotD = 0.072;
-        const slotDepth = 0.072;
+        const slotHalfD = 0.044;
+        const slotDepth = 0.068;
         const baseY = 0.42;
+        const topY = baseY + headHeight;
 
-        const headShape = new THREE.Shape();
-        headShape.absarc(0, 0, headRadius, 0, Math.PI * 2, false);
+        // Parte inferiore della testa sotto il fondo dell'intaglio
+        const baseCyl = new THREE.Mesh(
+          new THREE.CylinderGeometry(headRadius, headRadius, headHeight - slotDepth, 72),
+          blued
+        );
+        baseCyl.position.y = baseY + (headHeight - slotDepth) / 2;
+        screwGroup.add(baseCyl);
 
-        const slotPath = new THREE.Path();
-        const hw = slotW / 2;
-        const hd = slotD / 2;
-        slotPath.moveTo(-hw, -hd);
-        slotPath.lineTo(hw, -hd);
-        slotPath.lineTo(hw, hd);
-        slotPath.lineTo(-hw, hd);
-        slotPath.closePath();
-        headShape.holes.push(slotPath);
+        // Due settori (semilune) ai lati dell'intaglio per un taglio pulito e profondo
+        const thetaHalf = Math.asin(Math.min(0.95, slotHalfD / headRadius));
+        const lobeAngle = Math.PI - 2 * thetaHalf;
 
-        // Corpo principale della testa (senza bevel esterno che creava i baffi chiari sul taglio)
-        const headGeo = new THREE.ExtrudeGeometry(headShape, {
-          depth: headHeight,
+        const lobeShape = new THREE.Shape();
+        lobeShape.moveTo(0, 0);
+        lobeShape.absarc(0, 0, headRadius, 0, lobeAngle, false);
+        lobeShape.lineTo(0, 0);
+
+        const lobeGeo = new THREE.ExtrudeGeometry(lobeShape, {
+          depth: slotDepth,
           bevelEnabled: false,
-          curveSegments: 96
+          curveSegments: 64
         });
-        headGeo.rotateX(-Math.PI / 2);
-        headGeo.translate(0, baseY, 0);
-        const headMesh = new THREE.Mesh(headGeo, blued);
-        screwGroup.add(headMesh);
+        lobeGeo.rotateX(-Math.PI / 2);
 
-        // Pareti interne dell'intaglio (blu in ombra, a filo della testa)
-        const wallZGeo = new THREE.PlaneGeometry(slotW * 0.96, slotDepth);
-        const wallZFront = new THREE.Mesh(wallZGeo, slotBlued);
-        wallZFront.position.set(0, baseY + headHeight - slotDepth / 2, hd - 0.001);
-        wallZFront.rotation.y = Math.PI;
-        screwGroup.add(wallZFront);
+        const lobeA = new THREE.Mesh(lobeGeo, blued);
+        lobeA.position.set(0, topY - slotDepth, slotHalfD);
+        screwGroup.add(lobeA);
 
-        const wallZBack = new THREE.Mesh(wallZGeo, slotBlued);
-        wallZBack.position.set(0, baseY + headHeight - slotDepth / 2, -hd + 0.001);
-        screwGroup.add(wallZBack);
+        const lobeB = new THREE.Mesh(lobeGeo, blued);
+        lobeB.rotation.y = Math.PI;
+        lobeB.position.set(0, topY - slotDepth, -slotHalfD);
+        screwGroup.add(lobeB);
 
-        // Fondo dell'intaglio (blu scuro in ombra)
-        const slotFloor = new THREE.Mesh(new THREE.PlaneGeometry(slotW * 0.96, slotD * 1.98), slotBlued);
+        // Fondo e pareti interne dell'intaglio (stesso bluage ma più scuro/in ombra)
+        const slotSpanX = Math.sqrt(Math.max(0.01, headRadius * headRadius - slotHalfD * slotHalfD)) * 2;
+        const slotFloor = new THREE.Mesh(
+          new THREE.PlaneGeometry(slotSpanX, slotHalfD * 2),
+          slotBlued
+        );
         slotFloor.rotation.x = -Math.PI / 2;
-        slotFloor.position.set(0, baseY + headHeight - slotDepth + 0.001, 0);
+        slotFloor.position.set(0, topY - slotDepth + 0.001, 0);
         screwGroup.add(slotFloor);
+
+        const wallGeo = new THREE.PlaneGeometry(slotSpanX, slotDepth);
+        const wallFront = new THREE.Mesh(wallGeo, slotBlued);
+        wallFront.position.set(0, topY - slotDepth / 2, slotHalfD - 0.0005);
+        wallFront.rotation.y = Math.PI;
+        screwGroup.add(wallFront);
+
+        const wallBack = new THREE.Mesh(wallGeo, slotBlued);
+        wallBack.position.set(0, topY - slotDepth / 2, -slotHalfD + 0.0005);
+        screwGroup.add(wallBack);
 
         // Filetto metrico/orologiero fitto e sottile fino alla base della testa
         const turns = 24;
