@@ -207,7 +207,7 @@ export function initTransmission3D(options = {}) {
   renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.6;
+  renderer.toneMappingExposure = 1.35;
   renderer.domElement.style.touchAction = 'none';
   container.appendChild(renderer.domElement);
 
@@ -215,7 +215,7 @@ export function initTransmission3D(options = {}) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = envTex;
-  scene.environmentIntensity = 1.25;
+  scene.environmentIntensity = 1.0;
 
   scene.add(new THREE.HemisphereLight(0xffffff, 0x475569, 2.2));
 
@@ -239,6 +239,37 @@ export function initTransmission3D(options = {}) {
   controls.zoomSpeed = 0.65;
   controls.minDistance = 0.008;
   controls.maxDistance = 0.16;
+
+
+  // Stili dedicati fullscreen per ingrandire dock, lenti e pulsanti
+  if (!document.getElementById('ste-tx-fs-style')) {
+    const styleEl = document.createElement('style');
+    styleEl.id = 'ste-tx-fs-style';
+    styleEl.textContent = `
+      #${containerId}:fullscreen .ste-tx-dock,
+      #${containerId}:-webkit-full-screen .ste-tx-dock {
+        bottom: 26px !important;
+        padding: 12px 18px !important;
+        gap: 12px !important;
+        border-radius: 14px !important;
+      }
+      #${containerId}:fullscreen .ste-tx-dock .train-btn,
+      #${containerId}:-webkit-full-screen .ste-tx-dock .train-btn {
+        padding: 11px 18px !important;
+        font-size: 1.05rem !important;
+        border-radius: 9px !important;
+      }
+      #${containerId}:fullscreen .ste-tx-popup,
+      #${containerId}:-webkit-full-screen .ste-tx-popup {
+        top: 24px !important;
+        left: 24px !important;
+        max-width: 420px !important;
+        font-size: 0.96rem !important;
+        padding: 16px 20px !important;
+      }
+    `;
+    document.head.appendChild(styleEl);
+  }
 
   // Pop-up scheda componente al tocco / clic
   const popup = document.createElement('div');
@@ -493,6 +524,8 @@ export function initTransmission3D(options = {}) {
     dock.style.display = isMobileViewport() ? 'none' : 'flex';
     const isFs = document.fullscreenElement === container;
     fsBtn.textContent = isFs ? i18n.exitFsBtn : i18n.fullscreenBtn;
+    dock.style.transform = isFs ? 'translateX(-50%) scale(1.18)' : 'translateX(-50%) scale(1)';
+    dock.style.transformOrigin = 'bottom center';
   }
   window.addEventListener('resize', onResize);
   document.addEventListener('fullscreenchange', onResize);
