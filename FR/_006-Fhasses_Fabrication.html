@@ -1855,94 +1855,7 @@
               if (isRuby) {
                 child.material = rubyMat;
               } else if (slotType === 'vis') {
-                child.material = screwBluingMat;
-              } else if (slotType === 'roues') {
-                const isPinion =
-                  nameLower.includes('pinion') ||
-                  nameLower.includes('pignon') ||
-                  nameLower.includes('arbor') ||
-                  nameLower.includes('arbre') ||
-                  nameLower.includes('195') ||
-                  nameLower.includes('square') ||
-                  nameLower.includes('carre');
-                child.material = isPinion ? pinionSteelMat : brassCerclageMat;
-              } else {
-                child.material = child.material.clone();
-                if (slotType === 'percages') {
-                  child.material.map = perlageRealTex;
-                  child.material.bumpMap = perlageRealTex;
-                  child.material.bumpScale = 0.005;
-                  child.material.roughness = 0.30;
-                  child.material.metalness = 0.85;
-                  child.material.envMapIntensity = 1.2;
-                } else {
-                  if (!child.material.bumpMap) {
-                    child.material.bumpMap = satinTex;
-                    child.material.bumpScale = 0.006;
-                  }
-                  child.material.roughness = Math.min(0.45, Math.max(0.28, child.material.roughness || 0.36));
-                  child.material.metalness = 0.92;
-                  child.material.envMapIntensity = 1.25;
-                }
-                child.material.needsUpdate = true;
-              }
-            }
-          });
-
-          if (slotType === 'roues' && matchedWheelNodes.length > 0) {
-            const wheelGroup = new THREE.Group();
-            const rawMeshes = [];
-            matchedWheelNodes.forEach((n) => {
-              const clone = n.clone();
-              clone.traverse((sub) => {
-                if (sub.isMesh) {
-                  const subName = (sub.name || '').toLowerCase();
-                  const parentName = (sub.parent ? sub.parent.name : '').toLowerCase();
-                  const fullName = subName + ' ' + parentName;
-                  const isSteelPart =
-                    fullName.includes('arbor') ||
-                    fullName.includes('arbre') ||
-                    fullName.includes('pinion') ||
-                    fullName.includes('pignon') ||
-                    fullName.includes('195') ||
-                    fullName.includes('square') ||
-                    fullName.includes('carre');
-                  sub.material = isSteelPart ? pinionSteelMat : brassCerclageMat;
-                  rawMeshes.push(sub);
-                }
-              });
-              wheelGroup.add(clone);
-            });
-
-            // Euristica geometrica di sicurezza: se il GLB ha l'albero/quadro fuso o senza nome "195/arbor",
-            // verifica la dimensione radiale di ciascuna mesh rispetto al gruppo
-            wheelGroup.updateMatrixWorld(true);
-            const groupBox = new THREE.Box3().setFromObject(wheelGroup);
-            const groupSize = groupBox.getSize(new THREE.Vector3());
-            const groupCenter = groupBox.getCenter(new THREE.Vector3());
-            const maxSpan = Math.max(groupSize.x, groupSize.y, groupSize.z) || 1;
-
-            rawMeshes.forEach((m) => {
-              if (m.material === pinionSteelMat) return;
-              const mBox = new THREE.Box3().setFromObject(m);
-              const mSize = mBox.getSize(new THREE.Vector3());
-              const mCenter = mBox.getCenter(new THREE.Vector3());
-              const radialDist = Math.hypot(mCenter.x - groupCenter.x, mCenter.z - groupCenter.z);
-              const mSpan = Math.max(mSize.x, mSize.z);
-              if (mSpan < maxSpan * 0.28 && radialDist < maxSpan * 0.18) {
-                m.material = pinionSteelMat;
-              }
-            });
-
-            model.clear();
-            model.add(wheelGroup);
-          } else if (slotType === 'roues') {
-            // Fallback discreto sul bariletto se il GLB non espone i nodi con quel nome
-            const fallbackBarrel = buildPiece('roues');
-            model.clear();
-            model.add(fallbackBarrel);
-          } else if (slotType === 'vis') {
-            // 1. Applica il materiale termico alla vite reale esportata da Blender (testa e fente originali!)
+            // 1. Applica il materiale termico alla vite reale esportata da Blender (testa e fente originali)
             const realScrewBluing = new THREE.MeshPhysicalMaterial({
               color: 0xeaf0f6,
               metalness: 0.92,
@@ -1963,28 +1876,26 @@
               envMapIntensity: 0.45
             });
 
-            // Appiattisce la gerarchia del GLB (evita trasformazioni nidificate dell'occurrence)
+            // Appiattisce la gerarchia del GLB evitando trasformazioni nidificate
             const rawMeshes = [];
             model.updateMatrixWorld(true);
             model.traverse((child) => {
               if (child.isMesh && child.geometry) {
                 const geoClone = child.geometry.clone();
                 geoClone.applyMatrix4(child.matrixWorld);
-                const m = new THREE.Mesh(geoClone, realScrewBluing);
-                rawMeshes.push(m);
+                rawMeshes.push(new THREE.Mesh(geoClone, realScrewBluing));
               }
             });
 
             const headGroup = new THREE.Group();
             rawMeshes.forEach((m) => headGroup.add(m));
 
-            // Centra la testa reale sull'origine
             const rawBox = new THREE.Box3().setFromObject(headGroup);
             const rawSize = rawBox.getSize(new THREE.Vector3());
             const rawCenter = rawBox.getCenter(new THREE.Vector3());
             headGroup.position.sub(rawCenter);
 
-            // Allinea la testa reale di Blender in modo che l'asse della vite sia su Y (fente in alto)
+            // Allinea la testa reale (asse Z -> Y) e misura il Box3 esatto
             const headAligned = new THREE.Group();
             headAligned.add(headGroup);
             if (rawSize.z >= rawSize.x && rawSize.z >= rawSize.y) {
@@ -2006,17 +1917,13 @@
             const screwAssembly = new THREE.Group();
             screwAssembly.add(headAligned);
 
-            // Misura l'estensione reale dello stelo/gambo nella mesh importata per coprirlo interamente col filetto
             const scaledW = hSize.x * headScale;
-            const scaledH = hSize.y * headScale;
             const scaledD = hSize.z * headScale;
             const headDia = Math.max(scaledW, scaledD) || 0.95;
 
-            // Quota fissa e coerente: filetto continuo dal sottotesta fino alla punta, senza tratto liscio scoperto
             const threadRTop = headDia * 0.255;
             const threadRBot = threadRTop * 0.95;
-            const shaftLen = Math.max(scaledH * 1.45, headDia * 1.35);
-            const threadH = shaftLen;
+            const threadH = Math.max(hSize.y * headScale * 1.15, headDia * 1.2);
             const turns = Math.max(24, Math.round(threadH * 18));
             const radialSegs = 72;
             const heightSegs = turns * 5;
@@ -2048,23 +1955,24 @@
               realScrewBluing
             );
 
-            // Innesto a filo del sottotesta (zero gambo liscio esposto)
-            const headThickness = Math.min(scaledH * 0.28, headDia * 0.22);
-            const attachY = -headThickness * 0.5;
-            const threadY = attachY - threadH / 2;
-            threadMesh.position.y = threadY;
-            coreMesh.position.y = threadY;
-            tipMesh.position.y = attachY - threadH - threadH * 0.04;
+            // Il filetto sale fino a filo del sottotesta (niente tratto liscio scoperto)
+            const headBoxScaled = new THREE.Box3().setFromObject(headAligned);
+            const headSizeScaled = headBoxScaled.getSize(new THREE.Vector3());
+            const overlap = headSizeScaled.y * 0.04;
+            const threadTopY = headBoxScaled.min.y + overlap;
+
+            threadMesh.position.y = threadTopY - threadH / 2;
+            coreMesh.position.y = threadMesh.position.y;
+            tipMesh.position.y = threadTopY - threadH - threadH * 0.04;
 
             screwAssembly.add(threadMesh);
             screwAssembly.add(coreMesh);
             screwAssembly.add(tipMesh);
 
+            // Ricentra l'insieme testa + filetto sul baricentro reale
             screwAssembly.updateMatrixWorld(true);
-            const asmBox = new THREE.Box3().setFromObject(screwAssembly);
-            if (!asmBox.isEmpty()) {
-              screwAssembly.position.sub(asmBox.getCenter(new THREE.Vector3()));
-            }
+            const asmCenter = new THREE.Box3().setFromObject(screwAssembly).getCenter(new THREE.Vector3());
+            screwAssembly.position.sub(asmCenter);
 
             model.clear();
             model.add(screwAssembly);
