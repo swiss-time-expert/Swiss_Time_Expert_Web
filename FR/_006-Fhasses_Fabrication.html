@@ -1267,17 +1267,7 @@
         const bridge = new THREE.Mesh(geo, bridgeMat);
         g.add(bridge);
 
-        // Sedi rubino per lettura horlogère
-        const jewelPositions = [[-0.55, 0.145, 0.02], [0.45, 0.145, 0.12]];
-        jewelPositions.forEach(([jx, jy, jz]) => {
-          const ring = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.028, 12, 32), steel);
-          ring.rotation.x = Math.PI / 2;
-          ring.position.set(jx, jy, jz);
-          g.add(ring);
-          const jw = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.082, 0.06, 24), ruby);
-          jw.position.set(jx, jy - 0.01, jz);
-          g.add(jw);
-        });
+
       } else { // flancs
         const m = new THREE.MeshStandardMaterial({ map: texTraitTire(), metalness: 0.88, roughness: 0.34 });
         g.add(new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.36, 0.72), m));
@@ -1298,17 +1288,52 @@
         url,
         (gltf) => {
           const model = gltf.scene;
+          const rubyMat = new THREE.MeshPhysicalMaterial({
+            color: 0xc2183b,
+            emissive: 0x3a0410,
+            emissiveIntensity: 0.25,
+            metalness: 0.05,
+            roughness: 0.08,
+            transmission: 0.35,
+            thickness: 0.3,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.05,
+            side: THREE.DoubleSide
+          });
+
+          // Nel modello ETA 6498 le mesh con nomi __Imported1 su Barrel bridge / Train wheel bridge
+          // o __Imported1..5 su Main Plate sono i rubini; le riconosciamo per nome o dimensioni ridotte.
+          const rubyMeshNames = [
+            '105M Barrel bridge-1__Imported1',
+            '110 Train wheel bridge-1__Imported1',
+            '110 Train wheel bridge-1__Imported3',
+            '110 Train wheel bridge-1__Imported4',
+            'mesh4494_mesh',
+            'mesh1953_mesh',
+            'mesh1963_mesh',
+            'mesh1973_mesh'
+          ];
+
           model.traverse((child) => {
             if (child.isMesh && child.material) {
-              child.material = child.material.clone();
-              if (!child.material.bumpMap) {
-                child.material.bumpMap = satinTex;
-                child.material.bumpScale = 0.006;
+              const name = (child.name || '') + ' ' + (child.parent ? child.parent.name : '');
+              const matName = child.material.name || '';
+              const isRuby = matName.toLowerCase().includes('rubin') ||
+                             rubyMeshNames.some((n) => name.includes(n));
+
+              if (isRuby) {
+                child.material = rubyMat;
+              } else {
+                child.material = child.material.clone();
+                if (!child.material.bumpMap) {
+                  child.material.bumpMap = satinTex;
+                  child.material.bumpScale = 0.006;
+                }
+                child.material.roughness = Math.min(0.45, Math.max(0.28, child.material.roughness || 0.36));
+                child.material.metalness = 0.92;
+                child.material.envMapIntensity = 1.25;
+                child.material.needsUpdate = true;
               }
-              child.material.roughness = Math.min(0.45, Math.max(0.28, child.material.roughness || 0.36));
-              child.material.metalness = 0.92;
-              child.material.envMapIntensity = 1.25;
-              child.material.needsUpdate = true;
             }
           });
 
