@@ -1984,9 +1984,7 @@
             const rawCenter = rawBox.getCenter(new THREE.Vector3());
             headGroup.position.sub(rawCenter);
 
-            // Nella v37 la rotazione era invertita: la testa con la fente era in basso
-            // e il gambo/filetto sporgeva verso l'alto. Ruotiamo di +180° su Z (o -PI/2 -> +PI/2)
-            // per portare la testa col taglio in alto e il filetto metrico sotto.
+            // Allinea la testa reale di Blender in modo che il taglio (fente) sia ben visibile in alto
             const headAligned = new THREE.Group();
             headAligned.add(headGroup);
             if (rawSize.z >= rawSize.x && rawSize.z >= rawSize.y) {
@@ -2001,7 +1999,6 @@
             const hCenter = hBox.getCenter(new THREE.Vector3());
             headAligned.position.sub(hCenter);
 
-            // Normalizza la testa reale a una dimensione compoda (~0.95 unità)
             const headMax = Math.max(hSize.x, hSize.y, hSize.z) || 1;
             const headScale = 0.95 / headMax;
             headAligned.scale.setScalar(headScale);
@@ -2009,7 +2006,6 @@
             const screwAssembly = new THREE.Group();
             screwAssembly.add(headAligned);
 
-            // Calcola il filetto metrico fine e fitto in proporzione al diametro della testa
             const scaledHeadDia = Math.max(hSize.x * headScale, hSize.z * headScale) || 0.95;
             const threadRTop = scaledHeadDia * 0.25;
             const threadRBot = threadRTop * 0.94;
@@ -2045,7 +2041,7 @@
               realScrewBluing
             );
 
-            // Testa in alto, filetto agganciato subito sotto senza sovrapposizione
+            // Testa in alto, filetto agganciato subito sotto il colletto
             const headHalfY = (hSize.y * headScale) * 0.5;
             headAligned.position.y = headHalfY * 0.55;
             const attachY = headAligned.position.y - headHalfY * 0.55;
@@ -2058,12 +2054,14 @@
             screwAssembly.add(coreMesh);
             screwAssembly.add(tipMesh);
 
-            // Ricentra l'insieme testa+filetto prima del normalizzatore esterno
             screwAssembly.updateMatrixWorld(true);
             const asmBox = new THREE.Box3().setFromObject(screwAssembly);
             if (!asmBox.isEmpty()) {
               screwAssembly.position.sub(asmBox.getCenter(new THREE.Vector3()));
             }
+
+            // Lieve inclinazione verso l'osservatore per far intravedere il taglio superiore della testa
+            headAligned.rotation.x += 0.35;
 
             model.clear();
             model.add(screwAssembly);
