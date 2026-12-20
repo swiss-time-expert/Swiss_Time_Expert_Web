@@ -747,7 +747,7 @@
         </div>
         <div class="blender-slot-box" data-demo="percages">
           <strong>Aperçu 3D interactif — Perçages &amp; Moulures</strong>
-          <span>Disque plat perlé uniforme avec moulure polie et rubis synthétique</span>
+          <span>Disque plat perlé satiné avec micro-sillons</span>
         </div>
       </div>
 
@@ -1275,7 +1275,7 @@
         pTex.wrapT = THREE.RepeatWrapping;
         pTex.repeat.set(1.5, 1.5);
         pTex.anisotropy = 4;
-        const m = new THREE.MeshStandardMaterial({ map: pTex, bumpMap: pTex, bumpScale: 0.004, metalness: 0.86, roughness: 0.26 });
+        const m = new THREE.MeshStandardMaterial({ map: pTex, bumpMap: pTex, bumpScale: 0.022, roughnessMap: pTex, metalness: 0.88, roughness: 0.58 });
         g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.2, 64), m));
       } else if (type === 'cotes') {
         const m = new THREE.MeshStandardMaterial({ map: texCotes(), metalness: 0.9, roughness: 0.2 });
@@ -1335,60 +1335,31 @@
         const pLoader = new THREE.TextureLoader();
         const pMat = new THREE.MeshStandardMaterial({
           color: 0xd8dde6,
-          metalness: 0.86,
-          roughness: 0.26
+          metalness: 0.88,
+          roughness: 0.58
         });
-        const pTex = pLoader.load('../round_brushed.jpg', (tex) => {
+        pLoader.load('../round_brushed.jpg', (tex) => {
           tex.wrapS = THREE.RepeatWrapping;
           tex.wrapT = THREE.RepeatWrapping;
           tex.repeat.set(1.5, 1.5);
-          tex.anisotropy = 4;
+          tex.anisotropy = 8;
           pMat.map = tex;
           pMat.bumpMap = tex;
-          pMat.bumpScale = 0.004;
+          pMat.bumpScale = 0.022;
+          pMat.roughnessMap = tex;
           pMat.needsUpdate = true;
         }, undefined, () => {
-          pMat.map = texPerlage();
+          const fallback = texPerlage();
+          pMat.map = fallback;
+          pMat.bumpMap = fallback;
+          pMat.bumpScale = 0.02;
+          pMat.roughnessMap = fallback;
           pMat.needsUpdate = true;
         });
 
-        // Disco piatto uniforme (lato esterno perlato)
-        const plate = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.18, 96), pMat);
+        // Disco piatto pulito con effetto perlage satinato/microsolchi (senza rubino né cerchi neri)
+        const plate = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.16, 128), pMat);
         g.add(plate);
-
-        // Moulure circolare lucida (smusso svasato) e rubino sintetico rosso incassato a filo
-        const moulureMat = new THREE.MeshPhysicalMaterial({
-          color: 0xe2e8f0,
-          metalness: 0.98,
-          roughness: 0.06,
-          clearcoat: 1.0,
-          clearcoatRoughness: 0.04
-        });
-        const moulure = new THREE.Mesh(new THREE.RingGeometry(0.24, 0.38, 64), moulureMat);
-        moulure.rotation.x = -Math.PI / 2;
-        moulure.position.y = 0.092;
-        g.add(moulure);
-
-        const rubyDiscMat = new THREE.MeshPhysicalMaterial({
-          color: 0xd90429,
-          emissive: 0x4a0412,
-          emissiveIntensity: 0.35,
-          metalness: 0.1,
-          roughness: 0.08,
-          clearcoat: 1.0,
-          clearcoatRoughness: 0.04
-        });
-        const rubyRing = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.23, 0.04, 64), rubyDiscMat);
-        rubyRing.position.y = 0.075;
-        g.add(rubyRing);
-
-        // Foro centrale scuro (olio/perno)
-        const bore = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.085, 0.085, 0.05, 48),
-          new THREE.MeshBasicMaterial({ color: 0x090d16 })
-        );
-        bore.position.y = 0.076;
-        g.add(bore);
       } else if (type === 'anglage') {
         // Ponte sagomato con curva, coin sortant e coin rentrant reali + bevel lucido in acciaio/rodio
         const shape = new THREE.Shape();
