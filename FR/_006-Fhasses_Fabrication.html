@@ -872,7 +872,7 @@
           <div class="blender-slot-title">2.4 Les Pivots (À Portée, Sans Portée, Conique &amp; Roulage)</div>
           <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
         </div>
-        <div class="blender-slot-box" data-demo="pivots">
+        <div class="blender-slot-box" data-demo="pivots" data-glb="../ETA_6498-1_Movement_parts.glb" data-map="./atlas/eta_6498_1_map.json" data-pivot-key="201_centre_wheel_mesh1320">
           <strong>Aperçu 3D interactif — Pivots</strong>
           <span>Renseignez <code>data-glb="../votre-modele-pivots.glb"</code> pour activer le rendu interactif</span>
         </div>
@@ -1767,6 +1767,114 @@
         controls.update();
         return;
       }
+      if (slotType === 'pivots') {
+        const pivotLoader = new GLTFLoader();
+        pivotLoader.load(
+          url,
+          (gltf) => {
+            const pivotSteelMat = new THREE.MeshPhysicalMaterial({
+              color: 0xd8dee6,
+              metalness: 0.96,
+              roughness: 0.18,
+              clearcoat: 0.3,
+              envMapIntensity: 1.4
+            });
+            const pivotBrassMat = new THREE.MeshPhysicalMaterial({
+              color: 0xdec474,
+              metalness: 0.93,
+              roughness: 0.34,
+              envMapIntensity: 1.2
+            });
+
+            const matchedPivotNodes = [];
+            gltf.scene.traverse((child) => {
+              if (child.isMesh) {
+                const name = ((child.name || '') + ' ' + (child.parent ? child.parent.name : '')).toLowerCase();
+                const isExcluded =
+                  name.includes('bridge') ||
+                  name.includes('pont') ||
+                  name.includes('screw') ||
+                  name.includes('vis') ||
+                  name.includes('click') ||
+                  name.includes('cliquet');
+                const isCentreWheel =
+                  name.includes('201') ||
+                  name.includes('centre') ||
+                  name.includes('center');
+                if (isCentreWheel && !isExcluded) {
+                  matchedPivotNodes.push(child);
+                }
+              }
+            });
+
+            if (matchedPivotNodes.length === 0) {
+              const fallback = buildPiece('pivots');
+              fallback.rotation.z = 0;
+              targetGroup.add(fallback);
+              targetGroup.userData.pivotGroup = fallback;
+              camera.near = 0.005;
+              camera.far = 200;
+              camera.position.set(0, 0.35, 1.45);
+              camera.updateProjectionMatrix();
+              controls.minDistance = 0.25;
+              controls.maxDistance = 8.0;
+              controls.target.set(0, 0, 0);
+              controls.update();
+              return;
+            }
+
+            const wheelGroup = new THREE.Group();
+            matchedPivotNodes.forEach((n) => {
+              const clone = n.clone();
+              clone.traverse((sub) => {
+                if (sub.isMesh) {
+                  const subName = ((sub.name || '') + ' ' + (sub.parent ? sub.parent.name : '')).toLowerCase();
+                  sub.material = subName.includes('pinion') || subName.includes('arbor') ? pivotSteelMat : pivotBrassMat;
+                }
+              });
+              wheelGroup.add(clone);
+            });
+
+            const box = new THREE.Box3().setFromObject(wheelGroup);
+            const size = box.getSize(new THREE.Vector3());
+            const center = box.getCenter(new THREE.Vector3());
+            const maxDim = Math.max(size.x, size.y, size.z) || 1;
+            const scale = 1.65 / maxDim;
+
+            wheelGroup.scale.setScalar(scale);
+            wheelGroup.position.sub(center.multiplyScalar(scale));
+
+            targetGroup.add(wheelGroup);
+            targetGroup.userData.pivotGroup = wheelGroup;
+
+            camera.near = 0.005;
+            camera.far = 200;
+            camera.position.set(0, 0.35, 1.45);
+            camera.updateProjectionMatrix();
+            controls.minDistance = 0.25;
+            controls.maxDistance = 8.0;
+            controls.target.set(0, 0, 0);
+            controls.update();
+          },
+          undefined,
+          (err) => {
+            console.error('Pivots GLB load error:', url, err);
+            const fallback = buildPiece('pivots');
+            fallback.rotation.z = 0;
+            targetGroup.add(fallback);
+            targetGroup.userData.pivotGroup = fallback;
+            camera.near = 0.005;
+            camera.far = 200;
+            camera.position.set(0, 0.35, 1.45);
+            camera.updateProjectionMatrix();
+            controls.minDistance = 0.25;
+            controls.maxDistance = 8.0;
+            controls.target.set(0, 0, 0);
+            controls.update();
+          }
+        );
+        return;
+      }
 
       const texLoader = new THREE.TextureLoader();
       const satinTex = texTraitTire();
@@ -2060,24 +2168,39 @@
           scene.add(piece);
         }
 
-        if (container.dataset.map && type === 'roues') {
+        if (container.dataset.map && (type === 'roues' || type === 'pivots')) {
           fetch(container.dataset.map)
             .then((res) => res.ok ? res.json() : null)
             .then((mapData) => {
-              const pivot = mapData?.pivots?.['180_195_415_barrel_mesh3475'] || mapData?.section_5_train_pivots?.B_barrel_180;
-              if (pivot && piece.userData.barrelGroup) {
-                // Scala millimetrica/metrica calibrata per mantenere il bariletto leggibile nella card
-                piece.userData.barrelGroup.position.set(
+              if (type === 'roues') {
+                const pivot = mapData?.pivots?.['180_195_415_barrel_mesh3475'] || mapData?.section_5_train_pivots?.B_barrel_180;
+                if (pivot && piece.userData.barrelGroup) {
+                  piece.userData.barrelGroup.position.set(
+                    pivot.x * 8,
+                    pivot.y * 8,
+                    pivot.z * 8
+                  );
+                }
+             } else if (type === 'pivots') {
+              const pivotKey = container.dataset.pivotKey || '201_centre_wheel_mesh1320';
+              const pivot =
+                mapData?.pivots?.[pivotKey] ||
+                mapData?.pivots?.['201_centre_wheel_mesh1320'] ||
+                mapData?.section_5_train_pivots?.C_centre_wheel_201;
+              const targetPivotGroup = piece.userData.pivotGroup || piece.children?.[0]?.userData?.pivotGroup;
+              if (pivot && targetPivotGroup) {
+                targetPivotGroup.position.set(
                   pivot.x * 8,
                   pivot.y * 8,
                   pivot.z * 8
                 );
               }
-            })
-            .catch(() => {});
-        }
-        entries.push({ type, scene, camera, renderer, controls, piece, container, autoRotate: true });
-      });
+            }
+          })
+          .catch(() => {});
+      }
+      entries.push({ type, scene, camera, renderer, controls, piece, container, autoRotate: true });
+      });   
 
       function onResize() {
         entries.forEach(({ camera, renderer, container }) => {
