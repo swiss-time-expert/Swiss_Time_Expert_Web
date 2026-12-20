@@ -1,7 +1,7 @@
 /* ==========================================================================
    SWISS TIME EXPERT — TRANSMISSION 3D (ETA 6498-1, 4 MOBILES SANS AIGUILLE)
    Fichier partagé : racine du dépôt (../transmission-eta6498.js depuis FR/, EN/, DE/)
-   v3 : Fix sparizione allo zoom con 2 dita su touchpad (near plane dinamico,
+   v5 : Fix sparizione allo zoom con 2 dita su touchpad (near plane dinamico,
         minDistance/maxDistance calibrati, zoomSpeed smorzato, preventDefault su
         pinch-wheel) + tasti lente 🔍 + / − solo su desktop/Windows.
    ========================================================================== */
@@ -207,7 +207,7 @@ export function initTransmission3D(options = {}) {
   renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.35;
+  renderer.toneMappingExposure = 1.42;
   renderer.domElement.style.touchAction = 'none';
   container.appendChild(renderer.domElement);
 
@@ -215,7 +215,7 @@ export function initTransmission3D(options = {}) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = envTex;
-  scene.environmentIntensity = 1.0;
+  scene.environmentIntensity = 1.12;
 
   scene.add(new THREE.HemisphereLight(0xffffff, 0x475569, 2.2));
 
@@ -228,6 +228,12 @@ export function initTransmission3D(options = {}) {
   scene.add(fillLight);
 
   const backLight = new THREE.DirectionalLight(0xfff2cc, 1.35);
+  backLight.position.set(-0.04, 0.10, -0.14);
+  scene.add(backLight);
+
+  const rimLight = new THREE.DirectionalLight(0xffdf85, 1.55);
+  rimLight.position.set(0.12, -0.06, -0.08);
+  scene.add(rimLight);
   backLight.position.set(-0.04, 0.10, -0.14);
   scene.add(backLight);
 
@@ -321,6 +327,8 @@ export function initTransmission3D(options = {}) {
   container.appendChild(dock);
 
   const root = new THREE.Group();
+  // Angolazione 3D leggera per valorizzare profondità, pignoni e spessori
+  root.rotation.set(0.22, -0.32, 0.04);
   scene.add(root);
 
   const partEntries = [];
@@ -393,10 +401,10 @@ export function initTransmission3D(options = {}) {
     const maxDim = Math.max(size.x, size.y, size.z) || 0.03;
     updateZoomBoundsFromSize(maxDim);
 
-    const zoomFactor = isMobileViewport() ? 1.38 : 1.04;
+    const zoomFactor = isMobileViewport() ? 1.38 : 1.08;
     const dist = (maxDim / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * zoomFactor;
     controls.target.copy(center);
-    camera.position.set(center.x, center.y + dist * 0.14, center.z + dist * 0.96);
+    camera.position.set(center.x + dist * 0.08, center.y + dist * 0.18, center.z + dist * 0.94);
     controls.update();
   }
 
