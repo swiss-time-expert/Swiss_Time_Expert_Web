@@ -1,7 +1,8 @@
 /* ==========================================================================
    SWISS TIME EXPERT — TRANSMISSION 3D (ETA 6498-1, 4 MOBILES SANS AIGUILLE)
    Fichier partagé : racine du dépôt (../transmission-eta6498.js depuis FR/, EN/, DE/)
-   Mode complanaire sécurisé : pas de fallback sur C, pose GLB préservée.
+   Mode complanaire sécurisé, éclairage renforcé, zoom desktop rapproché,
+   dock simplifié desktop (Rotation / Centrer / Plein écran), sans dock sur mobile.
    ========================================================================== */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -14,7 +15,6 @@ export const TRANSMISSION_PARTS_I18N = {
     teethLabel: 'Denture / Rapport',
     matLabel: 'Matière & Finition',
     roleLabel: 'Rôle cinématique',
-    explodeLabel: 'Éclaté',
     rotateBtn: '↻ Rotation',
     centerBtn: 'Centrer',
     fullscreenBtn: '⛶ Plein écran',
@@ -56,7 +56,6 @@ export const TRANSMISSION_PARTS_I18N = {
     teethLabel: 'Teeth / Ratio',
     matLabel: 'Material & Finish',
     roleLabel: 'Kinematic role',
-    explodeLabel: 'Explode',
     rotateBtn: '↻ Spin',
     centerBtn: 'Center',
     fullscreenBtn: '⛶ Fullscreen',
@@ -98,7 +97,6 @@ export const TRANSMISSION_PARTS_I18N = {
     teethLabel: 'Zähne / Übersetzung',
     matLabel: 'Werkstoff & Finish',
     roleLabel: 'Funktion',
-    explodeLabel: 'Explodiert',
     rotateBtn: '↻ Lauf',
     centerBtn: 'Zentrieren',
     fullscreenBtn: '⛶ Vollbild',
@@ -154,6 +152,13 @@ function detectLang(explicitLang) {
   return 'fr';
 }
 
+function isMobileViewport() {
+  return Boolean(
+    window.__STE_IS_MOBILE__ ||
+    (window.matchMedia && window.matchMedia('(max-width: 768px)').matches)
+  );
+}
+
 function classifyPartKey(mesh) {
   let chain = '';
   let cur = mesh;
@@ -189,23 +194,33 @@ export function initTransmission3D(options = {}) {
   const width = container.clientWidth || 800;
   const height = container.clientHeight || 430;
 
-  const camera = new THREE.PerspectiveCamera(35, width / height, 0.0005, 50);
+  const camera = new THREE.PerspectiveCamera(34, width / height, 0.0005, 50);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.25;
+  renderer.toneMappingExposure = 1.6;
   container.appendChild(renderer.domElement);
 
+  // Ambiente & Illuminazione rinforzata (ottone e acciaio ben leggibili)
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = envTex;
-  scene.environmentIntensity = 0.75;
+  scene.environmentIntensity = 1.25;
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.35));
-  const keyLight = new THREE.DirectionalLight(0xfff5d6, 1.65);
-  keyLight.position.set(0.06, 0.12, 0.14);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x475569, 2.2));
+
+  const keyLight = new THREE.DirectionalLight(0xfff8e1, 2.6);
+  keyLight.position.set(0.06, 0.14, 0.16);
   scene.add(keyLight);
+
+  const fillLight = new THREE.DirectionalLight(0xeef6ff, 1.45);
+  fillLight.position.set(-0.09, -0.05, 0.12);
+  scene.add(fillLight);
+
+  const backLight = new THREE.DirectionalLight(0xfff2cc, 1.35);
+  backLight.position.set(-0.04, 0.10, -0.14);
+  scene.add(backLight);
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
@@ -238,22 +253,20 @@ export function initTransmission3D(options = {}) {
     popup.style.display = 'none';
   });
 
-  // Barra controlli compatta (Dark Atelier)
+  // Barra controlli desktop only: solo Rotation, Centrer, Plein écran (niente Éclaté, niente tasti su mobile)
   let spinEnabled = typeof options.spinEnabled === 'boolean' ? options.spinEnabled : false;
   let elapsed = 0;
 
   const dock = document.createElement('div');
+  dock.className = 'ste-tx-dock';
   dock.style.cssText = [
     'position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:24;',
-    'display:flex;flex-wrap:nowrap;align-items:center;gap:8px;',
+    'display:' + (isMobileViewport() ? 'none' : 'flex') + ';',
+    'flex-wrap:nowrap;align-items:center;gap:8px;',
     'background:rgba(13,19,31,0.92);border:1px solid rgba(212,175,55,0.55);',
     'border-radius:10px;padding:6px 10px;color:#f8fafc;font-size:0.78rem;'
   ].join('');
   dock.innerHTML = `
-    <label style="display:flex;align-items:center;gap:5px;color:#ffd43b;font-weight:700;white-space:nowrap;">
-      ${i18n.explodeLabel}
-      <input type="range" data-explode min="0" max="1" step="0.01" value="0" style="width:76px;accent-color:#d4af37;">
-    </label>
     <button type="button" data-spin class="train-btn ${spinEnabled ? 'active' : ''}">${i18n.rotateBtn}</button>
     <button type="button" data-reset class="train-btn">${i18n.centerBtn}</button>
     <button type="button" data-fs class="train-btn">${i18n.fullscreenBtn}</button>
@@ -273,9 +286,11 @@ export function initTransmission3D(options = {}) {
     const center = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3());
     const maxDim = Math.max(size.x, size.y, size.z) || 0.03;
-    const dist = (maxDim / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.45;
+    // Zoom più ravvicinato su desktop/Windows rispetto al 1.45 precedente
+    const zoomFactor = isMobileViewport() ? 1.38 : 1.04;
+    const dist = (maxDim / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * zoomFactor;
     controls.target.copy(center);
-    camera.position.set(center.x, center.y + dist * 0.18, center.z + dist * 0.96);
+    camera.position.set(center.x, center.y + dist * 0.14, center.z + dist * 0.96);
     controls.update();
   }
 
@@ -291,7 +306,6 @@ export function initTransmission3D(options = {}) {
       sourceScene.traverse((obj) => {
         if (!obj.isMesh) return;
         const key = classifyPartKey(obj);
-        // Nessun fallback su C : esclude ponti, platine e viti fuori treno
         if (!key || !buckets[key]) {
           obj.visible = false;
           return;
@@ -340,22 +354,6 @@ export function initTransmission3D(options = {}) {
     }
   );
 
-  const explodeInput = dock.querySelector('[data-explode]');
-  explodeInput.addEventListener('input', () => {
-    const explodeAmount = parseFloat(explodeInput.value) || 0;
-    const spread = explodeAmount * 0.008;
-    const offsets = {
-      B: new THREE.Vector3(0.4, 0.2, 0.8),
-      C: new THREE.Vector3(0.0, 0.0, 0.4),
-      M: new THREE.Vector3(-0.3, 0.1, -0.3),
-      S: new THREE.Vector3(-0.6, 0.2, -0.8)
-    };
-    partEntries.forEach((entry) => {
-      const off = offsets[entry.key] || new THREE.Vector3();
-      entry.pivot.position.copy(entry.basePos).addScaledVector(off, spread);
-    });
-  });
-
   const spinBtn = dock.querySelector('[data-spin]');
   spinBtn.addEventListener('click', () => {
     spinEnabled = !spinEnabled;
@@ -366,7 +364,6 @@ export function initTransmission3D(options = {}) {
   });
 
   dock.querySelector('[data-reset]').addEventListener('click', () => {
-    explodeInput.value = '0';
     partEntries.forEach((entry) => {
       entry.pivot.position.copy(entry.basePos);
       entry.pivot.rotation.set(0, 0, 0);
@@ -418,6 +415,7 @@ export function initTransmission3D(options = {}) {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
+    dock.style.display = isMobileViewport() ? 'none' : 'flex';
     const isFs = document.fullscreenElement === container;
     fsBtn.textContent = isFs ? i18n.exitFsBtn : i18n.fullscreenBtn;
   }
