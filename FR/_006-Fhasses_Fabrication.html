@@ -1439,23 +1439,81 @@
           clearcoatRoughness: 0.08,
           envMapIntensity: 2.25
         });
-        const slotMat = new THREE.MeshStandardMaterial({
-          color: 0x0b1220,
-          metalness: 0.45,
-          roughness: 0.65
+        // Materiale della fente/intaglio: stesso bluage della vite ma più scuro/in ombra (senza effetto gommapiuma)
+        const slotBlued = new THREE.MeshPhysicalMaterial({
+          color: 0x8ea2c0,
+          metalness: 0.92,
+          roughness: 0.24,
+          clearcoat: 0.65,
+          clearcoatRoughness: 0.16,
+          envMapIntensity: 0.65
         });
 
         const screwGroup = new THREE.Group();
 
-        // Testa pulita da vite per metallo (senza anello/toro esterno)
-        const head = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.43, 0.16, 64), blued);
-        head.position.y = 0.50;
-        screwGroup.add(head);
+        // Testa con vero intaglio scavato (Shape con rettangolo interno forato)
+        const headRadius = 0.425;
+        const headHeight = 0.165;
+        const slotW = 0.94;
+        const slotD = 0.082;
+        const slotDepth = 0.078;
 
-        // Fente centrale netta
-        const slot = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.065, 0.075), slotMat);
-        slot.position.y = 0.555;
-        screwGroup.add(slot);
+        const headShape = new THREE.Shape();
+        headShape.absarc(0, 0, headRadius, 0, Math.PI * 2, false);
+
+        const slotPath = new THREE.Path();
+        const hw = slotW / 2;
+        const hd = slotD / 2;
+        slotPath.moveTo(-hw, -hd);
+        slotPath.lineTo(hw, -hd);
+        slotPath.lineTo(hw, hd);
+        slotPath.lineTo(-hw, hd);
+        slotPath.closePath();
+        headShape.holes.push(slotPath);
+
+        const headGeo = new THREE.ExtrudeGeometry(headShape, {
+          depth: headHeight - slotDepth,
+          bevelEnabled: true,
+          bevelSegments: 2,
+          steps: 1,
+          bevelSize: 0.008,
+          bevelThickness: 0.008,
+          curveSegments: 64
+        });
+        headGeo.rotateX(-Math.PI / 2);
+        headGeo.translate(0, 0.42, 0);
+        const headBase = new THREE.Mesh(headGeo, blued);
+        screwGroup.add(headBase);
+
+        // Pareti interne dell'intaglio (scavate in blu in ombra)
+        const wallZGeo = new THREE.BoxGeometry(slotW, slotDepth, 0.012);
+        const wallZFront = new THREE.Mesh(wallZGeo, slotBlued);
+        wallZFront.position.set(0, 0.42 + (headHeight - slotDepth) + slotDepth / 2, hd);
+        screwGroup.add(wallZFront);
+
+        const wallZBack = new THREE.Mesh(wallZGeo, slotBlued);
+        wallZBack.position.set(0, 0.42 + (headHeight - slotDepth) + slotDepth / 2, -hd);
+        screwGroup.add(wallZBack);
+
+        // Fondo dell'intaglio (blu scuro in ombra, senza gommapiuma opaca)
+        const slotFloor = new THREE.Mesh(new THREE.PlaneGeometry(slotW, slotD * 2), slotBlued);
+        slotFloor.rotation.x = -Math.PI / 2;
+        slotFloor.position.set(0, 0.42 + (headHeight - slotDepth) + 0.002, 0);
+        screwGroup.add(slotFloor);
+
+        // Corona esterna rialzata attorno all'intaglio per dare spessore reale al taglio
+        const rimShape = new THREE.Shape();
+        rimShape.absarc(0, 0, headRadius, 0, Math.PI * 2, false);
+        rimShape.holes.push(slotPath);
+        const rimGeo = new THREE.ExtrudeGeometry(rimShape, {
+          depth: slotDepth,
+          bevelEnabled: false,
+          curveSegments: 64
+        });
+        rimGeo.rotateX(-Math.PI / 2);
+        rimGeo.translate(0, 0.42 + (headHeight - slotDepth), 0);
+        const rimMesh = new THREE.Mesh(rimGeo, blued);
+        screwGroup.add(rimMesh);
 
         // Nucleo del filetto (arriva fino alla base della testa, senza colletto a molla)
         const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.155, 1.02, 48), blued);
@@ -1496,6 +1554,7 @@
         screwGroup.scale.setScalar(0.82);
         g.add(screwGroup);
         g.userData.bluingMat = blued;
+        g.userData.slotBluingMat = slotBlued;
       } else if (type === 'roues') {
         const rLoader = new THREE.TextureLoader();
         const rTex = rLoader.load('../brushed_gears_yellow.jpg', undefined, undefined, () => {});
@@ -2072,6 +2131,9 @@
         entries.forEach((entry) => {
           if (entry.type === 'vis' && entry.piece.userData.bluingMat) {
             entry.piece.userData.bluingMat.color.copy(temper.color);
+            if (entry.piece.userData.slotBluingMat) {
+              entry.piece.userData.slotBluingMat.color.copy(temper.color).multiplyScalar(0.58);
+            }
           }
           if (entry.autoRotate) {
             entry.piece.rotation.y += 0.009;
