@@ -798,9 +798,9 @@
             <span class="blender-slot-badge">3D Interactif • Cycle Thermique</span>
           </div>
         </div>
-        <div class="blender-slot-box" data-demo="vis" data-glb="../ETA_6498-1_Movement_parts.glb">
+        <div class="blender-slot-box" data-demo="vis" data-glb="../vis-eta6498.glb">
           <strong>Aperçu 3D interactif — Vis &amp; Bleui Thermique</strong>
-          <span>ETA_6498-1_Movement_parts.glb • rampe de revenu 20 °C → 320 °C</span>
+          <span>vis-eta6498.glb • rampe de revenu 20 °C → 295 °C</span>
         </div>
         <div class="bluing-hud" id="bluing-hud" style="margin-top:10px;padding:10px 14px;border-radius:8px;background:#131c2e;border:1px solid #263652;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;font-size:0.84rem;color:#e2e8f0;">
           <div style="flex:1 1 260px;min-width:220px;">
@@ -1942,12 +1942,89 @@
             model.clear();
             model.add(fallbackBarrel);
           } else if (slotType === 'vis') {
-            // Usa la vite horlogère con filetto elicoidale reale e proporzioni corrette per il bleui
-            const detailedScrew = buildPiece('vis');
-            detailedScrew.rotation.z = 0;
-            model.clear();
-            model.add(detailedScrew);
-            targetGroup.userData.bluingMat = detailedScrew.userData.bluingMat;
+            // 1. Applica il materiale termico alla vite reale esportata da Blender (testa e fente originali!)
+            const realScrewBluing = new THREE.MeshPhysicalMaterial({
+              color: 0xeaf0f6,
+              metalness: 0.94,
+              roughness: 0.14,
+              clearcoat: 0.92,
+              clearcoatRoughness: 0.07,
+              iridescence: 0.45,
+              iridescenceIOR: 1.55,
+              envMapIntensity: 2.25
+            });
+            const threadCoreMat = new THREE.MeshPhysicalMaterial({
+              color: 0x5c7296,
+              metalness: 0.90,
+              roughness: 0.30,
+              clearcoat: 0.4,
+              clearcoatRoughness: 0.25,
+              envMapIntensity: 0.5
+            });
+
+            model.traverse((child) => {
+              if (child.isMesh) {
+                child.material = realScrewBluing;
+              }
+            });
+
+            // 2. Misura la vite reale per agganciare un filetto metrico proporzionato esattamente sotto la testa
+            const rawBox = new THREE.Box3().setFromObject(model);
+            const rawSize = rawBox.getSize(new THREE.Vector3());
+            const rawCenter = rawBox.getCenter(new THREE.Vector3());
+
+            // Centra il modello sull'asse Y e porta il fondo della testa/gambo a Y = 0
+            model.position.sub(rawCenter);
+
+            // Raggio e altezza del filetto calcolati in proporzione alla testa reale
+            const headSpan = Math.max(rawSize.x, rawSize.z) || 0.002;
+            const threadRTop = headSpan * 0.29;
+            const threadRBot = threadRTop * 0.94;
+            const threadH = headSpan * 1.15;
+            const turns = 24;
+            const radialSegs = 64;
+            const heightSegs = turns * 5;
+
+            const threadGeo = new THREE.CylinderGeometry(threadRTop, threadRBot, threadH, radialSegs, heightSegs, true);
+            const pos = threadGeo.attributes.position;
+            for (let i = 0; i < pos.count; i++) {
+              const x = pos.getX(i);
+              const y = pos.getY(i);
+              const z = pos.getZ(i);
+              const angle = Math.atan2(z, x);
+              const normY = (y + threadH / 2) / threadH;
+              const phase = (normY * turns + angle / (Math.PI * 2)) * Math.PI * 2;
+              const ridge = Math.pow(Math.max(0, Math.cos(phase)), 4.2) * (threadRTop * 0.16);
+              const r = Math.hypot(x, z) || 1;
+              const scaleR = (r + ridge) / r;
+              pos.setX(i, x * scaleR);
+              pos.setZ(i, z * scaleR);
+            }
+            threadGeo.computeVertexNormals();
+
+            const threadMesh = new THREE.Mesh(threadGeo, realScrewBluing);
+            const coreMesh = new THREE.Mesh(
+              new THREE.CylinderGeometry(threadRTop * 0.88, threadRBot * 0.86, threadH * 0.99, 48),
+              threadCoreMat
+            );
+            const tipMesh = new THREE.Mesh(
+              new THREE.CylinderGeometry(threadRBot * 0.94, threadRBot * 0.56, threadH * 0.085, 36),
+              realScrewBluing
+            );
+
+            // Aggancia il filetto esattamente sotto la testa/gambo originale della vite Blender
+            const attachTopY = -rawSize.y * 0.42;
+            const threadY = attachTopY - threadH / 2;
+            threadMesh.position.y = threadY;
+            coreMesh.position.y = threadY;
+            tipMesh.position.y = attachTopY - threadH - threadH * 0.042;
+
+            model.add(threadMesh);
+            model.add(coreMesh);
+            model.add(tipMesh);
+
+            targetGroup.userData.bluingMat = realScrewBluing;
+            targetGroup.userData.slotBluingMat = threadCoreMat;
           }
 
           const box = new THREE.Box3().setFromObject(model);
