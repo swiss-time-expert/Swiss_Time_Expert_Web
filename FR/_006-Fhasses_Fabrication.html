@@ -1968,13 +1968,19 @@
               }
             });
 
-            // 2. Misura la vite reale per agganciare un filetto metrico proporzionato esattamente sotto la testa
+            // 2. Misura la vite reale nel suo spazio mondo locale PRIMA di aggiungere il filetto
+            model.updateMatrixWorld(true);
             const rawBox = new THREE.Box3().setFromObject(model);
             const rawSize = rawBox.getSize(new THREE.Vector3());
             const rawCenter = rawBox.getCenter(new THREE.Vector3());
 
-            // Centra il modello sull'asse Y e porta il fondo della testa/gambo a Y = 0
-            model.position.sub(rawCenter);
+            // Sposta il contenuto originale in un wrapper centrato sull'origine (risolve l'offset del 3D Cursor di Blender!)
+            const headWrapper = new THREE.Group();
+            while (model.children.length > 0) {
+              headWrapper.add(model.children[0]);
+            }
+            headWrapper.position.sub(rawCenter);
+            model.add(headWrapper);
 
             // Raggio e altezza del filetto calcolati in proporzione alla testa reale
             const headSpan = Math.max(rawSize.x, rawSize.z) || 0.002;
@@ -2012,8 +2018,8 @@
               realScrewBluing
             );
 
-            // Aggancia il filetto esattamente sotto la testa/gambo originale della vite Blender
-            const attachTopY = -rawSize.y * 0.42;
+            // Aggancia il filetto esattamente sotto la testa originale centrata (rawBox.min.y - rawCenter.y)
+            const attachTopY = -rawSize.y * 0.44;
             const threadY = attachTopY - threadH / 2;
             threadMesh.position.y = threadY;
             coreMesh.position.y = threadY;
