@@ -1280,34 +1280,19 @@
         const oct = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.12, 0.22, 8), m);
         g.add(oct);
       } else if (type === 'polinoir') {
-        // Disco piatto in acciaio specchiato (poli noir / blocage):
-        // la superficie non è nera di per sé, diventa nera solo nell'angolo in cui riflette il buio del light-box
-        const diskGeo = new THREE.CylinderGeometry(1.08, 1.08, 0.16, 96);
+        // Disco rotondo puro, taglio netto a 90° senza bordi né anelli sporgenti:
+        // base acciaio grigio lucido che diventa nero solo quando l'angolo incrocia la zona scura
+        const diskGeo = new THREE.CylinderGeometry(1.08, 1.08, 0.14, 128);
         const mirrorSteel = new THREE.MeshPhysicalMaterial({
           color: 0xd8dde6,
           metalness: 1.0,
-          roughness: 0.015,
+          roughness: 0.018,
           clearcoat: 1.0,
           clearcoatRoughness: 0.01,
-          envMapIntensity: 2.0
+          envMapIntensity: 1.85
         });
         const disk = new THREE.Mesh(diskGeo, mirrorSteel);
         g.add(disk);
-
-        // Smusso perimetrale sottile in acciaio satinato per staccare il profilo
-        const bevelGeo = new THREE.TorusGeometry(1.08, 0.022, 16, 96);
-        bevelGeo.rotateX(Math.PI / 2);
-        const bevelMat = new THREE.MeshStandardMaterial({
-          color: 0xe2e8f0,
-          metalness: 0.95,
-          roughness: 0.18
-        });
-        const topBevel = new THREE.Mesh(bevelGeo, bevelMat);
-        topBevel.position.y = 0.08;
-        g.add(topBevel);
-        const botBevel = new THREE.Mesh(bevelGeo, bevelMat);
-        botBevel.position.y = -0.08;
-        g.add(botBevel);
       } else if (type === 'vis') {
         const blued = new THREE.MeshPhysicalMaterial({ color: 0x1d4ed8, metalness: 0.92, roughness: 0.12, clearcoat: 0.8 });
         const head = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.26, 48), blued);
@@ -1492,22 +1477,15 @@
 
         const pmrem = new THREE.PMREMGenerator(renderer);
         if (type === 'polinoir') {
-          // Studio light-box a contrasto netto: sfondo scuro + fasce bianche per effetto poli noir reale
+          // Light-box invertito: cielo grigio/bianco luminoso + UNA fascia nera stretta
+          // Così il disco è quasi sempre grigio lucido e diventa nero solo nell'angolo di incidenza corretto
           const studioScene = new THREE.Scene();
-          studioScene.background = new THREE.Color(0x030508);
-          const panelMat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide });
-          const p1 = new THREE.Mesh(new THREE.PlaneGeometry(14, 3.2), panelMat);
-          p1.position.set(0, 6.5, -5.5);
-          p1.lookAt(0, 0, 0);
-          studioScene.add(p1);
-          const p2 = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 10), panelMat);
-          p2.position.set(7.5, 2.5, 2.5);
-          p2.lookAt(0, 0, 0);
-          studioScene.add(p2);
-          const p3 = new THREE.Mesh(new THREE.PlaneGeometry(10, 2.2), new THREE.MeshBasicMaterial({ color: 0xdbeafe, side: THREE.DoubleSide }));
-          p3.position.set(-6.5, 4.0, 4.5);
-          p3.lookAt(0, 0, 0);
-          studioScene.add(p3);
+          studioScene.background = new THREE.Color(0xcbd5e1);
+          const darkBandMat = new THREE.MeshBasicMaterial({ color: 0x020305, side: THREE.DoubleSide });
+          const darkBand = new THREE.Mesh(new THREE.PlaneGeometry(12, 2.6), darkBandMat);
+          darkBand.position.set(0, 5.2, -5.0);
+          darkBand.lookAt(0, 0, 0);
+          studioScene.add(darkBand);
           scene.environment = pmrem.fromScene(studioScene, 0.02).texture;
         } else {
           scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
