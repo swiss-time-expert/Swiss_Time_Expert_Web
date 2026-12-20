@@ -1,8 +1,9 @@
 /* ==========================================================================
    SWISS TIME EXPERT — TRANSMISSION 3D (ETA 6498-1, 4 MOBILES SANS AIGUILLE)
    Fichier partagé : racine du dépôt (../transmission-eta6498.js depuis FR/, EN/, DE/)
-   Mode complanaire sécurisé, éclairage renforcé, zoom desktop rapproché,
-   dock simplifié desktop (Rotation / Centrer / Plein écran), sans dock sur mobile.
+   v3 : Fix sparizione allo zoom con 2 dita su touchpad (near plane dinamico,
+        minDistance/maxDistance calibrati, zoomSpeed smorzato, preventDefault su
+        pinch-wheel) + tasti lente 🔍 + / − solo su desktop/Windows.
    ========================================================================== */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -15,6 +16,8 @@ export const TRANSMISSION_PARTS_I18N = {
     teethLabel: 'Denture / Rapport',
     matLabel: 'Matière & Finition',
     roleLabel: 'Rôle cinématique',
+    zoomInTitle: 'Zoom avant (maintenir appuyé)',
+    zoomOutTitle: 'Zoom arrière (maintenir appuyé)',
     rotateBtn: '↻ Rotation',
     centerBtn: 'Centrer',
     fullscreenBtn: '⛶ Plein écran',
@@ -56,6 +59,8 @@ export const TRANSMISSION_PARTS_I18N = {
     teethLabel: 'Teeth / Ratio',
     matLabel: 'Material & Finish',
     roleLabel: 'Kinematic role',
+    zoomInTitle: 'Zoom in (hold)',
+    zoomOutTitle: 'Zoom out (hold)',
     rotateBtn: '↻ Spin',
     centerBtn: 'Center',
     fullscreenBtn: '⛶ Fullscreen',
@@ -97,6 +102,8 @@ export const TRANSMISSION_PARTS_I18N = {
     teethLabel: 'Zähne / Übersetzung',
     matLabel: 'Werkstoff & Finish',
     roleLabel: 'Funktion',
+    zoomInTitle: 'Vergrössern (halten)',
+    zoomOutTitle: 'Verkleinern (halten)',
     rotateBtn: '↻ Lauf',
     centerBtn: 'Zentrieren',
     fullscreenBtn: '⛶ Vollbild',
@@ -194,15 +201,17 @@ export function initTransmission3D(options = {}) {
   const width = container.clientWidth || 800;
   const height = container.clientHeight || 430;
 
-  const camera = new THREE.PerspectiveCamera(34, width / height, 0.0005, 50);
+  // Near plane ultra-fine per evitare il clipping su modelli in metri (ETA 6498-1 ~0.036 m)
+  const camera = new THREE.PerspectiveCamera(34, width / height, 0.0001, 20);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.6;
+  renderer.domElement.style.touchAction = 'none';
   container.appendChild(renderer.domElement);
 
-  // Ambiente & Illuminazione rinforzata (ottone e acciaio ben leggibili)
+  // Ambiente & Illuminazione rinforzata
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = envTex;
@@ -225,6 +234,11 @@ export function initTransmission3D(options = {}) {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
+  controls.enableZoom = true;
+  // Rallenta lo zoom del touchpad per evitare salti fuori dalla scena
+  controls.zoomSpeed = 0.65;
+  controls.minDistance = 0.008;
+  controls.maxDistance = 0.16;
 
   // Pop-up scheda componente al tocco / clic
   const popup = document.createElement('div');
@@ -253,7 +267,7 @@ export function initTransmission3D(options = {}) {
     popup.style.display = 'none';
   });
 
-  // Barra controlli desktop only: solo Rotation, Centrer, Plein écran (niente Éclaté, niente tasti su mobile)
+  // Barra controlli desktop only: 🔍 + / 🔍 −, Rotation, Centrer, Plein écran
   let spinEnabled = typeof options.spinEnabled === 'boolean' ? options.spinEnabled : false;
   let elapsed = 0;
 
@@ -262,11 +276,13 @@ export function initTransmission3D(options = {}) {
   dock.style.cssText = [
     'position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:24;',
     'display:' + (isMobileViewport() ? 'none' : 'flex') + ';',
-    'flex-wrap:nowrap;align-items:center;gap:8px;',
+    'flex-wrap:nowrap;align-items:center;gap:6px;',
     'background:rgba(13,19,31,0.92);border:1px solid rgba(212,175,55,0.55);',
     'border-radius:10px;padding:6px 10px;color:#f8fafc;font-size:0.78rem;'
   ].join('');
   dock.innerHTML = `
+    <button type="button" data-zoom-in class="train-btn" title="${i18n.zoomInTitle}">🔍 +</button>
+    <button type="button" data-zoom-out class="train-btn" title="${i18n.zoomOutTitle}">🔍 −</button>
     <button type="button" data-spin class="train-btn ${spinEnabled ? 'active' : ''}">${i18n.rotateBtn}</button>
     <button type="button" data-reset class="train-btn">${i18n.centerBtn}</button>
     <button type="button" data-fs class="train-btn">${i18n.fullscreenBtn}</button>
@@ -279,6 +295,64 @@ export function initTransmission3D(options = {}) {
   const partEntries = [];
   const pickables = [];
 
+  function updateZoomBoundsFromSize(maxDim) {
+    controls.minDistance = Math.max(0.004, maxDim * 0.35);
+    controls.maxDistance = Math.max(0.08, maxDim * 4.5);
+    camera.near = Math.max(0.00005, maxDim * 0.004);
+    camera.far = Math.max(5, maxDim * 200);
+    camera.updateProjectionMatrix();
+  }
+
+  function applyZoomScale(scaleFactor) {
+    const offset = camera.position.clone().sub(controls.target);
+    const currentDist = offset.length() || 0.03;
+    const clampedDist = THREE.MathUtils.clamp(
+      currentDist * scaleFactor,
+      controls.minDistance,
+      controls.maxDistance
+    );
+    offset.setLength(clampedDist);
+    camera.position.copy(controls.target).add(offset);
+    controls.update();
+  }
+
+  // Blocca lo zoom di pagina su pinch/ctrl+wheel dal touchpad e applica uno zoom controllato
+  renderer.domElement.addEventListener(
+    'wheel',
+    (e) => {
+      if (e.ctrlKey) {
+        e.preventDefault();
+        e.stopPropagation();
+        const factor = e.deltaY < 0 ? 0.92 : 1.08;
+        applyZoomScale(factor);
+      }
+    },
+    { passive: false }
+  );
+
+  // Tasti lente 🔍 + / 🔍 − con tenuta continua
+  let zoomHoldTimer = null;
+  function bindZoomBtn(selector, scaleFactor) {
+    const btn = dock.querySelector(selector);
+    if (!btn) return;
+    const start = (e) => {
+      e.preventDefault();
+      applyZoomScale(scaleFactor);
+      clearInterval(zoomHoldTimer);
+      zoomHoldTimer = setInterval(() => applyZoomScale(scaleFactor), 65);
+    };
+    const stop = () => {
+      clearInterval(zoomHoldTimer);
+      zoomHoldTimer = null;
+    };
+    btn.addEventListener('pointerdown', start);
+    btn.addEventListener('pointerup', stop);
+    btn.addEventListener('pointerleave', stop);
+    btn.addEventListener('pointercancel', stop);
+  }
+  bindZoomBtn('[data-zoom-in]', 0.88);
+  bindZoomBtn('[data-zoom-out]', 1.14);
+
   function fitCameraToRoot() {
     root.updateWorldMatrix(true, true);
     const box = new THREE.Box3().setFromObject(root);
@@ -286,7 +360,8 @@ export function initTransmission3D(options = {}) {
     const center = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3());
     const maxDim = Math.max(size.x, size.y, size.z) || 0.03;
-    // Zoom più ravvicinato su desktop/Windows rispetto al 1.45 precedente
+    updateZoomBoundsFromSize(maxDim);
+
     const zoomFactor = isMobileViewport() ? 1.38 : 1.04;
     const dist = (maxDim / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * zoomFactor;
     controls.target.copy(center);
