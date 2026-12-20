@@ -1284,12 +1284,12 @@
         // base acciaio grigio lucido che diventa nero solo quando l'angolo incrocia la zona scura
         const diskGeo = new THREE.CylinderGeometry(1.08, 1.08, 0.14, 128);
         const mirrorSteel = new THREE.MeshPhysicalMaterial({
-          color: 0xd8dde6,
+          color: 0xe2e8f0,
           metalness: 1.0,
-          roughness: 0.018,
+          roughness: 0.008,
           clearcoat: 1.0,
-          clearcoatRoughness: 0.01,
-          envMapIntensity: 1.85
+          clearcoatRoughness: 0.005,
+          envMapIntensity: 1.5
         });
         const disk = new THREE.Mesh(diskGeo, mirrorSteel);
         g.add(disk);
@@ -1477,26 +1477,32 @@
 
         const pmrem = new THREE.PMREMGenerator(renderer);
         if (type === 'polinoir') {
-          // Light-box invertito: cielo grigio/bianco luminoso + UNA fascia nera stretta
-          // Così il disco è quasi sempre grigio lucido e diventa nero solo nell'angolo di incidenza corretto
+          // Light-box invertito per poli noir: cielo grigio acciaio luminoso + un'ampia parete nera assoluta
+          // Quando la normale del lato superiore del disco inclinato ruota verso quella parete, TUTTA la faccia diventa nera
           const studioScene = new THREE.Scene();
-          studioScene.background = new THREE.Color(0xcbd5e1);
-          const darkBandMat = new THREE.MeshBasicMaterial({ color: 0x020305, side: THREE.DoubleSide });
-          const darkBand = new THREE.Mesh(new THREE.PlaneGeometry(12, 2.6), darkBandMat);
-          darkBand.position.set(0, 5.2, -5.0);
-          darkBand.lookAt(0, 0, 0);
-          studioScene.add(darkBand);
-          scene.environment = pmrem.fromScene(studioScene, 0.02).texture;
+          studioScene.background = new THREE.Color(0xd1d9e6);
+          const darkWallMat = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
+          const darkWall = new THREE.Mesh(new THREE.PlaneGeometry(18, 12), darkWallMat);
+          darkWall.position.set(0, 4.5, -5.5);
+          darkWall.lookAt(0, 0, 0);
+          studioScene.add(darkWall);
+          scene.environment = pmrem.fromScene(studioScene, 0.015).texture;
         } else {
           scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
         }
-        scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.35));
-        const key = new THREE.DirectionalLight(0xfff4d6, 2.4);
-        key.position.set(3, 5, 4); scene.add(key);
-        const rim = new THREE.DirectionalLight(0x93c5fd, 1.4);
-        rim.position.set(-4, 2, -3); scene.add(rim);
-        const graze = new THREE.DirectionalLight(0xffffff, 1.65);
-        graze.position.set(4.5, 0.4, 1.2); scene.add(graze);
+        if (type === 'polinoir') {
+          scene.add(new THREE.HemisphereLight(0xffffff, 0x0f172a, 0.25));
+          const key = new THREE.DirectionalLight(0xffffff, 0.35);
+          key.position.set(3, 5, 4); scene.add(key);
+        } else {
+          scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.35));
+          const key = new THREE.DirectionalLight(0xfff4d6, 2.4);
+          key.position.set(3, 5, 4); scene.add(key);
+          const rim = new THREE.DirectionalLight(0x93c5fd, 1.4);
+          rim.position.set(-4, 2, -3); scene.add(rim);
+          const graze = new THREE.DirectionalLight(0xffffff, 1.65);
+          graze.position.set(4.5, 0.4, 1.2); scene.add(graze);
+        }
 
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
