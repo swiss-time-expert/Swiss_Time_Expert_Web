@@ -316,6 +316,74 @@
       background-color: #f8fafc;
     }
 
+    .macro-photo-card {
+      width: 100%;
+      background: #0d131f;
+      border: 1px solid #24324a;
+      border-left: 5px solid #d4af37;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 18px 0 28px 0;
+      color: #f8fafc;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      box-sizing: border-box;
+      box-shadow: 0 10px 26px rgba(10, 18, 32, 0.25);
+    }
+    .macro-photo-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .macro-photo-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffd43b;
+    }
+    .macro-photo-wrap {
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #3b4c66;
+      background: #090d16;
+      text-align: center;
+    }
+    .macro-photo-wrap img {
+      display: block;
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+    .macro-photo-caption {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      padding-top: 8px;
+    }
+    .macro-photo-caption strong {
+      color: #ffd43b;
+    }
+    html[data-theme="light"] .macro-photo-card {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      border-left-color: #b8860b;
+      color: #1e293b;
+    }
+    html[data-theme="light"] .macro-photo-title,
+    html[data-theme="light"] .macro-photo-caption strong {
+      color: #1a365d;
+    }
+    html[data-theme="light"] .macro-photo-caption {
+      color: #334155;
+      border-top-color: #e2e8f0;
+    }
+
     .blender-slot-card {
       width: 100%;
       background: #0d131f;
@@ -618,17 +686,16 @@
           <li><strong>Anglage bercé (arrondi) :</strong> Chanfrein légèrement bombé offrant une diffusion douce et continue de la lumière sous différents angles.</li>
         </ul>
       </div>
-      <div class="blender-slot-card">
-        <div class="blender-slot-top">
-          <div class="blender-slot-title">3D Blender — 1.2 L'Anglage (Chanfreins, Coins Rentrants &amp; Sortants)</div>
-          <div class="blender-slot-actions">
-            <button type="button" class="slot-toggle-btn" data-toggle-for="anglage">Pause</button>
-            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
-          </div>
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Macro Réelle — 1.2 L'Anglage (Ponts, Coins Rentrants &amp; Sortants)</div>
+          <span class="blender-slot-badge">Photo d'Archive • Calibre Omega</span>
         </div>
-        <div class="blender-slot-box" data-demo="anglage">
-          <strong>Aperçu 3D interactif — L'Anglage</strong>
-          <span>Renseignez <code>data-glb="../votre-modele-anglage.glb"</code> pour activer le rendu interactif</span>
+        <div class="macro-photo-wrap">
+          <img src="../BwcOmega911a.jpg" alt="Macro horlogère calibre Omega montrant l'anglage des ponts, le trait tiré, les moulures des rubis et les coins rentrants et sortants">
+        </div>
+        <div class="macro-photo-caption">
+          <strong>Observation d'atelier :</strong> Sur le pont central (<em>OMEGA SWISS / SEVENTEEN 17 JEWELS</em>) et le pont de balancier, le chanfrein poli (<strong>anglage</strong>) court de façon continue le long du périmètre, révélant les <strong>coins sortants</strong> et <strong>rentrants</strong> en contraste avec la surface supérieure satinée (<em>trait tiré</em>). On y distingue également les <strong>moulures circulaires</strong> entourant les rubis et les vis (cf. section 1.4).
         </div>
       </div>
 
@@ -851,6 +918,18 @@
         <div class="blender-slot-box" data-demo="traittire">
           <strong>Aperçu 3D interactif — Trait Tiré &amp; Sablage</strong>
           <span>Renseignez <code>data-glb="../votre-modele-guillochage.glb"</code> pour activer le rendu interactif</span>
+        </div>
+      </div>
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Photo d'Archive — 3.5 Squelettage, Gravure &amp; Guillochage (Haute Horlogerie)</div>
+          <span class="blender-slot-badge">Photo Réelle • Audemars Piguet</span>
+        </div>
+        <div class="macro-photo-wrap">
+          <img src="../Audemars-Piguet-Skel.jpg" alt="Montre Audemars Piguet squelette illustrant la gravure manuelle, le squelettage et les décorations de surface en haute horlogerie">
+        </div>
+        <div class="macro-photo-caption">
+          <strong>Observation d'atelier :</strong> Vue d'ensemble d'un calibre <strong>squeletté</strong> Audemars Piguet illustrant l'association du <em>squelettage</em> (ajourage des ponts et de la platine) et des décorations de surface (<strong>gravure / motifs décoratifs</strong> sur l'encadrement doré).
         </div>
       </div>
 
