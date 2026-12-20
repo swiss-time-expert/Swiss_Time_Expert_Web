@@ -1951,7 +1951,8 @@
               clearcoatRoughness: 0.07,
               iridescence: 0.45,
               iridescenceIOR: 1.55,
-              envMapIntensity: 2.25
+              envMapIntensity: 2.25,
+              side: THREE.DoubleSide
             });
             const threadCoreMat = new THREE.MeshPhysicalMaterial({
               color: 0x5c7296,
@@ -1987,9 +1988,13 @@
             // Allineamento sicuro del Box3 (con guardia se rawBox è vuoto/degenere)
             const hasValidBox = isFinite(rawSize.x) && isFinite(rawSize.y) && isFinite(rawSize.z) &&
                                 Math.max(rawSize.x, rawSize.y, rawSize.z) > 1e-9;
-            const headSpan = hasValidBox ? Math.max(rawSize.x, rawSize.y, rawSize.z) : 0.42;
+            const headSpan = hasValidBox ? Math.max(rawSize.x, rawSize.z, 1e-6) : 0.42;
+            const headH = hasValidBox ? rawSize.y : 0.16;
 
-            const threadRTop = headSpan * 0.28;
+            // Posiziona la testa di Blender strettamente sopra Y = 0
+            headWrapper.position.y += headH * 0.5;
+
+            const threadRTop = headSpan * 0.24;
             const threadRBot = threadRTop * 0.94;
             const threadH = headSpan * 1.15;
             const turns = 24;
@@ -2023,7 +2028,8 @@
               realScrewBluing
             );
 
-            const attachTopY = -headSpan * 0.18;
+            // Il filetto parte esattamente da Y = 0 e scende verso il basso (zero sovrapposizione con la testa)
+            const attachTopY = 0;
             const threadY = attachTopY - threadH / 2;
             threadMesh.position.y = threadY;
             coreMesh.position.y = threadY;
