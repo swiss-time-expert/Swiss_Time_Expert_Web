@@ -650,7 +650,10 @@
       <div class="blender-slot-card">
         <div class="blender-slot-top">
           <div class="blender-slot-title">3D Blender — 1.3 Le Poli Noir (Réflexion Spéculaire &amp; Planéité Absolue)</div>
-          <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="polinoir">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          </div>
         </div>
         <div class="blender-slot-box" data-demo="polinoir">
           <strong>Aperçu 3D interactif — Le Poli Noir</strong>
@@ -1198,9 +1201,76 @@
         const oct = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.12, 0.22, 8), m);
         g.add(oct);
       } else if (type === 'polinoir') {
-        const m = new THREE.MeshPhysicalMaterial({ color: 0x161c26, metalness: 1.0, roughness: 0.03, clearcoat: 1.0, clearcoatRoughness: 0.02 });
-        const plate = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.16, 1.15), m);
+        // Piastra / ponte da poli noir (es. ponte di tourbillon o contrepivot) con smusso lucido e riflesso ottico
+        const shape = new THREE.Shape();
+        shape.moveTo(-0.95, -0.45);
+        shape.lineTo(0.85, -0.45);
+        shape.quadraticCurveTo(1.08, -0.45, 1.08, -0.22);
+        shape.lineTo(1.08, 0.22);
+        shape.quadraticCurveTo(1.08, 0.45, 0.85, 0.45);
+        shape.lineTo(-0.95, 0.45);
+        shape.quadraticCurveTo(-1.12, 0.45, -1.12, 0.22);
+        shape.lineTo(-1.12, -0.22);
+        shape.quadraticCurveTo(-1.12, -0.45, -0.95, -0.45);
+
+        const geo = new THREE.ExtrudeGeometry(shape, {
+          depth: 0.12,
+          bevelEnabled: true,
+          bevelSegments: 4,
+          steps: 1,
+          bevelSize: 0.03,
+          bevelThickness: 0.03
+        });
+        geo.rotateX(-Math.PI / 2);
+        geo.center();
+
+        // Superficie speculare scura (effetto "nero" perpendicolare) ma con micro-chiarezza di ambiente
+        const blackMirror = new THREE.MeshPhysicalMaterial({
+          color: 0x1e293b,
+          metalness: 0.96,
+          roughness: 0.04,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.02,
+          reflectivity: 1.0,
+          envMapIntensity: 1.8
+        });
+        const plate = new THREE.Mesh(geo, blackMirror);
         g.add(plate);
+
+        // Filetto/bordo angé chiaro per staccare il contorno su sfondo scuro
+        const edgeGeo = new THREE.EdgesGeometry(geo, 22);
+        const edgeLines = new THREE.LineSegments(
+          edgeGeo,
+          new THREE.LineBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.55 })
+        );
+        g.add(edgeLines);
+
+        // "Lama di luce" radente (simulazione del riflesso argento che appare inclinando l'angolo)
+        const beamGeo = new THREE.PlaneGeometry(0.42, 1.35);
+        beamGeo.rotateX(-Math.PI / 2);
+        const beamMat = new THREE.MeshBasicMaterial({
+          color: 0xf8fafc,
+          transparent: true,
+          opacity: 0.22,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          side: THREE.DoubleSide
+        });
+        const beam = new THREE.Mesh(beamGeo, beamMat);
+        beam.position.set(0.15, 0.115, 0);
+        beam.rotation.y = 0.35;
+        g.add(beam);
+
+        // Due fori di riferimento conghiera acciaio per dare scala horlogère
+        [-0.65, 0.65].forEach((xPos) => {
+          const hole = new THREE.Mesh(
+            new THREE.TorusGeometry(0.12, 0.028, 12, 32),
+            new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.92, roughness: 0.2 })
+          );
+          hole.rotation.x = Math.PI / 2;
+          hole.position.set(xPos, 0.105, 0);
+          g.add(hole);
+        });
       } else if (type === 'vis') {
         const blued = new THREE.MeshPhysicalMaterial({ color: 0x1d4ed8, metalness: 0.92, roughness: 0.12, clearcoat: 0.8 });
         const head = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.26, 48), blued);
