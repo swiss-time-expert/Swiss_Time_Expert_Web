@@ -773,9 +773,9 @@
             <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
           </div>
         </div>
-        <div class="blender-slot-box" data-demo="roues">
-          <strong>Aperçu 3D interactif — Barillet (Faces Externes Cerclées)</strong>
-          <span>Tambour de barillet avec cerclage anisotrope sur les 2 faces externes</span>
+        <div class="blender-slot-box" data-demo="roues" data-glb="../ETA_6498-1_Movement_parts.glb" data-map="./atlas/eta_6498_1_map.json">
+          <strong>Aperçu 3D interactif — Barillet ETA 6498-1</strong>
+          <span>ETA_6498-1_Movement_parts.glb • pivot 180_195_415_barrel_mesh3475</span>
         </div>
       </div>
 
@@ -1390,7 +1390,7 @@
           for (let i = 0; i < 64; i++) {
             const a0 = (i / 64) * Math.PI * 2;
             const a1 = ((i + 1) / 64) * Math.PI * 2;
-            const shade = Math.floor(128 + 115 * Math.sin(a0 * 3));
+            const shade = Math.floor(128 + 42 * Math.sin(a0 * 3));
             ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a0, a1); ctx.closePath();
             ctx.fillStyle = `rgb(${shade},${shade},${shade})`; ctx.fill();
           }
@@ -1399,63 +1399,64 @@
         rAniso.wrapT = THREE.ClampToEdgeWrapping;
         rAniso.center.set(0.5, 0.5);
 
+        // Cerclage più discreto e naturale (meno marcato rispetto alla v16)
         const outerFaceMat = new THREE.MeshPhysicalMaterial({
-          color: 0xe6c86e,
+          color: 0xd8be72,
           map: rTex,
           bumpMap: rTex,
-          bumpScale: 0.018,
-          roughnessMap: rTex,
-          roughness: 0.36,
-          metalness: 0.94,
-          anisotropy: 1.0,
+          bumpScale: 0.005,
+          roughness: 0.42,
+          metalness: 0.92,
+          anisotropy: 0.35,
           anisotropyMap: rAniso,
-          clearcoat: 0.25,
-          envMapIntensity: 1.65
+          clearcoat: 0.12,
+          clearcoatRoughness: 0.28,
+          envMapIntensity: 1.15
         });
 
         const sideEdgeMat = new THREE.MeshStandardMaterial({
-          color: 0xc9a84e,
-          metalness: 0.92,
-          roughness: 0.34
+          color: 0xc5a858,
+          metalness: 0.9,
+          roughness: 0.36
         });
 
-        const radius = 0.98;
-        const height = 0.34;
+        const barrelGroup = new THREE.Group();
+        const radius = 0.96;
+        const height = 0.32;
 
-        // Fascia laterale del tamburo (senza texture radiale)
         const drumSide = new THREE.Mesh(
           new THREE.CylinderGeometry(radius, radius, height, 96, 1, true),
           sideEdgeMat
         );
-        g.add(drumSide);
+        barrelGroup.add(drumSide);
 
-        // 2 facce esterne (superiore e inferiore) con cerclage anisotropo centrato
         const faceGeo = new THREE.CircleGeometry(radius, 96);
         faceGeo.rotateX(-Math.PI / 2);
         const topFace = new THREE.Mesh(faceGeo, outerFaceMat);
         topFace.position.y = height / 2 + 0.001;
-        g.add(topFace);
+        barrelGroup.add(topFace);
 
         const botFaceGeo = new THREE.CircleGeometry(radius, 96);
         botFaceGeo.rotateX(Math.PI / 2);
         const botFace = new THREE.Mesh(botFaceGeo, outerFaceMat);
         botFace.position.y = -height / 2 - 0.001;
-        g.add(botFace);
+        barrelGroup.add(botFace);
 
-        // Dentatura perimetrale discreta del barillet
-        const teethCount = 48;
-        const toothGeo = new THREE.BoxGeometry(0.08, height * 0.92, 0.06);
+        const teethCount = 62;
+        const toothGeo = new THREE.BoxGeometry(0.06, height * 0.9, 0.045);
         for (let i = 0; i < teethCount; i++) {
           const ang = (i / teethCount) * Math.PI * 2;
           const tooth = new THREE.Mesh(toothGeo, sideEdgeMat);
-          tooth.position.set(Math.cos(ang) * (radius + 0.025), 0, Math.sin(ang) * (radius + 0.025));
+          tooth.position.set(Math.cos(ang) * (radius + 0.02), 0, Math.sin(ang) * (radius + 0.02));
           tooth.rotation.y = -ang;
-          g.add(tooth);
+          barrelGroup.add(tooth);
         }
 
-        // Albero / pignone centrale in acciaio
-        const arbor = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, height + 0.42, 32), steel);
-        g.add(arbor);
+        const arbor = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, height + 0.36, 32), steel);
+        barrelGroup.add(arbor);
+
+        g.add(barrelGroup);
+        g.userData.barrelGroup = barrelGroup;
       } else if (type === 'pivots') {
         const staff = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 1.6, 32), steel); g.add(staff);
         const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.45, 24), steel); p1.position.y = 0.95; g.add(p1);
@@ -1588,19 +1589,18 @@
           brassAnisoMap.wrapT = THREE.ClampToEdgeWrapping;
 
           const brassCerclageMat = new THREE.MeshPhysicalMaterial({
-            color: 0xe6c86e,
+            color: 0xd8be72,
             map: brassRadialTex,
             bumpMap: brassRadialTex,
-            bumpScale: 0.018,
-            roughnessMap: brassRadialTex,
-            roughness: 0.36,
-            metalness: 0.94,
-            anisotropy: 1.0,
+            bumpScale: 0.005,
+            roughness: 0.42,
+            metalness: 0.92,
+            anisotropy: 0.35,
             anisotropyRotation: 0.0,
             anisotropyMap: brassAnisoMap,
-            clearcoat: 0.25,
-            clearcoatRoughness: 0.16,
-            envMapIntensity: 1.65
+            clearcoat: 0.12,
+            clearcoatRoughness: 0.28,
+            envMapIntensity: 1.15
           });
 
           const pinionSteelMat = new THREE.MeshPhysicalMaterial({
@@ -1626,7 +1626,14 @@
                              rubyMeshNames.some((n) => name.includes(n));
 
               if (slotType === 'roues') {
-                if (nameLower.includes('center') || nameLower.includes('centre') || nameLower.includes('wheel') || nameLower.includes('roue')) {
+                if (
+                  nameLower.includes('barrel') ||
+                  nameLower.includes('barillet') ||
+                  nameLower.includes('180') ||
+                  nameLower.includes('195') ||
+                  nameLower.includes('415') ||
+                  nameLower.includes('3475')
+                ) {
                   matchedWheelNodes.push(child);
                 }
               }
@@ -1663,11 +1670,22 @@
             const wheelGroup = new THREE.Group();
             matchedWheelNodes.forEach((n) => {
               const clone = n.clone();
-              clone.material = brassCerclageMat;
+              clone.traverse((sub) => {
+                if (sub.isMesh) {
+                  const subName = (sub.name || '').toLowerCase();
+                  const isSteelPart = subName.includes('arbor') || subName.includes('pinion') || subName.includes('pignon');
+                  sub.material = isSteelPart ? pinionSteelMat : brassCerclageMat;
+                }
+              });
               wheelGroup.add(clone);
             });
             model.clear();
             model.add(wheelGroup);
+          } else if (slotType === 'roues') {
+            // Fallback discreto sul bariletto se il GLB non espone i nodi con quel nome
+            const fallbackBarrel = buildPiece('roues');
+            model.clear();
+            model.add(fallbackBarrel);
           }
 
           const box = new THREE.Box3().setFromObject(model);
@@ -1682,8 +1700,12 @@
 
           camera.near = 0.005;
           camera.far = 200;
-          // Inquadratura più radente per evidenziare i fianchi (flancs)
-          camera.position.set(1.55, 0.42, 1.85);
+          if (slotType === 'roues') {
+            camera.position.set(0.0, 1.55, 2.85);
+          } else {
+            // Inquadratura più radente per evidenziare i fianchi (flancs)
+            camera.position.set(1.55, 0.42, 1.85);
+          }
           camera.updateProjectionMatrix();
           controls.minDistance = 0.5;
           controls.maxDistance = 8.0;
@@ -1691,7 +1713,12 @@
           controls.update();
         },
         undefined,
-        (err) => console.error('GLB load error:', url, err)
+        (err) => {
+          console.error('GLB load error:', url, err);
+          if (slotType === 'roues') {
+            targetGroup.add(buildPiece('roues'));
+          }
+        }
       );
     }
 
@@ -1769,6 +1796,22 @@
           scene.add(piece);
         }
 
+        if (container.dataset.map && type === 'roues') {
+          fetch(container.dataset.map)
+            .then((res) => res.ok ? res.json() : null)
+            .then((mapData) => {
+              const pivot = mapData?.pivots?.['180_195_415_barrel_mesh3475'] || mapData?.section_5_train_pivots?.B_barrel_180;
+              if (pivot && piece.userData.barrelGroup) {
+                // Scala millimetrica/metrica calibrata per mantenere il bariletto leggibile nella card
+                piece.userData.barrelGroup.position.set(
+                  pivot.x * 8,
+                  pivot.y * 8,
+                  pivot.z * 8
+                );
+              }
+            })
+            .catch(() => {});
+        }
         entries.push({ type, scene, camera, renderer, controls, piece, container, autoRotate: true });
       });
 
