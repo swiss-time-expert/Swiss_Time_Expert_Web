@@ -1572,11 +1572,11 @@
             const cx = s / 2, cy = s / 2, r = s * 0.52;
             ctx.fillStyle = '#808080';
             ctx.fillRect(0, 0, s, s);
-            const segments = 64;
+            const segments = 128;
             for (let i = 0; i < segments; i++) {
               const a0 = (i / segments) * Math.PI * 2;
               const a1 = ((i + 1) / segments) * Math.PI * 2;
-              const shade = Math.floor(128 + 115 * Math.sin(a0 * 3));
+              const shade = Math.floor(128 + 26 * Math.sin(a0 * 2));
               ctx.beginPath();
               ctx.moveTo(cx, cy);
               ctx.arc(cx, cy, r, a0, a1);
@@ -1589,18 +1589,18 @@
           brassAnisoMap.wrapT = THREE.ClampToEdgeWrapping;
 
           const brassCerclageMat = new THREE.MeshPhysicalMaterial({
-            color: 0xd8be72,
+            color: 0xdec474,
             map: brassRadialTex,
             bumpMap: brassRadialTex,
-            bumpScale: 0.005,
-            roughness: 0.42,
-            metalness: 0.92,
-            anisotropy: 0.35,
+            bumpScale: 0.0025,
+            roughness: 0.38,
+            metalness: 0.93,
+            anisotropy: 0.18,
             anisotropyRotation: 0.0,
             anisotropyMap: brassAnisoMap,
-            clearcoat: 0.12,
-            clearcoatRoughness: 0.28,
-            envMapIntensity: 1.15
+            clearcoat: 0.08,
+            clearcoatRoughness: 0.32,
+            envMapIntensity: 1.1
           });
 
           const pinionSteelMat = new THREE.MeshPhysicalMaterial({
@@ -1650,7 +1650,14 @@
               if (isRuby) {
                 child.material = rubyMat;
               } else if (slotType === 'roues') {
-                const isPinion = nameLower.includes('pinion') || nameLower.includes('pignon') || nameLower.includes('arbor');
+                const isPinion =
+                  nameLower.includes('pinion') ||
+                  nameLower.includes('pignon') ||
+                  nameLower.includes('arbor') ||
+                  nameLower.includes('arbre') ||
+                  nameLower.includes('195') ||
+                  nameLower.includes('square') ||
+                  nameLower.includes('carre');
                 child.material = isPinion ? pinionSteelMat : brassCerclageMat;
               } else {
                 child.material = child.material.clone();
@@ -1682,7 +1689,16 @@
               clone.traverse((sub) => {
                 if (sub.isMesh) {
                   const subName = (sub.name || '').toLowerCase();
-                  const isSteelPart = subName.includes('arbor') || subName.includes('pinion') || subName.includes('pignon');
+                  const parentName = (sub.parent ? sub.parent.name : '').toLowerCase();
+                  const fullName = subName + ' ' + parentName;
+                  const isSteelPart =
+                    fullName.includes('arbor') ||
+                    fullName.includes('arbre') ||
+                    fullName.includes('pinion') ||
+                    fullName.includes('pignon') ||
+                    fullName.includes('195') ||
+                    fullName.includes('square') ||
+                    fullName.includes('carre');
                   sub.material = isSteelPart ? pinionSteelMat : brassCerclageMat;
                 }
               });
