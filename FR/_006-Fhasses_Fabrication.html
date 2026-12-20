@@ -745,9 +745,9 @@
             <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
           </div>
         </div>
-        <div class="blender-slot-box" data-demo="percages" data-glb="../flancs-eta6498.glb">
+        <div class="blender-slot-box" data-demo="percages">
           <strong>Aperçu 3D interactif — Perçages &amp; Moulures</strong>
-          <span>Modèle platine &amp; ponts ETA 6498 — rubis rouges, moulures &amp; perlage</span>
+          <span>Disque plat perlé uniforme avec moulure polie et rubis synthétique</span>
         </div>
       </div>
 
@@ -1332,9 +1332,63 @@
         const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.16, 1.75, 24), steel);
         cone.position.x = 0.4; g.add(cone);
       } else if (type === 'percages') {
-        const plate = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.2, 64), steel); g.add(plate);
-        const jewel = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.09, 16, 32), ruby);
-        jewel.rotation.x = Math.PI / 2; jewel.position.y = 0.11; g.add(jewel);
+        const pLoader = new THREE.TextureLoader();
+        const pMat = new THREE.MeshStandardMaterial({
+          color: 0xd8dde6,
+          metalness: 0.86,
+          roughness: 0.26
+        });
+        const pTex = pLoader.load('../round_brushed.jpg', (tex) => {
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.RepeatWrapping;
+          tex.repeat.set(1.5, 1.5);
+          tex.anisotropy = 4;
+          pMat.map = tex;
+          pMat.bumpMap = tex;
+          pMat.bumpScale = 0.004;
+          pMat.needsUpdate = true;
+        }, undefined, () => {
+          pMat.map = texPerlage();
+          pMat.needsUpdate = true;
+        });
+
+        // Disco piatto uniforme (lato esterno perlato)
+        const plate = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.18, 96), pMat);
+        g.add(plate);
+
+        // Moulure circolare lucida (smusso svasato) e rubino sintetico rosso incassato a filo
+        const moulureMat = new THREE.MeshPhysicalMaterial({
+          color: 0xe2e8f0,
+          metalness: 0.98,
+          roughness: 0.06,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.04
+        });
+        const moulure = new THREE.Mesh(new THREE.RingGeometry(0.24, 0.38, 64), moulureMat);
+        moulure.rotation.x = -Math.PI / 2;
+        moulure.position.y = 0.092;
+        g.add(moulure);
+
+        const rubyDiscMat = new THREE.MeshPhysicalMaterial({
+          color: 0xd90429,
+          emissive: 0x4a0412,
+          emissiveIntensity: 0.35,
+          metalness: 0.1,
+          roughness: 0.08,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.04
+        });
+        const rubyRing = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.23, 0.04, 64), rubyDiscMat);
+        rubyRing.position.y = 0.075;
+        g.add(rubyRing);
+
+        // Foro centrale scuro (olio/perno)
+        const bore = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.085, 0.085, 0.05, 48),
+          new THREE.MeshBasicMaterial({ color: 0x090d16 })
+        );
+        bore.position.y = 0.076;
+        g.add(bore);
       } else if (type === 'anglage') {
         // Ponte sagomato con curva, coin sortant e coin rentrant reali + bevel lucido in acciaio/rodio
         const shape = new THREE.Shape();
