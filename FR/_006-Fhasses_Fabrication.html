@@ -1451,32 +1451,27 @@
         });
 
         const screwGroup = new THREE.Group();
-
-        // Geometria della testa con taglio passante reale tramite due mezze lune simmetriche
+// Solo testa con fente passante ben visibile (filetto invariato)
         const headRadius = 0.41;
-        const headHeight = 0.15;
-        const slotHalfW = 0.042;
-        const slotDepth = 0.062;
+        const headHeight = 0.16;
+        const slotHalfW = 0.085;
+        const slotDepth = 0.105;
         const baseY = 0.42;
-        const topY = baseY + headHeight;
+        const baseH = Math.max(0.03, headHeight - slotDepth);
 
-        // Zoccolo inferiore sotto l'intaglio
         const baseCyl = new THREE.Mesh(
-          new THREE.CylinderGeometry(headRadius, headRadius, headHeight - slotDepth, 80),
+          new THREE.CylinderGeometry(headRadius, headRadius, baseH, 80),
           blued
         );
-        baseCyl.position.y = baseY + (headHeight - slotDepth) / 2;
+        baseCyl.position.y = baseY + baseH / 2;
         screwGroup.add(baseCyl);
 
-        // Costruzione di due metà circolari tagliate lungo l'asse X (scostate di +/- slotHalfW)
-        const buildHalfHeadGeo = (sign) => {
-          const segs = 48;
+        const buildHalfHeadGeo = (dir) => {
           const pts = [];
+          const segs = 48;
           for (let i = 0; i <= segs; i++) {
             const a = (i / segs) * Math.PI;
-            const x = Math.cos(a) * headRadius;
-            const z = Math.sin(a) * headRadius * sign;
-            pts.push(new THREE.Vector2(x, z));
+            pts.push(new THREE.Vector2(Math.cos(a) * headRadius * dir, Math.sin(a) * headRadius));
           }
           const shape = new THREE.Shape(pts);
           const geo = new THREE.ExtrudeGeometry(shape, {
@@ -1490,36 +1485,32 @@
 
         const halfGeo = buildHalfHeadGeo(1);
         const halfA = new THREE.Mesh(halfGeo, blued);
-        halfA.position.set(0, topY - slotDepth, slotHalfW);
+        halfA.position.set(0, baseY + baseH, slotHalfW);
         screwGroup.add(halfA);
 
         const halfB = new THREE.Mesh(halfGeo, blued);
         halfB.rotation.y = Math.PI;
-        halfB.position.set(0, topY - slotDepth, -slotHalfW);
+        halfB.position.set(0, baseY + baseH, -slotHalfW);
         screwGroup.add(halfB);
 
-        // Pareti interne dell'intaglio (scavate in blu in ombra)
         const chordHalf = Math.sqrt(Math.max(0.001, headRadius * headRadius - slotHalfW * slotHalfW));
         const chordLen = chordHalf * 2;
 
-        const wallA = new THREE.Mesh(new THREE.PlaneGeometry(chordLen, slotDepth), slotBlued);
-        wallA.position.set(0, topY - slotDepth / 2, slotHalfW - 0.0005);
-        wallA.rotation.y = Math.PI;
-        screwGroup.add(wallA);
-
-        const wallB = new THREE.Mesh(new THREE.PlaneGeometry(chordLen, slotDepth), slotBlued);
-        wallB.position.set(0, topY - slotDepth / 2, -slotHalfW + 0.0005);
-        screwGroup.add(wallB);
-
-        // Fondo dell'intaglio
         const slotFloor = new THREE.Mesh(
-          new THREE.PlaneGeometry(chordLen, slotHalfW * 2),
+          new THREE.BoxGeometry(chordLen, 0.015, slotHalfW * 2.2),
           slotBlued
         );
-        slotFloor.rotation.x = -Math.PI / 2;
-        slotFloor.position.set(0, topY - slotDepth + 0.001, 0);
+        slotFloor.position.set(0, baseY + baseH + 0.005, 0);
         screwGroup.add(slotFloor);
 
+        const wallGeo = new THREE.BoxGeometry(chordLen, slotDepth, 0.014);
+        const wallA = new THREE.Mesh(wallGeo, slotBlued);
+        wallA.position.set(0, baseY + baseH + slotDepth / 2, slotHalfW * 0.95);
+        screwGroup.add(wallA);
+
+        const wallB = new THREE.Mesh(wallGeo, slotBlued);
+        wallB.position.set(0, baseY + baseH + slotDepth / 2, -slotHalfW * 0.95);
+        screwGroup.add(wallB);       
         // Filetto metrico fitto e sottile fino alla base della testa
         const turns = 26;
         const threadHeight = 1.04;
