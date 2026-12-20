@@ -1984,7 +1984,7 @@
             const rawCenter = rawBox.getCenter(new THREE.Vector3());
             headGroup.position.sub(rawCenter);
 
-            // Allinea la testa reale di Blender in modo che il taglio (fente) sia ben visibile in alto
+            // Allinea la testa reale di Blender in modo che l'asse della vite sia su Y (fente in alto)
             const headAligned = new THREE.Group();
             headAligned.add(headGroup);
             if (rawSize.z >= rawSize.x && rawSize.z >= rawSize.y) {
@@ -2006,11 +2006,18 @@
             const screwAssembly = new THREE.Group();
             screwAssembly.add(headAligned);
 
-            const scaledHeadDia = Math.max(hSize.x * headScale, hSize.z * headScale) || 0.95;
-            const threadRTop = scaledHeadDia * 0.25;
-            const threadRBot = threadRTop * 0.94;
-            const threadH = scaledHeadDia * 1.15;
-            const turns = 24;
+            // Misura l'estensione reale dello stelo/gambo nella mesh importata per coprirlo interamente col filetto
+            const scaledW = hSize.x * headScale;
+            const scaledH = hSize.y * headScale;
+            const scaledD = hSize.z * headScale;
+            const headDia = Math.max(scaledW, scaledD) || 0.95;
+
+            // Quota fissa e coerente: filetto continuo dal sottotesta fino alla punta, senza tratto liscio scoperto
+            const threadRTop = headDia * 0.255;
+            const threadRBot = threadRTop * 0.95;
+            const shaftLen = Math.max(scaledH * 1.45, headDia * 1.35);
+            const threadH = shaftLen;
+            const turns = Math.max(24, Math.round(threadH * 18));
             const radialSegs = 72;
             const heightSegs = turns * 5;
 
@@ -2041,10 +2048,9 @@
               realScrewBluing
             );
 
-            // Testa in alto, filetto agganciato subito sotto il colletto
-            const headHalfY = (hSize.y * headScale) * 0.5;
-            headAligned.position.y = headHalfY * 0.55;
-            const attachY = headAligned.position.y - headHalfY * 0.55;
+            // Innesto a filo del sottotesta (zero gambo liscio esposto)
+            const headThickness = Math.min(scaledH * 0.28, headDia * 0.22);
+            const attachY = -headThickness * 0.5;
             const threadY = attachY - threadH / 2;
             threadMesh.position.y = threadY;
             coreMesh.position.y = threadY;
@@ -2059,9 +2065,6 @@
             if (!asmBox.isEmpty()) {
               screwAssembly.position.sub(asmBox.getCenter(new THREE.Vector3()));
             }
-
-            // Lieve inclinazione verso l'osservatore per far intravedere il taglio superiore della testa
-            headAligned.rotation.x += 0.35;
 
             model.clear();
             model.add(screwAssembly);
