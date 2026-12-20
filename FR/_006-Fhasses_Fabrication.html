@@ -1431,32 +1431,36 @@
         const disk = new THREE.Mesh(diskGeo, mirrorSteel);
         g.add(disk);
       } else if (type === 'vis') {
+        // Materiale bluage orologiero realistico (interferenza d'ossido su acciaio specchiato/satinato)
         const blued = new THREE.MeshPhysicalMaterial({
           color: 0xeaf0f6,
-          metalness: 0.90,
-          roughness: 0.15,
-          clearcoat: 0.85,
-          clearcoatRoughness: 0.08,
-          envMapIntensity: 2.25
+          metalness: 0.94,
+          roughness: 0.14,
+          clearcoat: 0.92,
+          clearcoatRoughness: 0.07,
+          iridescence: 0.45,
+          iridescenceIOR: 1.55,
+          envMapIntensity: 2.15
         });
-        // Materiale della fente/intaglio: stesso bluage della vite ma più scuro/in ombra (senza effetto gommapiuma)
+        // Intaglio scavato: stesso bluage ma più scuro e con riflesso controllato (senza bordi bianchi sporgenti)
         const slotBlued = new THREE.MeshPhysicalMaterial({
-          color: 0x8ea2c0,
+          color: 0x6f85a8,
           metalness: 0.92,
-          roughness: 0.24,
-          clearcoat: 0.65,
-          clearcoatRoughness: 0.16,
-          envMapIntensity: 0.65
+          roughness: 0.28,
+          clearcoat: 0.55,
+          clearcoatRoughness: 0.22,
+          envMapIntensity: 0.45
         });
 
         const screwGroup = new THREE.Group();
 
-        // Testa con vero intaglio scavato (Shape con rettangolo interno forato)
-        const headRadius = 0.425;
+        // Testa cilindrica con vero intaglio scavato (Shape forata + smusso interno discreto)
+        const headRadius = 0.42;
         const headHeight = 0.165;
-        const slotW = 0.94;
-        const slotD = 0.082;
-        const slotDepth = 0.078;
+        const slotW = headRadius * 2.04;
+        const slotD = 0.072;
+        const slotDepth = 0.072;
+        const baseY = 0.42;
 
         const headShape = new THREE.Shape();
         headShape.absarc(0, 0, headRadius, 0, Math.PI * 2, false);
@@ -1471,61 +1475,40 @@
         slotPath.closePath();
         headShape.holes.push(slotPath);
 
+        // Corpo principale della testa (senza bevel esterno che creava i baffi chiari sul taglio)
         const headGeo = new THREE.ExtrudeGeometry(headShape, {
-          depth: headHeight - slotDepth,
-          bevelEnabled: true,
-          bevelSegments: 2,
-          steps: 1,
-          bevelSize: 0.008,
-          bevelThickness: 0.008,
-          curveSegments: 64
+          depth: headHeight,
+          bevelEnabled: false,
+          curveSegments: 96
         });
         headGeo.rotateX(-Math.PI / 2);
-        headGeo.translate(0, 0.42, 0);
-        const headBase = new THREE.Mesh(headGeo, blued);
-        screwGroup.add(headBase);
+        headGeo.translate(0, baseY, 0);
+        const headMesh = new THREE.Mesh(headGeo, blued);
+        screwGroup.add(headMesh);
 
-        // Pareti interne dell'intaglio (scavate in blu in ombra)
-        const wallZGeo = new THREE.BoxGeometry(slotW, slotDepth, 0.012);
+        // Pareti interne dell'intaglio (blu in ombra, a filo della testa)
+        const wallZGeo = new THREE.PlaneGeometry(slotW * 0.96, slotDepth);
         const wallZFront = new THREE.Mesh(wallZGeo, slotBlued);
-        wallZFront.position.set(0, 0.42 + (headHeight - slotDepth) + slotDepth / 2, hd);
+        wallZFront.position.set(0, baseY + headHeight - slotDepth / 2, hd - 0.001);
+        wallZFront.rotation.y = Math.PI;
         screwGroup.add(wallZFront);
 
         const wallZBack = new THREE.Mesh(wallZGeo, slotBlued);
-        wallZBack.position.set(0, 0.42 + (headHeight - slotDepth) + slotDepth / 2, -hd);
+        wallZBack.position.set(0, baseY + headHeight - slotDepth / 2, -hd + 0.001);
         screwGroup.add(wallZBack);
 
-        // Fondo dell'intaglio (blu scuro in ombra, senza gommapiuma opaca)
-        const slotFloor = new THREE.Mesh(new THREE.PlaneGeometry(slotW, slotD * 2), slotBlued);
+        // Fondo dell'intaglio (blu scuro in ombra)
+        const slotFloor = new THREE.Mesh(new THREE.PlaneGeometry(slotW * 0.96, slotD * 1.98), slotBlued);
         slotFloor.rotation.x = -Math.PI / 2;
-        slotFloor.position.set(0, 0.42 + (headHeight - slotDepth) + 0.002, 0);
+        slotFloor.position.set(0, baseY + headHeight - slotDepth + 0.001, 0);
         screwGroup.add(slotFloor);
 
-        // Corona esterna rialzata attorno all'intaglio per dare spessore reale al taglio
-        const rimShape = new THREE.Shape();
-        rimShape.absarc(0, 0, headRadius, 0, Math.PI * 2, false);
-        rimShape.holes.push(slotPath);
-        const rimGeo = new THREE.ExtrudeGeometry(rimShape, {
-          depth: slotDepth,
-          bevelEnabled: false,
-          curveSegments: 64
-        });
-        rimGeo.rotateX(-Math.PI / 2);
-        rimGeo.translate(0, 0.42 + (headHeight - slotDepth), 0);
-        const rimMesh = new THREE.Mesh(rimGeo, blued);
-        screwGroup.add(rimMesh);
-
-        // Nucleo del filetto (arriva fino alla base della testa, senza colletto a molla)
-        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.155, 1.02, 48), blued);
-        stem.position.y = -0.09;
-        screwGroup.add(stem);
-
-        // Filetto metrico/orologiero fitto e sottile (creste triangolari ravvicinate fino alla testa)
-        const turns = 22;
-        const threadHeight = 0.98;
-        const radialSegments = 64;
-        const heightSegments = turns * 4;
-        const threadGeo = new THREE.CylinderGeometry(0.165, 0.155, threadHeight, radialSegments, heightSegments, true);
+        // Filetto metrico/orologiero fitto e sottile fino alla base della testa
+        const turns = 24;
+        const threadHeight = 1.02;
+        const radialSegments = 72;
+        const heightSegments = turns * 5;
+        const threadGeo = new THREE.CylinderGeometry(0.162, 0.152, threadHeight, radialSegments, heightSegments, true);
         const pos = threadGeo.attributes.position;
         for (let i = 0; i < pos.count; i++) {
           const x = pos.getX(i);
@@ -1534,8 +1517,7 @@
           const angle = Math.atan2(z, x);
           const normY = (y + threadHeight / 2) / threadHeight;
           const phase = (normY * turns + angle / (Math.PI * 2)) * Math.PI * 2;
-          // Profilo a cresta sottile tipo filetto per metallo (non a spira larga da molla)
-          const ridge = Math.pow(Math.max(0, Math.cos(phase)), 3.2) * 0.036;
+          const ridge = Math.pow(Math.max(0, Math.cos(phase)), 4.0) * 0.032;
           const r = Math.hypot(x, z) || 1;
           const scaleR = (r + ridge) / r;
           pos.setX(i, x * scaleR);
@@ -1546,8 +1528,13 @@
         threads.position.y = -0.09;
         screwGroup.add(threads);
 
+        // Nucleo interno scuro sotto i filetti per profondità reale
+        const core = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.135, 1.00, 48), slotBlued);
+        core.position.y = -0.09;
+        screwGroup.add(core);
+
         // Punta smussata in basso
-        const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.095, 0.09, 36), blued);
+        const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.152, 0.09, 0.09, 40), blued);
         tip.position.y = -0.64;
         screwGroup.add(tip);
 
