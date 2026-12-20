@@ -1984,14 +1984,15 @@
             const rawCenter = rawBox.getCenter(new THREE.Vector3());
             headGroup.position.sub(rawCenter);
 
-            // Nel .glb di Blender l'asse della vite è Z (3.6 mm vs 2.5 mm su X/Y):
-            // ruotiamo di -90° su X per avere la fente in alto e il gambo/filetto in basso
+            // Nella v37 la rotazione era invertita: la testa con la fente era in basso
+            // e il gambo/filetto sporgeva verso l'alto. Ruotiamo di +180° su Z (o -PI/2 -> +PI/2)
+            // per portare la testa col taglio in alto e il filetto metrico sotto.
             const headAligned = new THREE.Group();
             headAligned.add(headGroup);
             if (rawSize.z >= rawSize.x && rawSize.z >= rawSize.y) {
-              headAligned.rotation.x = -Math.PI / 2;
+              headAligned.rotation.x = Math.PI / 2;
             } else if (rawSize.x >= rawSize.y && rawSize.x >= rawSize.z) {
-              headAligned.rotation.z = -Math.PI / 2;
+              headAligned.rotation.z = Math.PI / 2;
             }
 
             headAligned.updateMatrixWorld(true);
@@ -2000,17 +2001,17 @@
             const hCenter = hBox.getCenter(new THREE.Vector3());
             headAligned.position.sub(hCenter);
 
-            // Normalizza la testa reale a una dimensione comoda (~1.05 unità)
+            // Normalizza la testa reale a una dimensione compoda (~0.95 unità)
             const headMax = Math.max(hSize.x, hSize.y, hSize.z) || 1;
-            const headScale = 1.05 / headMax;
+            const headScale = 0.95 / headMax;
             headAligned.scale.setScalar(headScale);
 
             const screwAssembly = new THREE.Group();
             screwAssembly.add(headAligned);
 
-            // Calcola il filetto metrico fine e fitto in proporzione al diametro della testa (asse X/Z)
-            const scaledHeadDia = Math.max(hSize.x * headScale, hSize.z * headScale) || 1.05;
-            const threadRTop = scaledHeadDia * 0.24;
+            // Calcola il filetto metrico fine e fitto in proporzione al diametro della testa
+            const scaledHeadDia = Math.max(hSize.x * headScale, hSize.z * headScale) || 0.95;
+            const threadRTop = scaledHeadDia * 0.25;
             const threadRBot = threadRTop * 0.94;
             const threadH = scaledHeadDia * 1.15;
             const turns = 24;
@@ -2044,10 +2045,10 @@
               realScrewBluing
             );
 
-            // Posiziona il filetto in asse con la testa (leggermente sfasato sotto il colletto reale)
+            // Testa in alto, filetto agganciato subito sotto senza sovrapposizione
             const headHalfY = (hSize.y * headScale) * 0.5;
-            headAligned.position.y = headHalfY * 0.65;
-            const attachY = headAligned.position.y - headHalfY * 0.65;
+            headAligned.position.y = headHalfY * 0.55;
+            const attachY = headAligned.position.y - headHalfY * 0.55;
             const threadY = attachY - threadH / 2;
             threadMesh.position.y = threadY;
             coreMesh.position.y = threadY;
