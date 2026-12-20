@@ -1824,16 +1824,32 @@
             }
 
             const wheelGroup = new THREE.Group();
-            matchedPivotNodes.forEach((n) => {
-              const clone = n.clone();
-              clone.traverse((sub) => {
-                if (sub.isMesh) {
-                  const subName = ((sub.name || '') + ' ' + (sub.parent ? sub.parent.name : '')).toLowerCase();
-                  sub.material = subName.includes('pinion') || subName.includes('arbor') ? pivotSteelMat : pivotBrassMat;
-                }
-              });
-              wheelGroup.add(clone);
-            });
+matchedPivotNodes.forEach((n) => {
+  const clone = n.clone();
+  clone.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(clone);
+  const size = box.getSize(new THREE.Vector3());
+  const radialSpan = Math.max(size.x, size.z);
+  const heightSpan = size.y;
+
+  clone.traverse((sub) => {
+    if (sub.isMesh) {
+      const subName = ((sub.name || '') + ' ' + (sub.parent ? sub.parent.name : '')).toLowerCase();
+      const looksLikePivotOrPinion =
+        subName.includes('pinion') ||
+        subName.includes('pignon') ||
+        subName.includes('arbor') ||
+        subName.includes('arbre') ||
+        subName.includes('pivot') ||
+        subName.includes('axe') ||
+        subName.includes('staff') ||
+        (radialSpan > 0 && heightSpan / radialSpan > 1.35);
+
+      sub.material = looksLikePivotOrPinion ? pivotSteelMat : pivotBrassMat;
+    }
+  });
+  wheelGroup.add(clone);
+});
 
             const box = new THREE.Box3().setFromObject(wheelGroup);
             const size = box.getSize(new THREE.Vector3());
