@@ -1968,13 +1968,13 @@
               }
             });
 
-            // 2. Misura la vite reale nel suo spazio mondo locale PRIMA di aggiungere il filetto
+            // 2. Misura la vite reale nel suo spazio locale PRIMA di aggiungere il filetto
             model.updateMatrixWorld(true);
             const rawBox = new THREE.Box3().setFromObject(model);
             const rawSize = rawBox.getSize(new THREE.Vector3());
             const rawCenter = rawBox.getCenter(new THREE.Vector3());
 
-            // Sposta il contenuto originale in un wrapper centrato sull'origine (risolve l'offset del 3D Cursor di Blender!)
+            // Centra il contenuto originale in un wrapper sull'origine
             const headWrapper = new THREE.Group();
             while (model.children.length > 0) {
               headWrapper.add(model.children[0]);
@@ -1982,9 +1982,31 @@
             headWrapper.position.sub(rawCenter);
             model.add(headWrapper);
 
-            // Raggio e altezza del filetto calcolati in proporzione alla testa reale
-            const headSpan = Math.max(rawSize.x, rawSize.z) || 0.002;
-            const threadRTop = headSpan * 0.29;
+            // Rileva l'asse principale di estensione della vite importata da Blender
+            // (spesso in glTF/Blender una testa di vite è orientata lungo X o Z invece che Y)
+            const dims = [
+              { axis: 'x', val: rawSize.x },
+              { axis: 'y', val: rawSize.y },
+              { axis: 'z', val: rawSize.z }
+            ].sort((a, b) => b.val - a.val);
+            const mainAxis = dims[0].axis;
+
+            // Crea un gruppo dedicato alla vite completa (testa + filetto allineati sullo stesso asse)
+            const screwAssembly = new THREE.Group();
+            screwAssembly.add(headWrapper);
+
+            // Se l'asse più lungo della testa è X o Z, ruota headWrapper affinché l'asse della vite sia Y
+            if (mainAxis === 'x') {
+              headWrapper.rotation.z = Math.PI / 2;
+            } else if (mainAxis === 'z') {
+              headWrapper.rotation.x = Math.PI / 2;
+            }
+            screwAssembly.updateMatrixWorld(true);
+            const alignedBox = new THREE.Box3().setFromObject(headWrapper);
+            const alignedSize = alignedBox.getSize(new THREE.Vector3());
+
+            const headSpan = Math.max(alignedSize.x, alignedSize.z) || 0.002;
+            const threadRTop = headSpan * 0.28;
             const threadRBot = threadRTop * 0.94;
             const threadH = headSpan * 1.15;
             const turns = 24;
@@ -2018,16 +2040,25 @@
               realScrewBluing
             );
 
-            // Aggancia il filetto esattamente sotto la testa originale centrata (rawBox.min.y - rawCenter.y)
-            const attachTopY = -rawSize.y * 0.44;
+            // Aggancia il filetto esattamente sotto la testa allineata
+            const attachTopY = alignedBox.min.y + alignedSize.y * 0.08;
             const threadY = attachTopY - threadH / 2;
             threadMesh.position.y = threadY;
             coreMesh.position.y = threadY;
             tipMesh.position.y = attachTopY - threadH - threadH * 0.042;
 
-            model.add(threadMesh);
-            model.add(coreMesh);
-            model.add(tipMesh);
+            screwAssembly.add(threadMesh);
+            screwAssembly.add(coreMesh);
+            screwAssembly.add(tipMesh);
+
+            // Ricentra l'insieme testa+filetto prima del normalizzatore esterno
+            screwAssembly.updateMatrixWorld(true);
+            const asmBox = new THREE.Box3().setFromObject(screwAssembly);
+            const asmCenter = asmBox.getCenter(new THREE.Vector3());
+            screwAssembly.position.sub(asmCenter);
+
+            model.clear();
+            model.add(screwAssembly);
 
             targetGroup.userData.bluingMat = realScrewBluing;
             targetGroup.userData.slotBluingMat = threadCoreMat;
