@@ -768,11 +768,14 @@
       <div class="blender-slot-card">
         <div class="blender-slot-top">
           <div class="blender-slot-title">3D Blender — 2.1 Roues &amp; Pignons (Cerclage, Anglage des Bras &amp; Ailes Polies)</div>
-          <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="roues">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          </div>
         </div>
-        <div class="blender-slot-box" data-demo="roues">
+        <div class="blender-slot-box" data-demo="roues" data-glb="../flancs-eta6498.glb">
           <strong>Aperçu 3D interactif — Roues &amp; Pignons</strong>
-          <span>Renseignez <code>data-glb="../votre-modele-roues-pignons.glb"</code> pour activer le rendu interactif</span>
+          <span>Roue de centre &amp; pignon ETA 6498 — cerclage ../brushed_gears_yellow.jpg</span>
         </div>
       </div>
 
@@ -1374,13 +1377,43 @@
         const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 1.15, 32), blued);
         stem.position.y = -0.12; g.add(stem);
       } else if (type === 'roues') {
-        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.12, 16, 64), gold);
-        rim.rotation.x = Math.PI / 2; g.add(rim);
-        for (let i = 0; i < 5; i++) {
-          const sp = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.07, 1.9), gold);
-          sp.rotation.y = (i * Math.PI) / 5; g.add(sp);
-        }
-        g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.55, 24), steel));
+        const rLoader = new THREE.TextureLoader();
+        const rTex = rLoader.load('../brushed_gears_yellow.jpg', undefined, undefined, () => {});
+        rTex.wrapS = THREE.ClampToEdgeWrapping;
+        rTex.wrapT = THREE.ClampToEdgeWrapping;
+        rTex.center.set(0.5, 0.5);
+        rTex.anisotropy = 8;
+
+        const rAniso = makeCanvasTex(512, (ctx, s) => {
+          const cx = s / 2, cy = s / 2, r = s * 0.52;
+          ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, s, s);
+          for (let i = 0; i < 64; i++) {
+            const a0 = (i / 64) * Math.PI * 2;
+            const a1 = ((i + 1) / 64) * Math.PI * 2;
+            const shade = Math.floor(128 + 115 * Math.sin(a0 * 3));
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a0, a1); ctx.closePath();
+            ctx.fillStyle = `rgb(${shade},${shade},${shade})`; ctx.fill();
+          }
+        });
+
+        const brassMat = new THREE.MeshPhysicalMaterial({
+          color: 0xe6c86e,
+          map: rTex,
+          bumpMap: rTex,
+          bumpScale: 0.018,
+          roughnessMap: rTex,
+          roughness: 0.36,
+          metalness: 0.94,
+          anisotropy: 1.0,
+          anisotropyMap: rAniso,
+          clearcoat: 0.25,
+          envMapIntensity: 1.65
+        });
+
+        const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.02, 1.02, 0.12, 96), brassMat);
+        g.add(disc);
+        const pinion = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.58, 24), steel);
+        g.add(pinion);
       } else if (type === 'pivots') {
         const staff = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 1.6, 32), steel); g.add(staff);
         const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.45, 24), steel); p1.position.y = 0.95; g.add(p1);
@@ -1486,6 +1519,57 @@
             'mesh1973_mesh'
           ];
 
+          const brassRadialTex = texLoader.load('../brushed_gears_yellow.jpg', undefined, undefined, () => {});
+          brassRadialTex.wrapS = THREE.ClampToEdgeWrapping;
+          brassRadialTex.wrapT = THREE.ClampToEdgeWrapping;
+          brassRadialTex.center.set(0.5, 0.5);
+          brassRadialTex.anisotropy = 8;
+
+          const brassAnisoMap = makeCanvasTex(512, (ctx, s) => {
+            const cx = s / 2, cy = s / 2, r = s * 0.52;
+            ctx.fillStyle = '#808080';
+            ctx.fillRect(0, 0, s, s);
+            const segments = 64;
+            for (let i = 0; i < segments; i++) {
+              const a0 = (i / segments) * Math.PI * 2;
+              const a1 = ((i + 1) / segments) * Math.PI * 2;
+              const shade = Math.floor(128 + 115 * Math.sin(a0 * 3));
+              ctx.beginPath();
+              ctx.moveTo(cx, cy);
+              ctx.arc(cx, cy, r, a0, a1);
+              ctx.closePath();
+              ctx.fillStyle = `rgb(${shade},${shade},${shade})`;
+              ctx.fill();
+            }
+          });
+          brassAnisoMap.wrapS = THREE.ClampToEdgeWrapping;
+          brassAnisoMap.wrapT = THREE.ClampToEdgeWrapping;
+
+          const brassCerclageMat = new THREE.MeshPhysicalMaterial({
+            color: 0xe6c86e,
+            map: brassRadialTex,
+            bumpMap: brassRadialTex,
+            bumpScale: 0.018,
+            roughnessMap: brassRadialTex,
+            roughness: 0.36,
+            metalness: 0.94,
+            anisotropy: 1.0,
+            anisotropyRotation: 0.0,
+            anisotropyMap: brassAnisoMap,
+            clearcoat: 0.25,
+            clearcoatRoughness: 0.16,
+            envMapIntensity: 1.65
+          });
+
+          const pinionSteelMat = new THREE.MeshPhysicalMaterial({
+            color: 0xd8dee6,
+            metalness: 0.96,
+            roughness: 0.18,
+            clearcoat: 0.3,
+            envMapIntensity: 1.4
+          });
+
+          const matchedWheelNodes = [];
           model.traverse((child) => {
             if (child.isMesh && child.material) {
               const name = (child.name || '') + ' ' + (child.parent ? child.parent.name : '');
@@ -1499,8 +1583,17 @@
                              nameLower.includes('pierre') ||
                              rubyMeshNames.some((n) => name.includes(n));
 
+              if (slotType === 'roues') {
+                if (nameLower.includes('center') || nameLower.includes('centre') || nameLower.includes('wheel') || nameLower.includes('roue')) {
+                  matchedWheelNodes.push(child);
+                }
+              }
+
               if (isRuby) {
                 child.material = rubyMat;
+              } else if (slotType === 'roues') {
+                const isPinion = nameLower.includes('pinion') || nameLower.includes('pignon') || nameLower.includes('arbor');
+                child.material = isPinion ? pinionSteelMat : brassCerclageMat;
               } else {
                 child.material = child.material.clone();
                 if (slotType === 'percages') {
@@ -1523,6 +1616,17 @@
               }
             }
           });
+
+          if (slotType === 'roues' && matchedWheelNodes.length > 0) {
+            const wheelGroup = new THREE.Group();
+            matchedWheelNodes.forEach((n) => {
+              const clone = n.clone();
+              clone.material = brassCerclageMat;
+              wheelGroup.add(clone);
+            });
+            model.clear();
+            model.add(wheelGroup);
+          }
 
           const box = new THREE.Box3().setFromObject(model);
           const size = box.getSize(new THREE.Vector3());
