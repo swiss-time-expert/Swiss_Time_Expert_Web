@@ -773,9 +773,9 @@
             <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
           </div>
         </div>
-        <div class="blender-slot-box" data-demo="roues" data-glb="../flancs-eta6498.glb">
-          <strong>Aperçu 3D interactif — Roues &amp; Pignons</strong>
-          <span>Roue de centre &amp; pignon ETA 6498 — cerclage ../brushed_gears_yellow.jpg</span>
+        <div class="blender-slot-box" data-demo="roues">
+          <strong>Aperçu 3D interactif — Barillet (Faces Externes Cerclées)</strong>
+          <span>Tambour de barillet avec cerclage anisotrope sur les 2 faces externes</span>
         </div>
       </div>
 
@@ -1395,8 +1395,11 @@
             ctx.fillStyle = `rgb(${shade},${shade},${shade})`; ctx.fill();
           }
         });
+        rAniso.wrapS = THREE.ClampToEdgeWrapping;
+        rAniso.wrapT = THREE.ClampToEdgeWrapping;
+        rAniso.center.set(0.5, 0.5);
 
-        const brassMat = new THREE.MeshPhysicalMaterial({
+        const outerFaceMat = new THREE.MeshPhysicalMaterial({
           color: 0xe6c86e,
           map: rTex,
           bumpMap: rTex,
@@ -1410,10 +1413,49 @@
           envMapIntensity: 1.65
         });
 
-        const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.02, 1.02, 0.12, 96), brassMat);
-        g.add(disc);
-        const pinion = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.58, 24), steel);
-        g.add(pinion);
+        const sideEdgeMat = new THREE.MeshStandardMaterial({
+          color: 0xc9a84e,
+          metalness: 0.92,
+          roughness: 0.34
+        });
+
+        const radius = 0.98;
+        const height = 0.34;
+
+        // Fascia laterale del tamburo (senza texture radiale)
+        const drumSide = new THREE.Mesh(
+          new THREE.CylinderGeometry(radius, radius, height, 96, 1, true),
+          sideEdgeMat
+        );
+        g.add(drumSide);
+
+        // 2 facce esterne (superiore e inferiore) con cerclage anisotropo centrato
+        const faceGeo = new THREE.CircleGeometry(radius, 96);
+        faceGeo.rotateX(-Math.PI / 2);
+        const topFace = new THREE.Mesh(faceGeo, outerFaceMat);
+        topFace.position.y = height / 2 + 0.001;
+        g.add(topFace);
+
+        const botFaceGeo = new THREE.CircleGeometry(radius, 96);
+        botFaceGeo.rotateX(Math.PI / 2);
+        const botFace = new THREE.Mesh(botFaceGeo, outerFaceMat);
+        botFace.position.y = -height / 2 - 0.001;
+        g.add(botFace);
+
+        // Dentatura perimetrale discreta del barillet
+        const teethCount = 48;
+        const toothGeo = new THREE.BoxGeometry(0.08, height * 0.92, 0.06);
+        for (let i = 0; i < teethCount; i++) {
+          const ang = (i / teethCount) * Math.PI * 2;
+          const tooth = new THREE.Mesh(toothGeo, sideEdgeMat);
+          tooth.position.set(Math.cos(ang) * (radius + 0.025), 0, Math.sin(ang) * (radius + 0.025));
+          tooth.rotation.y = -ang;
+          g.add(tooth);
+        }
+
+        // Albero / pignone centrale in acciaio
+        const arbor = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, height + 0.42, 32), steel);
+        g.add(arbor);
       } else if (type === 'pivots') {
         const staff = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 1.6, 32), steel); g.add(staff);
         const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.45, 24), steel); p1.position.y = 0.95; g.add(p1);
