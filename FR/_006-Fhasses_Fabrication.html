@@ -793,11 +793,38 @@
       <div class="blender-slot-card">
         <div class="blender-slot-top">
           <div class="blender-slot-title">3D Blender — 2.2 Les Vis (Tête Poli Noir, Fente Anglée &amp; Bleui Thermique)</div>
-          <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="vis">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • Cycle Thermique</span>
+          </div>
         </div>
-        <div class="blender-slot-box" data-demo="vis">
+        <div class="blender-slot-box" data-demo="vis" data-glb="../ETA_6498-1_Movement_parts.glb">
           <strong>Aperçu 3D interactif — Vis &amp; Bleui Thermique</strong>
-          <span>Renseignez <code>data-glb="../votre-modele-vis.glb"</code> pour activer le rendu interactif</span>
+          <span>ETA_6498-1_Movement_parts.glb • rampe de revenu 20 °C → 320 °C</span>
+        </div>
+        <div class="bluing-hud" id="bluing-hud" style="margin-top:10px;padding:10px 12px;border-radius:8px;background:#131c2e;border:1px solid #263652;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:0.84rem;color:#e2e8f0;">
+          <div style="flex:1 1 260px;min-width:220px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-weight:700;">
+              <span>🌡️ Température : <span id="bluing-temp-val" style="color:#ffd43b;">20 °C</span></span>
+              <span id="bluing-phase-label" style="color:#cbd5e1;">Acier poli (brut)</span>
+            </div>
+            <div style="position:relative;height:10px;border-radius:999px;overflow:hidden;background:linear-gradient(90deg,#cbd5e1 0%,#f5e6b3 28%,#d49a2a 48%,#9c4a1a 62%,#6d28d9 74%,#1d4ed8 86%,#0f2a7a 94%,#64748b 100%);border:1px solid #3b4c66;">
+              <div id="bluing-temp-marker" style="position:absolute;top:0;bottom:0;left:0%;width:4px;background:#ffffff;box-shadow:0 0 6px #fff;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:#94a3b8;margin-top:3px;">
+              <span>20 °C</span><span>220 °C paille</span><span>260 °C pourpre</span><span>295 °C bleu</span><span>330 °C gris</span>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex:0 0 auto;">
+            <div style="display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:#0d131f;border:1px solid #3b4c66;">
+              <span style="font-size:1.05rem;">⏱️</span>
+              <div>
+                <div style="font-size:0.68rem;color:#94a3b8;line-height:1;">Temps au four</div>
+                <div id="bluing-timer-val" style="font-weight:800;color:#ffd43b;font-variant-numeric:tabular-nums;">00:00</div>
+              </div>
+            </div>
+            <button type="button" id="bluing-reset-btn" class="slot-toggle-btn">Reset</button>
+          </div>
         </div>
       </div>
 
@@ -1330,6 +1357,34 @@
       return mat;
     }
 
+    function temperColorForCelsius(t) {
+      // Scala realistica dei colori d'ossidazione dell'acciaio al carbonio lucidato
+      const stops = [
+        { temp: 20,  hex: 0xdbe3ee, label: 'Acier poli (brut)' },
+        { temp: 180, hex: 0xd6d9de, label: 'Préchauffage' },
+        { temp: 220, hex: 0xe6d39c, label: 'Jaune paille' },
+        { temp: 240, hex: 0xd4a442, label: 'Jaune brun' },
+        { temp: 260, hex: 0xa65a28, label: 'Brun / Pourpre' },
+        { temp: 275, hex: 0x6b2f94, label: 'Violet' },
+        { temp: 295, hex: 0x1642a8, label: 'Bleu roi (bleuage idéal ~295 °C)' },
+        { temp: 310, hex: 0x1e66b8, label: 'Bleu clair (limite haute)' },
+        { temp: 330, hex: 0x6d7d91, label: 'Gris bleu (surchauffé)' }
+      ];
+      const clamped = Math.max(20, Math.min(330, t));
+      let c = new THREE.Color(stops[0].hex);
+      let label = stops[0].label;
+      for (let i = 0; i < stops.length - 1; i++) {
+        const a = stops[i], b = stops[i + 1];
+        if (clamped >= a.temp && clamped <= b.temp) {
+          const f = (clamped - a.temp) / (b.temp - a.temp);
+          c = new THREE.Color(a.hex).lerp(new THREE.Color(b.hex), f);
+          label = f < 0.5 ? a.label : b.label;
+          break;
+        }
+      }
+      return { color: c, label };
+    }
+
     function buildPiece(type) {
       const g = new THREE.Group();
       const steel = new THREE.MeshStandardMaterial({ color: 0xd9dee6, metalness: 0.92, roughness: 0.22 });
@@ -1369,13 +1424,21 @@
         const disk = new THREE.Mesh(diskGeo, mirrorSteel);
         g.add(disk);
       } else if (type === 'vis') {
-        const blued = new THREE.MeshPhysicalMaterial({ color: 0x1d4ed8, metalness: 0.92, roughness: 0.12, clearcoat: 0.8 });
-        const head = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.26, 48), blued);
+        const blued = new THREE.MeshPhysicalMaterial({
+          color: 0xdbe3ee,
+          metalness: 0.95,
+          roughness: 0.10,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.05,
+          envMapIntensity: 1.65
+        });
+        const head = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.26, 64), blued);
         head.position.y = 0.55; g.add(head);
-        const slot = new THREE.Mesh(new THREE.BoxGeometry(1.28, 0.14, 0.14), new THREE.MeshStandardMaterial({ color: 0x0b1120, metalness: 0.5, roughness: 0.6 }));
+        const slot = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.11, 0.12), new THREE.MeshStandardMaterial({ color: 0x090d16, metalness: 0.35, roughness: 0.7 }));
         slot.position.y = 0.64; g.add(slot);
-        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 1.15, 32), blued);
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 1.15, 48), blued);
         stem.position.y = -0.12; g.add(stem);
+        g.userData.bluingMat = blued;
       } else if (type === 'roues') {
         const rLoader = new THREE.TextureLoader();
         const rTex = rLoader.load('../brushed_gears_yellow.jpg', undefined, undefined, () => {});
@@ -1612,6 +1675,15 @@
           });
 
           const matchedWheelNodes = [];
+          const matchedScrewNodes = [];
+          const screwBluingMat = new THREE.MeshPhysicalMaterial({
+            color: 0xdbe3ee,
+            metalness: 0.95,
+            roughness: 0.10,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.05,
+            envMapIntensity: 1.75
+          });
           model.traverse((child) => {
             if (child.isMesh && child.material) {
               const name = (child.name || '') + ' ' + (child.parent ? child.parent.name : '');
@@ -1647,8 +1719,16 @@
                 }
               }
 
+              if (slotType === 'vis') {
+                if (nameLower.includes('screw') || nameLower.includes('vis') || nameLower.includes('5425') || nameLower.includes('5445') || nameLower.includes('5105') || nameLower.includes('5415')) {
+                  matchedScrewNodes.push(child);
+                }
+              }
+
               if (isRuby) {
                 child.material = rubyMat;
+              } else if (slotType === 'vis') {
+                child.material = screwBluingMat;
               } else if (slotType === 'roues') {
                 const isPinion =
                   nameLower.includes('pinion') ||
@@ -1734,6 +1814,33 @@
             const fallbackBarrel = buildPiece('roues');
             model.clear();
             model.add(fallbackBarrel);
+          } else if (slotType === 'vis') {
+            if (matchedScrewNodes.length > 0) {
+              // Sceglie la vite più grande/leggibile del movimento per mostrarla bene in primo piano
+              let bestScrew = matchedScrewNodes[0];
+              let bestSpan = 0;
+              matchedScrewNodes.forEach((sn) => {
+                const sb = new THREE.Box3().setFromObject(sn);
+                const ss = sb.getSize(new THREE.Vector3());
+                const span = Math.max(ss.x, ss.y, ss.z);
+                if (span > bestSpan) {
+                  bestSpan = span;
+                  bestScrew = sn;
+                }
+              });
+              const screwClone = bestScrew.clone();
+              screwClone.traverse((sub) => {
+                if (sub.isMesh) sub.material = screwBluingMat;
+              });
+              model.clear();
+              model.add(screwClone);
+              targetGroup.userData.bluingMat = screwBluingMat;
+            } else {
+              const fallbackScrew = buildPiece('vis');
+              model.clear();
+              model.add(fallbackScrew);
+              targetGroup.userData.bluingMat = fallbackScrew.userData.bluingMat;
+            }
           }
 
           const box = new THREE.Box3().setFromObject(model);
@@ -1750,6 +1857,8 @@
           camera.far = 200;
           if (slotType === 'roues') {
             camera.position.set(0.0, 1.55, 2.85);
+          } else if (slotType === 'vis') {
+            camera.position.set(1.35, 1.15, 2.15);
           } else {
             // Inquadratura più radente per evidenziare i fianchi (flancs)
             camera.position.set(1.55, 0.42, 1.85);
@@ -1885,9 +1994,37 @@
         });
       });
 
+      let bluingStartMs = performance.now();
+      const tempValEl = document.getElementById('bluing-temp-val');
+      const phaseLabelEl = document.getElementById('bluing-phase-label');
+      const markerEl = document.getElementById('bluing-temp-marker');
+      const timerEl = document.getElementById('bluing-timer-val');
+      const resetBtn = document.getElementById('bluing-reset-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          bluingStartMs = performance.now();
+        });
+      }
+
       function loop() {
         requestAnimationFrame(loop);
+        const elapsedSec = ((performance.now() - bluingStartMs) / 1000) % 24;
+        const progress = Math.min(1, elapsedSec / 20); // 20s reali di animazione -> 00:00..04:00 simulati al forno
+        const currentTemp = 20 + progress * 310;       // 20 °C -> 330 °C
+        const simTotalSec = Math.round(progress * 240);
+        const mm = String(Math.floor(simTotalSec / 60)).padStart(2, '0');
+        const ss = String(simTotalSec % 60).padStart(2, '0');
+        const temper = temperColorForCelsius(currentTemp);
+
+        if (tempValEl) tempValEl.textContent = `${Math.round(currentTemp)} °C`;
+        if (phaseLabelEl) phaseLabelEl.textContent = temper.label;
+        if (markerEl) markerEl.style.left = `${Math.min(98, progress * 100)}%`;
+        if (timerEl) timerEl.textContent = `${mm}:${ss}`;
+
         entries.forEach((entry) => {
+          if (entry.type === 'vis' && entry.piece.userData.bluingMat) {
+            entry.piece.userData.bluingMat.color.copy(temper.color);
+          }
           if (entry.autoRotate) {
             entry.piece.rotation.y += 0.009;
           }
