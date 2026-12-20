@@ -1626,14 +1626,23 @@
                              rubyMeshNames.some((n) => name.includes(n));
 
               if (slotType === 'roues') {
-                if (
+                const isBridgeOrFastener =
+                  nameLower.includes('bridge') ||
+                  nameLower.includes('pont') ||
+                  nameLower.includes('105') ||
+                  nameLower.includes('screw') ||
+                  nameLower.includes('vis') ||
+                  nameLower.includes('5415') ||
+                  nameLower.includes('5105') ||
+                  nameLower.includes('click') ||
+                  nameLower.includes('cliquet');
+                const isBarrelPart =
                   nameLower.includes('barrel') ||
                   nameLower.includes('barillet') ||
                   nameLower.includes('180') ||
                   nameLower.includes('195') ||
-                  nameLower.includes('415') ||
-                  nameLower.includes('3475')
-                ) {
+                  nameLower.includes('3475');
+                if (isBarrelPart && !isBridgeOrFastener) {
                   matchedWheelNodes.push(child);
                 }
               }
