@@ -1684,6 +1684,7 @@
 
           if (slotType === 'roues' && matchedWheelNodes.length > 0) {
             const wheelGroup = new THREE.Group();
+            const rawMeshes = [];
             matchedWheelNodes.forEach((n) => {
               const clone = n.clone();
               clone.traverse((sub) => {
@@ -1700,10 +1701,32 @@
                     fullName.includes('square') ||
                     fullName.includes('carre');
                   sub.material = isSteelPart ? pinionSteelMat : brassCerclageMat;
+                  rawMeshes.push(sub);
                 }
               });
               wheelGroup.add(clone);
             });
+
+            // Euristica geometrica di sicurezza: se il GLB ha l'albero/quadro fuso o senza nome "195/arbor",
+            // verifica la dimensione radiale di ciascuna mesh rispetto al gruppo
+            wheelGroup.updateMatrixWorld(true);
+            const groupBox = new THREE.Box3().setFromObject(wheelGroup);
+            const groupSize = groupBox.getSize(new THREE.Vector3());
+            const groupCenter = groupBox.getCenter(new THREE.Vector3());
+            const maxSpan = Math.max(groupSize.x, groupSize.y, groupSize.z) || 1;
+
+            rawMeshes.forEach((m) => {
+              if (m.material === pinionSteelMat) return;
+              const mBox = new THREE.Box3().setFromObject(m);
+              const mSize = mBox.getSize(new THREE.Vector3());
+              const mCenter = mBox.getCenter(new THREE.Vector3());
+              const radialDist = Math.hypot(mCenter.x - groupCenter.x, mCenter.z - groupCenter.z);
+              const mSpan = Math.max(mSize.x, mSize.z);
+              if (mSpan < maxSpan * 0.28 && radialDist < maxSpan * 0.18) {
+                m.material = pinionSteelMat;
+              }
+            });
+
             model.clear();
             model.add(wheelGroup);
           } else if (slotType === 'roues') {
