@@ -740,11 +740,14 @@
       <div class="blender-slot-card">
         <div class="blender-slot-top">
           <div class="blender-slot-title">3D Blender — 1.4 Finition des Perçages (Moulures Diamantées &amp; Noyures)</div>
-          <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="percages">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          </div>
         </div>
-        <div class="blender-slot-box" data-demo="percages">
+        <div class="blender-slot-box" data-demo="percages" data-glb="../flancs-eta6498.glb">
           <strong>Aperçu 3D interactif — Perçages &amp; Moulures</strong>
-          <span>Renseignez <code>data-glb="../votre-modele-percages.glb"</code> pour activer le rendu interactif</span>
+          <span>Modèle platine &amp; ponts ETA 6498 — rubis rouges, moulures &amp; perlage</span>
         </div>
       </div>
 
@@ -1263,7 +1266,16 @@
       const ruby = new THREE.MeshPhysicalMaterial({ color: 0xd61c2e, metalness: 0.05, roughness: 0.12, transmission: 0.45, thickness: 0.4 });
 
       if (type === 'perlage') {
-        const m = new THREE.MeshStandardMaterial({ map: texPerlage(), metalness: 0.88, roughness: 0.26 });
+        const perlageLoader = new THREE.TextureLoader();
+        const pTex = perlageLoader.load('../round_brushed.jpg', undefined, undefined, () => {
+          m.map = texPerlage();
+          m.needsUpdate = true;
+        });
+        pTex.wrapS = THREE.RepeatWrapping;
+        pTex.wrapT = THREE.RepeatWrapping;
+        pTex.repeat.set(1.5, 1.5);
+        pTex.anisotropy = 4;
+        const m = new THREE.MeshStandardMaterial({ map: pTex, bumpMap: pTex, bumpScale: 0.004, metalness: 0.86, roughness: 0.26 });
         g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.2, 64), m));
       } else if (type === 'cotes') {
         const m = new THREE.MeshStandardMaterial({ map: texCotes(), metalness: 0.9, roughness: 0.2 });
@@ -1372,24 +1384,29 @@
 
     const gltfLoader = new GLTFLoader();
 
-    function loadGlbIntoGroup(url, targetGroup, camera, controls) {
+    function loadGlbIntoGroup(url, targetGroup, camera, controls, slotType = 'flancs') {
+      const texLoader = new THREE.TextureLoader();
       const satinTex = texTraitTire();
       satinTex.repeat.set(3, 3);
+      const perlageRealTex = texLoader.load('../round_brushed.jpg', undefined, undefined, () => {});
+      perlageRealTex.wrapS = THREE.RepeatWrapping;
+      perlageRealTex.wrapT = THREE.RepeatWrapping;
+      perlageRealTex.repeat.set(2, 2);
+      perlageRealTex.anisotropy = 4;
 
       gltfLoader.load(
         url,
         (gltf) => {
           const model = gltf.scene;
           const rubyMat = new THREE.MeshPhysicalMaterial({
-            color: 0xc2183b,
-            emissive: 0x3a0410,
-            emissiveIntensity: 0.25,
-            metalness: 0.05,
+            color: 0xd90429,
+            emissive: 0x4a0412,
+            emissiveIntensity: 0.35,
+            metalness: 0.1,
             roughness: 0.08,
-            transmission: 0.35,
-            thickness: 0.3,
             clearcoat: 1.0,
-            clearcoatRoughness: 0.05,
+            clearcoatRoughness: 0.04,
+            reflectivity: 0.95,
             side: THREE.DoubleSide
           });
 
@@ -1410,20 +1427,35 @@
             if (child.isMesh && child.material) {
               const name = (child.name || '') + ' ' + (child.parent ? child.parent.name : '');
               const matName = child.material.name || '';
+              const nameLower = name.toLowerCase();
               const isRuby = matName.toLowerCase().includes('rubin') ||
+                             matName.toLowerCase().includes('ruby') ||
+                             nameLower.includes('rubin') ||
+                             nameLower.includes('ruby') ||
+                             nameLower.includes('jewel') ||
+                             nameLower.includes('pierre') ||
                              rubyMeshNames.some((n) => name.includes(n));
 
               if (isRuby) {
                 child.material = rubyMat;
               } else {
                 child.material = child.material.clone();
-                if (!child.material.bumpMap) {
-                  child.material.bumpMap = satinTex;
-                  child.material.bumpScale = 0.006;
+                if (slotType === 'percages') {
+                  child.material.map = perlageRealTex;
+                  child.material.bumpMap = perlageRealTex;
+                  child.material.bumpScale = 0.005;
+                  child.material.roughness = 0.30;
+                  child.material.metalness = 0.85;
+                  child.material.envMapIntensity = 1.2;
+                } else {
+                  if (!child.material.bumpMap) {
+                    child.material.bumpMap = satinTex;
+                    child.material.bumpScale = 0.006;
+                  }
+                  child.material.roughness = Math.min(0.45, Math.max(0.28, child.material.roughness || 0.36));
+                  child.material.metalness = 0.92;
+                  child.material.envMapIntensity = 1.25;
                 }
-                child.material.roughness = Math.min(0.45, Math.max(0.28, child.material.roughness || 0.36));
-                child.material.metalness = 0.92;
-                child.material.envMapIntensity = 1.25;
                 child.material.needsUpdate = true;
               }
             }
@@ -1522,7 +1554,7 @@
           piece = new THREE.Group();
           piece.rotation.z = -Math.PI / 6;
           scene.add(piece);
-          loadGlbIntoGroup(container.dataset.glb, piece, camera, controls);
+          loadGlbIntoGroup(container.dataset.glb, piece, camera, controls, type);
         } else {
           piece = buildPiece(type);
           scene.add(piece);
