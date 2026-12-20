@@ -1720,142 +1720,8 @@
         url,
         (gltf) => {
           const model = gltf.scene;
-          const rubyMat = new THREE.MeshPhysicalMaterial({
-            color: 0xd90429,
-            emissive: 0x4a0412,
-            emissiveIntensity: 0.35,
-            metalness: 0.1,
-            roughness: 0.08,
-            clearcoat: 1.0,
-            clearcoatRoughness: 0.04,
-            reflectivity: 0.95,
-            side: THREE.DoubleSide
-          });
 
-          // Nel modello ETA 6498 le mesh con nomi __Imported1 su Barrel bridge / Train wheel bridge
-          // o __Imported1..5 su Main Plate sono i rubini; le riconosciamo per nome o dimensioni ridotte.
-          const rubyMeshNames = [
-            '105M Barrel bridge-1__Imported1',
-            '110 Train wheel bridge-1__Imported1',
-            '110 Train wheel bridge-1__Imported3',
-            '110 Train wheel bridge-1__Imported4',
-            'mesh4494_mesh',
-            'mesh1953_mesh',
-            'mesh1963_mesh',
-            'mesh1973_mesh'
-          ];
-
-          const brassRadialTex = texLoader.load('../brushed_gears_yellow.jpg', undefined, undefined, () => {});
-          brassRadialTex.wrapS = THREE.ClampToEdgeWrapping;
-          brassRadialTex.wrapT = THREE.ClampToEdgeWrapping;
-          brassRadialTex.center.set(0.5, 0.5);
-          brassRadialTex.anisotropy = 8;
-
-          const brassAnisoMap = makeCanvasTex(512, (ctx, s) => {
-            const cx = s / 2, cy = s / 2, r = s * 0.52;
-            ctx.fillStyle = '#808080';
-            ctx.fillRect(0, 0, s, s);
-            const segments = 128;
-            for (let i = 0; i < segments; i++) {
-              const a0 = (i / segments) * Math.PI * 2;
-              const a1 = ((i + 1) / segments) * Math.PI * 2;
-              const shade = Math.floor(128 + 26 * Math.sin(a0 * 2));
-              ctx.beginPath();
-              ctx.moveTo(cx, cy);
-              ctx.arc(cx, cy, r, a0, a1);
-              ctx.closePath();
-              ctx.fillStyle = `rgb(${shade},${shade},${shade})`;
-              ctx.fill();
-            }
-          });
-          brassAnisoMap.wrapS = THREE.ClampToEdgeWrapping;
-          brassAnisoMap.wrapT = THREE.ClampToEdgeWrapping;
-
-          const brassCerclageMat = new THREE.MeshPhysicalMaterial({
-            color: 0xdec474,
-            map: brassRadialTex,
-            bumpMap: brassRadialTex,
-            bumpScale: 0.0025,
-            roughness: 0.38,
-            metalness: 0.93,
-            anisotropy: 0.18,
-            anisotropyRotation: 0.0,
-            anisotropyMap: brassAnisoMap,
-            clearcoat: 0.08,
-            clearcoatRoughness: 0.32,
-            envMapIntensity: 1.1
-          });
-
-          const pinionSteelMat = new THREE.MeshPhysicalMaterial({
-            color: 0xd8dee6,
-            metalness: 0.96,
-            roughness: 0.18,
-            clearcoat: 0.3,
-            envMapIntensity: 1.4
-          });
-
-          const matchedWheelNodes = [];
-          const matchedScrewNodes = [];
-          const screwBluingMat = new THREE.MeshPhysicalMaterial({
-            color: 0xeaf0f6,
-            metalness: 0.88,
-            roughness: 0.14,
-            clearcoat: 1.0,
-            clearcoatRoughness: 0.06,
-            envMapIntensity: 2.35
-          });
-          model.traverse((child) => {
-            if (child.isMesh && child.material) {
-              const name = (child.name || '') + ' ' + (child.parent ? child.parent.name : '');
-              const matName = child.material.name || '';
-              const nameLower = name.toLowerCase();
-              const isRuby = matName.toLowerCase().includes('rubin') ||
-                             matName.toLowerCase().includes('ruby') ||
-                             nameLower.includes('rubin') ||
-                             nameLower.includes('ruby') ||
-                             nameLower.includes('jewel') ||
-                             nameLower.includes('pierre') ||
-                             rubyMeshNames.some((n) => name.includes(n));
-
-              if (slotType === 'roues') {
-                const isBridgeOrFastener =
-                  nameLower.includes('bridge') ||
-                  nameLower.includes('pont') ||
-                  nameLower.includes('105') ||
-                  nameLower.includes('screw') ||
-                  nameLower.includes('vis') ||
-                  nameLower.includes('5415') ||
-                  nameLower.includes('5105') ||
-                  nameLower.includes('click') ||
-                  nameLower.includes('cliquet');
-                const isBarrelPart =
-                  nameLower.includes('barrel') ||
-                  nameLower.includes('barillet') ||
-                  nameLower.includes('180') ||
-                  nameLower.includes('195') ||
-                  nameLower.includes('3475');
-                if (isBarrelPart && !isBridgeOrFastener) {
-                  matchedWheelNodes.push(child);
-                }
-              }
-
-              if (slotType === 'vis') {
-                const isStandardScrew =
-                  (nameLower.includes('screw') || nameLower.includes('vis') || nameLower.includes('5425') || nameLower.includes('5445') || nameLower.includes('5105')) &&
-                  !nameLower.includes('pinion') &&
-                  !nameLower.includes('pignon') &&
-                  !nameLower.includes('barrel') &&
-                  !nameLower.includes('5415') &&
-                  !nameLower.includes('click');
-                if (isStandardScrew) {
-                  matchedScrewNodes.push(child);
-                }
-              }
-
-              if (isRuby) {
-                child.material = rubyMat;
-              } else if (slotType === 'vis') {
-            // 1. Applica il materiale termico alla vite reale esportata da Blender (testa e fente originali)
+          if (slotType === 'vis') {
             const realScrewBluing = new THREE.MeshPhysicalMaterial({
               color: 0xeaf0f6,
               metalness: 0.92,
@@ -1876,7 +1742,6 @@
               envMapIntensity: 0.45
             });
 
-            // Appiattisce la gerarchia del GLB evitando trasformazioni nidificate
             const rawMeshes = [];
             model.updateMatrixWorld(true);
             model.traverse((child) => {
@@ -1895,7 +1760,6 @@
             const rawCenter = rawBox.getCenter(new THREE.Vector3());
             headGroup.position.sub(rawCenter);
 
-            // Allinea la testa reale (asse Z -> Y) e misura il Box3 esatto
             const headAligned = new THREE.Group();
             headAligned.add(headGroup);
             if (rawSize.z >= rawSize.x && rawSize.z >= rawSize.y) {
@@ -1955,10 +1819,9 @@
               realScrewBluing
             );
 
-            // Il filetto sale fino a filo del sottotesta (niente tratto liscio scoperto)
             const headBoxScaled = new THREE.Box3().setFromObject(headAligned);
             const headSizeScaled = headBoxScaled.getSize(new THREE.Vector3());
-            const overlap = headSizeScaled.y * 0.04;
+            const overlap = headSizeScaled.y * 0.06;
             const threadTopY = headBoxScaled.min.y + overlap;
 
             threadMesh.position.y = threadTopY - threadH / 2;
@@ -1969,7 +1832,6 @@
             screwAssembly.add(coreMesh);
             screwAssembly.add(tipMesh);
 
-            // Ricentra l'insieme testa + filetto sul baricentro reale
             screwAssembly.updateMatrixWorld(true);
             const asmCenter = new THREE.Box3().setFromObject(screwAssembly).getCenter(new THREE.Vector3());
             screwAssembly.position.sub(asmCenter);
@@ -1979,6 +1841,200 @@
 
             targetGroup.userData.bluingMat = realScrewBluing;
             targetGroup.userData.slotBluingMat = threadCoreMat;
+          } else {
+            const rubyMat = new THREE.MeshPhysicalMaterial({
+              color: 0xd90429,
+              emissive: 0x4a0412,
+              emissiveIntensity: 0.35,
+              metalness: 0.1,
+              roughness: 0.08,
+              clearcoat: 1.0,
+              clearcoatRoughness: 0.04,
+              reflectivity: 0.95,
+              side: THREE.DoubleSide
+            });
+
+            const rubyMeshNames = [
+              '105M Barrel bridge-1__Imported1',
+              '110 Train wheel bridge-1__Imported1',
+              '110 Train wheel bridge-1__Imported3',
+              '110 Train wheel bridge-1__Imported4',
+              'mesh4494_mesh',
+              'mesh1953_mesh',
+              'mesh1963_mesh',
+              'mesh1973_mesh'
+            ];
+
+            const brassRadialTex = texLoader.load('../brushed_gears_yellow.jpg', undefined, undefined, () => {});
+            brassRadialTex.wrapS = THREE.ClampToEdgeWrapping;
+            brassRadialTex.wrapT = THREE.ClampToEdgeWrapping;
+            brassRadialTex.center.set(0.5, 0.5);
+            brassRadialTex.anisotropy = 8;
+
+            const brassAnisoMap = makeCanvasTex(512, (ctx, s) => {
+              const cx = s / 2, cy = s / 2, r = s * 0.52;
+              ctx.fillStyle = '#808080';
+              ctx.fillRect(0, 0, s, s);
+              const segments = 128;
+              for (let i = 0; i < segments; i++) {
+                const a0 = (i / segments) * Math.PI * 2;
+                const a1 = ((i + 1) / segments) * Math.PI * 2;
+                const shade = Math.floor(128 + 26 * Math.sin(a0 * 2));
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, r, a0, a1);
+                ctx.closePath();
+                ctx.fillStyle = `rgb(${shade},${shade},${shade})`;
+                ctx.fill();
+              }
+            });
+            brassAnisoMap.wrapS = THREE.ClampToEdgeWrapping;
+            brassAnisoMap.wrapT = THREE.ClampToEdgeWrapping;
+
+            const brassCerclageMat = new THREE.MeshPhysicalMaterial({
+              color: 0xdec474,
+              map: brassRadialTex,
+              bumpMap: brassRadialTex,
+              bumpScale: 0.0025,
+              roughness: 0.38,
+              metalness: 0.93,
+              anisotropy: 0.18,
+              anisotropyRotation: 0.0,
+              anisotropyMap: brassAnisoMap,
+              clearcoat: 0.08,
+              clearcoatRoughness: 0.32,
+              envMapIntensity: 1.1
+            });
+
+            const pinionSteelMat = new THREE.MeshPhysicalMaterial({
+              color: 0xd8dee6,
+              metalness: 0.96,
+              roughness: 0.18,
+              clearcoat: 0.3,
+              envMapIntensity: 1.4
+            });
+
+            const matchedWheelNodes = [];
+            model.traverse((child) => {
+              if (child.isMesh && child.material) {
+                const name = (child.name || '') + ' ' + (child.parent ? child.parent.name : '');
+                const matName = child.material.name || '';
+                const nameLower = name.toLowerCase();
+                const isRuby = matName.toLowerCase().includes('rubin') ||
+                               matName.toLowerCase().includes('ruby') ||
+                               nameLower.includes('rubin') ||
+                               nameLower.includes('ruby') ||
+                               nameLower.includes('jewel') ||
+                               nameLower.includes('pierre') ||
+                               rubyMeshNames.some((n) => name.includes(n));
+
+                if (slotType === 'roues') {
+                  const isBridgeOrFastener =
+                    nameLower.includes('bridge') ||
+                    nameLower.includes('pont') ||
+                    nameLower.includes('105') ||
+                    nameLower.includes('screw') ||
+                    nameLower.includes('vis') ||
+                    nameLower.includes('5415') ||
+                    nameLower.includes('5105') ||
+                    nameLower.includes('click') ||
+                    nameLower.includes('cliquet');
+                  const isBarrelPart =
+                    nameLower.includes('barrel') ||
+                    nameLower.includes('barillet') ||
+                    nameLower.includes('180') ||
+                    nameLower.includes('195') ||
+                    nameLower.includes('3475');
+                  if (isBarrelPart && !isBridgeOrFastener) {
+                    matchedWheelNodes.push(child);
+                  }
+                }
+
+                if (isRuby) {
+                  child.material = rubyMat;
+                } else if (slotType === 'roues') {
+                  const isPinion =
+                    nameLower.includes('pinion') ||
+                    nameLower.includes('pignon') ||
+                    nameLower.includes('arbor') ||
+                    nameLower.includes('arbre') ||
+                    nameLower.includes('195') ||
+                    nameLower.includes('square') ||
+                    nameLower.includes('carre');
+                  child.material = isPinion ? pinionSteelMat : brassCerclageMat;
+                } else {
+                  child.material = child.material.clone();
+                  if (slotType === 'percages') {
+                    child.material.map = perlageRealTex;
+                    child.material.bumpMap = perlageRealTex;
+                    child.material.bumpScale = 0.005;
+                    child.material.roughness = 0.30;
+                    child.material.metalness = 0.85;
+                    child.material.envMapIntensity = 1.2;
+                  } else {
+                    if (!child.material.bumpMap) {
+                      child.material.bumpMap = satinTex;
+                      child.material.bumpScale = 0.006;
+                    }
+                    child.material.roughness = Math.min(0.45, Math.max(0.28, child.material.roughness || 0.36));
+                    child.material.metalness = 0.92;
+                    child.material.envMapIntensity = 1.25;
+                  }
+                  child.material.needsUpdate = true;
+                }
+              }
+            });
+
+            if (slotType === 'roues' && matchedWheelNodes.length > 0) {
+              const wheelGroup = new THREE.Group();
+              const rawMeshes = [];
+              matchedWheelNodes.forEach((n) => {
+                const clone = n.clone();
+                clone.traverse((sub) => {
+                  if (sub.isMesh) {
+                    const subName = (sub.name || '').toLowerCase();
+                    const parentName = (sub.parent ? sub.parent.name : '').toLowerCase();
+                    const fullName = subName + ' ' + parentName;
+                    const isSteelPart =
+                      fullName.includes('arbor') ||
+                      fullName.includes('arbre') ||
+                      fullName.includes('pinion') ||
+                      fullName.includes('pignon') ||
+                      fullName.includes('195') ||
+                      fullName.includes('square') ||
+                      fullName.includes('carre');
+                    sub.material = isSteelPart ? pinionSteelMat : brassCerclageMat;
+                    rawMeshes.push(sub);
+                  }
+                });
+                wheelGroup.add(clone);
+              });
+
+              wheelGroup.updateMatrixWorld(true);
+              const groupBox = new THREE.Box3().setFromObject(wheelGroup);
+              const groupSize = groupBox.getSize(new THREE.Vector3());
+              const groupCenter = groupBox.getCenter(new THREE.Vector3());
+              const maxSpan = Math.max(groupSize.x, groupSize.y, groupSize.z) || 1;
+
+              rawMeshes.forEach((m) => {
+                if (m.material === pinionSteelMat) return;
+                const mBox = new THREE.Box3().setFromObject(m);
+                const mSize = mBox.getSize(new THREE.Vector3());
+                const mCenter = mBox.getCenter(new THREE.Vector3());
+                const radialDist = Math.hypot(mCenter.x - groupCenter.x, mCenter.z - groupCenter.z);
+                const mSpan = Math.max(mSize.x, mSize.z);
+                if (mSpan < maxSpan * 0.28 && radialDist < maxSpan * 0.18) {
+                  m.material = pinionSteelMat;
+                }
+              });
+
+              model.clear();
+              model.add(wheelGroup);
+            } else if (slotType === 'roues') {
+              const fallbackBarrel = buildPiece('roues');
+              model.clear();
+              model.add(fallbackBarrel);
+            }
           }
 
           const box = new THREE.Box3().setFromObject(model);
@@ -1998,7 +2054,6 @@
           } else if (slotType === 'vis') {
             camera.position.set(1.45, 1.25, 2.75);
           } else {
-            // Inquadratura più radente per evidenziare i fianchi (flancs)
             camera.position.set(1.55, 0.42, 1.85);
           }
           camera.updateProjectionMatrix();
