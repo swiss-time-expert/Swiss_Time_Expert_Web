@@ -1409,8 +1409,46 @@
         const bridge = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.2, 1.1), m);
         g.add(bridge);
       } else if (type === 'soleillage') {
-        const m = new THREE.MeshStandardMaterial({ map: texSoleillage(), metalness: 0.92, roughness: 0.22 });
-        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.18, 64), m));
+        const sLoader = new THREE.TextureLoader();
+        const sTex = sLoader.load('../brushed_gears.jpg', undefined, undefined, () => {});
+        sTex.wrapS = THREE.ClampToEdgeWrapping;
+        sTex.wrapT = THREE.ClampToEdgeWrapping;
+        sTex.anisotropy = 8;
+
+        const drumMat = new THREE.MeshPhysicalMaterial({
+          color: 0xe2e8f0,
+          map: sTex,
+          bumpMap: sTex,
+          bumpScale: 0.004,
+          metalness: 0.93,
+          roughness: 0.28,
+          clearcoat: 0.18,
+          clearcoatRoughness: 0.22,
+          envMapIntensity: 1.35
+        });
+
+        const fakeBarrel = new THREE.Group();
+        const r = 1.08;
+        const h = 0.24;
+
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), drumMat);
+        fakeBarrel.add(body);
+
+        // Micro-denti decorativi per richiamare la silhouette di un bariletto senza usare il GLB ETA
+        const teeth = 48;
+        const toothGeo = new THREE.BoxGeometry(0.045, h * 0.72, 0.035);
+        for (let i = 0; i < teeth; i++) {
+          const a = (i / teeth) * Math.PI * 2;
+          const t = new THREE.Mesh(toothGeo, steel);
+          t.position.set(Math.cos(a) * (r + 0.015), 0, Math.sin(a) * (r + 0.015));
+          t.rotation.y = -a;
+          fakeBarrel.add(t);
+        }
+
+        const arbor = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, h + 0.28, 32), steel);
+        fakeBarrel.add(arbor);
+
+        g.add(fakeBarrel);
       } else if (type === 'colimaconnage') {
         const m = new THREE.MeshStandardMaterial({ map: texColimaconnage(), metalness: 0.9, roughness: 0.25 });
         g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.2, 64), m));
