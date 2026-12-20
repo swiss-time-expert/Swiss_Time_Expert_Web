@@ -569,7 +569,7 @@
           <div class="blender-slot-title">3D Blender — 1.1 Les Flancs (Dressage &amp; Satinage Latéral)</div>
           <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
         </div>
-        <div class="blender-slot-box" data-demo="flancs">
+        <div class="blender-slot-box" data-demo="flancs" data-glb="../flancs-eta6498.glb">
           <strong>Aperçu 3D interactif — Les Flancs</strong>
           <span>Renseignez <code>data-glb="../votre-modele-flancs.glb"</code> pour activer le rendu interactif</span>
         </div>
@@ -1050,6 +1050,7 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
     function makeCanvasTex(size, drawFn) {
       const c = document.createElement('canvas');
@@ -1216,6 +1217,37 @@
       return g;
     }
 
+    const gltfLoader = new GLTFLoader();
+
+    function loadGlbIntoGroup(url, targetGroup, camera, controls) {
+      gltfLoader.load(
+        url,
+        (gltf) => {
+          const model = gltf.scene;
+          const box = new THREE.Box3().setFromObject(model);
+          const size = box.getSize(new THREE.Vector3());
+          const center = box.getCenter(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+          const scale = 2.0 / maxDim;
+
+          model.scale.setScalar(scale);
+          model.position.sub(center.multiplyScalar(scale));
+          targetGroup.add(model);
+
+          camera.near = 0.005;
+          camera.far = 200;
+          camera.position.set(0, 1.1, 2.8);
+          camera.updateProjectionMatrix();
+          controls.minDistance = 0.6;
+          controls.maxDistance = 8.0;
+          controls.target.set(0, 0, 0);
+          controls.update();
+        },
+        undefined,
+        (err) => console.error('GLB load error:', url, err)
+      );
+    }
+
     const demoSlots = [...document.querySelectorAll('.blender-slot-box[data-demo]')];
     if (demoSlots.length > 0) {
       const entries = [];
@@ -1245,12 +1277,29 @@
         const rim = new THREE.DirectionalLight(0x93c5fd, 1.4);
         rim.position.set(-4, 2, -3); scene.add(rim);
 
-        const piece = buildPiece(type);
-        scene.add(piece);
-
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
         controls.enableZoom = true;
+        controls.minDistance = 0.8;
+        controls.maxDistance = 8.0;
+
+        // Evita lo zoom dell'intera pagina durante il pinch-to-zoom sul touchpad
+        renderer.domElement.addEventListener('wheel', (e) => {
+          if (e.ctrlKey) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+
+        let piece;
+        if (container.dataset.glb) {
+          piece = new THREE.Group();
+          piece.rotation.z = -Math.PI / 6;
+          scene.add(piece);
+          loadGlbIntoGroup(container.dataset.glb, piece, camera, controls);
+        } else {
+          piece = buildPiece(type);
+          scene.add(piece);
+        }
 
         entries.push({ scene, camera, renderer, controls, piece, container });
       });
