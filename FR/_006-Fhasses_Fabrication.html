@@ -1280,76 +1280,34 @@
         const oct = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.12, 0.22, 8), m);
         g.add(oct);
       } else if (type === 'polinoir') {
-        // Piastra / ponte da poli noir (es. ponte di tourbillon o contrepivot) con smusso lucido e riflesso ottico
-        const shape = new THREE.Shape();
-        shape.moveTo(-0.95, -0.45);
-        shape.lineTo(0.85, -0.45);
-        shape.quadraticCurveTo(1.08, -0.45, 1.08, -0.22);
-        shape.lineTo(1.08, 0.22);
-        shape.quadraticCurveTo(1.08, 0.45, 0.85, 0.45);
-        shape.lineTo(-0.95, 0.45);
-        shape.quadraticCurveTo(-1.12, 0.45, -1.12, 0.22);
-        shape.lineTo(-1.12, -0.22);
-        shape.quadraticCurveTo(-1.12, -0.45, -0.95, -0.45);
-
-        const geo = new THREE.ExtrudeGeometry(shape, {
-          depth: 0.12,
-          bevelEnabled: true,
-          bevelSegments: 4,
-          steps: 1,
-          bevelSize: 0.03,
-          bevelThickness: 0.03
-        });
-        geo.rotateX(-Math.PI / 2);
-        geo.center();
-
-        // Superficie speculare scura (effetto "nero" perpendicolare) ma con micro-chiarezza di ambiente
-        const blackMirror = new THREE.MeshPhysicalMaterial({
-          color: 0x1e293b,
-          metalness: 0.96,
-          roughness: 0.04,
+        // Disco piatto in acciaio specchiato (poli noir / blocage):
+        // la superficie non è nera di per sé, diventa nera solo nell'angolo in cui riflette il buio del light-box
+        const diskGeo = new THREE.CylinderGeometry(1.08, 1.08, 0.16, 96);
+        const mirrorSteel = new THREE.MeshPhysicalMaterial({
+          color: 0xd8dde6,
+          metalness: 1.0,
+          roughness: 0.015,
           clearcoat: 1.0,
-          clearcoatRoughness: 0.02,
-          reflectivity: 1.0,
-          envMapIntensity: 1.8
+          clearcoatRoughness: 0.01,
+          envMapIntensity: 2.0
         });
-        const plate = new THREE.Mesh(geo, blackMirror);
-        g.add(plate);
+        const disk = new THREE.Mesh(diskGeo, mirrorSteel);
+        g.add(disk);
 
-        // Filetto/bordo angé chiaro per staccare il contorno su sfondo scuro
-        const edgeGeo = new THREE.EdgesGeometry(geo, 22);
-        const edgeLines = new THREE.LineSegments(
-          edgeGeo,
-          new THREE.LineBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.55 })
-        );
-        g.add(edgeLines);
-
-        // "Lama di luce" radente (simulazione del riflesso argento che appare inclinando l'angolo)
-        const beamGeo = new THREE.PlaneGeometry(0.42, 1.35);
-        beamGeo.rotateX(-Math.PI / 2);
-        const beamMat = new THREE.MeshBasicMaterial({
-          color: 0xf8fafc,
-          transparent: true,
-          opacity: 0.22,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false,
-          side: THREE.DoubleSide
+        // Smusso perimetrale sottile in acciaio satinato per staccare il profilo
+        const bevelGeo = new THREE.TorusGeometry(1.08, 0.022, 16, 96);
+        bevelGeo.rotateX(Math.PI / 2);
+        const bevelMat = new THREE.MeshStandardMaterial({
+          color: 0xe2e8f0,
+          metalness: 0.95,
+          roughness: 0.18
         });
-        const beam = new THREE.Mesh(beamGeo, beamMat);
-        beam.position.set(0.15, 0.115, 0);
-        beam.rotation.y = 0.35;
-        g.add(beam);
-
-        // Due fori di riferimento conghiera acciaio per dare scala horlogère
-        [-0.65, 0.65].forEach((xPos) => {
-          const hole = new THREE.Mesh(
-            new THREE.TorusGeometry(0.12, 0.028, 12, 32),
-            new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.92, roughness: 0.2 })
-          );
-          hole.rotation.x = Math.PI / 2;
-          hole.position.set(xPos, 0.105, 0);
-          g.add(hole);
-        });
+        const topBevel = new THREE.Mesh(bevelGeo, bevelMat);
+        topBevel.position.y = 0.08;
+        g.add(topBevel);
+        const botBevel = new THREE.Mesh(bevelGeo, bevelMat);
+        botBevel.position.y = -0.08;
+        g.add(botBevel);
       } else if (type === 'vis') {
         const blued = new THREE.MeshPhysicalMaterial({ color: 0x1d4ed8, metalness: 0.92, roughness: 0.12, clearcoat: 0.8 });
         const head = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.26, 48), blued);
@@ -1533,7 +1491,27 @@
         container.appendChild(renderer.domElement);
 
         const pmrem = new THREE.PMREMGenerator(renderer);
-        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        if (type === 'polinoir') {
+          // Studio light-box a contrasto netto: sfondo scuro + fasce bianche per effetto poli noir reale
+          const studioScene = new THREE.Scene();
+          studioScene.background = new THREE.Color(0x030508);
+          const panelMat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide });
+          const p1 = new THREE.Mesh(new THREE.PlaneGeometry(14, 3.2), panelMat);
+          p1.position.set(0, 6.5, -5.5);
+          p1.lookAt(0, 0, 0);
+          studioScene.add(p1);
+          const p2 = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 10), panelMat);
+          p2.position.set(7.5, 2.5, 2.5);
+          p2.lookAt(0, 0, 0);
+          studioScene.add(p2);
+          const p3 = new THREE.Mesh(new THREE.PlaneGeometry(10, 2.2), new THREE.MeshBasicMaterial({ color: 0xdbeafe, side: THREE.DoubleSide }));
+          p3.position.set(-6.5, 4.0, 4.5);
+          p3.lookAt(0, 0, 0);
+          studioScene.add(p3);
+          scene.environment = pmrem.fromScene(studioScene, 0.02).texture;
+        } else {
+          scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        }
         scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.35));
         const key = new THREE.DirectionalLight(0xfff4d6, 2.4);
         key.position.set(3, 5, 4); scene.add(key);
