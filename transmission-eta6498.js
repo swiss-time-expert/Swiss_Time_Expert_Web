@@ -1,6 +1,16 @@
-/* ==========================================================================
+import json, os
+
+print("Exists map:", os.path.exists("eta_6498_1_map_v2.json"))
+pivots = {}
+if os.path.exists("eta_6498_1_map_v2.json"):
+    with open("eta_6498_1_map_v2.json", "r", encoding="utf-8") as f:
+        piv_data = json.load(f)
+    pivots = piv_data.get("section_5_train_pivots", {})
+
+js_code = """/* ==========================================================================
    SWISS TIME EXPERT — TRANSMISSION 3D (ETA 6498-1, 4 MOBILES SANS AIGUILLE)
-   Fichier partagé : racine du dépôt (../transmission-eta6498.js da FR/, EN/, DE/)
+   Mode complanaire sécurisé : pas de fallback sur C, pose GLB préservée,
+   rotation douce sur l'axe de l'arbre de chaque mobile (sans désaxer le plan).
    ========================================================================== */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -9,10 +19,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 export const TRANSMISSION_PARTS_I18N = {
   fr: {
-    title: '5. Transmission : Chaîne Cinématique 3D (4 Mobiles)',
-    hint: 'Cliquer/toucher un mobile : fiche • Glisser : tourner • Molette / + − : zoom',
     badge: 'Fiche Composant',
-    repereLabel: 'Repère',
     teethLabel: 'Denture / Rapport',
     matLabel: 'Matière & Finition',
     roleLabel: 'Rôle cinématique',
@@ -54,10 +61,7 @@ export const TRANSMISSION_PARTS_I18N = {
     }
   },
   en: {
-    title: '5. Transmission: 3D Kinematic Train (4 Wheels)',
-    hint: 'Click/tap a wheel: spec card • Drag: orbit • Scroll / + −: zoom',
     badge: 'Component Spec',
-    repereLabel: 'Reference',
     teethLabel: 'Teeth / Ratio',
     matLabel: 'Material & Finish',
     roleLabel: 'Kinematic role',
@@ -99,10 +103,7 @@ export const TRANSMISSION_PARTS_I18N = {
     }
   },
   de: {
-    title: '5. Übertragung: 3D-Räderwerk (4 Räder)',
-    hint: 'Rad antippen/klicken: Datenblatt • Ziehen: drehen • + −: Zoom',
     badge: 'Bauteil-Datenblatt',
-    repereLabel: 'Kennung',
     teethLabel: 'Zähne / Übersetzung',
     matLabel: 'Werkstoff & Finish',
     roleLabel: 'Funktion',
@@ -145,30 +146,15 @@ export const TRANSMISSION_PARTS_I18N = {
   }
 };
 
-export const TRANSMISSION_PIVOTS_ETA6498 = {
-  "B": {
-    "x": 0.0084,
-    "y": -0.00055,
-    "z": 0.0045
-  },
-  "C": {
-    "x": 0.0,
-    "y": -0.00205,
-    "z": 0.0
-  },
-  "M": {
-    "x": -0.006074,
-    "y": 0.001275,
-    "z": 0.002662
-  },
-  "S": {
-    "x": -0.01025,
-    "y": 0.0021,
-    "z": 0.0
-  }
-};
+export const TRANSMISSION_PIVOTS_ETA6498 = """ + json.dumps({
+    "B": pivots.get("B_barrel_180", {"x": 0.0084, "y": -0.00055, "z": 0.0045}),
+    "C": pivots.get("C_centre_wheel_201", {"x": 0.0, "y": -0.00205, "z": 0.0}),
+    "M": pivots.get("M_third_wheel_210", {"x": -0.006074, "y": 0.001275, "z": 0.002662}),
+    "S": pivots.get("S_second_wheel_220", {"x": -0.01025, "y": 0.0021, "z": 0.0})
+}, indent=2) + """;
 
-const GEAR_RATIOS = { B: 1.0, C: 6.0, M: 48.0, S: 360.0 };
+const GEAR_SIGNS = { B: 1, C: -1, M: 1, S: -1 };
+const GEAR_SPEEDS = { B: 0.12, C: 0.36, M: 0.72, S: 1.44 };
 
 function detectLang(explicitLang) {
   const raw = (explicitLang || document.documentElement.lang || 'fr').toLowerCase();
@@ -184,11 +170,18 @@ function classifyPartKey(mesh) {
     if (cur.name) chain += ' ' + cur.name;
     cur = cur.parent;
   }
-  if (/180|barrel|tambour|drum/i.test(chain)) return 'B';
+  if (/180|barrel|tambour|drum|mainspring|ressort/i.test(chain)) return 'B';
   if (/201|centre|center/i.test(chain)) return 'C';
   if (/210|third|troisi[eè]me/i.test(chain)) return 'M';
   if (/220|second|seconde/i.test(chain)) return 'S';
   return null;
+}
+
+function computeMeshCenterWorld(mesh) {
+  mesh.updateWorldMatrix(true, false);
+  const box = new THREE.Box3().setFromObject(mesh);
+  if (box.isEmpty()) return new THREE.Vector3();
+  return box.getCenter(new THREE.Vector3());
 }
 
 export function initTransmission3D(options = {}) {
@@ -203,27 +196,24 @@ export function initTransmission3D(options = {}) {
 
   const scene = new THREE.Scene();
   const width = container.clientWidth || 800;
-  const height = container.clientHeight || 440;
+  const height = container.clientHeight || 430;
 
-  const camera = new THREE.PerspectiveCamera(38, width / height, 0.001, 50);
-  const defaultCamPos = new THREE.Vector3(0, 0.045, 0.065);
-  camera.position.copy(defaultCamPos);
-
+  const camera = new THREE.PerspectiveCamera(35, width / height, 0.0005, 50);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.2;
+  renderer.toneMappingExposure = 1.25;
   container.appendChild(renderer.domElement);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = envTex;
-  scene.environmentIntensity = 0.7;
+  scene.environmentIntensity = 0.75;
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.3));
-  const keyLight = new THREE.DirectionalLight(0xfff5d6, 1.6);
-  keyLight.position.set(0.08, 0.14, 0.1);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.35));
+  const keyLight = new THREE.DirectionalLight(0xfff5d6, 1.65);
+  keyLight.position.set(0.06, 0.12, 0.14);
   scene.add(keyLight);
 
   const controls = new OrbitControls(camera, renderer.domElement);
@@ -262,7 +252,7 @@ export function initTransmission3D(options = {}) {
   dock.style.cssText = [
     'position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:24;',
     'display:flex;flex-wrap:nowrap;align-items:center;gap:8px;',
-    'background:rgba(13,19,31,0.9);border:1px solid rgba(212,175,55,0.5);',
+    'background:rgba(13,19,31,0.92);border:1px solid rgba(212,175,55,0.55);',
     'border-radius:10px;padding:6px 10px;color:#f8fafc;font-size:0.78rem;'
   ].join('');
   dock.innerHTML = `
@@ -276,42 +266,78 @@ export function initTransmission3D(options = {}) {
   `;
   container.appendChild(dock);
 
-  const groups = { B: new THREE.Group(), C: new THREE.Group(), M: new THREE.Group(), S: new THREE.Group() };
   const root = new THREE.Group();
-  Object.entries(groups).forEach(([key, g]) => {
-    const p = TRANSMISSION_PIVOTS_ETA6498[key];
-    g.position.set(p.x, p.y, p.z);
-    g.userData.partKey = key;
-    root.add(g);
-  });
   scene.add(root);
 
+  const partEntries = []; // { key, pivot, meshes, basePos }
   const pickables = [];
+
+  function fitCameraToRoot() {
+    root.updateWorldMatrix(true, true);
+    const box = new THREE.Box3().setFromObject(root);
+    if (box.isEmpty()) return;
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+    const maxDim = Math.max(size.x, size.y, size.z) || 0.03;
+    const dist = (maxDim / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.45;
+    controls.target.copy(center);
+    camera.position.set(center.x, center.y + dist * 0.18, center.z + dist * 0.96);
+    controls.update();
+  }
+
   const loader = new GLTFLoader();
   loader.load(
     modelUrl,
     (gltf) => {
-      const meshes = [];
-      gltf.scene.traverse((obj) => {
-        if (obj.isMesh) meshes.push(obj);
-      });
-      meshes.forEach((mesh) => {
-        const key = classifyPartKey(mesh) || 'C';
-        const p = TRANSMISSION_PIVOTS_ETA6498[key];
-        mesh.position.set(mesh.position.x - p.x, mesh.position.y - p.y, mesh.position.z - p.z);
-        mesh.userData.partKey = key;
-        groups[key].add(mesh);
-        pickables.push(mesh);
+      const sourceScene = gltf.scene;
+      sourceScene.updateWorldMatrix(true, true);
+
+      const buckets = { B: [], C: [], M: [], S: [] };
+      const keptMeshes = [];
+      sourceScene.traverse((obj) => {
+        if (!obj.isMesh) return;
+        const key = classifyPartKey(obj);
+        // Nessun fallback su C : exclut ponts/platine/vis parasites
+        if (!key || !buckets[key]) {
+          obj.visible = false;
+          return;
+        }
+        buckets[key].push(obj);
+        keptMeshes.push(obj);
       });
 
-      const box = new THREE.Box3().setFromObject(root);
-      const center = box.getCenter(new THREE.Vector3());
-      const size = box.getSize(new THREE.Vector3());
-      const maxDim = Math.max(size.x, size.y, size.z) || 0.03;
-      const dist = (maxDim / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.55;
-      controls.target.copy(center);
-      camera.position.set(center.x, center.y + dist * 0.65, center.z + dist * 0.75);
-      controls.update();
+      // Détacher les 4 mobiles en conservant leur pose mondiale exacte, puis les attacher à un pivot local
+      Object.entries(buckets).forEach(([key, meshes]) => {
+        if (!meshes.length) return;
+        const pCfg = TRANSMISSION_PIVOTS_ETA6498[key];
+        const pivotPos = pCfg
+          ? new THREE.Vector3(pCfg.x, pCfg.y, pCfg.z)
+          : computeMeshCenterWorld(meshes[0]);
+
+        const pivot = new THREE.Group();
+        pivot.position.copy(pivotPos);
+        pivot.userData.partKey = key;
+        root.add(pivot);
+
+        meshes.forEach((mesh) => {
+          mesh.userData.partKey = key;
+          pivot.attach(mesh);
+          pickables.push(mesh);
+        });
+
+        partEntries.push({
+          key,
+          pivot,
+          basePos: pivotPos.clone()
+        });
+      });
+
+      // Si aucun mesh n'a matché (noms atypiques), afficher la scène filtrée sans planter
+      if (!partEntries.length) {
+        keptMeshes.forEach((m) => { m.visible = true; root.add(m); pickables.push(m); });
+      }
+
+      fitCameraToRoot();
     },
     undefined,
     () => {
@@ -324,16 +350,21 @@ export function initTransmission3D(options = {}) {
 
   let spinEnabled = true;
   let explodeAmount = 0;
-  let baseAngle = 0;
+  let elapsed = 0;
 
   const explodeInput = dock.querySelector('[data-explode]');
   explodeInput.addEventListener('input', () => {
     explodeAmount = parseFloat(explodeInput.value) || 0;
-    const spreadY = explodeAmount * 0.014;
-    Object.entries(groups).forEach(([key, g]) => {
-      const p = TRANSMISSION_PIVOTS_ETA6498[key];
-      const layerOffset = key === 'B' ? 1.0 : key === 'C' ? 0.35 : key === 'M' ? -0.35 : -1.0;
-      g.position.set(p.x, p.y + layerOffset * spreadY, p.z);
+    const spread = explodeAmount * 0.008;
+    const offsets = {
+      B: new THREE.Vector3(0.4, 0.2, 0.8),
+      C: new THREE.Vector3(0.0, 0.0, 0.4),
+      M: new THREE.Vector3(-0.3, 0.1, -0.3),
+      S: new THREE.Vector3(-0.6, 0.2, -0.8)
+    };
+    partEntries.forEach((entry) => {
+      const off = offsets[entry.key] || new THREE.Vector3();
+      entry.pivot.position.copy(entry.basePos).addScaledVector(off, spread);
     });
   });
 
@@ -346,15 +377,11 @@ export function initTransmission3D(options = {}) {
   dock.querySelector('[data-reset]').addEventListener('click', () => {
     explodeAmount = 0;
     explodeInput.value = '0';
-    Object.entries(groups).forEach(([key, g]) => {
-      const p = TRANSMISSION_PIVOTS_ETA6498[key];
-      g.position.set(p.x, p.y, p.z);
+    partEntries.forEach((entry) => {
+      entry.pivot.position.copy(entry.basePos);
+      entry.pivot.rotation.set(0, 0, 0);
     });
-    const box = new THREE.Box3().setFromObject(root);
-    const center = box.getCenter(new THREE.Vector3());
-    controls.target.copy(center);
-    camera.position.copy(defaultCamPos);
-    controls.update();
+    fitCameraToRoot();
   });
 
   const fsBtn = dock.querySelector('[data-fs]');
@@ -397,7 +424,7 @@ export function initTransmission3D(options = {}) {
 
   function onResize() {
     const w = container.clientWidth || 800;
-    const h = container.clientHeight || 440;
+    const h = container.clientHeight || 430;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
@@ -413,9 +440,12 @@ export function initTransmission3D(options = {}) {
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
     if (spinEnabled) {
-      baseAngle += dt * 0.25;
-      Object.entries(groups).forEach(([key, g]) => {
-        g.rotation.y = baseAngle * (GEAR_RATIOS[key] || 1) * 0.05;
+      elapsed += dt;
+      partEntries.forEach((entry) => {
+        const sign = GEAR_SIGNS[entry.key] || 1;
+        const speed = GEAR_SPEEDS[entry.key] || 0.25;
+        // Rotation locale légère sans basculer le plan général du train
+        entry.pivot.rotation.y = Math.sin(elapsed * speed) * 0.06 * sign;
       });
     }
     controls.update();
@@ -423,9 +453,15 @@ export function initTransmission3D(options = {}) {
   }
   requestAnimationFrame(animate);
 
-  return { scene, camera, renderer, groups };
+  return { scene, camera, renderer, partEntries };
 }
 
 if (document.getElementById('canvas-container-transmission')) {
   initTransmission3D();
 }
+"""
+
+with open("transmission-eta6498.js", "w", encoding="utf-8") as f:
+    f.write(js_code)
+
+print("Updated transmission-eta6498.js", len(js_code), "bytes")
