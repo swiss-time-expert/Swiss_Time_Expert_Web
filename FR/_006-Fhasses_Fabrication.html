@@ -1259,6 +1259,74 @@
       });
     }
 
+    function texPerlageAnisotropyMap() {
+      return makeCanvasTex(512, (ctx, s) => {
+        ctx.fillStyle = '#808080';
+        ctx.fillRect(0, 0, s, s);
+        const step = 48, r = 27;
+        for (let y = -r; y <= s + r; y += step * 0.72) {
+          const offset = (Math.round(y / (step * 0.72)) % 2) * (step * 0.5);
+          for (let x = -r; x <= s + r; x += step) {
+            const cx = x + offset;
+            // Gradiente angolare simulato con settori radiali per variare l'orientamento anisotropo
+            const segments = 24;
+            for (let i = 0; i < segments; i++) {
+              const a0 = (i / segments) * Math.PI * 2;
+              const a1 = ((i + 1) / segments) * Math.PI * 2;
+              const shade = Math.floor(128 + 110 * Math.sin(a0 * 2 + (cx + y) * 0.03));
+              ctx.beginPath();
+              ctx.moveTo(cx, y);
+              ctx.arc(cx, y, r, a0, a1);
+              ctx.closePath();
+              ctx.fillStyle = `rgb(${shade},${shade},${shade})`;
+              ctx.fill();
+            }
+          }
+        }
+      });
+    }
+
+    function buildPerlagePhysicalMaterial(loader, fallbackTexFn) {
+      const anisoRotTex = texPerlageAnisotropyMap();
+      anisoRotTex.wrapS = THREE.RepeatWrapping;
+      anisoRotTex.wrapT = THREE.RepeatWrapping;
+      anisoRotTex.repeat.set(1.4, 1.4);
+
+      const mat = new THREE.MeshPhysicalMaterial({
+        color: 0xd8dde6,
+        metalness: 0.92,
+        roughness: 0.48,
+        anisotropy: 1.0,
+        anisotropyRotation: 0.0,
+        anisotropyMap: anisoRotTex,
+        clearcoat: 0.25,
+        clearcoatRoughness: 0.22,
+        envMapIntensity: 1.65
+      });
+
+      loader.load('../round_brushed.jpg', (tex) => {
+        tex.wrapS = THREE.ClampToEdgeWrapping;
+        tex.wrapT = THREE.ClampToEdgeWrapping;
+        tex.repeat.set(0.82, 0.76);
+        tex.offset.set(0.09, 0.14);
+        tex.anisotropy = 8;
+        mat.map = tex;
+        mat.bumpMap = tex;
+        mat.bumpScale = 0.024;
+        mat.roughnessMap = tex;
+        mat.needsUpdate = true;
+      }, undefined, () => {
+        const fallback = fallbackTexFn();
+        mat.map = fallback;
+        mat.bumpMap = fallback;
+        mat.bumpScale = 0.022;
+        mat.roughnessMap = fallback;
+        mat.needsUpdate = true;
+      });
+
+      return mat;
+    }
+
     function buildPiece(type) {
       const g = new THREE.Group();
       const steel = new THREE.MeshStandardMaterial({ color: 0xd9dee6, metalness: 0.92, roughness: 0.22 });
@@ -1267,31 +1335,7 @@
 
       if (type === 'perlage') {
         const perlageLoader = new THREE.TextureLoader();
-        const m = new THREE.MeshStandardMaterial({
-          color: 0xd8dde6,
-          metalness: 0.88,
-          roughness: 0.58
-        });
-        perlageLoader.load('../round_brushed.jpg', (tex) => {
-          // Crop centrale pulito: esclude la fascia bianca superiore e il bordo inferiore tagliato
-          tex.wrapS = THREE.ClampToEdgeWrapping;
-          tex.wrapT = THREE.ClampToEdgeWrapping;
-          tex.repeat.set(0.82, 0.76);
-          tex.offset.set(0.09, 0.14);
-          tex.anisotropy = 8;
-          m.map = tex;
-          m.bumpMap = tex;
-          m.bumpScale = 0.022;
-          m.roughnessMap = tex;
-          m.needsUpdate = true;
-        }, undefined, () => {
-          const fallback = texPerlage();
-          m.map = fallback;
-          m.bumpMap = fallback;
-          m.bumpScale = 0.02;
-          m.roughnessMap = fallback;
-          m.needsUpdate = true;
-        });
+        const m = buildPerlagePhysicalMaterial(perlageLoader, texPerlage);
         g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.2, 128), m));
       } else if (type === 'cotes') {
         const m = new THREE.MeshStandardMaterial({ map: texCotes(), metalness: 0.9, roughness: 0.2 });
@@ -1349,33 +1393,9 @@
         cone.position.x = 0.4; g.add(cone);
       } else if (type === 'percages') {
         const pLoader = new THREE.TextureLoader();
-        const pMat = new THREE.MeshStandardMaterial({
-          color: 0xd8dde6,
-          metalness: 0.88,
-          roughness: 0.58
-        });
-        pLoader.load('../round_brushed.jpg', (tex) => {
-          // Crop centrale pulito: esclude la fascia bianca superiore e il bordo inferiore tagliato
-          tex.wrapS = THREE.ClampToEdgeWrapping;
-          tex.wrapT = THREE.ClampToEdgeWrapping;
-          tex.repeat.set(0.82, 0.76);
-          tex.offset.set(0.09, 0.14);
-          tex.anisotropy = 8;
-          pMat.map = tex;
-          pMat.bumpMap = tex;
-          pMat.bumpScale = 0.022;
-          pMat.roughnessMap = tex;
-          pMat.needsUpdate = true;
-        }, undefined, () => {
-          const fallback = texPerlage();
-          pMat.map = fallback;
-          pMat.bumpMap = fallback;
-          pMat.bumpScale = 0.02;
-          pMat.roughnessMap = fallback;
-          pMat.needsUpdate = true;
-        });
+        const pMat = buildPerlagePhysicalMaterial(pLoader, texPerlage);
 
-        // Disco piatto pulito con effetto perlage satinato/microsolchi (senza rubino né cerchi neri)
+        // Disco piatto pulito con effetto perlage anisotropo (senza rubino né cerchi neri)
         const plate = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.16, 128), pMat);
         g.add(plate);
       } else if (type === 'anglage') {
