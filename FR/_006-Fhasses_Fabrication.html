@@ -1451,29 +1451,34 @@
         });
 
         const screwGroup = new THREE.Group();
-// Solo testa con fente passante ben visibile (filetto invariato)
-        const headRadius = 0.41;
-        const headHeight = 0.16;
-        const slotHalfW = 0.085;
-        const slotDepth = 0.105;
-        const baseY = 0.42;
+        // Testa cilindrica pulita a filo col gambo, con fente/taglio passante ben inciso (filetto invariato)
+        const headRadius = 0.34;
+        const headHeight = 0.14;
+        const slotHalfW = 0.052;
+        const slotDepth = 0.074;
+        const headCenterY = 0.45;
         const baseH = Math.max(0.03, headHeight - slotDepth);
+        const slotStartY = headCenterY - headHeight / 2 + baseH;
 
         const baseCyl = new THREE.Mesh(
           new THREE.CylinderGeometry(headRadius, headRadius, baseH, 80),
           blued
         );
-        baseCyl.position.y = baseY + baseH / 2;
+        baseCyl.position.y = headCenterY - headHeight / 2 + baseH / 2;
         screwGroup.add(baseCyl);
 
         const buildHalfHeadGeo = (dir) => {
-          const pts = [];
-          const segs = 48;
+          const segs = 56;
+          const shape = new THREE.Shape();
           for (let i = 0; i <= segs; i++) {
             const a = (i / segs) * Math.PI;
-            pts.push(new THREE.Vector2(Math.cos(a) * headRadius * dir, Math.sin(a) * headRadius));
+            const x = Math.cos(a) * headRadius * dir;
+            const y = Math.sin(a) * headRadius;
+            if (i === 0) shape.moveTo(x, y);
+            else shape.lineTo(x, y);
           }
-          const shape = new THREE.Shape(pts);
+          shape.closePath();
+
           const geo = new THREE.ExtrudeGeometry(shape, {
             depth: slotDepth,
             bevelEnabled: false,
@@ -1485,32 +1490,33 @@
 
         const halfGeo = buildHalfHeadGeo(1);
         const halfA = new THREE.Mesh(halfGeo, blued);
-        halfA.position.set(0, baseY + baseH, slotHalfW);
+        halfA.position.set(0, slotStartY, slotHalfW);
         screwGroup.add(halfA);
 
         const halfB = new THREE.Mesh(halfGeo, blued);
         halfB.rotation.y = Math.PI;
-        halfB.position.set(0, baseY + baseH, -slotHalfW);
+        halfB.position.set(0, slotStartY, -slotHalfW);
         screwGroup.add(halfB);
 
         const chordHalf = Math.sqrt(Math.max(0.001, headRadius * headRadius - slotHalfW * slotHalfW));
         const chordLen = chordHalf * 2;
 
         const slotFloor = new THREE.Mesh(
-          new THREE.BoxGeometry(chordLen, 0.015, slotHalfW * 2.2),
+          new THREE.BoxGeometry(chordLen, 0.012, slotHalfW * 2),
           slotBlued
         );
-        slotFloor.position.set(0, baseY + baseH + 0.005, 0);
+        slotFloor.position.set(0, slotStartY + 0.004, 0);
         screwGroup.add(slotFloor);
 
-        const wallGeo = new THREE.BoxGeometry(chordLen, slotDepth, 0.014);
+        const wallGeo = new THREE.BoxGeometry(chordLen, slotDepth, 0.01);
         const wallA = new THREE.Mesh(wallGeo, slotBlued);
-        wallA.position.set(0, baseY + baseH + slotDepth / 2, slotHalfW * 0.95);
+        wallA.position.set(0, slotStartY + slotDepth / 2, slotHalfW * 0.96);
         screwGroup.add(wallA);
 
         const wallB = new THREE.Mesh(wallGeo, slotBlued);
-        wallB.position.set(0, baseY + baseH + slotDepth / 2, -slotHalfW * 0.95);
-        screwGroup.add(wallB);       
+        wallB.position.set(0, slotStartY + slotDepth / 2, -slotHalfW * 0.96);
+        screwGroup.add(wallB);
+
         // Filetto metrico fitto e sottile fino alla base della testa
         const turns = 26;
         const threadHeight = 1.04;
