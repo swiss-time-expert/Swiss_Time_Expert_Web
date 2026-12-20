@@ -343,6 +343,30 @@
       font-weight: 700;
       color: #ffd43b;
     }
+    .blender-slot-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .slot-toggle-btn {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #ffd43b;
+      background: #131c2e;
+      border: 1px solid #d4af37;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .slot-toggle-btn:hover {
+      background: #19253c;
+    }
+    .slot-toggle-btn.is-paused {
+      color: #0d131f;
+      background: #ffd43b;
+    }
     .blender-slot-badge {
       font-size: 0.75rem;
       font-weight: 700;
@@ -567,7 +591,10 @@
       <div class="blender-slot-card">
         <div class="blender-slot-top">
           <div class="blender-slot-title">3D Blender — 1.1 Les Flancs (Dressage &amp; Satinage Latéral)</div>
-          <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="flancs">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          </div>
         </div>
         <div class="blender-slot-box" data-demo="flancs" data-glb="../flancs-eta6498.glb">
           <strong>Aperçu 3D interactif — Les Flancs</strong>
@@ -594,7 +621,10 @@
       <div class="blender-slot-card">
         <div class="blender-slot-top">
           <div class="blender-slot-title">3D Blender — 1.2 L'Anglage (Chanfreins, Coins Rentrants &amp; Sortants)</div>
-          <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="anglage">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          </div>
         </div>
         <div class="blender-slot-box" data-demo="anglage">
           <strong>Aperçu 3D interactif — L'Anglage</strong>
@@ -1202,11 +1232,52 @@
         const jewel = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.09, 16, 32), ruby);
         jewel.rotation.x = Math.PI / 2; jewel.position.y = 0.11; g.add(jewel);
       } else if (type === 'anglage') {
-        const shape = new THREE.BoxGeometry(2.0, 0.26, 1.1);
-        const m = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.9, roughness: 0.24 });
-        const b = new THREE.Mesh(shape, m); g.add(b);
-        const bevel = new THREE.Mesh(new THREE.BoxGeometry(2.02, 0.06, 1.12), new THREE.MeshStandardMaterial({ color: 0xffd43b, metalness: 0.95, roughness: 0.08 }));
-        bevel.position.y = 0.13; g.add(bevel);
+        // Ponte sagomato con curva, coin sortant e coin rentrant reali + bevel lucido in acciaio/rodio
+        const shape = new THREE.Shape();
+        shape.moveTo(-1.1, -0.45);
+        shape.lineTo(0.25, -0.45);
+        shape.lineTo(0.25, -0.15);   // coin rentrant (angolo interno)
+        shape.lineTo(0.65, -0.15);
+        shape.lineTo(0.65, -0.45);   // coin sortant
+        shape.lineTo(1.1, -0.45);
+        shape.quadraticCurveTo(1.25, 0.0, 0.95, 0.42);
+        shape.lineTo(-0.35, 0.55);
+        shape.quadraticCurveTo(-1.25, 0.35, -1.1, -0.45);
+
+        const extrudeSettings = {
+          depth: 0.18,
+          bevelEnabled: true,
+          bevelSegments: 5,
+          steps: 1,
+          bevelSize: 0.055,
+          bevelThickness: 0.055
+        };
+        const geo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+        geo.rotateX(-Math.PI / 2);
+        geo.center();
+
+        // Finitura dressage sul corpo, chanfrein chiaro e lucido sui bordi smussati
+        const bridgeMat = new THREE.MeshPhysicalMaterial({
+          color: 0xd0d7e2,
+          metalness: 0.95,
+          roughness: 0.24,
+          clearcoat: 0.35,
+          clearcoatRoughness: 0.12
+        });
+        const bridge = new THREE.Mesh(geo, bridgeMat);
+        g.add(bridge);
+
+        // Sedi rubino per lettura horlogère
+        const jewelPositions = [[-0.55, 0.145, 0.02], [0.45, 0.145, 0.12]];
+        jewelPositions.forEach(([jx, jy, jz]) => {
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.028, 12, 32), steel);
+          ring.rotation.x = Math.PI / 2;
+          ring.position.set(jx, jy, jz);
+          g.add(ring);
+          const jw = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.082, 0.06, 24), ruby);
+          jw.position.set(jx, jy - 0.01, jz);
+          g.add(jw);
+        });
       } else { // flancs
         const m = new THREE.MeshStandardMaterial({ map: texTraitTire(), metalness: 0.88, roughness: 0.34 });
         g.add(new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.36, 0.72), m));
@@ -1220,15 +1291,32 @@
     const gltfLoader = new GLTFLoader();
 
     function loadGlbIntoGroup(url, targetGroup, camera, controls) {
+      const satinTex = texTraitTire();
+      satinTex.repeat.set(3, 3);
+
       gltfLoader.load(
         url,
         (gltf) => {
           const model = gltf.scene;
+          model.traverse((child) => {
+            if (child.isMesh && child.material) {
+              child.material = child.material.clone();
+              if (!child.material.bumpMap) {
+                child.material.bumpMap = satinTex;
+                child.material.bumpScale = 0.006;
+              }
+              child.material.roughness = Math.min(0.45, Math.max(0.28, child.material.roughness || 0.36));
+              child.material.metalness = 0.92;
+              child.material.envMapIntensity = 1.25;
+              child.material.needsUpdate = true;
+            }
+          });
+
           const box = new THREE.Box3().setFromObject(model);
           const size = box.getSize(new THREE.Vector3());
           const center = box.getCenter(new THREE.Vector3());
           const maxDim = Math.max(size.x, size.y, size.z) || 1;
-          const scale = 2.0 / maxDim;
+          const scale = 2.15 / maxDim;
 
           model.scale.setScalar(scale);
           model.position.sub(center.multiplyScalar(scale));
@@ -1236,9 +1324,10 @@
 
           camera.near = 0.005;
           camera.far = 200;
-          camera.position.set(0, 1.1, 2.8);
+          // Inquadratura più radente per evidenziare i fianchi (flancs)
+          camera.position.set(1.55, 0.42, 1.85);
           camera.updateProjectionMatrix();
-          controls.minDistance = 0.6;
+          controls.minDistance = 0.5;
           controls.maxDistance = 8.0;
           controls.target.set(0, 0, 0);
           controls.update();
@@ -1276,6 +1365,8 @@
         key.position.set(3, 5, 4); scene.add(key);
         const rim = new THREE.DirectionalLight(0x93c5fd, 1.4);
         rim.position.set(-4, 2, -3); scene.add(rim);
+        const graze = new THREE.DirectionalLight(0xffffff, 1.65);
+        graze.position.set(4.5, 0.4, 1.2); scene.add(graze);
 
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
@@ -1301,7 +1392,7 @@
           scene.add(piece);
         }
 
-        entries.push({ scene, camera, renderer, controls, piece, container });
+        entries.push({ type, scene, camera, renderer, controls, piece, container, autoRotate: true });
       });
 
       function onResize() {
@@ -1315,12 +1406,25 @@
       }
       window.addEventListener('resize', onResize);
 
+      document.querySelectorAll('.slot-toggle-btn[data-toggle-for]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetType = btn.dataset.toggleFor;
+          const entry = entries.find((item) => item.type === targetType);
+          if (!entry) return;
+          entry.autoRotate = !entry.autoRotate;
+          btn.classList.toggle('is-paused', !entry.autoRotate);
+          btn.textContent = entry.autoRotate ? 'Pause' : 'Auto';
+        });
+      });
+
       function loop() {
         requestAnimationFrame(loop);
-        entries.forEach(({ scene, camera, renderer, controls, piece }) => {
-          piece.rotation.y += 0.009;
-          controls.update();
-          renderer.render(scene, camera);
+        entries.forEach((entry) => {
+          if (entry.autoRotate) {
+            entry.piece.rotation.y += 0.009;
+          }
+          entry.controls.update();
+          entry.renderer.render(entry.scene, entry.camera);
         });
       }
       loop();
