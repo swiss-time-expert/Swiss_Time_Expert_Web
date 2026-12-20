@@ -1433,11 +1433,11 @@
       } else if (type === 'vis') {
         const blued = new THREE.MeshPhysicalMaterial({
           color: 0xeaf0f6,
-          metalness: 0.88,
-          roughness: 0.14,
-          clearcoat: 1.0,
-          clearcoatRoughness: 0.06,
-          envMapIntensity: 2.35
+          metalness: 0.90,
+          roughness: 0.15,
+          clearcoat: 0.85,
+          clearcoatRoughness: 0.08,
+          envMapIntensity: 2.25
         });
         const slotMat = new THREE.MeshStandardMaterial({
           color: 0x0b1220,
@@ -1447,57 +1447,53 @@
 
         const screwGroup = new THREE.Group();
 
-        // Testa bombata/smussata più proporzionata
-        const head = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.49, 0.18, 64), blued);
-        head.position.y = 0.52;
+        // Testa pulita da vite per metallo (senza anello/toro esterno)
+        const head = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.43, 0.16, 64), blued);
+        head.position.y = 0.50;
         screwGroup.add(head);
 
-        // Chanfrein superiore della testa
-        const bevel = new THREE.Mesh(new THREE.TorusGeometry(0.465, 0.022, 16, 64), blued);
-        bevel.rotation.x = Math.PI / 2;
-        bevel.position.y = 0.605;
-        screwGroup.add(bevel);
-
         // Fente centrale netta
-        const slot = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.075, 0.085), slotMat);
-        slot.position.y = 0.585;
+        const slot = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.065, 0.075), slotMat);
+        slot.position.y = 0.555;
         screwGroup.add(slot);
 
-        // Colletto / portata sottotesta
-        const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.12, 48), blued);
-        collar.position.y = 0.37;
-        screwGroup.add(collar);
-
-        // Stelo / nucleo del filetto
-        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.135, 0.92, 48), blued);
-        stem.position.y = -0.14;
+        // Nucleo del filetto (arriva fino alla base della testa, senza colletto a molla)
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.155, 1.02, 48), blued);
+        stem.position.y = -0.09;
         screwGroup.add(stem);
 
-        // Filetto elicoidale reale (spire a elica lungo l'asse Y)
-        const threadPts = [];
-        const turns = 7.5;
-        const samples = 180;
-        const yTop = 0.29;
-        const yBot = -0.56;
-        const rThread = 0.165;
-        for (let i = 0; i <= samples; i++) {
-          const t = i / samples;
-          const angle = t * turns * Math.PI * 2;
-          const y = yTop + (yBot - yTop) * t;
-          threadPts.push(new THREE.Vector3(Math.cos(angle) * rThread, y, Math.sin(angle) * rThread));
+        // Filetto metrico/orologiero fitto e sottile (creste triangolari ravvicinate fino alla testa)
+        const turns = 22;
+        const threadHeight = 0.98;
+        const radialSegments = 64;
+        const heightSegments = turns * 4;
+        const threadGeo = new THREE.CylinderGeometry(0.165, 0.155, threadHeight, radialSegments, heightSegments, true);
+        const pos = threadGeo.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i);
+          const y = pos.getY(i);
+          const z = pos.getZ(i);
+          const angle = Math.atan2(z, x);
+          const normY = (y + threadHeight / 2) / threadHeight;
+          const phase = (normY * turns + angle / (Math.PI * 2)) * Math.PI * 2;
+          // Profilo a cresta sottile tipo filetto per metallo (non a spira larga da molla)
+          const ridge = Math.pow(Math.max(0, Math.cos(phase)), 3.2) * 0.036;
+          const r = Math.hypot(x, z) || 1;
+          const scaleR = (r + ridge) / r;
+          pos.setX(i, x * scaleR);
+          pos.setZ(i, z * scaleR);
         }
-        const threadCurve = new THREE.CatmullRomCurve3(threadPts);
-        const threadGeo = new THREE.TubeGeometry(threadCurve, 220, 0.036, 12, false);
+        threadGeo.computeVertexNormals();
         const threads = new THREE.Mesh(threadGeo, blued);
+        threads.position.y = -0.09;
         screwGroup.add(threads);
 
-        // Punta raccordata in basso
-        const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.135, 0.08, 0.11, 36), blued);
+        // Punta smussata in basso
+        const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.095, 0.09, 36), blued);
         tip.position.y = -0.64;
         screwGroup.add(tip);
 
-        // Scala leggermente ridotta per una presenza più elegante nella card
-        screwGroup.scale.setScalar(0.84);
+        screwGroup.scale.setScalar(0.82);
         g.add(screwGroup);
         g.userData.bluingMat = blued;
       } else if (type === 'roues') {
