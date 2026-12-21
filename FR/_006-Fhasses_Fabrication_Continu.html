@@ -1,13 +1,4 @@
-import os
-
-# In this sandbox, let's check what files exist
-print("Files:", sorted(os.listdir('.')))
-
-# Build the complete _006-Fhasses_Fabrication_Continu.html directly with full 3D engine,
-# proper paths for FR/ (../ for root GLBs/assets, ./atlas/ for atlas map),
-# and fallback handling so no 3D box is ever blank.
-
-html = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
@@ -299,6 +290,88 @@ html = """<!DOCTYPE html>
     </div>
   </div>
 
+  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation flottante">
+    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true">▶</button>
+    <div class="mini-nav-panel" id="mini-nav-panel">
+      <a href="index.html" class="mini-nav-btn home-btn">🏠 Accueil</a>
+      <a href="#sec-ponts" class="mini-nav-btn is-active" data-sec="sec-ponts">Ponts &amp; Anglage</a>
+      <a href="#sec-mobiles" class="mini-nav-btn" data-sec="sec-mobiles">Mobiles &amp; Pivots</a>
+      <a href="#sec-decorations" class="mini-nav-btn" data-sec="sec-decorations">Décorations</a>
+      <a href="#sec-synthese" class="mini-nav-btn" data-sec="sec-synthese">Synthèse</a>
+      <div class="mini-nav-sep"></div>
+      <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Haut</button>
+    </div>
+  </nav>
+
+  <div class="btn-nav-row" style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #b0c4de; display: flex; justify-content: flex-end;">
+    <a href="_008-Histoire_Mesure_Temps.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Suite : Histoire de la Mesure du Temps ➔</a>
+  </div>
+
+  <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
+
+  <script>
+    (function () {
+      const dropdown = document.getElementById('main-dropdown');
+      const dropBtn = document.getElementById('main-dropbtn');
+      if (dropdown && dropBtn) {
+        dropBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = !dropdown.classList.contains('is-open');
+          dropdown.classList.toggle('is-open', open);
+          dropBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', (e) => {
+          if (!dropdown.contains(e.target)) dropdown.classList.remove('is-open');
+        });
+      }
+
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const saved = localStorage.getItem('ste_theme_mode') || 'dark';
+      if (saved === 'light') { root.setAttribute('data-theme', 'light'); if (themeBtn) themeBtn.textContent = 'Dark'; }
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          localStorage.setItem('ste_theme_mode', next);
+          if (next === 'light') { root.setAttribute('data-theme', 'light'); themeBtn.textContent = 'Dark'; }
+          else { root.removeAttribute('data-theme'); themeBtn.textContent = 'Light'; }
+        });
+      }
+
+      const miniNav = document.getElementById('floating-mini-nav');
+      const navToggle = document.getElementById('mini-nav-toggle');
+      const headerEl = document.querySelector('.header-card');
+      const topBtn = document.getElementById('scroll-top-btn');
+      const navKey = 'ste_floating_nav_collapsed';
+      function setCollapsed(c) {
+        if (!miniNav || !navToggle) return;
+        miniNav.classList.toggle('collapsed', c);
+        navToggle.textContent = c ? '◀' : '▶';
+      }
+      setCollapsed(localStorage.getItem(navKey) === '1');
+      if (navToggle) navToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const next = !miniNav.classList.contains('collapsed');
+        localStorage.setItem(navKey, next ? '1' : '0');
+        setCollapsed(next);
+      });
+      if (topBtn) topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      const sections = [...document.querySelectorAll('section[id]')];
+      const navLinks = [...document.querySelectorAll('[data-sec]')];
+      function onScroll() {
+        if (miniNav && headerEl) miniNav.classList.toggle('visible', window.scrollY > headerEl.offsetHeight);
+        let current = sections[0]?.id;
+        for (const s of sections) {
+          if (s.getBoundingClientRect().top <= 160) current = s.id;
+        }
+        navLinks.forEach(a => a.classList.toggle('is-active', a.dataset.sec === current));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -405,12 +478,15 @@ html = """<!DOCTYPE html>
     demoSlots.forEach((container) => {
       const type = container.dataset.demo;
       const scene = new THREE.Scene();
-      const w = container.clientWidth || 640, h = container.clientHeight || 360;
+      const w = Math.max(container.clientWidth || 0, 640);
+      const h = Math.max(container.clientHeight || 0, 360);
       const camera = new THREE.PerspectiveCamera(35, w / h, 0.01, 100);
       camera.position.set(0, 1.35, 3.05);
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setSize(w, h); renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.45;
+      renderer.domElement.style.width = '100%';
+      renderer.domElement.style.height = '100%';
       container.innerHTML = ''; container.style.borderStyle = 'solid'; container.style.padding = '0';
       container.appendChild(renderer.domElement);
 
@@ -449,7 +525,9 @@ html = """<!DOCTYPE html>
           piece.clear(); piece.add(rootObj);
           if (type === 'roues') piece.userData.barrelGroup = rootObj;
           if (type === 'pivots') piece.userData.pivotGroup = rootObj;
-        }, undefined, () => {});
+        }, undefined, () => {
+          if (piece.children.length === 0) piece.add(buildPiece(type));
+        });
       }
 
       if (container.dataset.map && (type === 'roues' || type === 'pivots')) {
@@ -467,7 +545,21 @@ html = """<!DOCTYPE html>
           }).catch(() => {});
       }
 
-      entries.push({ type, scene, camera, renderer, controls, piece, container, autoRotate: true });
+      const entry = { type, scene, camera, renderer, controls, piece, container, autoRotate: true };
+      entries.push(entry);
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => {
+          const cw = container.clientWidth;
+          const ch = container.clientHeight;
+          if (cw > 0 && ch > 0) {
+            camera.aspect = cw / ch;
+            camera.updateProjectionMatrix();
+            renderer.setSize(cw, ch, false);
+          }
+        });
+        ro.observe(container);
+      }
     });
 
     document.querySelectorAll('.slot-toggle-btn[data-toggle-for]').forEach((btn) => {
