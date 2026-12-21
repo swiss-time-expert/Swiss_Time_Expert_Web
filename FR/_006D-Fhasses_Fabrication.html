@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Usinage Horloger Suisse (4/4) : Synthèse d'Atelier, Lexique &amp; Micro-Fabrication Moderne | Swiss Time Expert</title>
-  <meta name="description" content="Module 6D — Synthèse d'atelier de l'usinage horloger suisse, lexique technique (adoucissage, avivage, berçage, cabron, épilamage, lapidaire, roulage, trovalisation) et micro-fabrication moderne (UV-LIGA, Mimetal, RECONIT, silicium, rubis synthétiques).">
+  <title>Usinage Horloger Suisse, Finitions &amp; Décorations — Synthèse &amp; UV-LIGA | Swiss Time Expert</title>
+  <meta name="description" content="Synthèse d'atelier de l'usinage horloger suisse, lexique technique (adoucissage, avivage, berçage, cabron, épilamage, lapidaire, roulage, trovalisation) et micro-fabrication moderne (UV-LIGA, Mimetal, RECONIT, silicium, rubis synthétiques).">
   <meta name="robots" content="index, follow">
 
   <link rel="canonical" href="https://swisstimeexpert.ch/FR/_006D-Fhasses_Fabrication.html">
@@ -21,8 +21,8 @@
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "6D. Usinage Horloger Suisse — Synthèse d'Atelier, Lexique & Micro-Fabrication Moderne",
-    "description": "Quatrième partie du module 6 : tableau de synthèse des finitions horlogères, lexique technique d'atelier et procédés modernes (UV-LIGA, Mimetal, RECONIT, silicium, rubis synthétiques).",
+    "headline": "Usinage Horloger Suisse — Synthèse d'Atelier, Lexique & Micro-Fabrication Moderne",
+    "description": "Tableau de synthèse des finitions horlogères, lexique technique d'atelier et procédés modernes (UV-LIGA, Mimetal, RECONIT, silicium, rubis synthétiques).",
     "inLanguage": "fr",
     "publisher": {
       "@type": "Organization",
@@ -157,53 +157,72 @@
     html[data-theme="light"] .dropdown-content a { color: #1a365d; border-bottom-color: #eee; }
     html[data-theme="light"] .dropdown-content a:hover { background-color: #e2e6ea; color: #d9534f; }
 
-    .quick-section-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      margin: 0 0 22px 0;
-      background: #0d131f;
-      border: 1px solid #263652;
-      border-left: 4px solid #d4af37;
-      border-radius: 8px;
-      font-size: 0.85rem;
-    }
-    .quick-section-label { color: #ffd43b; font-weight: 700; margin-right: 4px; }
-    .quick-section-link {
-      color: #e2e8f0;
-      text-decoration: none;
-      background: #131c2e;
-      border: 1px solid #263652;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-weight: 600;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
-    }
-    .quick-section-link:hover { background: #19253c; border-color: #d4af37; color: #ffd43b; }
-    .quick-section-link.is-active { background: #d4af37; border-color: #d4af37; color: #0d131f; font-weight: 800; }
-    html[data-theme="light"] .quick-section-bar { background: #ffffff; border-color: #cbd5e1; border-left-color: #b8860b; }
-    html[data-theme="light"] .quick-section-label { color: #132238; }
-    html[data-theme="light"] .quick-section-link { background: #f8fafc; color: #132238; border-color: #cbd5e1; }
-    html[data-theme="light"] .quick-section-link.is-active { background: #1a365d; border-color: #1a365d; color: #ffffff; }
-
-    .toc-box {
+    /* Griglia tastoni popup cliccabili per l'architettura del modulo */
+    .arch-popup-box {
       background: #131c2e;
       border: 1px solid #263652;
       border-left: 5px solid #d4af37;
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 16px 20px;
       margin: 18px 0 28px 0;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
-    .toc-title { margin: 0 0 10px 0; font-size: 0.95rem; font-weight: 800; color: #ffd43b; text-transform: uppercase; letter-spacing: 0.04em; }
-    .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px 20px; list-style: none; padding: 0; margin: 0; font-size: 0.88rem; }
-    .toc-grid a { color: #e2e8f0; text-decoration: none; font-weight: 700; }
-    .toc-grid a:hover { color: #ffd43b; text-decoration: underline; }
-    html[data-theme="light"] .toc-box { background: #f4f7fb; border-color: #d5dfec; border-left-color: #1a365d; }
-    html[data-theme="light"] .toc-title, html[data-theme="light"] .toc-grid a { color: #1a365d; }
-    html[data-theme="light"] .toc-grid a:hover { color: #d9534f; }
+    .arch-popup-title {
+      margin: 0 0 12px 0;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #ffd43b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .arch-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .arch-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #0d131f;
+      border: 1px solid #2d3f5e;
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .arch-btn:hover {
+      transform: translateY(-2px);
+      background: #19253c;
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    .arch-btn.is-active {
+      background: #d4af37;
+      border-color: #ffd43b;
+      color: #0d131f;
+      font-weight: 800;
+    }
+    html[data-theme="light"] .arch-popup-box {
+      background: #f4f7fb;
+      border-color: #d5dfec;
+      border-left-color: #1a365d;
+    }
+    html[data-theme="light"] .arch-popup-title { color: #1a365d; }
+    html[data-theme="light"] .arch-btn {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #1a365d;
+    }
+    html[data-theme="light"] .arch-btn.is-active {
+      background: #1a365d;
+      border-color: #1a365d;
+      color: #ffffff;
+    }
 
     .tech-doc-box {
       background: #131c2e;
@@ -291,8 +310,8 @@
   <div class="header-card">
     <div class="header-left-block">
       <div class="badge">Haute Horlogerie — Brevet Fédéral</div>
-      <h1>6. Usinage Horloger Suisse, Finitions &amp; Décorations</h1>
-      <p class="subtitle">Partie 4/4 — Synthèse d'atelier, lexique technique &amp; micro-fabrication moderne (UV-LIGA, silicium, RECONIT)</p>
+      <h1>Usinage Horloger Suisse, Finitions &amp; Décorations</h1>
+      <p class="subtitle">Cours d'expertise horlogère — Synthèse d'atelier, lexique &amp; micro-fabrication moderne</p>
     </div>
 
     <div class="header-right-block">
@@ -313,14 +332,13 @@
           <button type="button" class="dropbtn" id="main-dropbtn" aria-expanded="false" aria-controls="main-dropdown-content">☰ Menu</button>
           <div class="dropdown-content" id="main-dropdown-content">
             <a href="index.html">🏠 Accueil — Swiss Time Expert</a>
-            <a href="_001A-Mouvement_Manuel.html">1. Le Mouvement à Remontage Manuel</a>
-            <a href="_002-la-montre-automatique.html">2. La Montre Automatique</a>
-            <a href="_003-Horloge_Electronique.html">3. L'Horloge Électronique &amp; Quartz</a>
-            <a href="_004-Complications.html">4. Les Complications</a>
-            <a href="_005-Familles_Matieres.html">5. Les Familles de Matières</a>
-            <a href="_006A-Fhasses_Fabrication.html">6. Usinage Horloger Suisse, Finitions &amp; Décorations</a>
-            <a href="_007-Habillage.html">7. L'Habillage de la Montre</a>
-            <a href="_008-Histoire_Mesure_Temps.html">8. Histoire de la Mesure du Temps</a>
+            <a href="_001A-Mouvement_Manuel.html">Le Mouvement à Remontage Manuel</a>
+            <a href="_002-la-montre-automatique.html">La Montre Automatique</a>
+            <a href="_003-Horloge_Electronique.html">L'Horloge Électronique &amp; Quartz</a>
+            <a href="_004-Complications.html">Les Complications</a>
+            <a href="_005-Familles_Matieres.html">Les Familles de Matières</a>
+            <a href="_006A-Fhasses_Fabrication.html">Usinage Horloger Suisse, Finitions &amp; Décorations</a>
+            <a href="_008-Histoire_Mesure_Temps.html">Histoire de la Mesure du Temps</a>
           </div>
         </div>
       </div>
@@ -331,35 +349,22 @@
 
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Module 06D : Synthèse, Lexique &amp; UV-LIGA</h2>
+        <h2 class="handwritten-heading">Synthèse d'Atelier, Lexique &amp; Micro-Fabrication Moderne</h2>
       </div>
-      <div class="tag-chic">🔬 Partie 4 sur 4 • Micro-Fabrication Moderne</div>
+      <div class="tag-chic">🔬 Synthèse &amp; UV-LIGA</div>
     </div>
 
     <div class="handwritten-body" id="course-content-area">
 
-      <nav class="quick-section-bar" aria-label="Navigation du module 06">
-        <span class="quick-section-label">Module 06 :</span>
-        <a href="_006A-Fhasses_Fabrication.html" class="quick-section-link">1. Ponts &amp; Anglage</a>
-        <a href="_006B-Fhasses_Fabrication.html" class="quick-section-link">2. Mobiles &amp; Pivots</a>
-        <a href="_006C-Fhasses_Fabrication.html" class="quick-section-link">3. Décorations</a>
-        <a href="_006D-Fhasses_Fabrication.html" class="quick-section-link is-active" aria-current="page">4. Synthèse &amp; UV-LIGA</a>
-      </nav>
-
-      <div class="toc-box">
-        <div class="toc-title">📑 Architecture du Module 06 (4 Parties)</div>
-        <ul class="toc-grid">
-          <li><a href="_006A-Fhasses_Fabrication.html">1. Ponts &amp; Anglage (Flancs, Anglage, Poli Noir &amp; Perçages)</a></li>
-          <li><a href="_006B-Fhasses_Fabrication.html">2. Mobiles &amp; Fournitures (Roues, Pignons, Vis, Goupilles &amp; Pivots)</a></li>
-          <li><a href="_006C-Fhasses_Fabrication.html">3. Les Décorations de Surface (Perlage, Côtes, Soleillage, Colimaçonnage…)</a></li>
-          <li><a href="_006D-Fhasses_Fabrication.html">4. Synthèse d'Atelier, Lexique &amp; Micro-Fabrication Moderne — <em>vous êtes ici</em></a></li>
-        </ul>
+      <div class="arch-popup-box">
+        <div class="arch-popup-title">📑 Architecture du Module</div>
+        <div class="arch-btn-grid">
+          <a href="_006A-Fhasses_Fabrication.html" class="arch-btn">Ponts &amp; Anglage</a>
+          <a href="_006B-Fhasses_Fabrication.html" class="arch-btn">Mobiles &amp; Pivots</a>
+          <a href="_006C-Fhasses_Fabrication.html" class="arch-btn">Décorations de Surface</a>
+          <a href="_006D-Fhasses_Fabrication.html" class="arch-btn is-active" aria-current="page">Synthèse &amp; UV-LIGA</a>
+        </div>
       </div>
-
-      <!-- ===================================================================
-           4. SYNTHÈSE, LEXIQUE & MICRO-FABRICATION MODERNE
-           =================================================================== -->
-      <h2 id="sec4">4. Synthèse d'Atelier, Lexique &amp; Micro-Fabrication Moderne</h2>
 
       <table class="tech-table">
         <thead>
@@ -436,7 +441,7 @@
           L'<strong>usinage des matériaux spéciaux en horlogerie</strong> permet d'allier hautes performances mécaniques, stabilité dimensionnelle et résistance aux champs magnétiques ou à l'usure.
         </p>
         <ul>
-          <li><strong>Trois étapes de fabrication :</strong> (1) Ébauche (laminage, étampage, découpage) • (2) Finition dimensionnelle (décolletage, fraisage, électroérosion à fil ou par enfonçage) • (3) Finitions esthétiques et traitements galvaniques (rhodiage, dorure, ruthénium, nickelage).</li>
+          <li><strong>Trois étapes de fabrication :</strong> Ébauche (laminage, étampage, découpage) • Finition dimensionnelle (décolletage, fraisage, électroérosion à fil ou par enfonçage) • Finitions esthétiques et traitements galvaniques (rhodiage, dorure, ruthénium, nickelage).</li>
           <li><strong>Procédés de pointe et matériaux spéciaux :</strong> Croissance galvanique <strong>UV-LIGA</strong> / <strong>Mimetal</strong> (utile pour des géométries fines, des angles vifs ou des fonctions intégrées comme des ressorts/dents élastiques difficiles par électroérosion à fil), alliages à haute densité type <strong>RECONIT</strong> (env. 16–18,1 g/cm³ pour masses oscillantes ou balourds), composants en <strong>silicium</strong> (DRIE, amagnétiques et sans lubrification) et usinage de précision des <strong>rubis synthétiques</strong> (découpe, perçage, olivage et polissage).</li>
         </ul>
       </div>
@@ -449,18 +454,18 @@
     <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Réduire / Afficher le menu">▶</button>
     <div class="mini-nav-panel" id="mini-nav-panel">
       <a href="index.html" class="mini-nav-btn home-btn">🏠 Accueil</a>
-      <a href="_006A-Fhasses_Fabrication.html" class="mini-nav-btn">1. Ponts &amp; Anglage</a>
-      <a href="_006B-Fhasses_Fabrication.html" class="mini-nav-btn">2. Mobiles &amp; Pivots</a>
-      <a href="_006C-Fhasses_Fabrication.html" class="mini-nav-btn">3. Décorations</a>
-      <a href="_006D-Fhasses_Fabrication.html" class="mini-nav-btn is-active">4. Synthèse &amp; UV-LIGA</a>
+      <a href="_006A-Fhasses_Fabrication.html" class="mini-nav-btn">Ponts &amp; Anglage</a>
+      <a href="_006B-Fhasses_Fabrication.html" class="mini-nav-btn">Mobiles &amp; Pivots</a>
+      <a href="_006C-Fhasses_Fabrication.html" class="mini-nav-btn">Décorations de Surface</a>
+      <a href="_006D-Fhasses_Fabrication.html" class="mini-nav-btn is-active">Synthèse &amp; UV-LIGA</a>
       <div class="mini-nav-sep"></div>
       <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Haut</button>
     </div>
   </nav>
 
   <div class="btn-nav-row" style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #b0c4de; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;">
-    <a href="_006C-Fhasses_Fabrication.html" class="btn-nav" style="background-color: #5a6b7c; color: white; padding: 12px 24px; font-size: 11pt;">← Décorations</a>
-    <a href="_007-Habillage.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Passer au Module 07 : L'Habillage ➔</a>
+    <a href="_006C-Fhasses_Fabrication.html" class="btn-nav" style="background-color: #5a6b7c; color: white; padding: 12px 24px; font-size: 11pt;">← Décorations de Surface</a>
+    <a href="_008-Histoire_Mesure_Temps.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Suite : Histoire de la Mesure du Temps ➔</a>
   </div>
 
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
