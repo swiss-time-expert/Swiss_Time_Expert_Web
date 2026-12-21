@@ -155,7 +155,6 @@
     html[data-theme="light"] .dropdown-content a { color: #1a365d; border-bottom-color: #eee; }
     html[data-theme="light"] .dropdown-content a:hover { background-color: #e2e6ea; color: #d9534f; }
 
-    /* Griglia tastoni popup cliccabili per l'architettura del modulo */
     .arch-popup-box {
       background: #131c2e;
       border: 1px solid #263652;
@@ -221,6 +220,23 @@
       border-color: #1a365d;
       color: #ffffff;
     }
+
+    .tech-doc-box {
+      background: #131c2e;
+      border: 1px solid #263652;
+      border-left: 5px solid #d4af37;
+      padding: 18px 22px;
+      margin: 18px 0 24px 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 0.96em;
+      line-height: 1.65;
+      color: #e2e8f0;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+    .tech-doc-box h3 { color: #ffd43b; margin-top: 0; margin-bottom: 10px; font-size: 1.06em; border-bottom: 1px solid rgba(212, 175, 55, 0.35); padding-bottom: 5px; }
+    html[data-theme="light"] .tech-doc-box { background: #f8f9fa; border-color: #e2e8f0; border-left-color: #b8860b; color: #2c3e50; }
+    html[data-theme="light"] .tech-doc-box h3 { color: #1a365d; }
 
     .macro-photo-card {
       width: 100%;
@@ -310,7 +326,6 @@
       text-align: center; padding: 16px; box-sizing: border-box;
     }
 
-    /* Menu flottant à scomparsa in basso a destra */
     .floating-mini-nav {
       position: fixed; right: 16px; bottom: 16px; z-index: 950; display: flex; align-items: flex-end; gap: 6px;
       opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
@@ -413,6 +428,13 @@
         Une fois les surfaces préparées et les angles traités, les <strong>décorations de surface</strong> (et certains traitements de sablage ou d'état de surface) animent la lumière sur la platine, les ponts, les roues d'armage, les cadrans et la masse oscillante.
       </p>
 
+      <div class="tech-doc-box">
+        <h3>Critères de Lecture &amp; Cohérence (réf. notes AP)</h3>
+        <p style="margin:0;">
+          En haute horlogerie, la décoration de surface ne masque jamais un défaut géométrique : elle exige une planéité préalable rigoureuse, une continuité d'orientation sur un même sous-ensemble et un contraste maîtrisé avec les chanfreins polis.
+        </p>
+      </div>
+
       <h3>Perlage</h3>
       <p>
         Succession régulière de petits cercles qui se chevauchent partiellement, réalisée à l'aide d'un tampon abrasif rotatif sur la platine et le fond des noyures.
@@ -504,7 +526,6 @@
         </div>
       </div>
 
-      <!-- Nouvelles photos d'atelier : guillochage au tour, à la main, cadran & squelettage -->
       <div class="macro-photo-card">
         <div class="macro-photo-top">
           <div class="macro-photo-title">Guillochage en Atelier &amp; Cadrans Décorés</div>
@@ -573,7 +594,6 @@
 
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
 
-  <!-- Gestion fiable du menu déroulant sur tactile/mobile -->
   <script>
     (function () {
       const dropdown = document.getElementById('main-dropdown');
@@ -607,7 +627,6 @@
     })();
   </script>
 
-  <!-- Sélecteur de thème (Dark par défaut, bascule Light / Dark) -->
   <script>
     (function () {
       const STORAGE_KEY = 'ste_theme_mode';
@@ -643,7 +662,6 @@
     })();
   </script>
 
-  <!-- Menu flottant à scomparsa -->
   <script>
     (function () {
       const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
@@ -689,7 +707,6 @@
     })();
   </script>
 
-  <!-- Moteur 3D (perlage, soleillage, colimaconnage, traittire) -->
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -864,7 +881,7 @@
       } else if (type === 'colimaconnage') {
         const m = new THREE.MeshStandardMaterial({ map: texColimaconnage(), metalness: 0.9, roughness: 0.25 });
         g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.2, 64), m));
-      } else { // traittire
+      } else {
         const m = new THREE.MeshStandardMaterial({ map: texTraitTire(), metalness: 0.88, roughness: 0.3 });
         g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.12, 0.22, 8), m));
       }
