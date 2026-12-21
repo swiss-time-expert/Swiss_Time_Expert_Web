@@ -25,7 +25,6 @@
       padding: 16px 14px 42px 14px;
     }
 
-    /* Header / Banner principale ben impaginato su mobile e desktop */
     .top-banner {
       background: #131c2e;
       border: 1px solid #263652;
@@ -112,7 +111,6 @@
       overflow-wrap: normal;
     }
 
-    /* Sezioni */
     .section-title {
       margin: 24px 0 14px 0;
       padding-bottom: 8px;
@@ -134,7 +132,6 @@
       color: #94a3b8;
     }
 
-    /* Griglia riquadri 3D in evidenza — interamente cliccabili */
     .featured-3d-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -204,24 +201,6 @@
       line-height: 1.48;
     }
 
-    /* Griglia moduli/capitoli sotto */
-    .chapter-card-actions {
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed rgba(19, 34, 56, 0.18);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .chapter-sublink {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #1a365d;
-      text-decoration: underline;
-    }
-    .chapter-sublink:hover {
-      color: #b8860b;
-    }
     .chapters-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -361,7 +340,7 @@
 
       <a href="_008-Histoire_Mesure_Temps.html#tourbillon-wrapper" class="card-link-box">
         <div class="card-img-wrap">
-          <img src="../tourbillon3d.png" alt="Tourbillon 3D">
+          <img src="../tourbillon3d.png" alt="3D Tourbillon">
           <span class="card-pill">3D Tourbillon</span>
         </div>
         <div class="card-content-3d">
@@ -427,31 +406,13 @@
         </div>
       </a>
 
-      <div class="chapter-card">
-        <a href="_006A-Fhasses_Fabrication.html" style="text-decoration:none;color:inherit;display:block;">
-          <div class="chapter-thumb">
-            <img src="../usinagefinitionsdecorations.jpeg" alt="Machining and finishing">
-          </div>
-          <div class="chapter-body">
-            <h3>Machining, Finishing &amp; Decorations</h3>
-            <p>Anglage, black polish, mass finishing, pivoting, treatments, and micro-machining.</p>
-            <div class="chapter-card-actions">
-              <span class="chapter-sublink">Modules A–D (FR copy)</span>
-            </div>
-          </div>
-        </a>
-        <div style="padding:0 16px 14px 16px;margin-top:auto;">
-          <a href="_006-Fhasses_Fabrication_Continu.html" class="chapter-sublink">📜 Continuous View (A–D, FR copy)</a>
-        </div>
-      </div>
-
-      <a href="_008-Histoire_Mesure_Temps.html" class="chapter-card">
+      <a href="_006A-Fhasses_Fabrication.html" class="chapter-card">
         <div class="chapter-thumb">
-          <img src="../histoire.jpg" alt="History of time measurement">
+          <img src="../usinagefinitionsdecorations.jpeg" alt="Machining and finishing">
         </div>
         <div class="chapter-body">
-          <h3>History of Time Measurement</h3>
-          <p>Evolution of chronometry and historic timepieces.</p>
+          <h3>Machining, Finishing &amp; Decorations</h3>
+          <p>Anglage, black polish, mass finishing, pivoting, treatments, and micro-machining.</p>
         </div>
       </a>
 
@@ -462,6 +423,16 @@
         <div class="chapter-body">
           <h3>Machining — Continuous View</h3>
           <p>Complete single-scroll guide: bridges, gear train, decorations, and synthesis.</p>
+        </div>
+      </a>
+
+      <a href="_008-Histoire_Mesure_Temps.html" class="chapter-card">
+        <div class="chapter-thumb">
+          <img src="../histoire.jpg" alt="History of time measurement">
+        </div>
+        <div class="chapter-body">
+          <h3>History of Time Measurement</h3>
+          <p>Evolution of chronometry and historic timepieces.</p>
         </div>
       </a>
     </section>
