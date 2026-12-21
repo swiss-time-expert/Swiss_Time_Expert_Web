@@ -393,14 +393,14 @@
 
   <!-- Modulo 06: Usinage Horloger Suisse, Finitions & Décorations -->
   <url>
-    <loc>https://swisstimeexpert.ch/FR/_006-Fhasses_Fabrication.html</loc>
+    <loc>https://swisstimeexpert.ch/FR/_006A-Fhasses_Fabrication.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://swisstimeexpert.ch/FR/_006-Fhasses_Fabrication.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://swisstimeexpert.ch/EN/_006-Fhasses_Fabrication.html"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://swisstimeexpert.ch/DE/_006-Fhasses_Fabrication.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://swisstimeexpert.ch/FR/_006-Fhasses_Fabrication.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://swisstimeexpert.ch/FR/_006A-Fhasses_Fabrication.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://swisstimeexpert.ch/EN/_006A-Fhasses_Fabrication.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://swisstimeexpert.ch/DE/_006A-Fhasses_Fabrication.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://swisstimeexpert.ch/FR/_006A-Fhasses_Fabrication.html"/>
     <image:image>
       <image:loc>https://swisstimeexpert.ch/assets/img/finitions/colimaconnage-laiton-ste.jpg</image:loc>
       <image:title>Colimaçonnage — Illustration pédagogique IA (STE)</image:title>
@@ -418,14 +418,14 @@
     </image:image>
   </url>
   <url>
-    <loc>https://swisstimeexpert.ch/EN/_006-Fhasses_Fabrication.html</loc>
+    <loc>https://swisstimeexpert.ch/EN/_006A-Fhasses_Fabrication.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://swisstimeexpert.ch/FR/_006-Fhasses_Fabrication.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://swisstimeexpert.ch/EN/_006-Fhasses_Fabrication.html"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://swisstimeexpert.ch/DE/_006-Fhasses_Fabrication.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://swisstimeexpert.ch/FR/_006-Fhasses_Fabrication.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://swisstimeexpert.ch/FR/_006A-Fhasses_Fabrication.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://swisstimeexpert.ch/EN/_006A-Fhasses_Fabrication.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://swisstimeexpert.ch/DE/_006A-Fhasses_Fabrication.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://swisstimeexpert.ch/FR/_006A-Fhasses_Fabrication.html"/>
     <image:image>
       <image:loc>https://swisstimeexpert.ch/assets/img/finitions/colimaconnage-laiton-ste.jpg</image:loc>
       <image:title>Colimaçonnage — AI Educational Illustration (STE)</image:title>
@@ -443,14 +443,14 @@
     </image:image>
   </url>
   <url>
-    <loc>https://swisstimeexpert.ch/DE/_006-Fhasses_Fabrication.html</loc>
+    <loc>https://swisstimeexpert.ch/DE/_006A-Fhasses_Fabrication.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://swisstimeexpert.ch/FR/_006-Fhasses_Fabrication.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://swisstimeexpert.ch/EN/_006-Fhasses_Fabrication.html"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://swisstimeexpert.ch/DE/_006-Fhasses_Fabrication.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://swisstimeexpert.ch/FR/_006-Fhasses_Fabrication.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://swisstimeexpert.ch/FR/_006A-Fhasses_Fabrication.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://swisstimeexpert.ch/EN/_006A-Fhasses_Fabrication.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://swisstimeexpert.ch/DE/_006A-Fhasses_Fabrication.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://swisstimeexpert.ch/FR/_006A-Fhasses_Fabrication.html"/>
     <image:image>
       <image:loc>https://swisstimeexpert.ch/assets/img/finitions/colimaconnage-laiton-ste.jpg</image:loc>
       <image:title>Colimaçonnage — KI-Lehrbild (STE)</image:title>
@@ -466,6 +466,62 @@
       <image:title>Genfer Streifen — KI-Lehrbild (STE)</image:title>
       <image:caption>Stahlbrücke mit Genfer Streifen und goldener Swiss-Time-Expert-Gravur (KI-Lehrbild).</image:caption>
     </image:image>
+  </url>
+
+  <!-- Modulo 06B, 06C, 06D: Usinage Horloger Suisse (Flusso Continuo) -->
+  <url>
+    <loc>https://swisstimeexpert.ch/FR/_006B-Fhasses_Fabrication.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://swisstimeexpert.ch/EN/_006B-Fhasses_Fabrication.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://swisstimeexpert.ch/DE/_006B-Fhasses_Fabrication.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://swisstimeexpert.ch/FR/_006C-Fhasses_Fabrication.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://swisstimeexpert.ch/EN/_006C-Fhasses_Fabrication.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://swisstimeexpert.ch/DE/_006C-Fhasses_Fabrication.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://swisstimeexpert.ch/FR/_006D-Fhasses_Fabrication.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://swisstimeexpert.ch/EN/_006D-Fhasses_Fabrication.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://swisstimeexpert.ch/DE/_006D-Fhasses_Fabrication.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
 
   <!-- Modulo 07: L'Habillage de la Montre -->
