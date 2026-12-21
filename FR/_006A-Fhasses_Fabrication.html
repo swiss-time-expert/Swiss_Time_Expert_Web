@@ -131,8 +131,12 @@
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
       }
+      .hero-duo-grid,
       .triptych-grid {
         grid-template-columns: 1fr !important;
+      }
+      .hero-duo-item img {
+        height: 210px !important;
       }
     }
 
@@ -294,6 +298,58 @@
       max-height: 460px;
       object-fit: contain;
       margin: 0 auto;
+    }
+    .hero-duo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .hero-duo-item {
+      background: #090d16;
+      border: 1px solid #3b4c66;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .hero-duo-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-duo-body {
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      flex: 1;
+    }
+    .hero-duo-body strong.card-head {
+      color: #ffd43b;
+      display: block;
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+    }
+    .hero-duo-body ul {
+      margin: 6px 0 0 0;
+      padding-left: 18px;
+    }
+    .hero-duo-body li {
+      margin-bottom: 4px;
+    }
+    html[data-theme="light"] .hero-duo-item {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    html[data-theme="light"] .hero-duo-body {
+      color: #334155;
+      border-top-color: #cbd5e1;
+    }
+    html[data-theme="light"] .hero-duo-body strong.card-head {
+      color: #1a365d;
     }
     .triptych-grid {
       display: grid;
@@ -547,25 +603,37 @@
         Dans l'<strong>usinage horloger suisse</strong>, la terminaison d'un calibre distingue clairement deux logiques complémentaires : la <strong>finition fonctionnelle</strong> — qui élimine les bavures, sécurise les jeux de fonctionnement et prépare les surfaces aux traitements galvaniques — et la <strong>finition / décoration esthétique</strong>, conçue pour contrôler les réflexions lumineuses sur chaque composant du mouvement.
       </p>
 
-      <!-- Évolution visuelle d'un pont : brut -> fini -> perçage/rubis -->
+      <!-- Comparaison en vedette : Pont brut vs Pont fini (Côtes de Genève & Anglage) -->
       <div class="macro-photo-card">
         <div class="macro-photo-top">
-          <div class="macro-photo-title">Évolution d'un Pont en Atelier</div>
-          <span class="blender-slot-badge">Du Brut à la Terminaison</span>
+          <div class="macro-photo-title">Du Pont Brut à la Terminaison Haute Horlogerie</div>
+          <span class="blender-slot-badge">Comparaison d'Atelier</span>
         </div>
-        <div class="triptych-grid">
-          <div class="triptych-item">
-            <img src="../pontegrezzo.jpeg" alt="Pont brut avant finition et anglage">
-            <div class="triptych-label"><strong>Pont brut</strong>Avant dressage et décoration</div>
+        <div class="hero-duo-grid">
+          <div class="hero-duo-item">
+            <img src="../pontegrezzo.jpeg" alt="Pont brut non travaillé avant dressage, anglage et décorations">
+            <div class="hero-duo-body">
+              <strong class="card-head">Pont brut (non travaillé)</strong>
+              <p style="margin:0;">
+                Sorti de l'usinage CNC ou de l'étampage, le pont présente une surface mate et granuleuse, des arêtes vives non abattues et un perçage brut sans chanfrein. Il assure la géométrie fonctionnelle du calibre, mais ne possède encore aucune terminaison esthétique ni préparation contre les micro-bavures.
+              </p>
+            </div>
           </div>
-          <div class="triptych-item">
-            <img src="../pontfin.jpeg" alt="Pont terminé avec Côtes de Genève et anglage">
-            <div class="triptych-label"><strong>Pont fini</strong>Décoration et moulures polies</div>
+          <div class="hero-duo-item">
+            <img src="../pontfin.jpeg" alt="Pont terminé avec Côtes de Genève, gravure dorée, anglage rentrant et sortant et perçage préparé">
+            <div class="hero-duo-body">
+              <strong class="card-head">Pont fini (Côtes de Genève &amp; Anglage)</strong>
+              <ul>
+                <li><strong>Côtes de Genève :</strong> bandes parallèles régulières captant la lumière sur la face supérieure, contrastant avec la gravure dorée et les moulures.</li>
+                <li><strong>Angles sortants &amp; angles rentrants :</strong> sur le pourtour du pont, les arêtes extérieures (<em>coins sortants</em>) et intérieures (<em>coins rentrants</em>) sont chanfreinées et polies. Aucune machine industrielle ne produit aujourd'hui un véritable <strong>angle rentrant</strong> vif : la reprise est obligatoirement <strong>manuelle</strong>.</li>
+                <li><strong>Métier d'angleur :</strong> il n'existe pas d'école diplômante dédiée uniquement aux « angleurs » ; chaque manufacture et atelier forme ses propres artisans en interne.</li>
+                <li><strong>Exigence sur les flancs :</strong> la régularité de l'anglage dépend directement des flancs (sans vague ni bavure) et de la préparation au <em>cabron</em> ou aux pierres.</li>
+              </ul>
+            </div>
           </div>
-          <div class="triptych-item">
-            <img src="../pontfin1.jpeg" alt="Mise en place du rubis synthétique sur pont fini">
-            <div class="triptych-label"><strong>Emplacement rubis</strong>Chassage final du pivot</div>
-          </div>
+        </div>
+        <div class="macro-photo-caption">
+          <strong>Synthèse d'atelier (réf. notes AP) :</strong> la valeur objective de la haute horlogerie ne tient pas seulement à la complexité, mais à la maîtrise des finitions : <em>adoucissage</em> (cabron, pierres Degussit, limes adaptées), <em>anglage</em> (coins rentrants/sortants et <em>berçage</em> maîtrisé) et <em>poli noir</em> (planéité absolue, plaque de zinc pour l'acier ; l'Arcap et le maillechort nécessitant des supports adaptés comme l'oxyde d'alumine). L'ouverture centrale est ensuite prête pour la finition des <strong>perçages / moulures</strong> en fin de page.
         </div>
       </div>
 
@@ -670,17 +738,16 @@
         <li><strong>Noyures :</strong> Chambrages cylindriques recevant les mobiles, le barillet ou les têtes de vis, dont le fond reçoit souvent un perlage ou un colimaçonnage et dont les bords sont ébavurés.</li>
         <li><strong>Huiliers :</strong> Cuvette sphérique autour de l'orifice du rubis favorisant la rétention du lubrifiant par capillarité.</li>
       </ul>
-      <div class="blender-slot-card">
-        <div class="blender-slot-top">
-          <div class="blender-slot-title">Finition des Perçages (Moulures Diamantées &amp; Noyures)</div>
-          <div class="blender-slot-actions">
-            <button type="button" class="slot-toggle-btn" data-toggle-for="percages">Pause</button>
-            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
-          </div>
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Outil Rubis — Travail Manuel de Perçage &amp; Moulure</div>
+          <span class="blender-slot-badge">Photo d'Atelier • Finition Manuelle</span>
         </div>
-        <div class="blender-slot-box" data-demo="percages">
-          <strong>Aperçu 3D interactif — Perçages &amp; Moulures</strong>
-          <span>Disque plat perlé satiné avec micro-sillons</span>
+        <div class="macro-photo-wrap">
+          <img src="../pontfin1.jpeg" alt="Outil rubis utilisé manuellement pour la finition des perçages et des moulures sur un pont fini">
+        </div>
+        <div class="macro-photo-caption">
+          <strong>Attention à la terminologie :</strong> ne pas confondre la finition manuelle des <strong>perçages</strong> (<em>moulures</em>, noyures et huiliers repris ici avec un <strong>outil rubis</strong> pour adoucir et polir l'arête sans rayer le métal) avec le <strong>perlage</strong>, qui est une décoration de surface composée de petits cercles qui se chevauchent (traitée dans la section <em>Décorations de Surface</em>).
         </div>
       </div>
 
