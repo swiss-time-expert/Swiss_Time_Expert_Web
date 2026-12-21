@@ -352,6 +352,37 @@
     .mini-nav-sep { height: 1px; background: rgba(148, 163, 184, 0.22); margin: 2px 0; }
     footer { padding-left: 12px; padding-right: 12px; }
     [id] { scroll-margin-top: 24px; }
+  
+    .macro-photo-wrap { position: relative; }
+    .ai-edu-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      line-height: 1.3;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .ai-edu-badge strong { color: #ffd43b; font-weight: 700; }
+    html[data-theme="light"] .ai-edu-badge {
+      color: #334155;
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+    html[data-theme="light"] .ai-edu-badge strong { color: #1a365d; }
+
+  
+    .macro-photo-wrap { perspective: 1000px; }
+    .macro-photo-wrap img,
+    .guio-large-card img {
+      transition: transform 0.18s ease-out;
+      will-change: transform;
+    }
+
   </style>
 
   <script type="importmap">
@@ -474,35 +505,35 @@
       <p>
         Fines stries rectilignes partant du centre vers la périphérie d'un composant (rochet, roue de couronne, masse oscillante), produisant un reflet tournant net.
       </p>
-      <div class="blender-slot-card">
-        <div class="blender-slot-top">
-          <div class="blender-slot-title">Soleillage</div>
-          <div class="blender-slot-actions">
-            <button type="button" class="slot-toggle-btn" data-toggle-for="soleillage">Pause</button>
-            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
-          </div>
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Soleillage</div>
+          <span class="blender-slot-badge">Archive • Atelier</span>
         </div>
-        <div class="blender-slot-box" data-demo="soleillage">
-          <strong>Aperçu 3D interactif — Soleillage</strong>
-          <span>Rendu procédural soleilé sur tambour</span>
+        <div class="macro-photo-wrap">
+          <img src="../soleage.jpeg" alt="Détail d'atelier du soleillage sur platine et pont horloger" style="max-height: 540px; width: 100%; object-fit: contain;">
+        </div>
+        <div class="ai-edu-badge"><strong>IA • Usage pédagogique uniquement</strong> — Illustration non commerciale, marque fictive « STE » non affiliée aux manufactures.</div>
+        <div class="macro-photo-caption">
+          <strong>Aperçu d'atelier :</strong> Fines stries rectilignes rayonnant depuis le centre (<em>soleillage</em>).
         </div>
       </div>
 
       <h3>Colimaçonnage</h3>
       <p>
-        Sillons en spirale concentrique continue appliqués sur tambours, rochets ou noyures par avance radiale régulière sur une pièce en rotation.
+        Décoration en forme de spirale continue appliquée généralement sur les rochets, le trottoir des ponts, les masses oscillantes, les barillets ou les couvercles de barillet par avance radiale régulière sur une pièce en rotation.
       </p>
-      <div class="blender-slot-card">
-        <div class="blender-slot-top">
-          <div class="blender-slot-title">Colimaçonnage</div>
-          <div class="blender-slot-actions">
-            <button type="button" class="slot-toggle-btn" data-toggle-for="colimaconnage">Pause</button>
-            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
-          </div>
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Colimaçonnage</div>
+          <span class="blender-slot-badge">Archive • Atelier</span>
         </div>
-        <div class="blender-slot-box" data-demo="colimaconnage">
-          <strong>Aperçu 3D interactif — Colimaçonnage</strong>
-          <span>Sillons concentriques continus en spirale</span>
+        <div class="macro-photo-wrap">
+          <img src="../colimaconnage.jpeg" alt="Détail d'atelier du colimaçonnage en spirale continue avec moulure centrale polie" style="max-height: 540px; width: 100%; object-fit: contain;">
+        </div>
+        <div class="ai-edu-badge"><strong>IA • Usage pédagogique uniquement</strong> — Illustration non commerciale, marque fictive « STE » non affiliée aux manufactures.</div>
+        <div class="macro-photo-caption">
+          <strong>Aperçu d'atelier :</strong> Décor en spirale continue (<em>colimaçonnage</em>) rayonnant depuis le centre, contrastant avec la moulure centrale polie et le bord périphérique chanfreiné.
         </div>
       </div>
 
@@ -510,19 +541,24 @@
       <ul>
         <li><strong>Trait tiré (Satinage brossé linéaire) :</strong> Fait glisser la pièce de façon parfaitement rectiligne sur une toile émeri ou un papier abrasif calibré afin de créer des stries parallèles fines et unidirectionnelles. C'est la célèbre finition brossée rendue iconique par la lunette octogonale de la <em>Royal Oak</em> d'<strong>Audemars Piguet</strong> (ainsi que sur les leviers, ponts et ressorts d'acier).</li>
         <li><strong>Sablage :</strong> Projection contrôlée d'un média abrasif calibré (micro-billes ou corindon) pour obtenir un aspect mat velouté, homogène et anti-reflet.</li>
-        <li><strong>Guillochage :</strong> Gravure géométrique répétitive (grain d'orge, clous de Paris, motifs rayonnants) exécutée au tour à guillocher ou à main levée sur cadrans, boîtiers ou masses oscillantes.</li>
+        <li><strong>Guillochage :</strong> Gravure géométrique répétitive (grain d'orge, clous de Paris, motifs rayonnants) sur cadrans, boîtiers ou masses oscillantes. Il existe deux approches complémentaires : le <em>guillochage à la main</em> (sur tour à guillocher guidé par une came ou une rosette, l'artisan contrôlant la rotation et la pression du burin) et le <em>guillochage mécanique ou CNC</em> (automatisé pour la grande série), certains décors artisanaux pouvant atteindre une régularité si élevée qu'ils rivalisent visuellement avec l'usinage machine.</li>
       </ul>
-      <div class="blender-slot-card">
-        <div class="blender-slot-top">
-          <div class="blender-slot-title">Guillochage, Trait Tiré &amp; Sablage</div>
-          <div class="blender-slot-actions">
-            <button type="button" class="slot-toggle-btn" data-toggle-for="traittire">Pause</button>
-            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
-          </div>
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Trait Tiré (Satinage Brossé), Anglage &amp; Cadran Tapisserie</div>
+          <span class="blender-slot-badge">Archive • Illustration</span>
         </div>
-        <div class="blender-slot-box" data-demo="traittire">
-          <strong>Aperçu 3D interactif — Trait Tiré &amp; Sablage</strong>
-          <span>Lunette octogonale brossée trait tiré</span>
+        <div class="macro-photo-wrap">
+          <img src="../stetraittiret.jpeg" alt="Montre de style iconique à lunette octogonale brossée trait tiré et cadran bleu texturé" style="max-height: 560px; width: 100%; object-fit: contain;">
+        </div>
+        <div class="ai-edu-badge"><strong>IA • Usage pédagogique uniquement</strong> — Illustration non commerciale, marque fictive « STE » non affiliée aux manufactures.</div>
+        <div class="macro-photo-caption">
+          <strong>Lecture des finitions :</strong>
+          <ul style="margin: 8px 0 4px 18px; padding: 0; line-height: 1.55;">
+            <li><strong>Trait tiré (satinage brossé linéaire) :</strong> fines stries parallèles et unidirectionnelles sur le plat de la lunette octogonale et les maillons du bracelet intégré.</li>
+            <li><strong>Anglage des arêtes :</strong> chanfreins polis à l'intersection des surfaces brossées, créant un filet lumineux net qui souligne la géométrie du boîtier.</li>
+            <li><strong>Cadran texturé (esprit guilloché / tapisserie) :</strong> motif géométrique en relief bleu profond contrastant avec l'acier satiné et les index appliqués.</li>
+          </ul>
         </div>
       </div>
 
@@ -531,22 +567,42 @@
           <div class="macro-photo-title">Guillochage en Atelier &amp; Cadrans Décorés</div>
           <span class="blender-slot-badge">Tour, Main &amp; Cadran</span>
         </div>
-        <div class="triptych-grid">
-          <div class="triptych-item">
-            <img src="../guiotornio.jpeg" alt="Guillochage d'un composant au tour à guillocher">
-            <div class="triptych-label"><strong>Tour à guillocher</strong>Gravure géométrique de précision</div>
+        <div style="display: flex; flex-direction: column; gap: 20px; margin-top: 10px;">
+          <div style="background: #090d16; border: 1px solid #3b4c66; border-radius: 10px; overflow: hidden;">
+            <img src="../guiotornio.jpeg" alt="Guillochage d'un composant au tour à guillocher" style="width: 100%; max-height: 520px; object-fit: contain; display: block; margin: 0 auto;">
+            <div style="padding: 12px 16px; border-top: 1px solid rgba(148, 163, 184, 0.2); font-size: 0.9rem; line-height: 1.55; color: #cbd5e1;">
+              <strong style="color: #ffd43b; display: block; margin-bottom: 4px;">1. Tour à guillocher (Gravure géométrique de précision)</strong>
+              La pièce est fixée sur la broche du tour à guillocher guidé par une came ou une rosette : l'artisan actionne la rotation d'une main et applique le burin de l'autre afin de creuser des sillons réguliers et parfaitement répétitifs qui accrochent la lumière.
+            </div>
           </div>
-          <div class="triptych-item">
-            <img src="../guioman.jpeg" alt="Guillochage manuel d'une pièce horlogère">
-            <div class="triptych-label"><strong>Travail manuel</strong>Conduite directe du motif</div>
+
+          <div style="background: #090d16; border: 1px solid #3b4c66; border-radius: 10px; overflow: hidden;">
+            <img src="../guioman.jpeg" alt="Guillochage et gravure manuelle d'une pièce horlogère" style="width: 100%; max-height: 520px; object-fit: contain; display: block; margin: 0 auto;">
+            <div style="padding: 12px 16px; border-top: 1px solid rgba(148, 163, 184, 0.2); font-size: 0.9rem; line-height: 1.55; color: #cbd5e1;">
+              <strong style="color: #ffd43b; display: block; margin-bottom: 4px;">2. Travail manuel au burin (Conduite directe du motif)</strong>
+              À main levée, le graveur guide le burin directement sur le métal pour affiner le relief, exécuter des motifs libres ou reprendre les raccords que la machine ne peut pas terminer. C'est l'essence même du <em>ciselage</em> et de la gravure artisanale.
+            </div>
           </div>
-          <div class="triptych-item">
-            <img src="../guio1.jpeg" alt="Motif guilloché terminé sur pièce horlogère">
-            <div class="triptych-label"><strong>Motif guilloché</strong>Relief et jeux de lumière</div>
+
+          <div style="background: #090d16; border: 1px solid #3b4c66; border-radius: 10px; overflow: hidden;">
+            <img src="../guio1.jpeg" alt="Motif guilloché terminé sur pièce horlogère" style="width: 100%; max-height: 520px; object-fit: contain; display: block; margin: 0 auto;">
+            <div style="padding: 12px 16px; border-top: 1px solid rgba(148, 163, 184, 0.2); font-size: 0.9rem; line-height: 1.55; color: #cbd5e1;">
+              <strong style="color: #ffd43b; display: block; margin-bottom: 4px;">3. Motif guilloché terminé (Relief &amp; jeux de lumière)</strong>
+              Une fois gravé, le motif rayonnant ou en vagues crée des micro-facettes qui réfléchissent la lumière selon l'angle d'observation, donnant de la profondeur à la platine, au cadran ou à la masse oscillante.
+            </div>
           </div>
         </div>
+        <div class="macro-photo-wrap" style="margin-top: 14px;">
+          <img src="../steguiocadran.jpeg" alt="Cadran guilloché — intégration esthétique sur la face avant" style="max-height: 580px; width: 100%; object-fit: contain;">
+        </div>
+        <div class="ai-edu-badge"><strong>IA • Usage pédagogique uniquement</strong> — Illustration non commerciale, marque fictive « STE » non affiliée aux manufactures.</div>
         <div class="macro-photo-caption">
-          <strong>Application sur cadran :</strong> Voir également <a href="../steguiocadran.jpeg" target="_blank" rel="noopener">le cadran guilloché</a> pour l'intégration esthétique du motif sur la face avant.
+          <strong>Lecture des décorations du cadran (style Breguet) :</strong>
+          <ul style="margin: 8px 0 6px 18px; padding: 0; line-height: 1.55;">
+            <li><strong>Cadran principal (centre &amp; tour d'heures) :</strong> combinaison d'un <em>guillochage</em> géométrique gravé au tour (motif répétitif en relief pour capter la lumière) et d'un tour d'heures satiné/brossé offrant une lecture nette des chiffres romains.</li>
+            <li><strong>Petit cadran (petite seconde décentrée) :</strong> décor circulaire/concentrique plus fin (<em>cerclage</em> ou <em>colimaçonnage</em> discret) créant un contraste optique immédiat avec le fond principal.</li>
+            <li><strong>Contraste de lecture :</strong> l'ensemble est mis en valeur par les aiguilles en acier bleui. <em>(Réf. lexique : le <strong>colimaçonnage</strong> désigne un décor en spirale continue, et le <strong>cerclage</strong> un adoucissage circulaire au cabron ou au fusain.)</em></li>
+          </ul>
         </div>
       </div>
 
@@ -555,16 +611,10 @@
           <div class="macro-photo-title">Squelettage, Gravure &amp; Haute Horlogerie</div>
           <span class="blender-slot-badge">Archives • Squelette</span>
         </div>
-        <div class="triptych-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
-          <div class="triptych-item">
-            <img src="../steskel.jpeg" alt="Calibre squeletté d'atelier montrant l'ajourage des ponts">
-            <div class="triptych-label"><strong>Architecture squelette</strong>Ajourage et clarté mécanique</div>
-          </div>
-          <div class="triptych-item">
-            <img src="../Audemars-Piguet-Skel.jpg" alt="Montre Audemars Piguet squelette illustrant la gravure manuelle et les décorations de surface">
-            <div class="triptych-label"><strong>Gravure &amp; finition</strong>Contraste des volumes dorés</div>
-          </div>
+        <div class="macro-photo-wrap">
+          <img src="../steskel.jpeg" alt="Calibre squeletté d'atelier montrant l'ajourage des ponts" style="max-height: 540px; width: 100%; object-fit: contain;">
         </div>
+        <div class="ai-edu-badge"><strong>IA • Usage pédagogique uniquement</strong> — Illustration non commerciale, marque fictive « STE » non affiliée aux manufactures.</div>
         <div class="macro-photo-caption">
           <strong>Observation d'atelier :</strong> Le <em>squelettage</em> associe l'ajourage structurel de la platine et des ponts aux décorations de surface (gravure, anglage et contrastes de matière).
         </div>
@@ -890,7 +940,8 @@
       return g;
     }
 
-    const demoSlots = [...document.querySelectorAll('.blender-slot-box[data-demo]')];
+    const demoSlots = [...document.querySelectorAll('.blender-slot-box[data-demo]')].filter((el) => el.dataset.steMounted !== '1');
+    demoSlots.forEach((el) => { el.dataset.steMounted = '1'; });
     if (demoSlots.length > 0) {
       const entries = [];
       demoSlots.forEach((container) => {
@@ -973,82 +1024,26 @@
   <script src="../_ricerca.js"></script>
   <script src="../script.js"></script>
 
-  <!-- Auto-chain / seamless scroll-to-next module (006C -> 006D) -->
+  <!-- Effet parallaxe 3D léger (façon photo spatiale iPhone) au survol / toucher -->
   <script>
     (function () {
-      const NEXT_URL = "_006D-Fhasses_Fabrication.html";
-      const PREFETCH_RATIO = 0.70;
-      const AUTO_ADVANCE_RATIO = 0.995;
-      let prefetched = false;
-      let advancing = false;
-      let armed = false;
-
-      function triggerPrefetch() {
-        if (prefetched || !NEXT_URL) return;
-        prefetched = true;
-        const link = document.createElement('link');
-        link.rel = 'prefetch';
-        link.href = NEXT_URL;
-        document.head.appendChild(link);
-        fetch(NEXT_URL, { credentials: 'same-origin' }).catch(() => {});
-      }
-
-      function goNext() {
-        if (advancing || !NEXT_URL) return;
-        advancing = true;
-        window.location.assign(NEXT_URL);
-      }
-
-      function onScrollCheck() {
-        const doc = document.documentElement;
-        const scrollBottom = window.scrollY + window.innerHeight;
-        const scrollHeight = doc.scrollHeight;
-        if (scrollHeight <= window.innerHeight + 40) return;
-
-        const ratio = scrollBottom / scrollHeight;
-        if (ratio >= PREFETCH_RATIO) triggerPrefetch();
-        if (window.scrollY > 120 && ratio >= 0.85) armed = true;
-        if (armed && ratio >= AUTO_ADVANCE_RATIO) goNext();
-      }
-
-      window.addEventListener('scroll', onScrollCheck, { passive: true });
-
-      window.addEventListener('wheel', function (e) {
-        if (e.deltaY <= 0) return;
-        const doc = document.documentElement;
-        const atBottom = (window.scrollY + window.innerHeight) >= (doc.scrollHeight - 4);
-        if (atBottom && armed) goNext();
-      }, { passive: true });
-
-      if ('IntersectionObserver' in window) {
-        const sentinel = document.createElement('div');
-        sentinel.id = 'ste-auto-chain-sentinel';
-        sentinel.style.cssText = 'width:100%;height:1px;pointer-events:none;opacity:0;';
-        const footer = document.querySelector('footer');
-        if (footer && footer.parentNode) {
-          footer.parentNode.insertBefore(sentinel, footer.nextSibling);
-        } else {
-          document.body.appendChild(sentinel);
-        }
-
-        let settleTimer = null;
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && window.scrollY > 120) {
-              triggerPrefetch();
-              clearTimeout(settleTimer);
-              settleTimer = setTimeout(() => {
-                const stillAtBottom = (window.scrollY + window.innerHeight) >= (document.documentElement.scrollHeight - 24);
-                if (stillAtBottom) goNext();
-              }, 650);
-            } else {
-              clearTimeout(settleTimer);
-            }
-          });
-        }, { threshold: 0.1 });
-        io.observe(sentinel);
-      }
+      const imgs = document.querySelectorAll('.macro-photo-wrap img');
+      imgs.forEach(function (img) {
+        const box = img.parentElement;
+        if (!box) return;
+        box.addEventListener('pointermove', function (e) {
+          if (e.pointerType === 'touch') return;
+          const r = box.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          img.style.transform = `perspective(900px) rotateY(${(px * 6).toFixed(2)}deg) rotateX(${(-py * 6).toFixed(2)}deg) scale(1.02)`;
+        });
+        box.addEventListener('pointerleave', function () {
+          img.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) scale(1)';
+        });
+      });
     })();
   </script>
 
+</body>
 </html>
