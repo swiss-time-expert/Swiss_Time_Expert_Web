@@ -157,7 +157,6 @@
     html[data-theme="light"] .dropdown-content a { color: #1a365d; border-bottom-color: #eee; }
     html[data-theme="light"] .dropdown-content a:hover { background-color: #e2e6ea; color: #d9534f; }
 
-    /* Griglia tastoni popup cliccabili per l'architettura del modulo */
     .arch-popup-box {
       background: #131c2e;
       border: 1px solid #263652;
@@ -276,7 +275,6 @@
       background-color: #f8fafc;
     }
 
-    /* Menu flottant à scomparsa in basso a destra */
     .floating-mini-nav {
       position: fixed; right: 16px; bottom: 16px; z-index: 950; display: flex; align-items: flex-end; gap: 6px;
       opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
@@ -444,6 +442,11 @@
           <li><strong>Trois étapes de fabrication :</strong> Ébauche (laminage, étampage, découpage) • Finition dimensionnelle (décolletage, fraisage, électroérosion à fil ou par enfonçage) • Finitions esthétiques et traitements galvaniques (rhodiage, dorure, ruthénium, nickelage).</li>
           <li><strong>Procédés de pointe et matériaux spéciaux :</strong> Croissance galvanique <strong>UV-LIGA</strong> / <strong>Mimetal</strong> (utile pour des géométries fines, des angles vifs ou des fonctions intégrées comme des ressorts/dents élastiques difficiles par électroérosion à fil), alliages à haute densité type <strong>RECONIT</strong> (env. 16–18,1 g/cm³ pour masses oscillantes ou balourds), composants en <strong>silicium</strong> (DRIE, amagnétiques et sans lubrification) et usinage de précision des <strong>rubis synthétiques</strong> (découpe, perçage, olivage et polissage).</li>
         </ul>
+
+        <h4>Conclusion Générale (réf. notes AP)</h4>
+        <p style="margin-bottom:0;">
+          La maîtrise des finitions horlogères repose sur l'équilibre entre précision dimensionnelle, continuité des surfaces et respect de la fonction mécanique : un calibre abouti se reconnaît autant à la régularité de ses angles et de ses traitements de surface qu'à la fiabilité de sa marche dans le temps.
+        </p>
       </div>
 
     </div>
@@ -470,7 +473,6 @@
 
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
 
-  <!-- Gestion fiable du menu déroulant sur tactile/mobile -->
   <script>
     (function () {
       const dropdown = document.getElementById('main-dropdown');
@@ -504,7 +506,6 @@
     })();
   </script>
 
-  <!-- Sélecteur de thème (Dark par défaut, bascule Light / Dark) -->
   <script>
     (function () {
       const STORAGE_KEY = 'ste_theme_mode';
@@ -540,7 +541,6 @@
     })();
   </script>
 
-  <!-- Menu flottant à scomparsa -->
   <script>
     (function () {
       const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
