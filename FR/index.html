@@ -205,6 +205,23 @@
     }
 
     /* Griglia moduli/capitoli sotto */
+    .chapter-card-actions {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(19, 34, 56, 0.18);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chapter-sublink {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1a365d;
+      text-decoration: underline;
+    }
+    .chapter-sublink:hover {
+      color: #b8860b;
+    }
     .chapters-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -410,15 +427,23 @@
         </div>
       </a>
 
-      <a href="_006A-Fhasses_Fabrication.html" class="chapter-card">
-        <div class="chapter-thumb">
-          <img src="../usinagefinitionsdecorations.jpeg" alt="Usinage et finitions">
+      <div class="chapter-card">
+        <a href="_006A-Fhasses_Fabrication.html" style="text-decoration:none;color:inherit;display:block;">
+          <div class="chapter-thumb">
+            <img src="../usinagefinitionsdecorations.jpeg" alt="Usinage et finitions">
+          </div>
+          <div class="chapter-body">
+            <h3>Usinage, Finitions &amp; Décorations</h3>
+            <p>Anglage, poli noir, trovalisation, roulage, traitements et micro-usinage.</p>
+            <div class="chapter-card-actions">
+              <span class="chapter-sublink">Modules A–D</span>
+            </div>
+          </div>
+        </a>
+        <div style="padding:0 16px 14px 16px;margin-top:auto;">
+          <a href="_006-Fhasses_Fabrication_Continu.html" class="chapter-sublink">📜 Lecture Continue (A–D)</a>
         </div>
-        <div class="chapter-body">
-          <h3>Usinage, Finitions &amp; Décorations</h3>
-          <p>Anglage, poli noir, trovalisation, roulage, traitements et micro-usinage.</p>
-        </div>
-      </a>
+      </div>
 
       <a href="_008-Histoire_Mesure_Temps.html" class="chapter-card">
         <div class="chapter-thumb">
@@ -427,6 +452,16 @@
         <div class="chapter-body">
           <h3>Histoire de la Mesure du Temps</h3>
           <p>Évolution de la chronométrie et garde-temps historiques.</p>
+        </div>
+      </a>
+
+      <a href="_006-Fhasses_Fabrication_Continu.html" class="chapter-card">
+        <div class="chapter-thumb">
+          <img src="../usinagefinitionsdecorations.jpeg" alt="Lecture continue Usinage, Finitions et Décorations">
+        </div>
+        <div class="chapter-body">
+          <h3>Usinage — Lecture Continue</h3>
+          <p>Parcours complet en un seul défilement : ponts, mobiles, décorations et synthèse.</p>
         </div>
       </a>
     </section>
