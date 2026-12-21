@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Usinage Horloger Suisse (2/4) : Roues, Pignons, Vis, Goupilles &amp; Pivots | Swiss Time Expert</title>
-  <meta name="description" content="Module 6B — Terminaison des mobiles et fournitures horlogères suisses : roues et pignons (cerclage, anglage), vis horlogères et bleui thermique à ~290 °C, goupilles cylindriques/coniques 1:50 et pivots (roulage, poli flash).">
+  <title>Usinage Horloger Suisse, Finitions &amp; Décorations — Mobiles &amp; Pivots | Swiss Time Expert</title>
+  <meta name="description" content="Terminaison des mobiles et fournitures horlogères suisses : roues et pignons (cerclage, anglage), vis horlogères et bleui thermique à ~290 °C, goupilles cylindriques/coniques 1:50 et pivots (roulage, poli flash).">
   <meta name="robots" content="index, follow">
 
   <link rel="canonical" href="https://swisstimeexpert.ch/FR/_006B-Fhasses_Fabrication.html">
@@ -21,8 +21,8 @@
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "6B. Usinage Horloger Suisse — Mobiles, Vis & Pivots",
-    "description": "Deuxième partie du module 6 : terminaison des roues et pignons, vis horlogères et bleui thermique, goupilles 1:50 et roulage des pivots.",
+    "headline": "Usinage Horloger Suisse — Mobiles, Vis & Pivots",
+    "description": "Terminaison des roues et pignons, vis horlogères et bleui thermique, goupilles 1:50 et roulage des pivots en haute horlogerie suisse.",
     "inLanguage": "fr",
     "publisher": {
       "@type": "Organization",
@@ -152,53 +152,72 @@
     html[data-theme="light"] .dropdown-content a { color: #1a365d; border-bottom-color: #eee; }
     html[data-theme="light"] .dropdown-content a:hover { background-color: #e2e6ea; color: #d9534f; }
 
-    .quick-section-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      margin: 0 0 22px 0;
-      background: #0d131f;
-      border: 1px solid #263652;
-      border-left: 4px solid #d4af37;
-      border-radius: 8px;
-      font-size: 0.85rem;
-    }
-    .quick-section-label { color: #ffd43b; font-weight: 700; margin-right: 4px; }
-    .quick-section-link {
-      color: #e2e8f0;
-      text-decoration: none;
-      background: #131c2e;
-      border: 1px solid #263652;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-weight: 600;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
-    }
-    .quick-section-link:hover { background: #19253c; border-color: #d4af37; color: #ffd43b; }
-    .quick-section-link.is-active { background: #d4af37; border-color: #d4af37; color: #0d131f; font-weight: 800; }
-    html[data-theme="light"] .quick-section-bar { background: #ffffff; border-color: #cbd5e1; border-left-color: #b8860b; }
-    html[data-theme="light"] .quick-section-label { color: #132238; }
-    html[data-theme="light"] .quick-section-link { background: #f8fafc; color: #132238; border-color: #cbd5e1; }
-    html[data-theme="light"] .quick-section-link.is-active { background: #1a365d; border-color: #1a365d; color: #ffffff; }
-
-    .toc-box {
+    /* Griglia tastoni popup cliccabili per l'architettura del modulo */
+    .arch-popup-box {
       background: #131c2e;
       border: 1px solid #263652;
       border-left: 5px solid #d4af37;
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 16px 20px;
       margin: 18px 0 28px 0;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
-    .toc-title { margin: 0 0 10px 0; font-size: 0.95rem; font-weight: 800; color: #ffd43b; text-transform: uppercase; letter-spacing: 0.04em; }
-    .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px 20px; list-style: none; padding: 0; margin: 0; font-size: 0.88rem; }
-    .toc-grid a { color: #e2e8f0; text-decoration: none; font-weight: 700; }
-    .toc-grid a:hover { color: #ffd43b; text-decoration: underline; }
-    html[data-theme="light"] .toc-box { background: #f4f7fb; border-color: #d5dfec; border-left-color: #1a365d; }
-    html[data-theme="light"] .toc-title, html[data-theme="light"] .toc-grid a { color: #1a365d; }
-    html[data-theme="light"] .toc-grid a:hover { color: #d9534f; }
+    .arch-popup-title {
+      margin: 0 0 12px 0;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #ffd43b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .arch-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .arch-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #0d131f;
+      border: 1px solid #2d3f5e;
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .arch-btn:hover {
+      transform: translateY(-2px);
+      background: #19253c;
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    .arch-btn.is-active {
+      background: #d4af37;
+      border-color: #ffd43b;
+      color: #0d131f;
+      font-weight: 800;
+    }
+    html[data-theme="light"] .arch-popup-box {
+      background: #f4f7fb;
+      border-color: #d5dfec;
+      border-left-color: #1a365d;
+    }
+    html[data-theme="light"] .arch-popup-title { color: #1a365d; }
+    html[data-theme="light"] .arch-btn {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #1a365d;
+    }
+    html[data-theme="light"] .arch-btn.is-active {
+      background: #1a365d;
+      border-color: #1a365d;
+      color: #ffffff;
+    }
 
     .tech-doc-box {
       background: #131c2e;
@@ -294,8 +313,8 @@
   <div class="header-card">
     <div class="header-left-block">
       <div class="badge">Haute Horlogerie — Brevet Fédéral</div>
-      <h1>6. Usinage Horloger Suisse, Finitions &amp; Décorations</h1>
-      <p class="subtitle">Partie 2/4 — Terminaison des mobiles &amp; fournitures : Roues, Pignons, Vis, Goupilles &amp; Pivots</p>
+      <h1>Usinage Horloger Suisse, Finitions &amp; Décorations</h1>
+      <p class="subtitle">Cours d'expertise horlogère — Terminaison des mobiles, vis, goupilles &amp; pivots</p>
     </div>
 
     <div class="header-right-block">
@@ -316,14 +335,13 @@
           <button type="button" class="dropbtn" id="main-dropbtn" aria-expanded="false" aria-controls="main-dropdown-content">☰ Menu</button>
           <div class="dropdown-content" id="main-dropdown-content">
             <a href="index.html">🏠 Accueil — Swiss Time Expert</a>
-            <a href="_001A-Mouvement_Manuel.html">1. Le Mouvement à Remontage Manuel</a>
-            <a href="_002-la-montre-automatique.html">2. La Montre Automatique</a>
-            <a href="_003-Horloge_Electronique.html">3. L'Horloge Électronique &amp; Quartz</a>
-            <a href="_004-Complications.html">4. Les Complications</a>
-            <a href="_005-Familles_Matieres.html">5. Les Familles de Matières</a>
-            <a href="_006A-Fhasses_Fabrication.html">6. Usinage Horloger Suisse, Finitions &amp; Décorations</a>
-            <a href="_007-Habillage.html">7. L'Habillage de la Montre</a>
-            <a href="_008-Histoire_Mesure_Temps.html">8. Histoire de la Mesure du Temps</a>
+            <a href="_001A-Mouvement_Manuel.html">Le Mouvement à Remontage Manuel</a>
+            <a href="_002-la-montre-automatique.html">La Montre Automatique</a>
+            <a href="_003-Horloge_Electronique.html">L'Horloge Électronique &amp; Quartz</a>
+            <a href="_004-Complications.html">Les Complications</a>
+            <a href="_005-Familles_Matieres.html">Les Familles de Matières</a>
+            <a href="_006A-Fhasses_Fabrication.html">Usinage Horloger Suisse, Finitions &amp; Décorations</a>
+            <a href="_008-Histoire_Mesure_Temps.html">Histoire de la Mesure du Temps</a>
           </div>
         </div>
       </div>
@@ -334,40 +352,28 @@
 
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Module 06B : Mobiles, Vis &amp; Pivots</h2>
+        <h2 class="handwritten-heading">Mobiles, Vis &amp; Pivots</h2>
       </div>
-      <div class="tag-chic">⚙️ Partie 2 sur 4 • Roues, Vis, Goupilles &amp; Pivots</div>
+      <div class="tag-chic">⚙️ Roues, Vis, Goupilles &amp; Pivots</div>
     </div>
 
     <div class="handwritten-body" id="course-content-area">
 
-      <nav class="quick-section-bar" aria-label="Navigation du module 06">
-        <span class="quick-section-label">Module 06 :</span>
-        <a href="_006A-Fhasses_Fabrication.html" class="quick-section-link">1. Ponts &amp; Anglage</a>
-        <a href="_006B-Fhasses_Fabrication.html" class="quick-section-link is-active" aria-current="page">2. Mobiles &amp; Pivots</a>
-        <a href="_006C-Fhasses_Fabrication.html" class="quick-section-link">3. Décorations</a>
-        <a href="_006D-Fhasses_Fabrication.html" class="quick-section-link">4. Synthèse &amp; UV-LIGA</a>
-      </nav>
-
-      <div class="toc-box">
-        <div class="toc-title">📑 Architecture du Module 06 (4 Parties)</div>
-        <ul class="toc-grid">
-          <li><a href="_006A-Fhasses_Fabrication.html">1. Ponts &amp; Anglage (Flancs, Anglage, Poli Noir &amp; Perçages)</a></li>
-          <li><a href="_006B-Fhasses_Fabrication.html">2. Mobiles &amp; Fournitures (Roues, Pignons, Vis, Goupilles &amp; Pivots) — <em>vous êtes ici</em></a></li>
-          <li><a href="_006C-Fhasses_Fabrication.html">3. Les Décorations de Surface (Perlage, Côtes, Soleillage, Colimaçonnage…)</a></li>
-          <li><a href="_006D-Fhasses_Fabrication.html">4. Synthèse d'Atelier, Lexique &amp; Micro-Fabrication Moderne</a></li>
-        </ul>
+      <div class="arch-popup-box">
+        <div class="arch-popup-title">📑 Architecture du Module</div>
+        <div class="arch-btn-grid">
+          <a href="_006A-Fhasses_Fabrication.html" class="arch-btn">Ponts &amp; Anglage</a>
+          <a href="_006B-Fhasses_Fabrication.html" class="arch-btn is-active" aria-current="page">Mobiles &amp; Pivots</a>
+          <a href="_006C-Fhasses_Fabrication.html" class="arch-btn">Décorations de Surface</a>
+          <a href="_006D-Fhasses_Fabrication.html" class="arch-btn">Synthèse &amp; UV-LIGA</a>
+        </div>
       </div>
 
-      <!-- ===================================================================
-           2. TERMINAISON DES MOBILES & FOURNITURES
-           =================================================================== -->
-      <h2 id="sec2">2. Terminaison des Mobiles &amp; Fournitures : Roues, Pignons, Vis, Goupilles &amp; Pivots</h2>
       <p>
         Les organes mobiles du rouage et les petites fournitures d'assemblage concilient impératifs tribologiques (faible frottement, tenue de l'huile, résistance mécanique) et propreté géométrique jusque dans les plus petites dimensions.
       </p>
 
-      <h3>2.1 Les Roues &amp; Pignons</h3>
+      <h3>Les Roues &amp; Pignons</h3>
       <ul>
         <li><strong>Planches, bras et serge des roues :</strong> Adoucissage circulaire (<em>cerclage</em>) ou soleillage sur les faces de roues en laiton doré ou rhodié ; anglage manuel et polissage des bras et de la serge sur les exécutions soignées.</li>
         <li><strong>Denture des roues :</strong> Taillage épicycloïdal à la fraise-mère suivi d'un polissage des flancs de dents pour régulariser la transmission du couple.</li>
@@ -375,7 +381,7 @@
       </ul>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">2.1 Roues &amp; Pignons (Cerclage, Anglage des Bras &amp; Ailes Polies)</div>
+          <div class="blender-slot-title">Roues &amp; Pignons (Cerclage, Anglage des Bras &amp; Ailes Polies)</div>
           <div class="blender-slot-actions">
             <button type="button" class="slot-toggle-btn" data-toggle-for="roues">Pause</button>
             <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
@@ -387,7 +393,7 @@
         </div>
       </div>
 
-      <h3>2.2 Les Vis Horlogères &amp; le Bleui Thermique</h3>
+      <h3>Les Vis Horlogères &amp; le Bleui Thermique</h3>
       <ul>
         <li><strong>Tête et fente de vis :</strong> Dressage plan et poli noir de la tête, chanfrein périphérique régulier et anglage des arêtes de fente pour limiter le risque de bavure au montage et accrocher la lumière.</li>
         <li><strong>Tige, filetage et bout :</strong> Décolletage précis, filetage roulé ou taillé et extrémité inférieure polie et raccordée sans arête agressive.</li>
@@ -400,7 +406,7 @@
       </div>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">2.2 Les Vis (Fente Anglée &amp; Bleui Thermique)</div>
+          <div class="blender-slot-title">Les Vis (Fente Anglée &amp; Bleui Thermique)</div>
           <div class="blender-slot-actions">
             <button type="button" class="slot-toggle-btn" data-toggle-for="vis">Pause</button>
             <span class="blender-slot-badge">3D Interactif • Cycle Thermique</span>
@@ -445,14 +451,14 @@
         </div>
       </div>
 
-      <h3>2.3 Les Goupilles (Cylindriques &amp; Coniques 1:50)</h3>
+      <h3>Les Goupilles (Cylindriques &amp; Coniques 1:50)</h3>
       <ul>
         <li><strong>Goupilles cylindriques et coniques :</strong> Les <em>goupilles cylindriques</em> assurent un guidage ou un positionnement précis, tandis que les <em>goupilles coniques</em> (conicité normalisée <strong>1:50</strong>) offrent un ajustement progressif au chassage et un démontage propre.</li>
         <li><strong>Terminaison :</strong> <em>Tonnellation</em> pour homogénéiser l'état de surface en série, complétée par un polissage manuel des extrémités visibles sur les ponts ou la raquette.</li>
       </ul>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">2.3 Les Goupilles (Cylindriques, Coniques 1:50 &amp; Bouts Polis)</div>
+          <div class="blender-slot-title">Les Goupilles (Cylindriques, Coniques 1:50 &amp; Bouts Polis)</div>
           <div class="blender-slot-actions">
             <button type="button" class="slot-toggle-btn" data-toggle-for="goupilles">Pause</button>
             <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
@@ -464,7 +470,7 @@
         </div>
       </div>
 
-      <h3>2.4 Les Pivots (Géométries, Roulage &amp; Poli Flash)</h3>
+      <h3>Les Pivots (Géométries, Roulage &amp; Poli Flash)</h3>
       <ul>
         <li><strong>Pivot cylindrique à portée :</strong> Tourne dans le trou de pierre tandis que sa portée (légèrement chanfreinée à ~30° pour retenir l'huile) contrôle le jeu axial ; courant du barillet jusqu'à la roue de seconde.</li>
         <li><strong>Pivot sans portée :</strong> Raccordé à l'axe par un congé (<em>tigeron</em>) et prenant appui axial sur un contre-pivot ; utilisé notamment sur échappement et ancre pour réduire les frottements.</li>
@@ -480,7 +486,7 @@
       </div>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">2.4 Les Pivots (À Portée, Sans Portée, Conique &amp; Roulage)</div>
+          <div class="blender-slot-title">Les Pivots (À Portée, Sans Portée, Conique &amp; Roulage)</div>
           <div class="blender-slot-actions">
             <button type="button" class="slot-toggle-btn" data-toggle-for="pivots">Pause</button>
             <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
@@ -500,10 +506,10 @@
     <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Réduire / Afficher le menu">▶</button>
     <div class="mini-nav-panel" id="mini-nav-panel">
       <a href="index.html" class="mini-nav-btn home-btn">🏠 Accueil</a>
-      <a href="_006A-Fhasses_Fabrication.html" class="mini-nav-btn">1. Ponts &amp; Anglage</a>
-      <a href="_006B-Fhasses_Fabrication.html" class="mini-nav-btn is-active">2. Mobiles &amp; Pivots</a>
-      <a href="_006C-Fhasses_Fabrication.html" class="mini-nav-btn">3. Décorations</a>
-      <a href="_006D-Fhasses_Fabrication.html" class="mini-nav-btn">4. Synthèse &amp; UV-LIGA</a>
+      <a href="_006A-Fhasses_Fabrication.html" class="mini-nav-btn">Ponts &amp; Anglage</a>
+      <a href="_006B-Fhasses_Fabrication.html" class="mini-nav-btn is-active">Mobiles &amp; Pivots</a>
+      <a href="_006C-Fhasses_Fabrication.html" class="mini-nav-btn">Décorations de Surface</a>
+      <a href="_006D-Fhasses_Fabrication.html" class="mini-nav-btn">Synthèse &amp; UV-LIGA</a>
       <div class="mini-nav-sep"></div>
       <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Haut</button>
     </div>
@@ -511,7 +517,7 @@
 
   <div class="btn-nav-row" style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #b0c4de; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;">
     <a href="_006A-Fhasses_Fabrication.html" class="btn-nav" style="background-color: #5a6b7c; color: white; padding: 12px 24px; font-size: 11pt;">← Ponts &amp; Anglage</a>
-    <a href="_006C-Fhasses_Fabrication.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Passer à la Partie 3 : Décorations ➔</a>
+    <a href="_006C-Fhasses_Fabrication.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Suite : Décorations de Surface ➔</a>
   </div>
 
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
@@ -632,7 +638,7 @@
     })();
   </script>
 
-  <!-- Moteur 3D dédié à la Partie 2/4 (006B : roues, vis, goupilles, pivots) -->
+  <!-- Moteur 3D (roues, vis, goupilles, pivots) -->
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';

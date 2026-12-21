@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Usinage Horloger Suisse (1/4) : Ponts, Flancs, Anglage &amp; Poli Noir | Swiss Time Expert</title>
-  <meta name="description" content="Module 6A — Préparation et finition des ponts horlogers suisses : flancs, anglage, coins rentrants et sortants, poli noir (blocage) et finition des perçages (moulures, noyures, huiliers).">
+  <title>Usinage Horloger Suisse, Finitions &amp; Décorations | Swiss Time Expert</title>
+  <meta name="description" content="Préparation et finition des ponts horlogers suisses : flancs, anglage, coins rentrants et sortants, poli noir (blocage) et finition des perçages (moulures, noyures, huiliers).">
   <meta name="robots" content="index, follow">
 
   <link rel="canonical" href="https://swisstimeexpert.ch/FR/_006A-Fhasses_Fabrication.html">
@@ -21,8 +21,8 @@
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "6A. Usinage Horloger Suisse — Ponts, Flancs, Anglage & Poli Noir",
-    "description": "Première partie du module 6 : dressage des flancs, anglage, poli noir et finition des perçages en haute horlogerie suisse.",
+    "headline": "Usinage Horloger Suisse, Finitions & Décorations",
+    "description": "Préparation et finition des ponts : dressage des flancs, anglage, poli noir et finition des perçages en haute horlogerie suisse.",
     "inLanguage": "fr",
     "publisher": {
       "@type": "Organization",
@@ -131,6 +131,9 @@
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
       }
+      .triptych-grid {
+        grid-template-columns: 1fr !important;
+      }
     }
 
     .lang-switcher { display: flex; gap: 8px; }
@@ -152,108 +155,71 @@
     html[data-theme="light"] .dropdown-content a { color: #1a365d; border-bottom-color: #eee; }
     html[data-theme="light"] .dropdown-content a:hover { background-color: #e2e6ea; color: #d9534f; }
 
-    .quick-section-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      margin: 0 0 22px 0;
-      background: #0d131f;
-      border: 1px solid #263652;
-      border-left: 4px solid #d4af37;
-      border-radius: 8px;
-      font-size: 0.85rem;
-    }
-    .quick-section-label {
-      color: #ffd43b;
-      font-weight: 700;
-      margin-right: 4px;
-    }
-    .quick-section-link {
-      color: #e2e8f0;
-      text-decoration: none;
-      background: #131c2e;
-      border: 1px solid #263652;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-weight: 600;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
-    }
-    .quick-section-link:hover {
-      background: #19253c;
-      border-color: #d4af37;
-      color: #ffd43b;
-    }
-    .quick-section-link.is-active {
-      background: #d4af37;
-      border-color: #d4af37;
-      color: #0d131f;
-      font-weight: 800;
-    }
-    html[data-theme="light"] .quick-section-bar {
-      background: #ffffff;
-      border-color: #cbd5e1;
-      border-left-color: #b8860b;
-    }
-    html[data-theme="light"] .quick-section-label { color: #132238; }
-    html[data-theme="light"] .quick-section-link {
-      background: #f8fafc;
-      color: #132238;
-      border-color: #cbd5e1;
-    }
-    html[data-theme="light"] .quick-section-link.is-active {
-      background: #1a365d;
-      border-color: #1a365d;
-      color: #ffffff;
-    }
-
-    .toc-box {
+    /* Griglia tastoni popup cliccabili per l'architettura del modulo */
+    .arch-popup-box {
       background: #131c2e;
       border: 1px solid #263652;
       border-left: 5px solid #d4af37;
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 16px 20px;
       margin: 18px 0 28px 0;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
-    .toc-title {
-      margin: 0 0 10px 0;
-      font-size: 0.95rem;
+    .arch-popup-title {
+      margin: 0 0 12px 0;
+      font-size: 0.92rem;
       font-weight: 800;
       color: #ffd43b;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-    .toc-grid {
+    .arch-btn-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 8px 20px;
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      font-size: 0.88rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
     }
-    .toc-grid a {
-      color: #e2e8f0;
+    .arch-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #0d131f;
+      border: 1px solid #2d3f5e;
+      color: #f8fafc;
       text-decoration: none;
       font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
     }
-    .toc-grid a:hover {
+    .arch-btn:hover {
+      transform: translateY(-2px);
+      background: #19253c;
+      border-color: #d4af37;
       color: #ffd43b;
-      text-decoration: underline;
     }
-    html[data-theme="light"] .toc-box {
+    .arch-btn.is-active {
+      background: #d4af37;
+      border-color: #ffd43b;
+      color: #0d131f;
+      font-weight: 800;
+    }
+    html[data-theme="light"] .arch-popup-box {
       background: #f4f7fb;
       border-color: #d5dfec;
       border-left-color: #1a365d;
     }
-    html[data-theme="light"] .toc-title,
-    html[data-theme="light"] .toc-grid a {
+    html[data-theme="light"] .arch-popup-title { color: #1a365d; }
+    html[data-theme="light"] .arch-btn {
+      background: #ffffff;
+      border-color: #cbd5e1;
       color: #1a365d;
     }
-    html[data-theme="light"] .toc-grid a:hover {
-      color: #d9534f;
+    html[data-theme="light"] .arch-btn.is-active {
+      background: #1a365d;
+      border-color: #1a365d;
+      color: #ffffff;
     }
 
     .tech-doc-box {
@@ -329,6 +295,34 @@
       object-fit: contain;
       margin: 0 auto;
     }
+    .triptych-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .triptych-item {
+      background: #090d16;
+      border: 1px solid #3b4c66;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .triptych-item img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      display: block;
+    }
+    .triptych-label {
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      text-align: center;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .triptych-label strong { color: #ffd43b; display: block; margin-bottom: 2px; }
     .macro-photo-caption {
       margin-top: 10px;
       font-size: 0.88rem;
@@ -337,9 +331,7 @@
       border-top: 1px solid rgba(148, 163, 184, 0.18);
       padding-top: 8px;
     }
-    .macro-photo-caption strong {
-      color: #ffd43b;
-    }
+    .macro-photo-caption strong { color: #ffd43b; }
     html[data-theme="light"] .macro-photo-card {
       background: #ffffff;
       border-color: #cbd5e1;
@@ -347,13 +339,10 @@
       color: #1e293b;
     }
     html[data-theme="light"] .macro-photo-title,
-    html[data-theme="light"] .macro-photo-caption strong {
-      color: #1a365d;
-    }
-    html[data-theme="light"] .macro-photo-caption {
-      color: #334155;
-      border-top-color: #e2e8f0;
-    }
+    html[data-theme="light"] .macro-photo-caption strong,
+    html[data-theme="light"] .triptych-label strong { color: #1a365d; }
+    html[data-theme="light"] .macro-photo-caption,
+    html[data-theme="light"] .triptych-label { color: #334155; border-top-color: #e2e8f0; }
 
     .blender-slot-card {
       width: 100%;
@@ -376,18 +365,8 @@
       gap: 8px;
       margin-bottom: 10px;
     }
-    .blender-slot-title {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 700;
-      color: #ffd43b;
-    }
-    .blender-slot-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .blender-slot-title { margin: 0; font-size: 1rem; font-weight: 700; color: #ffd43b; }
+    .blender-slot-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .slot-toggle-btn {
       font-size: 0.75rem;
       font-weight: 700;
@@ -444,11 +423,7 @@
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .floating-mini-nav.visible {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
+    .floating-mini-nav.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
     .mini-nav-toggle {
       background: #0d131f;
       color: #ffd43b;
@@ -490,11 +465,7 @@
       white-space: nowrap;
       transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
-    .mini-nav-btn:hover {
-      background: #19253c;
-      border-color: #d4af37;
-      color: #ffd43b;
-    }
+    .mini-nav-btn:hover { background: #19253c; border-color: #d4af37; color: #ffd43b; }
     .mini-nav-btn.home-btn { color: #ffd43b; border-color: rgba(212, 175, 55, 0.65); }
     .mini-nav-btn.is-active { background: #d4af37; border-color: #d4af37; color: #0d131f; }
     .mini-nav-sep { height: 1px; background: rgba(148, 163, 184, 0.22); margin: 2px 0; }
@@ -516,8 +487,8 @@
   <div class="header-card">
     <div class="header-left-block">
       <div class="badge">Haute Horlogerie — Brevet Fédéral</div>
-      <h1>6. Usinage Horloger Suisse, Finitions &amp; Décorations</h1>
-      <p class="subtitle">Partie 1/4 — Préparation &amp; finition des ponts : Flancs, Anglage, Poli Noir &amp; Perçages</p>
+      <h1>Usinage Horloger Suisse, Finitions &amp; Décorations</h1>
+      <p class="subtitle">Cours d'expertise horlogère — Terminaison artisanale, anglage, poli noir &amp; décoration</p>
     </div>
 
     <div class="header-right-block">
@@ -538,14 +509,13 @@
           <button type="button" class="dropbtn" id="main-dropbtn" aria-expanded="false" aria-controls="main-dropdown-content">☰ Menu</button>
           <div class="dropdown-content" id="main-dropdown-content">
             <a href="index.html">🏠 Accueil — Swiss Time Expert</a>
-            <a href="_001A-Mouvement_Manuel.html">1. Le Mouvement à Remontage Manuel</a>
-            <a href="_002-la-montre-automatique.html">2. La Montre Automatique</a>
-            <a href="_003-Horloge_Electronique.html">3. L'Horloge Électronique &amp; Quartz</a>
-            <a href="_004-Complications.html">4. Les Complications</a>
-            <a href="_005-Familles_Matieres.html">5. Les Familles de Matières</a>
-            <a href="_006A-Fhasses_Fabrication.html">6. Usinage Horloger Suisse, Finitions &amp; Décorations</a>
-            <a href="_007-Habillage.html">7. L'Habillage de la Montre</a>
-            <a href="_008-Histoire_Mesure_Temps.html">8. Histoire de la Mesure du Temps</a>
+            <a href="_001A-Mouvement_Manuel.html">Le Mouvement à Remontage Manuel</a>
+            <a href="_002-la-montre-automatique.html">La Montre Automatique</a>
+            <a href="_003-Horloge_Electronique.html">L'Horloge Électronique &amp; Quartz</a>
+            <a href="_004-Complications.html">Les Complications</a>
+            <a href="_005-Familles_Matieres.html">Les Familles de Matières</a>
+            <a href="_006A-Fhasses_Fabrication.html">Usinage Horloger Suisse, Finitions &amp; Décorations</a>
+            <a href="_008-Histoire_Mesure_Temps.html">Histoire de la Mesure du Temps</a>
           </div>
         </div>
       </div>
@@ -556,44 +526,54 @@
 
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Module 06A : Ponts, Flancs, Anglage &amp; Poli Noir</h2>
+        <h2 class="handwritten-heading">Ponts, Flancs, Anglage &amp; Poli Noir</h2>
       </div>
-      <div class="tag-chic">⚙️ Partie 1 sur 4 • Terminaison des Ponts</div>
+      <div class="tag-chic">⚙️ Terminaison des Ponts</div>
     </div>
 
     <div class="handwritten-body" id="course-content-area">
 
-      <nav class="quick-section-bar" aria-label="Navigation du module 06">
-        <span class="quick-section-label">Module 06 :</span>
-        <a href="_006A-Fhasses_Fabrication.html" class="quick-section-link is-active" aria-current="page">1. Ponts &amp; Anglage</a>
-        <a href="_006B-Fhasses_Fabrication.html" class="quick-section-link">2. Mobiles &amp; Pivots</a>
-        <a href="_006C-Fhasses_Fabrication.html" class="quick-section-link">3. Décorations</a>
-        <a href="_006D-Fhasses_Fabrication.html" class="quick-section-link">4. Synthèse &amp; UV-LIGA</a>
-      </nav>
+      <div class="arch-popup-box">
+        <div class="arch-popup-title">📑 Architecture du Module</div>
+        <div class="arch-btn-grid">
+          <a href="_006A-Fhasses_Fabrication.html" class="arch-btn is-active" aria-current="page">Ponts &amp; Anglage</a>
+          <a href="_006B-Fhasses_Fabrication.html" class="arch-btn">Mobiles &amp; Pivots</a>
+          <a href="_006C-Fhasses_Fabrication.html" class="arch-btn">Décorations de Surface</a>
+          <a href="_006D-Fhasses_Fabrication.html" class="arch-btn">Synthèse &amp; UV-LIGA</a>
+        </div>
+      </div>
 
       <p>
         Dans l'<strong>usinage horloger suisse</strong>, la terminaison d'un calibre distingue clairement deux logiques complémentaires : la <strong>finition fonctionnelle</strong> — qui élimine les bavures, sécurise les jeux de fonctionnement et prépare les surfaces aux traitements galvaniques — et la <strong>finition / décoration esthétique</strong>, conçue pour contrôler les réflexions lumineuses sur chaque composant du mouvement.
       </p>
 
-      <div class="toc-box">
-        <div class="toc-title">📑 Architecture du Module 06 (4 Parties)</div>
-        <ul class="toc-grid">
-          <li><a href="_006A-Fhasses_Fabrication.html">1. Ponts &amp; Anglage (Flancs, Anglage, Poli Noir &amp; Perçages) — <em>vous êtes ici</em></a></li>
-          <li><a href="_006B-Fhasses_Fabrication.html">2. Mobiles &amp; Fournitures (Roues, Pignons, Vis, Goupilles &amp; Pivots)</a></li>
-          <li><a href="_006C-Fhasses_Fabrication.html">3. Les Décorations de Surface (Perlage, Côtes, Soleillage, Colimaçonnage…)</a></li>
-          <li><a href="_006D-Fhasses_Fabrication.html">4. Synthèse d'Atelier, Lexique &amp; Micro-Fabrication Moderne</a></li>
-        </ul>
+      <!-- Évolution visuelle d'un pont : brut -> fini -> perçage/rubis -->
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Évolution d'un Pont en Atelier</div>
+          <span class="blender-slot-badge">Du Brut à la Terminaison</span>
+        </div>
+        <div class="triptych-grid">
+          <div class="triptych-item">
+            <img src="../pontegrezzo.jpeg" alt="Pont brut avant finition et anglage">
+            <div class="triptych-label"><strong>Pont brut</strong>Avant dressage et décoration</div>
+          </div>
+          <div class="triptych-item">
+            <img src="../pontfin.jpeg" alt="Pont terminé avec Côtes de Genève et anglage">
+            <div class="triptych-label"><strong>Pont fini</strong>Décoration et moulures polies</div>
+          </div>
+          <div class="triptych-item">
+            <img src="../pontfin1.jpeg" alt="Mise en place du rubis synthétique sur pont fini">
+            <div class="triptych-label"><strong>Emplacement rubis</strong>Chassage final du pivot</div>
+          </div>
+        </div>
       </div>
 
-      <!-- ===================================================================
-           1. PRÉPARATION & FINITION DES PONTS
-           =================================================================== -->
-      <h2 id="sec1">1. Préparation &amp; Finition des Ponts : Flancs, Anglage, Poli Noir &amp; Perçages</h2>
       <p>
         Sur la platine, les ponts, les bascules et les ressorts d'acier, les opérations suivent une progression rigoureuse : dresser d'abord les parois latérales (flancs), abattre ensuite les arêtes (anglage), réaliser les surfaces spéculaires planes (poli noir) et parachever chaque logement (perçages, noyures et huiliers).
       </p>
 
-      <h3>1.1 Les Flancs (Dressage &amp; Satinage Latéral)</h3>
+      <h3>Les Flancs (Dressage &amp; Satinage Latéral)</h3>
       <p>
         Les <strong>flancs</strong> forment les parois latérales d'un pont, d'une bascule ou d'un levier. Leur régularité conditionne directement la qualité de l'anglage : une paroi latérale ondulée ou marquée compromet la continuité du chanfrein.
       </p>
@@ -611,7 +591,7 @@
       </div>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">1.1 Les Flancs (Dressage &amp; Satinage Latéral)</div>
+          <div class="blender-slot-title">Les Flancs (Dressage &amp; Satinage Latéral)</div>
           <div class="blender-slot-actions">
             <button type="button" class="slot-toggle-btn" data-toggle-for="flancs">Pause</button>
             <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
@@ -623,7 +603,7 @@
         </div>
       </div>
 
-      <h3>1.2 L'Anglage (Chanfreins, Coins Rentrants &amp; Sortants)</h3>
+      <h3>L'Anglage (Chanfreins, Coins Rentrants &amp; Sortants)</h3>
       <p>
         Signature emblématique de la terminaison horlogère suisse, l'<strong>anglage</strong> consiste à abattre et polir l'arête vive à l'intersection de la face supérieure d'un composant et de son flanc afin d'obtenir un chanfrein régulier qui capte la lumière.
       </p>
@@ -641,18 +621,18 @@
       </div>
       <div class="macro-photo-card">
         <div class="macro-photo-top">
-          <div class="macro-photo-title">Macro Réelle — 1.2 L'Anglage (Ponts, Coins Rentrants &amp; Sortants)</div>
+          <div class="macro-photo-title">Macro Réelle — L'Anglage (Ponts, Coins Rentrants &amp; Sortants)</div>
           <span class="blender-slot-badge">Photo d'Archive • Calibre Omega</span>
         </div>
         <div class="macro-photo-wrap">
           <img src="../BwcOmega911a.jpg" alt="Macro horlogère calibre Omega montrant l'anglage des ponts, le trait tiré, les moulures des rubis et les coins rentrants et sortants">
         </div>
         <div class="macro-photo-caption">
-          <strong>Observation d'atelier :</strong> Sur le pont central (<em>OMEGA SWISS / SEVENTEEN 17 JEWELS</em>) et le pont de balancier, le chanfrein poli (<strong>anglage</strong>) court de façon continue le long du périmètre, révélant les <strong>coins sortants</strong> et <strong>rentrants</strong> en contraste avec la surface supérieure satinée (<em>trait tiré</em>). On y distingue également les <strong>moulures circulaires</strong> entourant les rubis et les vis (cf. section 1.4).
+          <strong>Observation d'atelier :</strong> Sur le pont central (<em>OMEGA SWISS / SEVENTEEN 17 JEWELS</em>) et le pont de balancier, le chanfrein poli (<strong>anglage</strong>) court de façon continue le long du périmètre, révélant les <strong>coins sortants</strong> et <strong>rentrants</strong> en contraste avec la surface supérieure satinée (<em>trait tiré</em>). On y distingue également les <strong>moulures circulaires</strong> entourant les rubis et les vis.
         </div>
       </div>
 
-      <h3>1.3 Le Poli Noir (Polissage Miroir ou Blocage)</h3>
+      <h3>Le Poli Noir (Polissage Miroir ou Blocage)</h3>
       <p>
         Également désigné comme <strong>polissage miroir</strong> ou <strong>blocage</strong>, le <strong>poli noir</strong> constitue l'un des niveaux d'exigence les plus élevés sur les composants d'acier plans (ponts de tourbillon, raquettes, marteaux de répétition, plaques contre-pivot).
       </p>
@@ -669,7 +649,7 @@
       </div>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">1.3 Le Poli Noir (Réflexion Spéculaire &amp; Planéité Absolue)</div>
+          <div class="blender-slot-title">Le Poli Noir (Réflexion Spéculaire &amp; Planéité Absolue)</div>
           <div class="blender-slot-actions">
             <button type="button" class="slot-toggle-btn" data-toggle-for="polinoir">Pause</button>
             <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
@@ -681,7 +661,7 @@
         </div>
       </div>
 
-      <h3>1.4 La Finition des Perçages (Moulures, Noyures &amp; Huiliers)</h3>
+      <h3>La Finition des Perçages (Moulures, Noyures &amp; Huiliers)</h3>
       <p>
         Chaque ouverture usinée dans une platine ou un pont fait l'objet d'une terminaison dédiée afin de supprimer les bavures d'alésage ou de fraisage et d'encadrer proprement les rubis et les vis.
       </p>
@@ -692,7 +672,7 @@
       </ul>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">1.4 Finition des Perçages (Moulures Diamantées &amp; Noyures)</div>
+          <div class="blender-slot-title">Finition des Perçages (Moulures Diamantées &amp; Noyures)</div>
           <div class="blender-slot-actions">
             <button type="button" class="slot-toggle-btn" data-toggle-for="percages">Pause</button>
             <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
@@ -712,17 +692,17 @@
     <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Réduire / Afficher le menu">▶</button>
     <div class="mini-nav-panel" id="mini-nav-panel">
       <a href="index.html" class="mini-nav-btn home-btn">🏠 Accueil</a>
-      <a href="_006A-Fhasses_Fabrication.html" class="mini-nav-btn is-active">1. Ponts &amp; Anglage</a>
-      <a href="_006B-Fhasses_Fabrication.html" class="mini-nav-btn">2. Mobiles &amp; Pivots</a>
-      <a href="_006C-Fhasses_Fabrication.html" class="mini-nav-btn">3. Décorations</a>
-      <a href="_006D-Fhasses_Fabrication.html" class="mini-nav-btn">4. Synthèse &amp; UV-LIGA</a>
+      <a href="_006A-Fhasses_Fabrication.html" class="mini-nav-btn is-active">Ponts &amp; Anglage</a>
+      <a href="_006B-Fhasses_Fabrication.html" class="mini-nav-btn">Mobiles &amp; Pivots</a>
+      <a href="_006C-Fhasses_Fabrication.html" class="mini-nav-btn">Décorations de Surface</a>
+      <a href="_006D-Fhasses_Fabrication.html" class="mini-nav-btn">Synthèse &amp; UV-LIGA</a>
       <div class="mini-nav-sep"></div>
       <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Haut</button>
     </div>
   </nav>
 
   <div class="btn-nav-row" style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #b0c4de; display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end;">
-    <a href="_006B-Fhasses_Fabrication.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Passer à la Partie 2 : Mobiles &amp; Pivots ➔</a>
+    <a href="_006B-Fhasses_Fabrication.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Suite : Mobiles &amp; Pivots ➔</a>
   </div>
 
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
@@ -843,7 +823,7 @@
     })();
   </script>
 
-  <!-- Moteur 3D dédié à la Partie 1/4 (006A : flancs, polinoir, percages) -->
+  <!-- Moteur 3D (flancs, polinoir, percages) -->
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -992,7 +972,6 @@
     const gltfLoader = new GLTFLoader();
 
     function loadFlancsGlb(url, targetGroup, camera, controls) {
-      const texLoader = new THREE.TextureLoader();
       const satinTex = texTraitTire();
       satinTex.repeat.set(3, 3);
 

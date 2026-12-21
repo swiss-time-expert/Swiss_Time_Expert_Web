@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Usinage Horloger Suisse (3/4) : Décorations de Surface — Perlage, Côtes de Genève, Soleillage &amp; Trait Tiré | Swiss Time Expert</title>
-  <meta name="description" content="Module 6C — Les décorations de surface en haute horlogerie suisse : perlage, Côtes de Genève, soleillage, colimaçonnage, trait tiré (satinage brossé), sablage et guillochage.">
+  <title>Usinage Horloger Suisse, Finitions &amp; Décorations — Décorations de Surface | Swiss Time Expert</title>
+  <meta name="description" content="Les décorations de surface en haute horlogerie suisse : perlage, Côtes de Genève, soleillage, colimaçonnage, trait tiré (satinage brossé), sablage et guillochage.">
   <meta name="robots" content="index, follow">
 
   <link rel="canonical" href="https://swisstimeexpert.ch/FR/_006C-Fhasses_Fabrication.html">
@@ -21,8 +21,8 @@
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "6C. Usinage Horloger Suisse — Les Décorations de Surface",
-    "description": "Troisième partie du module 6 : perlage, Côtes de Genève, soleillage, colimaçonnage, trait tiré (satinage brossé), sablage et guillochage en haute horlogerie suisse.",
+    "headline": "Usinage Horloger Suisse — Les Décorations de Surface",
+    "description": "Perlage, Côtes de Genève, soleillage, colimaçonnage, trait tiré (satinage brossé), sablage et guillochage en haute horlogerie suisse.",
     "inLanguage": "fr",
     "publisher": {
       "@type": "Organization",
@@ -131,6 +131,9 @@
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
       }
+      .triptych-grid {
+        grid-template-columns: 1fr !important;
+      }
     }
 
     .lang-switcher { display: flex; gap: 8px; }
@@ -152,53 +155,72 @@
     html[data-theme="light"] .dropdown-content a { color: #1a365d; border-bottom-color: #eee; }
     html[data-theme="light"] .dropdown-content a:hover { background-color: #e2e6ea; color: #d9534f; }
 
-    .quick-section-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      margin: 0 0 22px 0;
-      background: #0d131f;
-      border: 1px solid #263652;
-      border-left: 4px solid #d4af37;
-      border-radius: 8px;
-      font-size: 0.85rem;
-    }
-    .quick-section-label { color: #ffd43b; font-weight: 700; margin-right: 4px; }
-    .quick-section-link {
-      color: #e2e8f0;
-      text-decoration: none;
-      background: #131c2e;
-      border: 1px solid #263652;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-weight: 600;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
-    }
-    .quick-section-link:hover { background: #19253c; border-color: #d4af37; color: #ffd43b; }
-    .quick-section-link.is-active { background: #d4af37; border-color: #d4af37; color: #0d131f; font-weight: 800; }
-    html[data-theme="light"] .quick-section-bar { background: #ffffff; border-color: #cbd5e1; border-left-color: #b8860b; }
-    html[data-theme="light"] .quick-section-label { color: #132238; }
-    html[data-theme="light"] .quick-section-link { background: #f8fafc; color: #132238; border-color: #cbd5e1; }
-    html[data-theme="light"] .quick-section-link.is-active { background: #1a365d; border-color: #1a365d; color: #ffffff; }
-
-    .toc-box {
+    /* Griglia tastoni popup cliccabili per l'architettura del modulo */
+    .arch-popup-box {
       background: #131c2e;
       border: 1px solid #263652;
       border-left: 5px solid #d4af37;
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 16px 20px;
       margin: 18px 0 28px 0;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
-    .toc-title { margin: 0 0 10px 0; font-size: 0.95rem; font-weight: 800; color: #ffd43b; text-transform: uppercase; letter-spacing: 0.04em; }
-    .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px 20px; list-style: none; padding: 0; margin: 0; font-size: 0.88rem; }
-    .toc-grid a { color: #e2e8f0; text-decoration: none; font-weight: 700; }
-    .toc-grid a:hover { color: #ffd43b; text-decoration: underline; }
-    html[data-theme="light"] .toc-box { background: #f4f7fb; border-color: #d5dfec; border-left-color: #1a365d; }
-    html[data-theme="light"] .toc-title, html[data-theme="light"] .toc-grid a { color: #1a365d; }
-    html[data-theme="light"] .toc-grid a:hover { color: #d9534f; }
+    .arch-popup-title {
+      margin: 0 0 12px 0;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #ffd43b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .arch-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .arch-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #0d131f;
+      border: 1px solid #2d3f5e;
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .arch-btn:hover {
+      transform: translateY(-2px);
+      background: #19253c;
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    .arch-btn.is-active {
+      background: #d4af37;
+      border-color: #ffd43b;
+      color: #0d131f;
+      font-weight: 800;
+    }
+    html[data-theme="light"] .arch-popup-box {
+      background: #f4f7fb;
+      border-color: #d5dfec;
+      border-left-color: #1a365d;
+    }
+    html[data-theme="light"] .arch-popup-title { color: #1a365d; }
+    html[data-theme="light"] .arch-btn {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #1a365d;
+    }
+    html[data-theme="light"] .arch-btn.is-active {
+      background: #1a365d;
+      border-color: #1a365d;
+      color: #ffffff;
+    }
 
     .macro-photo-card {
       width: 100%;
@@ -217,11 +239,42 @@
     .macro-photo-title { margin: 0; font-size: 1rem; font-weight: 700; color: #ffd43b; }
     .macro-photo-wrap { width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid #3b4c66; background: #090d16; text-align: center; }
     .macro-photo-wrap img { display: block; width: 100%; max-height: 460px; object-fit: contain; margin: 0 auto; }
+    .triptych-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .triptych-item {
+      background: #090d16;
+      border: 1px solid #3b4c66;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .triptych-item img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      display: block;
+    }
+    .triptych-label {
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      text-align: center;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .triptych-label strong { color: #ffd43b; display: block; margin-bottom: 2px; }
     .macro-photo-caption { margin-top: 10px; font-size: 0.88rem; line-height: 1.5; color: #cbd5e1; border-top: 1px solid rgba(148, 163, 184, 0.18); padding-top: 8px; }
     .macro-photo-caption strong { color: #ffd43b; }
     html[data-theme="light"] .macro-photo-card { background: #ffffff; border-color: #cbd5e1; border-left-color: #b8860b; color: #1e293b; }
-    html[data-theme="light"] .macro-photo-title, html[data-theme="light"] .macro-photo-caption strong { color: #1a365d; }
-    html[data-theme="light"] .macro-photo-caption { color: #334155; border-top-color: #e2e8f0; }
+    html[data-theme="light"] .macro-photo-title,
+    html[data-theme="light"] .macro-photo-caption strong,
+    html[data-theme="light"] .triptych-label strong { color: #1a365d; }
+    html[data-theme="light"] .macro-photo-caption,
+    html[data-theme="light"] .triptych-label { color: #334155; border-top-color: #e2e8f0; }
 
     .blender-slot-card {
       width: 100%;
@@ -300,8 +353,8 @@
   <div class="header-card">
     <div class="header-left-block">
       <div class="badge">Haute Horlogerie — Brevet Fédéral</div>
-      <h1>6. Usinage Horloger Suisse, Finitions &amp; Décorations</h1>
-      <p class="subtitle">Partie 3/4 — Les décorations de surface : Perlage, Côtes de Genève, Soleillage, Colimaçonnage &amp; Trait Tiré</p>
+      <h1>Usinage Horloger Suisse, Finitions &amp; Décorations</h1>
+      <p class="subtitle">Cours d'expertise horlogère — Décorations de surface, guillochage &amp; squelettage</p>
     </div>
 
     <div class="header-right-block">
@@ -322,14 +375,13 @@
           <button type="button" class="dropbtn" id="main-dropbtn" aria-expanded="false" aria-controls="main-dropdown-content">☰ Menu</button>
           <div class="dropdown-content" id="main-dropdown-content">
             <a href="index.html">🏠 Accueil — Swiss Time Expert</a>
-            <a href="_001A-Mouvement_Manuel.html">1. Le Mouvement à Remontage Manuel</a>
-            <a href="_002-la-montre-automatique.html">2. La Montre Automatique</a>
-            <a href="_003-Horloge_Electronique.html">3. L'Horloge Électronique &amp; Quartz</a>
-            <a href="_004-Complications.html">4. Les Complications</a>
-            <a href="_005-Familles_Matieres.html">5. Les Familles de Matières</a>
-            <a href="_006A-Fhasses_Fabrication.html">6. Usinage Horloger Suisse, Finitions &amp; Décorations</a>
-            <a href="_007-Habillage.html">7. L'Habillage de la Montre</a>
-            <a href="_008-Histoire_Mesure_Temps.html">8. Histoire de la Mesure du Temps</a>
+            <a href="_001A-Mouvement_Manuel.html">Le Mouvement à Remontage Manuel</a>
+            <a href="_002-la-montre-automatique.html">La Montre Automatique</a>
+            <a href="_003-Horloge_Electronique.html">L'Horloge Électronique &amp; Quartz</a>
+            <a href="_004-Complications.html">Les Complications</a>
+            <a href="_005-Familles_Matieres.html">Les Familles de Matières</a>
+            <a href="_006A-Fhasses_Fabrication.html">Usinage Horloger Suisse, Finitions &amp; Décorations</a>
+            <a href="_008-Histoire_Mesure_Temps.html">Histoire de la Mesure du Temps</a>
           </div>
         </div>
       </div>
@@ -340,46 +392,34 @@
 
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Module 06C : Les Décorations de Surface</h2>
+        <h2 class="handwritten-heading">Décorations de Surface</h2>
       </div>
-      <div class="tag-chic">✨ Partie 3 sur 4 • Perlage, Côtes &amp; Soleillage</div>
+      <div class="tag-chic">✨ Perlage, Côtes, Soleillage &amp; Guillochage</div>
     </div>
 
     <div class="handwritten-body" id="course-content-area">
 
-      <nav class="quick-section-bar" aria-label="Navigation du module 06">
-        <span class="quick-section-label">Module 06 :</span>
-        <a href="_006A-Fhasses_Fabrication.html" class="quick-section-link">1. Ponts &amp; Anglage</a>
-        <a href="_006B-Fhasses_Fabrication.html" class="quick-section-link">2. Mobiles &amp; Pivots</a>
-        <a href="_006C-Fhasses_Fabrication.html" class="quick-section-link is-active" aria-current="page">3. Décorations</a>
-        <a href="_006D-Fhasses_Fabrication.html" class="quick-section-link">4. Synthèse &amp; UV-LIGA</a>
-      </nav>
-
-      <div class="toc-box">
-        <div class="toc-title">📑 Architecture du Module 06 (4 Parties)</div>
-        <ul class="toc-grid">
-          <li><a href="_006A-Fhasses_Fabrication.html">1. Ponts &amp; Anglage (Flancs, Anglage, Poli Noir &amp; Perçages)</a></li>
-          <li><a href="_006B-Fhasses_Fabrication.html">2. Mobiles &amp; Fournitures (Roues, Pignons, Vis, Goupilles &amp; Pivots)</a></li>
-          <li><a href="_006C-Fhasses_Fabrication.html">3. Les Décorations de Surface (Perlage, Côtes, Soleillage, Colimaçonnage…) — <em>vous êtes ici</em></a></li>
-          <li><a href="_006D-Fhasses_Fabrication.html">4. Synthèse d'Atelier, Lexique &amp; Micro-Fabrication Moderne</a></li>
-        </ul>
+      <div class="arch-popup-box">
+        <div class="arch-popup-title">📑 Architecture du Module</div>
+        <div class="arch-btn-grid">
+          <a href="_006A-Fhasses_Fabrication.html" class="arch-btn">Ponts &amp; Anglage</a>
+          <a href="_006B-Fhasses_Fabrication.html" class="arch-btn">Mobiles &amp; Pivots</a>
+          <a href="_006C-Fhasses_Fabrication.html" class="arch-btn is-active" aria-current="page">Décorations de Surface</a>
+          <a href="_006D-Fhasses_Fabrication.html" class="arch-btn">Synthèse &amp; UV-LIGA</a>
+        </div>
       </div>
 
-      <!-- ===================================================================
-           3. LES DÉCORATIONS DE SURFACE
-           =================================================================== -->
-      <h2 id="sec3">3. Les Décorations de Surface</h2>
       <p>
-        Une fois les surfaces préparées et les angles traités, les <strong>décorations de surface</strong> (et certains traitements de sablage ou d'état de surface) animent la lumière sur la platine, les ponts, les roues d'armage et la masse oscillante.
+        Une fois les surfaces préparées et les angles traités, les <strong>décorations de surface</strong> (et certains traitements de sablage ou d'état de surface) animent la lumière sur la platine, les ponts, les roues d'armage, les cadrans et la masse oscillante.
       </p>
 
-      <h3>3.1 Perlage</h3>
+      <h3>Perlage</h3>
       <p>
         Succession régulière de petits cercles qui se chevauchent partiellement, réalisée à l'aide d'un tampon abrasif rotatif sur la platine et le fond des noyures.
       </p>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">3.1 Décoration : Perlage</div>
+          <div class="blender-slot-title">Perlage</div>
           <div class="blender-slot-actions">
             <button type="button" class="slot-toggle-btn" data-toggle-for="perlage">Pause</button>
             <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
@@ -391,30 +431,30 @@
         </div>
       </div>
 
-      <h3>3.2 Côtes de Genève</h3>
+      <h3>Côtes de Genève</h3>
       <p>
         Bandes parallèles (droites, circulaires ou rayonnantes) exécutées sur les ponts à l'aide d'une meule cylindrique ou d'un outil diamanté animé d'un mouvement combiné de translation et de rotation.
       </p>
       <div class="macro-photo-card">
         <div class="macro-photo-top">
-          <div class="macro-photo-title">3.2 Décoration : Côtes de Genève</div>
+          <div class="macro-photo-title">Côtes de Genève</div>
           <span class="blender-slot-badge">Archive • Atelier</span>
         </div>
         <div class="macro-photo-wrap">
           <img src="../cotesdegeneve.jpeg" alt="Détail d'atelier des Côtes de Genève sur le pont supérieur">
         </div>
         <div class="macro-photo-caption">
-          <strong>Aperçu d'atelier :</strong> Bandes parallèles sur le pont (couverture temporaire en attendant le GLB dédié).
+          <strong>Aperçu d'atelier :</strong> Bandes parallèles sur le pont.
         </div>
       </div>
 
-      <h3>3.3 Soleillage</h3>
+      <h3>Soleillage</h3>
       <p>
         Fines stries rectilignes partant du centre vers la périphérie d'un composant (rochet, roue de couronne, masse oscillante), produisant un reflet tournant net.
       </p>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">3.3 Décoration : Soleillage</div>
+          <div class="blender-slot-title">Soleillage</div>
           <div class="blender-slot-actions">
             <button type="button" class="slot-toggle-btn" data-toggle-for="soleillage">Pause</button>
             <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
@@ -426,13 +466,13 @@
         </div>
       </div>
 
-      <h3>3.4 Colimaçonnage</h3>
+      <h3>Colimaçonnage</h3>
       <p>
         Sillons en spirale concentrique continue appliqués sur tambours, rochets ou noyures par avance radiale régulière sur une pièce en rotation.
       </p>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">3.4 Décoration : Colimaçonnage</div>
+          <div class="blender-slot-title">Colimaçonnage</div>
           <div class="blender-slot-actions">
             <button type="button" class="slot-toggle-btn" data-toggle-for="colimaconnage">Pause</button>
             <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
@@ -444,15 +484,15 @@
         </div>
       </div>
 
-      <h3>3.5 Trait Tiré (Satinage Brossé), Sablage &amp; Guillochage</h3>
+      <h3>Trait Tiré (Satinage Brossé), Sablage &amp; Guillochage</h3>
       <ul>
         <li><strong>Trait tiré (Satinage brossé linéaire) :</strong> Fait glisser la pièce de façon parfaitement rectiligne sur une toile émeri ou un papier abrasif calibré afin de créer des stries parallèles fines et unidirectionnelles. C'est la célèbre finition brossée rendue iconique par la lunette octogonale de la <em>Royal Oak</em> d'<strong>Audemars Piguet</strong> (ainsi que sur les leviers, ponts et ressorts d'acier).</li>
         <li><strong>Sablage :</strong> Projection contrôlée d'un média abrasif calibré (micro-billes ou corindon) pour obtenir un aspect mat velouté, homogène et anti-reflet.</li>
-        <li><strong>Guillochage :</strong> Gravure géométrique répétitive (grain d'orge, clous de Paris, motifs rayonnants) exécutée au tour à guillocher sur cadrans, boîtiers ou masses oscillantes (<em>visuel dédié prévu ultérieurement</em>).</li>
+        <li><strong>Guillochage :</strong> Gravure géométrique répétitive (grain d'orge, clous de Paris, motifs rayonnants) exécutée au tour à guillocher ou à main levée sur cadrans, boîtiers ou masses oscillantes.</li>
       </ul>
       <div class="blender-slot-card">
         <div class="blender-slot-top">
-          <div class="blender-slot-title">3.5 Décoration : Guillochage, Trait Tiré &amp; Sablage</div>
+          <div class="blender-slot-title">Guillochage, Trait Tiré &amp; Sablage</div>
           <div class="blender-slot-actions">
             <button type="button" class="slot-toggle-btn" data-toggle-for="traittire">Pause</button>
             <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
@@ -463,16 +503,49 @@
           <span>Lunette octogonale brossée trait tiré</span>
         </div>
       </div>
+
+      <!-- Nouvelles photos d'atelier : guillochage au tour, à la main, cadran & squelettage -->
       <div class="macro-photo-card">
         <div class="macro-photo-top">
-          <div class="macro-photo-title">Photo d'Archive — 3.5 Squelettage, Gravure &amp; Guillochage (Haute Horlogerie)</div>
-          <span class="blender-slot-badge">Photo Réelle • Audemars Piguet</span>
+          <div class="macro-photo-title">Guillochage en Atelier &amp; Cadrans Décorés</div>
+          <span class="blender-slot-badge">Tour, Main &amp; Cadran</span>
         </div>
-        <div class="macro-photo-wrap">
-          <img src="../Audemars-Piguet-Skel.jpg" alt="Montre Audemars Piguet squelette illustrant la gravure manuelle, le squelettage et les décorations de surface en haute horlogerie">
+        <div class="triptych-grid">
+          <div class="triptych-item">
+            <img src="../guiotornio.jpeg" alt="Guillochage d'un composant au tour à guillocher">
+            <div class="triptych-label"><strong>Tour à guillocher</strong>Gravure géométrique de précision</div>
+          </div>
+          <div class="triptych-item">
+            <img src="../guioman.jpeg" alt="Guillochage manuel d'une pièce horlogère">
+            <div class="triptych-label"><strong>Travail manuel</strong>Conduite directe du motif</div>
+          </div>
+          <div class="triptych-item">
+            <img src="../guio1.jpeg" alt="Motif guilloché terminé sur pièce horlogère">
+            <div class="triptych-label"><strong>Motif guilloché</strong>Relief et jeux de lumière</div>
+          </div>
         </div>
         <div class="macro-photo-caption">
-          <strong>Observation d'atelier :</strong> Vue d'ensemble d'un calibre <strong>squeletté</strong> Audemars Piguet illustrant l'association du <em>squelettage</em> (ajourage des ponts et de la platine) et des décorations de surface (<strong>gravure / motifs décoratifs</strong> sur l'encadrement doré).
+          <strong>Application sur cadran :</strong> Voir également <a href="../steguiocadran.jpeg" target="_blank" rel="noopener">le cadran guilloché</a> pour l'intégration esthétique du motif sur la face avant.
+        </div>
+      </div>
+
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Squelettage, Gravure &amp; Haute Horlogerie</div>
+          <span class="blender-slot-badge">Archives • Squelette</span>
+        </div>
+        <div class="triptych-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+          <div class="triptych-item">
+            <img src="../steskel.jpeg" alt="Calibre squeletté d'atelier montrant l'ajourage des ponts">
+            <div class="triptych-label"><strong>Architecture squelette</strong>Ajourage et clarté mécanique</div>
+          </div>
+          <div class="triptych-item">
+            <img src="../Audemars-Piguet-Skel.jpg" alt="Montre Audemars Piguet squelette illustrant la gravure manuelle et les décorations de surface">
+            <div class="triptych-label"><strong>Gravure &amp; finition</strong>Contraste des volumes dorés</div>
+          </div>
+        </div>
+        <div class="macro-photo-caption">
+          <strong>Observation d'atelier :</strong> Le <em>squelettage</em> associe l'ajourage structurel de la platine et des ponts aux décorations de surface (gravure, anglage et contrastes de matière).
         </div>
       </div>
 
@@ -484,10 +557,10 @@
     <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Réduire / Afficher le menu">▶</button>
     <div class="mini-nav-panel" id="mini-nav-panel">
       <a href="index.html" class="mini-nav-btn home-btn">🏠 Accueil</a>
-      <a href="_006A-Fhasses_Fabrication.html" class="mini-nav-btn">1. Ponts &amp; Anglage</a>
-      <a href="_006B-Fhasses_Fabrication.html" class="mini-nav-btn">2. Mobiles &amp; Pivots</a>
-      <a href="_006C-Fhasses_Fabrication.html" class="mini-nav-btn is-active">3. Décorations</a>
-      <a href="_006D-Fhasses_Fabrication.html" class="mini-nav-btn">4. Synthèse &amp; UV-LIGA</a>
+      <a href="_006A-Fhasses_Fabrication.html" class="mini-nav-btn">Ponts &amp; Anglage</a>
+      <a href="_006B-Fhasses_Fabrication.html" class="mini-nav-btn">Mobiles &amp; Pivots</a>
+      <a href="_006C-Fhasses_Fabrication.html" class="mini-nav-btn is-active">Décorations de Surface</a>
+      <a href="_006D-Fhasses_Fabrication.html" class="mini-nav-btn">Synthèse &amp; UV-LIGA</a>
       <div class="mini-nav-sep"></div>
       <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Haut</button>
     </div>
@@ -495,7 +568,7 @@
 
   <div class="btn-nav-row" style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #b0c4de; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;">
     <a href="_006B-Fhasses_Fabrication.html" class="btn-nav" style="background-color: #5a6b7c; color: white; padding: 12px 24px; font-size: 11pt;">← Mobiles &amp; Pivots</a>
-    <a href="_006D-Fhasses_Fabrication.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Passer à la Partie 4 : Synthèse &amp; UV-LIGA ➔</a>
+    <a href="_006D-Fhasses_Fabrication.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Suite : Synthèse &amp; UV-LIGA ➔</a>
   </div>
 
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
@@ -616,7 +689,7 @@
     })();
   </script>
 
-  <!-- Moteur 3D dédié à la Partie 3/4 (006C : perlage, soleillage, colimaconnage, traittire) -->
+  <!-- Moteur 3D (perlage, soleillage, colimaconnage, traittire) -->
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
