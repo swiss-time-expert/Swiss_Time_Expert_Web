@@ -3,7 +3,6 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
-  <!-- Home Principale & Indici Lingua -->
   <url>
     <loc>https://swiss-time-expert.ch/</loc>
     <lastmod>2026-12-21</lastmod>
@@ -44,8 +43,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://swiss-time-expert.ch/"/>
   </url>
-
-  <!-- Atlas 3D Interattivo ETA 6498-1 -->
   <url>
     <loc>https://swiss-time-expert.ch/FR/atlas/atlas-cornice-eta6498.html</loc>
     <lastmod>2026-12-21</lastmod>
@@ -76,8 +73,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/atlas/atlas-cornice-eta6498.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://swiss-time-expert.ch/FR/atlas/atlas-cornice-eta6498.html"/>
   </url>
-
-  <!-- Modulo 01A: Mouvement à Remontage Manuel (Train du temps / Rouage) -->
   <url>
     <loc>https://swiss-time-expert.ch/FR/_001A-Mouvement_Manuel.html</loc>
     <lastmod>2026-12-21</lastmod>
@@ -108,8 +103,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/_001A-Mouvement_Manuel.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://swiss-time-expert.ch/FR/_001A-Mouvement_Manuel.html"/>
   </url>
-
-  <!-- Modulo 01B, 01C, 01D: Mouvement à Remontage Manuel -->
   <url>
     <loc>https://swiss-time-expert.ch/FR/_001B-Mouvement_Manuel.html</loc>
     <lastmod>2026-12-21</lastmod>
@@ -200,8 +193,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/_001D-Mouvement_Manuel.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://swiss-time-expert.ch/FR/_001D-Mouvement_Manuel.html"/>
   </url>
-
-  <!-- Vues 3D Externes ETA 6498-1 -->
   <url>
     <loc>https://swiss-time-expert.ch/FR/explose-eta6498.html</loc>
     <lastmod>2026-12-21</lastmod>
@@ -262,8 +253,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/assemblage-eta6498.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://swiss-time-expert.ch/FR/assemblage-eta6498.html"/>
   </url>
-
-  <!-- Modulo 02: La Montre Automatique -->
   <url>
     <loc>https://swiss-time-expert.ch/FR/_002-la-montre-automatique.html</loc>
     <lastmod>2026-12-21</lastmod>
@@ -294,8 +283,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/_002-la-montre-automatique.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://swiss-time-expert.ch/FR/_002-la-montre-automatique.html"/>
   </url>
-
-  <!-- Modulo 03: L'Horloge Électronique & Quartz -->
   <url>
     <loc>https://swiss-time-expert.ch/FR/_003-Horloge_Electronique.html</loc>
     <lastmod>2026-12-21</lastmod>
@@ -326,8 +313,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/_003-Horloge_Electronique.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://swiss-time-expert.ch/FR/_003-Horloge_Electronique.html"/>
   </url>
-
-  <!-- Modulo 04: Les Complications -->
   <url>
     <loc>https://swiss-time-expert.ch/FR/_004-Complications.html</loc>
     <lastmod>2026-12-21</lastmod>
@@ -358,8 +343,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/_004-Complications.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://swiss-time-expert.ch/FR/_004-Complications.html"/>
   </url>
-
-  <!-- Modulo 05: Les Familles de Matières -->
   <url>
     <loc>https://swiss-time-expert.ch/FR/_005-Familles_Matieres.html</loc>
     <lastmod>2026-12-21</lastmod>
@@ -390,8 +373,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/_005-Familles_Matieres.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://swiss-time-expert.ch/FR/_005-Familles_Matieres.html"/>
   </url>
-
-  <!-- Modulo 06: Usinage Horloger Suisse, Finitions & Décorations -->
   <url>
     <loc>https://swiss-time-expert.ch/FR/_006A-Fhasses_Fabrication.html</loc>
     <lastmod>2026-12-21</lastmod>
@@ -467,8 +448,6 @@
       <image:caption>Stahlbrücke mit Genfer Streifen und goldener Swiss-Time-Expert-Gravur (KI-Lehrbild).</image:caption>
     </image:image>
   </url>
-
-  <!-- Modulo 06B, 06C, 06D: Usinage Horloger Suisse (Flusso Continuo) -->
   <url>
     <loc>https://swiss-time-expert.ch/FR/_006B-Fhasses_Fabrication.html</loc>
     <lastmod>2026-12-21</lastmod>
@@ -523,8 +502,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
-
-  <!-- Modulo 07: L'Habillage de la Montre -->
   <url>
     <loc>https://swiss-time-expert.ch/FR/_007-Habillage.html</loc>
     <lastmod>2026-12-21</lastmod>
@@ -555,8 +532,6 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/_007-Habillage.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://swiss-time-expert.ch/FR/_007-Habillage.html"/>
   </url>
-
-  <!-- Modulo 08: Histoire de la Mesure du Temps & Tourbillon 3D Interactif -->
   <url>
     <loc>https://swiss-time-expert.ch/FR/_008-Histoire_Mesure_Temps.html</loc>
     <lastmod>2026-12-21</lastmod>
