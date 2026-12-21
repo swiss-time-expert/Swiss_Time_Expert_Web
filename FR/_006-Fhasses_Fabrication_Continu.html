@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usinage Horloger Suisse, Finitions &amp; Décorations | Swiss Time Expert</title>
+  <meta name="description" content="Parcours continu d'usinage horloger suisse : ponts et anglage, mobiles et pivots, décorations de surface, synthèse et micro-fabrication.">
+  <meta name="robots" content="index, follow">
+
+  <link rel="icon" type="image/png" href="../favicon.png?v=2">
+  <link rel="shortcut icon" type="image/png" href="../favicon.png?v=2">
+  <link rel="stylesheet" href="../_stile.css">
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .header-card, .notebook-container, .btn-nav-row, footer {
+      max-width: 1100px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .header-card {
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 24px !important;
+      padding: 20px 26px !important;
+      margin-bottom: 24px !important;
+    }
+    .header-left-block { flex: 1 1 auto !important; min-width: 0 !important; text-align: left !important; }
+    .header-left-block h1 { font-size: 1.55rem !important; line-height: 1.25 !important; margin: 8px 0 6px 0 !important; }
+    .header-left-block .subtitle { margin: 0 !important; font-size: 0.95rem !important; }
+    .header-right-block { flex: 0 0 auto !important; display: flex !important; flex-direction: column !important; align-items: flex-end !important; gap: 10px !important; }
+    .header-right-block .header-logo-link img { max-height: 54px !important; width: auto !important; display: block !important; }
+    .header-controls { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: flex-end !important; gap: 8px !important; }
+
+    @media (max-width: 768px) {
+      html, body { overflow-x: hidden !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch; }
+      .header-card { flex-direction: column !important; align-items: stretch !important; padding: 16px !important; gap: 14px !important; }
+      .header-right-block { order: -1; flex-direction: row !important; flex-wrap: wrap !important; justify-content: space-between !important; width: 100% !important; padding-bottom: 10px; border-bottom: 1px solid rgba(212, 175, 55, 0.3); }
+      .header-right-block .header-logo-link img { max-height: 40px !important; }
+      .header-left-block h1 { font-size: 1.25rem !important; }
+      .hero-duo-grid, .triptych-grid { grid-template-columns: 1fr !important; }
+      .hero-duo-item img { height: 210px !important; }
+      .tech-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .floating-mini-nav .mini-nav-panel { max-height: 65vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    }
+
+    .lang-switcher { display: flex; gap: 8px; }
+    .lang-btn { background: rgba(255,255,255,0.15); color: #fff; text-decoration: none; padding: 5px 12px; border-radius: 6px; font-weight: 700; font-size: 9pt; border: 1px solid rgba(255,255,255,0.3); }
+    .lang-btn.active { background: #d9534f; border-color: #d9534f; }
+
+    .dropdown { position: relative; display: inline-block; }
+    .dropbtn { background: rgba(255,255,255,0.15); color: #fff; padding: 6px 14px; border-radius: 6px; font-weight: 700; font-size: 10pt; border: 1px solid rgba(255,255,255,0.3); cursor: pointer; }
+    .dropdown-content { display: none; position: absolute; background-color: #0d131f; border: 1px solid #d4af37; min-width: 320px; box-shadow: 0 10px 24px rgba(0,0,0,0.55); z-index: 50; border-radius: 8px; top: 100%; right: 0; margin-top: 5px; }
+    .dropdown-content a { color: #f8fafc; padding: 11px 16px; text-decoration: none; display: block; font-size: 13.5px; border-bottom: 1px solid rgba(148,163,184,0.18); font-weight: 600; }
+    .dropdown-content a:hover { background-color: #19253c; color: #ffd43b; }
+    .dropdown.is-open .dropdown-content { display: block; }
+
+    .arch-popup-box { background: #131c2e; border: 1px solid #263652; border-left: 5px solid #d4af37; border-radius: 10px; padding: 16px 20px; margin: 18px 0 28px 0; }
+    .arch-popup-title { margin: 0 0 12px 0; font-size: 0.92rem; font-weight: 800; color: #ffd43b; text-transform: uppercase; letter-spacing: 0.04em; }
+    .arch-btn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .arch-btn { display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px 14px; border-radius: 8px; background: #0d131f; border: 1px solid #2d3f5e; color: #f8fafc; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+    .arch-btn:hover, .arch-btn.is-active { background: #d4af37; border-color: #ffd43b; color: #0d131f; font-weight: 800; }
+
+    .part-divider { margin: 46px 0 26px 0; padding: 14px 18px; border-left: 5px solid #d4af37; background: #131c2e; border-radius: 8px; }
+    .part-divider h2 { margin: 0; font-size: 1.35rem; color: #ffd43b; }
+
+    .tech-doc-box { background: #131c2e; border: 1px solid #263652; border-left: 5px solid #d4af37; padding: 18px 22px; margin: 18px 0 24px 0; font-size: 0.96em; line-height: 1.65; color: #e2e8f0; border-radius: 8px; }
+    .tech-doc-box h3 { color: #ffd43b; margin-top: 0; margin-bottom: 10px; font-size: 1.06em; border-bottom: 1px solid rgba(212, 175, 55, 0.35); padding-bottom: 5px; }
+    .tech-doc-box h4 { color: #f3c64f; margin: 14px 0 6px 0; font-size: 0.98em; }
+
+    .macro-photo-card, .blender-slot-card { width: 100%; background: #0d131f; border: 1px solid #24324a; border-left: 5px solid #d4af37; border-radius: 10px; padding: 16px 18px; margin: 18px 0 28px 0; color: #f8fafc; box-sizing: border-box; }
+    .macro-photo-top, .blender-slot-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .macro-photo-title, .blender-slot-title { margin: 0; font-size: 1rem; font-weight: 700; color: #ffd43b; }
+    .macro-photo-wrap { width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid #3b4c66; background: #090d16; text-align: center; }
+    .macro-photo-wrap img { display: block; width: 100%; max-height: 460px; object-fit: contain; margin: 0 auto; }
+    .hero-duo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 10px; }
+    .hero-duo-item { background: #090d16; border: 1px solid #3b4c66; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+    .hero-duo-item img { width: 100%; height: 250px; object-fit: cover; display: block; }
+    .hero-duo-body { padding: 14px 16px; font-size: 0.88rem; line-height: 1.55; color: #cbd5e1; border-top: 1px solid rgba(212, 175, 55, 0.25); flex: 1; }
+    .hero-duo-body strong.card-head { color: #ffd43b; display: block; font-size: 0.98rem; margin-bottom: 6px; }
+    .triptych-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
+    .triptych-item { background: #090d16; border: 1px solid #3b4c66; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+    .triptych-item img { width: 100%; height: 195px; object-fit: cover; display: block; }
+    .triptych-label { padding: 8px 10px; font-size: 0.82rem; color: #cbd5e1; text-align: center; border-top: 1px solid rgba(148, 163, 184, 0.16); }
+    .triptych-label strong { color: #ffd43b; display: block; margin-bottom: 2px; }
+    .macro-photo-caption { margin-top: 10px; font-size: 0.88rem; line-height: 1.5; color: #cbd5e1; border-top: 1px solid rgba(148, 163, 184, 0.18); padding-top: 8px; }
+    .macro-photo-caption strong { color: #ffd43b; }
+
+    .blender-slot-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .slot-toggle-btn { font-size: 0.75rem; font-weight: 700; color: #ffd43b; background: #131c2e; border: 1px solid #d4af37; padding: 3px 10px; border-radius: 999px; cursor: pointer; }
+    .slot-toggle-btn.is-paused { color: #0d131f; background: #ffd43b; }
+    .blender-slot-badge { font-size: 0.75rem; font-weight: 700; color: #cbd5e1; background: rgba(30, 41, 59, 0.9); border: 1px solid #3b4c66; padding: 3px 10px; border-radius: 999px; }
+    .blender-slot-box { width: 100%; height: 360px; border-radius: 8px; border: 1px dashed #3b4c66; background: radial-gradient(circle at center, #1b263b 0%, #090d16 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #94a3b8; font-size: 0.88rem; position: relative; overflow: hidden; text-align: center; padding: 16px; box-sizing: border-box; }
+
+    .tech-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.9rem; }
+    .tech-table th, .tech-table td { border: 1px solid #263652; padding: 10px 12px; text-align: left; vertical-align: top; color: #e2e8f0; }
+    .tech-table th { background-color: #19253c; color: #ffd43b; font-weight: 700; }
+    .tech-table tr:nth-child(even) td { background-color: #131c2e; }
+
+    .floating-mini-nav { position: fixed; right: 16px; bottom: 16px; z-index: 950; display: flex; align-items: flex-end; gap: 6px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
+    .floating-mini-nav.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .mini-nav-toggle { background: #0d131f; color: #ffd43b; border: 1px solid #d4af37; border-radius: 10px; width: 36px; height: 42px; font-size: 0.95rem; font-weight: 800; cursor: pointer; }
+    .mini-nav-panel { display: flex; flex-direction: column; gap: 6px; background: #0d131f; border: 1px solid #d4af37; border-radius: 10px; padding: 8px; }
+    .floating-mini-nav.collapsed .mini-nav-panel { display: none; }
+    .mini-nav-btn { background: #131c2e; color: #f8fafc; border: 1px solid #263652; border-radius: 6px; padding: 6px 10px; font-size: 0.78rem; font-weight: 700; text-decoration: none; text-align: center; cursor: pointer; white-space: nowrap; }
+    .mini-nav-btn:hover, .mini-nav-btn.is-active { background: #d4af37; border-color: #d4af37; color: #0d131f; }
+    .mini-nav-btn.home-btn { color: #ffd43b; border-color: rgba(212, 175, 55, 0.65); }
+    .mini-nav-sep { height: 1px; background: rgba(148, 163, 184, 0.22); margin: 2px 0; }
+    [id] { scroll-margin-top: 24px; }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <div class="header-card">
+    <div class="header-left-block">
+      <div class="badge">Haute Horlogerie — Brevet Fédéral</div>
+      <h1>Usinage Horloger Suisse, Finitions &amp; Décorations</h1>
+      <p class="subtitle">Parcours continu en un seul défilement — Ponts, mobiles, décorations &amp; synthèse</p>
+    </div>
+    <div class="header-right-block">
+      <a href="index.html" class="header-logo-link" title="Accueil Swiss Time Expert">
+        <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
+      </a>
+      <div class="header-controls">
+        <div class="lang-switcher">
+          <a href="_006-Fhasses_Fabrication_Continu.html" class="lang-btn active">FR</a>
+        </div>
+        <button type="button" id="theme-toggle" class="theme-toggle-btn">Light</button>
+        <div class="dropdown" id="main-dropdown">
+          <button type="button" class="dropbtn" id="main-dropbtn" aria-expanded="false">☰ Menu</button>
+          <div class="dropdown-content" id="main-dropdown-content">
+            <a href="index.html">🏠 Accueil — Swiss Time Expert</a>
+            <a href="#sec-ponts">Ponts, Flancs, Anglage &amp; Poli Noir</a>
+            <a href="#sec-mobiles">Mobiles, Vis &amp; Pivots</a>
+            <a href="#sec-decorations">Décorations de Surface</a>
+            <a href="#sec-synthese">Synthèse d'Atelier &amp; UV-LIGA</a>
+            <a href="_008-Histoire_Mesure_Temps.html">Histoire de la Mesure du Temps</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notebook-container" id="notebook-main">
+    <div class="arch-popup-box">
+      <div class="arch-popup-title">📑 Architecture du Module (Défilement Continu)</div>
+      <div class="arch-btn-grid">
+        <a href="#sec-ponts" class="arch-btn is-active" data-sec="sec-ponts">Ponts &amp; Anglage</a>
+        <a href="#sec-mobiles" class="arch-btn" data-sec="sec-mobiles">Mobiles &amp; Pivots</a>
+        <a href="#sec-decorations" class="arch-btn" data-sec="sec-decorations">Décorations de Surface</a>
+        <a href="#sec-synthese" class="arch-btn" data-sec="sec-synthese">Synthèse &amp; UV-LIGA</a>
+      </div>
+    </div>
+
+    <div class="handwritten-body" id="course-content-area">
+      <section id="sec-ponts">
+        <div class="part-divider"><h2>Ponts, Flancs, Anglage &amp; Poli Noir</h2></div>
+        <p>
+        Dans l'<strong>usinage horloger suisse</strong>, la terminaison d'un calibre distingue clairement deux logiques complémentaires : la <strong>finition fonctionnelle</strong> — qui élimine les bavures, sécurise les jeux de fonctionnement et prépare les surfaces aux traitements galvaniques — et la <strong>finition / décoration esthétique</strong>, conçue pour contrôler les réflexions lumineuses sur chaque composant du mouvement.
+      </p>
+
+      <!-- Comparaison en vedette : Pont brut vs Pont fini (Côtes de Genève & Anglage) -->
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Du Pont Brut à la Terminaison Haute Horlogerie</div>
+          <span class="blender-slot-badge">Comparaison d'Atelier</span>
+        </div>
+        <div class="hero-duo-grid">
+          <div class="hero-duo-item">
+            <img src="../pontegrezzo.jpeg" alt="Pont brut non travaillé avant dressage, anglage et décorations">
+            <div class="hero-duo-body">
+              <strong class="card-head">Pont brut (non travaillé)</strong>
+              <p style="margin:0;">
+                Sorti de l'usinage CNC ou de l'étampage, le pont présente une surface mate et granuleuse, des arêtes vives non abattues et un perçage brut sans chanfrein. Il assure la géométrie fonctionnelle du calibre, mais ne possède encore aucune terminaison esthétique ni préparation contre les micro-bavures.
+              </p>
+            </div>
+          </div>
+          <div class="hero-duo-item">
+            <img src="../pontfin.jpeg" alt="Pont terminé avec Côtes de Genève, gravure dorée, anglage rentrant et sortant et perçage préparé">
+            <div class="hero-duo-body">
+              <strong class="card-head">Pont fini (Côtes de Genève &amp; Anglage)</strong>
+              <ul>
+                <li><strong>Côtes de Genève :</strong> bandes parallèles régulières captant la lumière sur la face supérieure, contrastant avec la gravure dorée et les moulures.</li>
+                <li><strong>Angles sortants &amp; angles rentrants :</strong> sur le pourtour du pont, les arêtes extérieures (<em>coins sortants</em>) et intérieures (<em>coins rentrants</em>) sont chanfreinées et polies. Aucune machine industrielle ne produit aujourd'hui un véritable <strong>angle rentrant</strong> vif : la reprise est obligatoirement <strong>manuelle</strong>.</li>
+                <li><strong>Métier d'angleur :</strong> il n'existe pas d'école diplômante dédiée uniquement aux « angleurs » ; chaque manufacture et atelier forme ses propres artisans en interne.</li>
+                <li><strong>Exigence sur les flancs :</strong> la régularité de l'anglage dépend directement des flancs (sans vague ni bavure) et de la préparation au <em>cabron</em> ou aux pierres.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="macro-photo-caption">
+          <strong>Synthèse d'atelier :</strong> la valeur objective de la haute horlogerie ne tient pas seulement à la complexité, mais à la maîtrise des finitions : <em>adoucissage</em> (cabron, pierres Degussit, limes adaptées), <em>anglage</em> (coins rentrants/sortants et <em>berçage</em> maîtrisé) et <em>poli noir</em> (planéité absolue, plaque de zinc pour l'acier ; l'Arcap et le maillechort nécessitant des supports adaptés comme l'oxyde d'alumine). L'ouverture centrale est ensuite prête pour la finition des <strong>perçages / moulures</strong> en fin de page.
+        </div>
+      </div>
+
+      <p>
+        Sur la platine, les ponts, les bascules et les ressorts d'acier, les opérations suivent une progression rigoureuse : dresser d'abord les parois latérales (flancs), abattre ensuite les arêtes (anglage), réaliser les surfaces spéculaires planes (poli noir) et parachever chaque logement (perçages, noyures et huiliers).
+      </p>
+
+      <h3>Les Flancs (Dressage &amp; Satinage Latéral)</h3>
+      <p>
+        Les <strong>flancs</strong> forment les parois latérales d'un pont, d'une bascule ou d'un levier. Leur régularité conditionne directement la qualité de l'anglage : une paroi latérale ondulée ou marquée compromet la continuité du chanfrein.
+      </p>
+      <ul>
+        <li><strong>Exigence géométrique et fonctionnelle :</strong> Élimination complète des attaches de découpe, bavures et stries de fraisage ou d'électroérosion, tout en conservant des arêtes nettes avec les faces supérieure et inférieure.</li>
+        <li><strong>Typologie des coins de flancs :</strong> <em>Coin rentrant</em> (angle intérieur repris à la lime affûtée sur mesure, particulièrement critique sur des organes découpés complexes comme une crémaillère de répétition minutes), <em>coin saillant</em> (angle extérieur vif) et <em>coin arrondi</em>.</li>
+      </ul>
+      <div class="tech-doc-box">
+        <h3>Outillage d'Atelier, Limes &amp; Satinage</h3>
+        <ul>
+          <li><strong>Méthode industrielle (étampage / CNC) :</strong> Produit des flancs réguliers en série sans attache, mais demande une reprise manuelle pour atteindre un rendu haute horlogerie.</li>
+          <li><strong>Préparation manuelle à la lime :</strong> <em>Lime queue de rat</em> (section ronde pour petits rayons creux), <em>lime feuille de sauge</em> (profils concaves de plus grand rayon) et <em>lime plate</em> (surfaces droites ou légèrement bombées).</li>
+          <li><strong>Satinage et traitement en masse :</strong> Lissage des stries à la pierre synthétique ou au <em>cabron</em> (bâtonnet de bois garni d'abrasif, par exemple en granulométrie 20 à 30 µm selon l'état de surface et l'alliage, comme le laiton ou le maillechort), ou par <em>trovalisation</em> (burattage vibratoire avec médias céramiques ou CuBe et solution aqueuse, en adaptant la géométrie des chips et la durée à la dureté de la pièce).</li>
+        </ul>
+      </div>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">Les Flancs (Dressage &amp; Satinage Latéral)</div>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="flancs">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          </div>
+        </div>
+        <div class="blender-slot-box" data-demo="flancs" data-glb="../flancs-eta6498.glb">
+          <strong>Aperçu 3D interactif — Les Flancs</strong>
+          <span>Chargement de <code>../flancs-eta6498.glb</code>…</span>
+        </div>
+      </div>
+
+      <h3>L'Anglage (Chanfreins, Coins Rentrants &amp; Sortants)</h3>
+      <p>
+        Signature emblématique de la terminaison horlogère suisse, l'<strong>anglage</strong> consiste à abattre et polir l'arête vive à l'intersection de la face supérieure d'un composant et de son flanc afin d'obtenir un chanfrein régulier qui capte la lumière.
+      </p>
+      <ul>
+        <li><strong>Enjeu esthétique et fonctionnel :</strong> Souligne les contours du pont par un filet lumineux homogène, supprime les micro-bavures susceptibles de se détacher dans le rouage et limite les amorces de corrosion.</li>
+        <li><strong>Exécution artisanale :</strong> Ébauche à la lime à angler, <em>adoucissage</em> à la pierre synthétique et au cabron abrasif, puis <em>avivage</em> au bois de gentiane ou au buffle avec pâte diamantée.</li>
+      </ul>
+      <div class="tech-doc-box">
+        <h3>Le Test Absolu du Fait-Main : Coins Rentrants et Sortants</h3>
+        <ul>
+          <li><strong>Coins sortants :</strong> Intersection extérieure de deux chanfreins formant une arête vive et symétrique.</li>
+          <li><strong>Coins rentrants :</strong> Point de rencontre vers l'intérieur de deux chanfreins. Un outil rotatif laisse un rayon lié à sa géométrie ; seul le travail manuel permet d'obtenir un angle intérieur franc et propre.</li>
+          <li><strong>Anglage bercé (arrondi) :</strong> Chanfrein légèrement bombé offrant une diffusion douce et continue de la lumière sous différents angles.</li>
+        </ul>
+      </div>
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Macro Réelle — L'Anglage (Ponts, Coins Rentrants &amp; Sortants)</div>
+          <span class="blender-slot-badge">Photo d'Archive • Calibre Omega</span>
+        </div>
+        <div class="macro-photo-wrap">
+          <img src="../BwcOmega911a.jpg" alt="Macro horlogère calibre Omega montrant l'anglage des ponts, le trait tiré, les moulures des rubis et les coins rentrants et sortants">
+        </div>
+        <div class="macro-photo-caption">
+          <strong>Observation d'atelier :</strong> Sur le pont central (<em>OMEGA SWISS / SEVENTEEN 17 JEWELS</em>) et le pont de balancier, le chanfrein poli (<strong>anglage</strong>) court de façon continue le long du périmètre, révélant les <strong>coins sortants</strong> et <strong>rentrants</strong> en contraste avec la surface supérieure satinée (<em>trait tiré</em>). On y distingue également les <strong>moulures circulaires</strong> entourant les rubis et les vis.
+        </div>
+      </div>
+
+      <h3>Le Poli Noir (Polissage Miroir ou Blocage)</h3>
+      <p>
+        Également désigné comme <strong>polissage miroir</strong> ou <strong>blocage</strong>, le <strong>poli noir</strong> constitue l'un des niveaux d'exigence les plus élevés sur les composants d'acier plans (ponts de tourbillon, raquettes, marteaux de répétition, plaques contre-pivot).
+      </p>
+      <ul>
+        <li><strong>Principe optique :</strong> Une surface parfaitement plane et exempte de rayures réfléchit la lumière incidente dans une direction privilégiée : perpendiculaire au faisceau, elle paraît d'un noir profond, puis révèle un reflet argenté pur dès que l'angle d'observation change.</li>
+      </ul>
+
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Comparaison Visuelle — Pont Brut vs Poli Noir (Spéculaire)</div>
+          <span class="blender-slot-badge">Photo d'Atelier • Blocage</span>
+        </div>
+        <div class="macro-photo-wrap">
+          <img src="../polinoir.jpeg" alt="Comparaison entre un pont brut non poli à gauche et un pont terminé au poli noir spéculaire à droite avec rubis et moulures">
+        </div>
+        <div class="macro-photo-caption">
+          <strong>Lecture d'atelier :</strong> À gauche, le composant brut présente une surface mate et granuleuse qui diffuse la lumière dans toutes les directions. À droite, le <strong>poli noir</strong> (<em>blocage</em> ou <em>spéculaire</em>) révèle un plan parfaitement tendu, sans ondulation ni <em>berçage</em>, capable de renvoyer un reflet net et profond — ici mis en valeur avec les <strong>moulures</strong> et le chassage du rubis. Ce niveau d'exigence repose sur la rigueur du support, la propreté des abrasifs et la maîtrise du geste artisanal.
+        </div>
+      </div>
+      <div class="tech-doc-box">
+        <h3>Planéité Absolue &amp; Support de Polissage</h3>
+        <ul>
+          <li><strong>Préparation mécanique :</strong> Maintenue sur un support à trois appuis, la pièce est travaillée sur abrasif puis dressée par <em>rodage</em> sur lapidaire afin d'éviter tout <em>berçage</em> (arrondi involontaire des bords).</li>
+          <li><strong>Finition sur plaque de zinc :</strong> Polissage manuel à la pâte diamantée très fine sur une plaque en zinc rectifiée et parfaitement propre.</li>
+          <li><strong>Cas particuliers :</strong> Les alliages comme l'Arcap ou le maillechort ne se terminent pas sur plaque de zinc et sont travaillés sur supports d'oxyde d'alumine adaptés.</li>
+        </ul>
+      </div>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">Le Poli Noir (Réflexion Spéculaire &amp; Planéité Absolue)</div>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="polinoir">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          </div>
+        </div>
+        <div class="blender-slot-box" data-demo="polinoir">
+          <strong>Aperçu 3D interactif — Le Poli Noir</strong>
+          <span>Surface miroir plane en rotation</span>
+        </div>
+      </div>
+
+      <h3>La Finition des Perçages (Moulures, Noyures &amp; Huiliers)</h3>
+      <p>
+        Chaque ouverture usinée dans une platine ou un pont fait l'objet d'une terminaison dédiée afin de supprimer les bavures d'alésage ou de fraisage et d'encadrer proprement les rubis et les vis.
+      </p>
+      <ul>
+        <li><strong>Moulures :</strong> Chanfrein circulaire poli entourant les logements de rubis et de vis, repris à la fraise diamantée ou au burin poli en haute horlogerie.</li>
+        <li><strong>Noyures :</strong> Chambrages cylindriques recevant les mobiles, le barillet ou les têtes de vis, dont le fond reçoit souvent un perlage ou un colimaçonnage et dont les bords sont ébavurés.</li>
+        <li><strong>Huiliers :</strong> Cuvette sphérique autour de l'orifice du rubis favorisant la rétention du lubrifiant par capillarité.</li>
+      </ul>
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Outil Rubis — Travail Manuel de Perçage &amp; Moulure</div>
+          <span class="blender-slot-badge">Photo d'Atelier • Finition Manuelle</span>
+        </div>
+        <div class="macro-photo-wrap">
+          <img src="../pontfin1.jpeg" alt="Outil rubis utilisé manuellement pour la finition des perçages et des moulures sur un pont fini">
+        </div>
+      </div>
+      </section>
+
+      <section id="sec-mobiles">
+        <div class="part-divider"><h2>Mobiles, Vis &amp; Pivots</h2></div>
+        <p>
+        Les organes mobiles du rouage et les petites fournitures d'assemblage concilient impératifs tribologiques (faible frottement, tenue de l'huile, résistance mécanique) et propreté géométrique jusque dans les plus petites dimensions.
+      </p>
+
+      <h3>Les Roues &amp; Pignons</h3>
+      <ul>
+        <li><strong>Planches, bras et serge des roues :</strong> Adoucissage circulaire (<em>cerclage</em>) ou soleillage sur les faces de roues en laiton doré ou rhodié ; anglage manuel et polissage des bras et de la serge sur les exécutions soignées.</li>
+        <li><strong>Denture des roues :</strong> Taillage épicycloïdal à la fraise-mère suivi d'un polissage des flancs de dents pour régulariser la transmission du couple.</li>
+        <li><strong>Ailes et faces des pignons :</strong> Polissage des ailes à la meule bois ou alliage chargée d'abrasif fin pour réduire les frottements contre les dents menantes, associé à un dressage plat soigné des faces.</li>
+      </ul>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">Roues &amp; Pignons (Cerclage, Anglage des Bras &amp; Ailes Polies)</div>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="roues">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          </div>
+        </div>
+        <div class="blender-slot-box" data-demo="roues" data-glb="../ETA_6498-1_Movement_parts.glb" data-map="./atlas/eta_6498_1_map.json">
+          <strong>Aperçu 3D interactif — Barillet ETA 6498-1</strong>
+          <span>ETA_6498-1_Movement_parts.glb • pivot 180_195_415_barrel_mesh3475</span>
+        </div>
+      </div>
+
+      <h3>Les Vis Horlogères &amp; le Bleui Thermique</h3>
+      <ul>
+        <li><strong>Tête et fente de vis :</strong> Dressage plan et poli noir de la tête, chanfrein périphérique régulier et anglage des arêtes de fente pour limiter le risque de bavure au montage et accrocher la lumière.</li>
+        <li><strong>Tige, filetage et bout :</strong> Décolletage précis, filetage roulé ou taillé et extrémité inférieure polie et raccordée sans arête agressive.</li>
+      </ul>
+      <div class="tech-doc-box">
+        <h3>Bleui Thermique Contrôlé (~290 °C)</h3>
+        <p>
+          Après un polissage soigné et un dégraissage complet, les vis en acier trempé sont chauffées progressivement vers <strong>290 – 295 °C</strong> : la mince couche d'oxyde formée en surface produit par interférence une coloration bleu soutenu tout en améliorant la tenue à la corrosion.
+        </p>
+      </div>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">Les Vis (Fente Anglée &amp; Bleui Thermique)</div>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="vis">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • Cycle Thermique</span>
+          </div>
+        </div>
+        <div class="blender-slot-box" data-demo="vis" data-glb="../vis-eta6498.glb">
+          <strong>Aperçu 3D interactif — Vis &amp; Bleui Thermique</strong>
+          <span>vis-eta6498.glb • rampe de revenu 20 °C → 295 °C</span>
+        </div>
+        <div class="bluing-hud" id="bluing-hud" style="margin-top:10px;padding:10px 14px;border-radius:8px;background:#131c2e;border:1px solid #263652;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;font-size:0.84rem;color:#e2e8f0;">
+          <div style="flex:1 1 260px;min-width:220px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-weight:700;">
+              <span>🌡️ Température : <span id="bluing-temp-val" style="color:#ffd43b;">20 °C</span></span>
+              <span id="bluing-phase-label" style="color:#cbd5e1;">Acier poli (brut)</span>
+            </div>
+            <div style="position:relative;height:10px;border-radius:999px;overflow:hidden;background:linear-gradient(90deg,#e2e8f0 0%,#f5e6b3 32%,#d49a2a 55%,#a65a28 72%,#7c3aed 84%,#1d4ed8 94%,#1a56db 100%);border:1px solid #3b4c66;">
+              <div id="bluing-temp-marker" style="position:absolute;top:0;bottom:0;left:0%;width:4px;background:#ffffff;box-shadow:0 0 6px #fff;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:#94a3b8;margin-top:3px;">
+              <span>20 °C</span><span>220 °C paille</span><span>260 °C pourpre</span><span>275 °C violet</span><span>295 °C bleu idéal</span>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex:0 0 auto;">
+            <div style="display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:10px;background:#0d131f;border:1px solid #d4af37;">
+              <svg width="38" height="38" viewBox="0 0 40 40" aria-label="Chronographe analogique">
+                <circle cx="20" cy="20" r="17" fill="#0f172a" stroke="#d4af37" stroke-width="1.8"/>
+                <line x1="20" y1="4.5" x2="20" y2="8" stroke="#ffd43b" stroke-width="1.6"/>
+                <line x1="35.5" y1="20" x2="32" y2="20" stroke="#94a3b8" stroke-width="1.3"/>
+                <line x1="20" y1="35.5" x2="20" y2="32" stroke="#94a3b8" stroke-width="1.3"/>
+                <line x1="4.5" y1="20" x2="8" y2="20" stroke="#94a3b8" stroke-width="1.3"/>
+                <line id="chrono-hand-min" x1="20" y1="20" x2="20" y2="11.5" stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round"/>
+                <line id="chrono-hand-sec" x1="20" y1="20" x2="20" y2="7" stroke="#ef4444" stroke-width="1.4" stroke-linecap="round"/>
+                <circle cx="20" cy="20" r="2.2" fill="#ffd43b"/>
+              </svg>
+              <div>
+                <div style="font-size:0.68rem;color:#94a3b8;line-height:1;">Temps au four</div>
+                <div id="bluing-timer-val" style="font-weight:800;color:#ffd43b;font-variant-numeric:tabular-nums;font-size:0.86rem;">00:00</div>
+              </div>
+            </div>
+            <button type="button" id="bluing-reset-btn" class="slot-toggle-btn">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <h3>Les Goupilles (Cylindriques &amp; Coniques 1:50)</h3>
+      <ul>
+        <li><strong>Goupilles cylindriques et coniques :</strong> Les <em>goupilles cylindriques</em> assurent un guidage ou un positionnement précis, tandis que les <em>goupilles coniques</em> (conicité normalisée <strong>1:50</strong>) offrent un ajustement progressif au chassage et un démontage propre.</li>
+        <li><strong>Terminaison :</strong> <em>Tonnellation</em> pour homogénéiser l'état de surface en série, complétée par un polissage manuel des extrémités visibles sur les ponts ou la raquette.</li>
+      </ul>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">Les Goupilles (Cylindriques, Coniques 1:50 &amp; Bouts Polis)</div>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="goupilles">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          </div>
+        </div>
+        <div class="blender-slot-box" data-demo="goupilles">
+          <strong>Aperçu 3D interactif — Goupilles</strong>
+          <span>Goupille cylindrique et goupille conique 1:50</span>
+        </div>
+      </div>
+
+      <h3>Les Pivots (Géométries, Roulage &amp; Poli Flash)</h3>
+      <ul>
+        <li><strong>Pivot cylindrique à portée :</strong> Tourne dans le trou de pierre tandis que sa portée (légèrement chanfreinée à ~30° pour retenir l'huile) contrôle le jeu axial ; courant du barillet jusqu'à la roue de seconde.</li>
+        <li><strong>Pivot sans portée :</strong> Raccordé à l'axe par un congé (<em>tigeron</em>) et prenant appui axial sur un contre-pivot ; utilisé notamment sur échappement et ancre pour réduire les frottements.</li>
+        <li><strong>Pivot conique :</strong> Extrémité tronconique engagée dans un coussinet ou contre-pivot (classique sur l'axe de balancier) pour renforcer la tenue mécanique.</li>
+      </ul>
+      <div class="tech-doc-box">
+        <h3>Décolletage, Roulage &amp; Poli Flash</h3>
+        <ul>
+          <li><strong>Usinage et trempe :</strong> Décolletage CNC (états de surface de type N ou M) ou tournage artisanal avec une surépaisseur de l'ordre de <strong>0,5 à 0,8 µm</strong> avant trempe et revenu.</li>
+          <li><strong>Méthodes industrielles de polissage :</strong> Au tonneau (mécano-chimique, brillant uniforme en vrac) ou électrolytique (attaque contrôlée des aspérités, reprise manuelle possible des extrémités).</li>
+          <li><strong>Roulage et brunissage :</strong> Écrouissage à froid du pivot (à la rouleuse avec encoche en métal dur ou sur tour à pivoter) pour resserrer le grain de l'acier et calibrer le diamètre, avec contrôle unitaire en artisanat.</li>
+          <li><strong>Poli flash et lubrification :</strong> Passe finale rapide effaçant les fines frisures du roulage face au rubis synthétique ; le jeu axial est réglé par la portée (chanfrein à ~30° par capillarité) et la réserve d'huile dans l'huilier.</li>
+        </ul>
+      </div>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">Les Pivots (À Portée, Sans Portée, Conique &amp; Roulage)</div>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="pivots">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          </div>
+        </div>
+        <div class="blender-slot-box" data-demo="pivots" data-glb="../ETA_6498-1_Movement_parts.glb" data-map="./atlas/eta_6498_1_map.json" data-pivot-key="201_centre_wheel_mesh1320">
+          <strong>Aperçu 3D interactif — Pivots</strong>
+          <span>Chargement de <code>../ETA_6498-1_Movement_parts.glb</code>…</span>
+        </div>
+      </div>
+      </section>
+
+      <section id="sec-decorations">
+        <div class="part-divider"><h2>Décorations de Surface</h2></div>
+        <p>
+        Une fois les surfaces préparées et les angles traités, les <strong>décorations de surface</strong> (et certains traitements de sablage ou d'état de surface) animent la lumière sur la platine, les ponts, les roues d'armage, les cadrans et la masse oscillante.
+      </p>
+
+      <div class="tech-doc-box">
+        <h3>Critères de Lecture &amp; Cohérence</h3>
+        <p style="margin:0;">
+          En haute horlogerie, la décoration de surface ne masque jamais un défaut géométrique : elle exige une planéité préalable rigoureuse, une continuité d'orientation sur un même sous-ensemble et un contraste maîtrisé avec les chanfreins polis.
+        </p>
+      </div>
+
+      <h3>Perlage</h3>
+      <p>
+        Succession régulière de petits cercles qui se chevauchent partiellement, réalisée à l'aide d'un tampon abrasif rotatif sur la platine et le fond des noyures.
+      </p>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">Perlage</div>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="perlage">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          </div>
+        </div>
+        <div class="blender-slot-box" data-demo="perlage">
+          <strong>Aperçu 3D interactif — Perlage</strong>
+          <span>Disque plat perlé satiné anisotrope</span>
+        </div>
+      </div>
+
+      <h3>Côtes de Genève</h3>
+      <p>
+        Bandes parallèles (droites, circulaires ou rayonnantes) exécutées sur les ponts à l'aide d'une meule cylindrique ou d'un outil diamanté animé d'un mouvement combiné de translation et de rotation.
+      </p>
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Côtes de Genève</div>
+          <span class="blender-slot-badge">Archive • Atelier</span>
+        </div>
+        <div class="macro-photo-wrap">
+          <img src="../cotesdegeneve.jpeg" alt="Détail d'atelier des Côtes de Genève sur le pont supérieur">
+        </div>
+        <div class="macro-photo-caption">
+          <strong>Aperçu d'atelier :</strong> Bandes parallèles sur le pont.
+        </div>
+      </div>
+
+      <h3>Soleillage</h3>
+      <p>
+        Fines stries rectilignes partant du centre vers la périphérie d'un composant (rochet, roue de couronne, masse oscillante), produisant un reflet tournant net.
+      </p>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">Soleillage</div>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="soleillage">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          </div>
+        </div>
+        <div class="blender-slot-box" data-demo="soleillage">
+          <strong>Aperçu 3D interactif — Soleillage</strong>
+          <span>Rendu procédural soleilé sur tambour</span>
+        </div>
+      </div>
+
+      <h3>Colimaçonnage</h3>
+      <p>
+        Sillons en spirale concentrique continue appliqués sur tambours, rochets ou noyures par avance radiale régulière sur une pièce en rotation.
+      </p>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">Colimaçonnage</div>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="colimaconnage">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          </div>
+        </div>
+        <div class="blender-slot-box" data-demo="colimaconnage">
+          <strong>Aperçu 3D interactif — Colimaçonnage</strong>
+          <span>Sillons concentriques continus en spirale</span>
+        </div>
+      </div>
+
+      <h3>Trait Tiré (Satinage Brossé), Sablage &amp; Guillochage</h3>
+      <ul>
+        <li><strong>Trait tiré (Satinage brossé linéaire) :</strong> Fait glisser la pièce de façon parfaitement rectiligne sur une toile émeri ou un papier abrasif calibré afin de créer des stries parallèles fines et unidirectionnelles. C'est la célèbre finition brossée rendue iconique par la lunette octogonale de la <em>Royal Oak</em> d'<strong>Audemars Piguet</strong> (ainsi que sur les leviers, ponts et ressorts d'acier).</li>
+        <li><strong>Sablage :</strong> Projection contrôlée d'un média abrasif calibré (micro-billes ou corindon) pour obtenir un aspect mat velouté, homogène et anti-reflet.</li>
+        <li><strong>Guillochage :</strong> Gravure géométrique répétitive (grain d'orge, clous de Paris, motifs rayonnants) exécutée au tour à guillocher ou à main levée sur cadrans, boîtiers ou masses oscillantes.</li>
+      </ul>
+      <div class="blender-slot-card">
+        <div class="blender-slot-top">
+          <div class="blender-slot-title">Guillochage, Trait Tiré &amp; Sablage</div>
+          <div class="blender-slot-actions">
+            <button type="button" class="slot-toggle-btn" data-toggle-for="traittire">Pause</button>
+            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+          </div>
+        </div>
+        <div class="blender-slot-box" data-demo="traittire">
+          <strong>Aperçu 3D interactif — Trait Tiré &amp; Sablage</strong>
+          <span>Lunette octogonale brossée trait tiré</span>
+        </div>
+      </div>
+
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Guillochage en Atelier &amp; Cadrans Décorés</div>
+          <span class="blender-slot-badge">Tour, Main &amp; Cadran</span>
+        </div>
+        <div class="triptych-grid">
+          <div class="triptych-item">
+            <img src="../guiotornio.jpeg" alt="Guillochage d'un composant au tour à guillocher">
+            <div class="triptych-label"><strong>Tour à guillocher</strong>Gravure géométrique de précision</div>
+          </div>
+          <div class="triptych-item">
+            <img src="../guioman.jpeg" alt="Guillochage manuel d'une pièce horlogère">
+            <div class="triptych-label"><strong>Travail manuel</strong>Conduite directe du motif</div>
+          </div>
+          <div class="triptych-item">
+            <img src="../guio1.jpeg" alt="Motif guilloché terminé sur pièce horlogère">
+            <div class="triptych-label"><strong>Motif guilloché</strong>Relief et jeux de lumière</div>
+          </div>
+        </div>
+        <div class="macro-photo-caption">
+          <strong>Application sur cadran :</strong> Voir également <a href="../steguiocadran.jpeg" target="_blank" rel="noopener">le cadran guilloché</a> pour l'intégration esthétique du motif sur la face avant.
+        </div>
+      </div>
+
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Squelettage, Gravure &amp; Haute Horlogerie</div>
+          <span class="blender-slot-badge">Archives • Squelette</span>
+        </div>
+        <div class="triptych-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+          <div class="triptych-item">
+            <img src="../steskel.jpeg" alt="Calibre squeletté d'atelier montrant l'ajourage des ponts">
+            <div class="triptych-label"><strong>Architecture squelette</strong>Ajourage et clarté mécanique</div>
+          </div>
+          <div class="triptych-item">
+            <img src="../Audemars-Piguet-Skel.jpg" alt="Montre Audemars Piguet squelette illustrant la gravure manuelle et les décorations de surface">
+            <div class="triptych-label"><strong>Gravure &amp; finition</strong>Contraste des volumes dorés</div>
+          </div>
+        </div>
+        <div class="macro-photo-caption">
+          <strong>Observation d'atelier :</strong> Le <em>squelettage</em> associe l'ajourage structurel de la platine et des ponts aux décorations de surface (gravure, anglage et contrastes de matière).
+        </div>
+      </div>
+      </section>
+
+      <section id="sec-synthese">
+        <div class="part-divider"><h2>Synthèse d'Atelier, Lexique &amp; Micro-Fabrication Moderne</h2></div>
+        <table class="tech-table">
+        <thead>
+          <tr>
+            <th>Domaine / Organe</th>
+            <th>Opérations de Préparation</th>
+            <th>Terminaison &amp; Critères d'Atelier</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Flancs</strong></td>
+            <td>Suppression des attaches, limes (plate, feuille de sauge, queue de rat)</td>
+            <td>Satinage au cabron ou trovalisation adaptée, planéité et arêtes nettes</td>
+          </tr>
+          <tr>
+            <td><strong>Anglage</strong></td>
+            <td>Lime à angler, pierre synthétique</td>
+            <td>Adoucissage, avivage au bois, coins rentrants et sortants réguliers</td>
+          </tr>
+          <tr>
+            <td><strong>Poli Noir</strong></td>
+            <td>Abrasifs sur support, rodage plan sur lapidaire</td>
+            <td>Polissage à la pâte diamantée sur plaque de zinc (sans berçage)</td>
+          </tr>
+          <tr>
+            <td><strong>Perçages</strong></td>
+            <td>Alésage, fraisage des noyures, usinage des huiliers</td>
+            <td>Moulures polies autour des rubis et vis, fonds de noyures décorés</td>
+          </tr>
+          <tr>
+            <td><strong>Roues &amp; Pignons</strong></td>
+            <td>Taillage épicycloïdal, découpe des croisillons</td>
+            <td>Cerclage des roues, anglage des bras, ailes de pignons polies</td>
+          </tr>
+          <tr>
+            <td><strong>Vis</strong></td>
+            <td>Décolletage, fente, filetage, dressage plat</td>
+            <td>Tête poli noir, arêtes de fente anglées, bleui thermique vers ~290 °C</td>
+          </tr>
+          <tr>
+            <td><strong>Goupilles</strong></td>
+            <td>Décolletage cylindrique ou conique (1:50)</td>
+            <td>Tonnellation et extrémités visibles polies</td>
+          </tr>
+          <tr>
+            <td><strong>Pivots</strong></td>
+            <td>Décolletage avec surépaisseur (~0,5–0,8 µm), trempe et revenu</td>
+            <td>Roulage, brunissage, poli flash, portée chanfreinée à ~30°</td>
+          </tr>
+          <tr>
+            <td><strong>Décorations</strong></td>
+            <td>Dressage plan et préparation de surface</td>
+            <td>Perlage, Côtes de Genève, soleillage, colimaçonnage, guillochage, trait tiré, sablage</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tech-doc-box">
+        <h3>Lexique Technique d'Atelier</h3>
+        <ul>
+          <li><strong>Adoucissage :</strong> Opération intermédiaire d'abrasion fine préparant une surface avant le polissage final.</li>
+          <li><strong>Avivage :</strong> Lustrage final au bois (gentiane, buis) ou au buffle chargé de pâte abrasive pour accentuer l'éclat.</li>
+          <li><strong>Berçage :</strong> Léger arrondi involontaire des bords d'une surface plane lors du polissage, à proscrire pour un vrai poli noir.</li>
+          <li><strong>Cabron :</strong> Bâtonnet de bois profilé garni d'abrasif ou de cuir pour le travail de précision.</li>
+          <li><strong>Épilamage :</strong> Traitement de surface fluoré réduisant l'étalement des huiles hors des zones de lubrification.</li>
+          <li><strong>Lapidaire :</strong> Plateau rotatif plan utilisé pour le rodage et le dressage des surfaces.</li>
+          <li><strong>Roulage :</strong> Écrouissage et calibrage de précision des pivots après traitement thermique.</li>
+          <li><strong>Tonnellation / Trovalisation :</strong> Finition en masse dans un tonneau ou vibrateur avec médias abrasifs ou polissants (en veillant à ne pas émousser les angles vifs par polissage électrolytique / Maret lorsque l'arête est fonctionnelle ou esthétique).</li>
+        </ul>
+
+        <h4>Cycle Industriel &amp; Micro-Fabrication Moderne</h4>
+        <p>
+          L'<strong>usinage des matériaux spéciaux en horlogerie</strong> permet d'allier hautes performances mécaniques, stabilité dimensionnelle et résistance aux champs magnétiques ou à l'usure.
+        </p>
+        <ul>
+          <li><strong>Trois étapes de fabrication :</strong> Ébauche (laminage, étampage, découpage) • Finition dimensionnelle (décolletage, fraisage, électroérosion à fil ou par enfonçage) • Finitions esthétiques et traitements galvaniques (rhodiage, dorure, ruthénium, nickelage).</li>
+          <li><strong>Procédés de pointe et matériaux spéciaux :</strong> Croissance galvanique <strong>UV-LIGA</strong> / <strong>Mimetal</strong> (utile pour des géométries fines, des angles vifs ou des fonctions intégrées comme des ressorts/dents élastiques difficiles par électroérosion à fil), alliages à haute densité type <strong>RECONIT</strong> (env. 16–18,1 g/cm³ pour masses oscillantes ou balourds), composants en <strong>silicium</strong> (DRIE, amagnétiques et sans lubrification) et usinage de précision des <strong>rubis synthétiques</strong> (découpe, perçage, olivage et polissage).</li>
+        </ul>
+
+        <h4>Conclusion Générale</h4>
+        <p style="margin-bottom:0;">
+          La maîtrise des finitions horlogères repose sur l'équilibre entre précision dimensionnelle, continuité des surfaces et respect de la fonction mécanique : un calibre abouti se reconnaît autant à la régularité de ses angles et de ses traitements de surface qu'à la fiabilité de sa marche dans le temps.
+        </p>
+      </div>
+      </section>
+    </div>
+  </div>
+
+  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation flottante">
+    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true">▶</button>
+    <div class="mini-nav-panel" id="mini-nav-panel">
+      <a href="index.html" class="mini-nav-btn home-btn">🏠 Accueil</a>
+      <a href="#sec-ponts" class="mini-nav-btn is-active" data-sec="sec-ponts">Ponts &amp; Anglage</a>
+      <a href="#sec-mobiles" class="mini-nav-btn" data-sec="sec-mobiles">Mobiles &amp; Pivots</a>
+      <a href="#sec-decorations" class="mini-nav-btn" data-sec="sec-decorations">Décorations</a>
+      <a href="#sec-synthese" class="mini-nav-btn" data-sec="sec-synthese">Synthèse</a>
+      <div class="mini-nav-sep"></div>
+      <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Haut</button>
+    </div>
+  </nav>
+
+  <div class="btn-nav-row" style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #b0c4de; display: flex; justify-content: flex-end;">
+    <a href="_008-Histoire_Mesure_Temps.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Suite : Histoire de la Mesure du Temps ➔</a>
+  </div>
+
+  <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
+
+  <script>
+    (function () {
+      const dropdown = document.getElementById('main-dropdown');
+      const dropBtn = document.getElementById('main-dropbtn');
+      if (dropdown && dropBtn) {
+        dropBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = !dropdown.classList.contains('is-open');
+          dropdown.classList.toggle('is-open', open);
+          dropBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', (e) => {
+          if (!dropdown.contains(e.target)) dropdown.classList.remove('is-open');
+        });
+      }
+
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const saved = localStorage.getItem('ste_theme_mode') || 'dark';
+      if (saved === 'light') { root.setAttribute('data-theme', 'light'); if (themeBtn) themeBtn.textContent = 'Dark'; }
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          localStorage.setItem('ste_theme_mode', next);
+          if (next === 'light') { root.setAttribute('data-theme', 'light'); themeBtn.textContent = 'Dark'; }
+          else { root.removeAttribute('data-theme'); themeBtn.textContent = 'Light'; }
+        });
+      }
+
+      const miniNav = document.getElementById('floating-mini-nav');
+      const navToggle = document.getElementById('mini-nav-toggle');
+      const headerEl = document.querySelector('.header-card');
+      const topBtn = document.getElementById('scroll-top-btn');
+      const navKey = 'ste_floating_nav_collapsed';
+      function setCollapsed(c) {
+        if (!miniNav || !navToggle) return;
+        miniNav.classList.toggle('collapsed', c);
+        navToggle.textContent = c ? '◀' : '▶';
+      }
+      setCollapsed(localStorage.getItem(navKey) === '1');
+      if (navToggle) navToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const next = !miniNav.classList.contains('collapsed');
+        localStorage.setItem(navKey, next ? '1' : '0');
+        setCollapsed(next);
+      });
+      if (topBtn) topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      const sections = [...document.querySelectorAll('section[id]')];
+      const navLinks = [...document.querySelectorAll('[data-sec]')];
+      function onScroll() {
+        if (miniNav && headerEl) miniNav.classList.toggle('visible', window.scrollY > headerEl.offsetHeight);
+        let current = sections[0]?.id;
+        for (const s of sections) {
+          if (s.getBoundingClientRect().top <= 160) current = s.id;
+        }
+        navLinks.forEach(a => a.classList.toggle('is-active', a.dataset.sec === current));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    function makeCanvasTex(size, drawFn) {
+      const c = document.createElement('canvas'); c.width = size; c.height = size;
+      const ctx = c.getContext('2d'); drawFn(ctx, size);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 4;
+      return tex;
+    }
+    function texTraitTire() {
+      return makeCanvasTex(512, (ctx, s) => {
+        ctx.fillStyle = '#b9c1cc'; ctx.fillRect(0, 0, s, s);
+        for (let y = 0; y < s; y += 2) {
+          const shade = 165 + Math.floor(Math.random() * 65);
+          ctx.fillStyle = `rgb(${shade},${shade + 3},${shade + 7})`;
+          ctx.fillRect(0, y, s, 1.5);
+        }
+      });
+    }
+    function texColimaconnage() {
+      return makeCanvasTex(512, (ctx, s) => {
+        const cx = s / 2, cy = s / 2;
+        ctx.fillStyle = '#d0d5dd'; ctx.fillRect(0, 0, s, s);
+        for (let r = 8; r < s * 0.55; r += 4.5) {
+          ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.strokeStyle = (Math.floor(r) % 2 === 0) ? '#f1f5f9' : '#8f9aa8';
+          ctx.lineWidth = 2.1; ctx.stroke();
+        }
+      });
+    }
+    function temperColorForCelsius(t) {
+      const stops = [
+        { temp: 20, hex: 0xeaf0f6, label: 'Acier poli (brut)' },
+        { temp: 220, hex: 0xf2de9b, label: 'Jaune paille' },
+        { temp: 260, hex: 0xb85e26, label: 'Brun / Pourpre' },
+        { temp: 275, hex: 0x7c3aed, label: 'Violet' },
+        { temp: 295, hex: 0x2563eb, label: 'Bleu roi idéal (~295 °C)' }
+      ];
+      const c = Math.max(20, Math.min(295, t));
+      let col = new THREE.Color(stops[0].hex), lbl = stops[0].label;
+      for (let i = 0; i < stops.length - 1; i++) {
+        const a = stops[i], b = stops[i + 1];
+        if (c >= a.temp && c <= b.temp) {
+          const f = (c - a.temp) / (b.temp - a.temp);
+          col = new THREE.Color(a.hex).lerp(new THREE.Color(b.hex), f);
+          lbl = f < 0.5 ? a.label : b.label;
+          break;
+        }
+      }
+      return { color: col, label: lbl };
+    }
+    function buildPiece(type) {
+      const g = new THREE.Group();
+      const steel = new THREE.MeshStandardMaterial({ color: 0xd9dee6, metalness: 0.92, roughness: 0.22 });
+      if (type === 'polinoir') {
+        const mat = new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, metalness: 1.0, roughness: 0.008, clearcoat: 1.0, envMapIntensity: 1.5 });
+        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.08, 1.08, 0.14, 128), mat));
+      } else if (type === 'perlage' || type === 'percages') {
+        const mat = new THREE.MeshStandardMaterial({ map: texTraitTire(), metalness: 0.9, roughness: 0.35 });
+        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.18, 96), mat));
+      } else if (type === 'colimaconnage') {
+        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.2, 64), new THREE.MeshStandardMaterial({ map: texColimaconnage(), metalness: 0.9, roughness: 0.25 })));
+      } else {
+        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.08, 1.08, 0.24, 64), steel));
+      }
+      g.rotation.z = -Math.PI / 6;
+      return g;
+    }
+    const gltfLoader = new GLTFLoader();
+    const demoSlots = [...document.querySelectorAll('.blender-slot-box[data-demo]')];
+    const entries = [];
+    demoSlots.forEach((container) => {
+      const type = container.dataset.demo;
+      const scene = new THREE.Scene();
+      const w = container.clientWidth || 640, h = container.clientHeight || 360;
+      const camera = new THREE.PerspectiveCamera(35, w / h, 0.01, 100);
+      camera.position.set(0, 1.35, 3.05);
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(w, h); renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.45;
+      container.innerHTML = ''; container.style.borderStyle = 'solid'; container.style.padding = '0';
+      container.appendChild(renderer.domElement);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.35));
+      const key = new THREE.DirectionalLight(0xfff4d6, 2.4); key.position.set(3, 5, 4); scene.add(key);
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      const piece = buildPiece(type);
+      scene.add(piece);
+      if (container.dataset.glb && type === 'flancs') {
+        gltfLoader.load(container.dataset.glb, (gltf) => {
+          const m = gltf.scene;
+          const box = new THREE.Box3().setFromObject(m);
+          const s = 2.15 / (Math.max(...box.getSize(new THREE.Vector3()).toArray()) || 1);
+          m.scale.setScalar(s); m.position.sub(box.getCenter(new THREE.Vector3()).multiplyScalar(s));
+          piece.clear(); piece.add(m);
+        }, undefined, () => {});
+      }
+      entries.push({ type, scene, camera, renderer, controls, piece, container, autoRotate: true });
+    });
+    document.querySelectorAll('.slot-toggle-btn[data-toggle-for]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const entry = entries.find(e => e.type === btn.dataset.toggleFor);
+        if (!entry) return;
+        entry.autoRotate = !entry.autoRotate;
+        btn.classList.toggle('is-paused', !entry.autoRotate);
+        btn.textContent = entry.autoRotate ? 'Pause' : 'Auto';
+      });
+    });
+    let bluingStart = performance.now();
+    const resetBtn = document.getElementById('bluing-reset-btn');
+    if (resetBtn) resetBtn.addEventListener('click', () => { bluingStart = performance.now(); });
+    function loop() {
+      requestAnimationFrame(loop);
+      const prog = Math.min(1, ((performance.now() - bluingStart) / 1000) / 18);
+      const temp = 20 + prog * 275;
+      const temper = temperColorForCelsius(temp);
+      const tv = document.getElementById('bluing-temp-val'); if (tv) tv.textContent = `${Math.round(temp)} °C`;
+      const pl = document.getElementById('bluing-phase-label'); if (pl) pl.textContent = temper.label;
+      const mk = document.getElementById('bluing-temp-marker'); if (mk) mk.style.left = `${Math.min(98, prog * 100)}%`;
+      entries.forEach(e => {
+        if (e.autoRotate) e.piece.rotation.y += 0.009;
+        e.controls.update(); e.renderer.render(e.scene, e.camera);
+      });
+    }
+    loop();
+  </script>
+</body>
+</html>
