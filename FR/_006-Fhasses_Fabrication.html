@@ -872,7 +872,7 @@
           <div class="blender-slot-title">2.4 Les Pivots (À Portée, Sans Portée, Conique &amp; Roulage)</div>
           <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
         </div>
-        <div class="blender-slot-box" data-demo="pivots">
+        <div class="blender-slot-box" data-demo="pivots" data-glb="../ETA_6498-1_Movement_parts.glb" data-map="./atlas/eta_6498_1_map.json" data-pivot-key="201_centre_wheel_mesh1320">
           <strong>Aperçu 3D interactif — Pivots</strong>
           <span>Renseignez <code>data-glb="../votre-modele-pivots.glb"</code> pour activer le rendu interactif</span>
         </div>
@@ -905,14 +905,16 @@
       <p>
         Bandes parallèles (droites, circulaires ou rayonnantes) exécutées sur les ponts à l'aide d'une meule cylindrique ou d'un outil diamanté animé d'un mouvement combiné de translation et de rotation.
       </p>
-      <div class="blender-slot-card">
-        <div class="blender-slot-top">
-          <div class="blender-slot-title">3.2 Décoration : Côtes de Genève</div>
-          <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">3.2 Décoration : Côtes de Genève</div>
+          <span class="blender-slot-badge">Archive • Atelier</span>
         </div>
-        <div class="blender-slot-box" data-demo="cotes">
-          <strong>Aperçu 3D interactif — Côtes de Genève</strong>
-          <span>Renseignez <code>data-glb="../votre-modele-cotes-geneve.glb"</code> pour activer le rendu interactif</span>
+        <div class="macro-photo-wrap">
+          <img src="../cotesdegeneve.jpeg" alt="Détail d'atelier des Côtes de Genève sur le pont supérieur">
+        </div>
+        <div class="macro-photo-caption">
+          <strong>Aperçu d'atelier :</strong> Bandes parallèles sur le pont (couverture temporaire en attendant le GLB dédié).
         </div>
       </div>
 
@@ -1407,8 +1409,46 @@
         const bridge = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.2, 1.1), m);
         g.add(bridge);
       } else if (type === 'soleillage') {
-        const m = new THREE.MeshStandardMaterial({ map: texSoleillage(), metalness: 0.92, roughness: 0.22 });
-        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.18, 64), m));
+        const sLoader = new THREE.TextureLoader();
+        const sTex = sLoader.load('../brushed_gears.jpg', undefined, undefined, () => {});
+        sTex.wrapS = THREE.ClampToEdgeWrapping;
+        sTex.wrapT = THREE.ClampToEdgeWrapping;
+        sTex.anisotropy = 8;
+
+        const drumMat = new THREE.MeshPhysicalMaterial({
+          color: 0xe2e8f0,
+          map: sTex,
+          bumpMap: sTex,
+          bumpScale: 0.004,
+          metalness: 0.93,
+          roughness: 0.28,
+          clearcoat: 0.18,
+          clearcoatRoughness: 0.22,
+          envMapIntensity: 1.35
+        });
+
+        const fakeBarrel = new THREE.Group();
+        const r = 1.08;
+        const h = 0.24;
+
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), drumMat);
+        fakeBarrel.add(body);
+
+        // Micro-denti decorativi per richiamare la silhouette di un bariletto senza usare il GLB ETA
+        const teeth = 48;
+        const toothGeo = new THREE.BoxGeometry(0.045, h * 0.72, 0.035);
+        for (let i = 0; i < teeth; i++) {
+          const a = (i / teeth) * Math.PI * 2;
+          const t = new THREE.Mesh(toothGeo, steel);
+          t.position.set(Math.cos(a) * (r + 0.015), 0, Math.sin(a) * (r + 0.015));
+          t.rotation.y = -a;
+          fakeBarrel.add(t);
+        }
+
+        const arbor = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, h + 0.28, 32), steel);
+        fakeBarrel.add(arbor);
+
+        g.add(fakeBarrel);
       } else if (type === 'colimaconnage') {
         const m = new THREE.MeshStandardMaterial({ map: texColimaconnage(), metalness: 0.9, roughness: 0.25 });
         g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.2, 64), m));
@@ -1451,34 +1491,34 @@
         });
 
         const screwGroup = new THREE.Group();
+        // Testa cilindrica pulita a filo col gambo, con fente/taglio passante ben inciso (filetto invariato)
+        const headRadius = 0.34;
+        const headHeight = 0.14;
+        const slotHalfW = 0.052;
+        const slotDepth = 0.074;
+        const headCenterY = 0.45;
+        const baseH = Math.max(0.03, headHeight - slotDepth);
+        const slotStartY = headCenterY - headHeight / 2 + baseH;
 
-        // Geometria della testa con taglio passante reale tramite due mezze lune simmetriche
-        const headRadius = 0.41;
-        const headHeight = 0.15;
-        const slotHalfW = 0.042;
-        const slotDepth = 0.062;
-        const baseY = 0.42;
-        const topY = baseY + headHeight;
-
-        // Zoccolo inferiore sotto l'intaglio
         const baseCyl = new THREE.Mesh(
-          new THREE.CylinderGeometry(headRadius, headRadius, headHeight - slotDepth, 80),
+          new THREE.CylinderGeometry(headRadius, headRadius, baseH, 80),
           blued
         );
-        baseCyl.position.y = baseY + (headHeight - slotDepth) / 2;
+        baseCyl.position.y = headCenterY - headHeight / 2 + baseH / 2;
         screwGroup.add(baseCyl);
 
-        // Costruzione di due metà circolari tagliate lungo l'asse X (scostate di +/- slotHalfW)
-        const buildHalfHeadGeo = (sign) => {
-          const segs = 48;
-          const pts = [];
+        const buildHalfHeadGeo = (dir) => {
+          const segs = 56;
+          const shape = new THREE.Shape();
           for (let i = 0; i <= segs; i++) {
             const a = (i / segs) * Math.PI;
-            const x = Math.cos(a) * headRadius;
-            const z = Math.sin(a) * headRadius * sign;
-            pts.push(new THREE.Vector2(x, z));
+            const x = Math.cos(a) * headRadius * dir;
+            const y = Math.sin(a) * headRadius;
+            if (i === 0) shape.moveTo(x, y);
+            else shape.lineTo(x, y);
           }
-          const shape = new THREE.Shape(pts);
+          shape.closePath();
+
           const geo = new THREE.ExtrudeGeometry(shape, {
             depth: slotDepth,
             bevelEnabled: false,
@@ -1490,35 +1530,32 @@
 
         const halfGeo = buildHalfHeadGeo(1);
         const halfA = new THREE.Mesh(halfGeo, blued);
-        halfA.position.set(0, topY - slotDepth, slotHalfW);
+        halfA.position.set(0, slotStartY, slotHalfW);
         screwGroup.add(halfA);
 
         const halfB = new THREE.Mesh(halfGeo, blued);
         halfB.rotation.y = Math.PI;
-        halfB.position.set(0, topY - slotDepth, -slotHalfW);
+        halfB.position.set(0, slotStartY, -slotHalfW);
         screwGroup.add(halfB);
 
-        // Pareti interne dell'intaglio (scavate in blu in ombra)
         const chordHalf = Math.sqrt(Math.max(0.001, headRadius * headRadius - slotHalfW * slotHalfW));
         const chordLen = chordHalf * 2;
 
-        const wallA = new THREE.Mesh(new THREE.PlaneGeometry(chordLen, slotDepth), slotBlued);
-        wallA.position.set(0, topY - slotDepth / 2, slotHalfW - 0.0005);
-        wallA.rotation.y = Math.PI;
-        screwGroup.add(wallA);
-
-        const wallB = new THREE.Mesh(new THREE.PlaneGeometry(chordLen, slotDepth), slotBlued);
-        wallB.position.set(0, topY - slotDepth / 2, -slotHalfW + 0.0005);
-        screwGroup.add(wallB);
-
-        // Fondo dell'intaglio
         const slotFloor = new THREE.Mesh(
-          new THREE.PlaneGeometry(chordLen, slotHalfW * 2),
+          new THREE.BoxGeometry(chordLen, 0.012, slotHalfW * 2),
           slotBlued
         );
-        slotFloor.rotation.x = -Math.PI / 2;
-        slotFloor.position.set(0, topY - slotDepth + 0.001, 0);
+        slotFloor.position.set(0, slotStartY + 0.004, 0);
         screwGroup.add(slotFloor);
+
+        const wallGeo = new THREE.BoxGeometry(chordLen, slotDepth, 0.01);
+        const wallA = new THREE.Mesh(wallGeo, slotBlued);
+        wallA.position.set(0, slotStartY + slotDepth / 2, slotHalfW * 0.96);
+        screwGroup.add(wallA);
+
+        const wallB = new THREE.Mesh(wallGeo, slotBlued);
+        wallB.position.set(0, slotStartY + slotDepth / 2, -slotHalfW * 0.96);
+        screwGroup.add(wallB);
 
         // Filetto metrico fitto e sottile fino alla base della testa
         const turns = 26;
@@ -1707,6 +1744,154 @@
     const gltfLoader = new GLTFLoader();
 
     function loadGlbIntoGroup(url, targetGroup, camera, controls, slotType = 'flancs') {
+      if (slotType === 'vis') {
+        const procVis = buildPiece('vis');
+        procVis.rotation.z = 0;
+        if (procVis.userData.slotBluingMat) {
+          procVis.userData.slotBluingMat.metalness = 0.94;
+          procVis.userData.slotBluingMat.roughness = 0.19;
+          procVis.userData.slotBluingMat.clearcoat = 0.78;
+          procVis.userData.slotBluingMat.clearcoatRoughness = 0.11;
+          procVis.userData.slotBluingMat.envMapIntensity = 1.35;
+        }
+        targetGroup.add(procVis);
+        targetGroup.userData.bluingMat = procVis.userData.bluingMat;
+        targetGroup.userData.slotBluingMat = procVis.userData.slotBluingMat;
+        camera.near = 0.005;
+        camera.far = 200;
+        camera.position.set(1.35, 1.15, 2.65);
+        camera.updateProjectionMatrix();
+        controls.minDistance = 0.5;
+        controls.maxDistance = 8.0;
+        controls.target.set(0, 0, 0);
+        controls.update();
+        return;
+      }
+      if (slotType === 'pivots') {
+        const pivotLoader = new GLTFLoader();
+        pivotLoader.load(
+          url,
+          (gltf) => {
+            const pivotSteelMat = new THREE.MeshPhysicalMaterial({
+              color: 0xd8dee6,
+              metalness: 0.96,
+              roughness: 0.18,
+              clearcoat: 0.3,
+              envMapIntensity: 1.4
+            });
+            const pivotBrassMat = new THREE.MeshPhysicalMaterial({
+              color: 0xdec474,
+              metalness: 0.93,
+              roughness: 0.34,
+              envMapIntensity: 1.2
+            });
+
+            const matchedPivotNodes = [];
+            gltf.scene.traverse((child) => {
+              if (child.isMesh) {
+                const name = ((child.name || '') + ' ' + (child.parent ? child.parent.name : '')).toLowerCase();
+                const isExcluded =
+                  name.includes('bridge') ||
+                  name.includes('pont') ||
+                  name.includes('screw') ||
+                  name.includes('vis') ||
+                  name.includes('click') ||
+                  name.includes('cliquet');
+                const isCentreWheel =
+                  name.includes('201') ||
+                  name.includes('centre') ||
+                  name.includes('center');
+                if (isCentreWheel && !isExcluded) {
+                  matchedPivotNodes.push(child);
+                }
+              }
+            });
+
+            if (matchedPivotNodes.length === 0) {
+              const fallback = buildPiece('pivots');
+              fallback.rotation.z = 0;
+              targetGroup.add(fallback);
+              targetGroup.userData.pivotGroup = fallback;
+              camera.near = 0.005;
+              camera.far = 200;
+              camera.position.set(0, 0.35, 1.45);
+              camera.updateProjectionMatrix();
+              controls.minDistance = 0.25;
+              controls.maxDistance = 8.0;
+              controls.target.set(0, 0, 0);
+              controls.update();
+              return;
+            }
+
+            const wheelGroup = new THREE.Group();
+matchedPivotNodes.forEach((n) => {
+  const clone = n.clone();
+  clone.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(clone);
+  const size = box.getSize(new THREE.Vector3());
+  const radialSpan = Math.max(size.x, size.z);
+  const heightSpan = size.y;
+
+  clone.traverse((sub) => {
+    if (sub.isMesh) {
+      const subName = ((sub.name || '') + ' ' + (sub.parent ? sub.parent.name : '')).toLowerCase();
+      const looksLikePivotOrPinion =
+        subName.includes('pinion') ||
+        subName.includes('pignon') ||
+        subName.includes('arbor') ||
+        subName.includes('arbre') ||
+        subName.includes('pivot') ||
+        subName.includes('axe') ||
+        subName.includes('staff') ||
+        (radialSpan > 0 && heightSpan / radialSpan > 1.35);
+
+      sub.material = looksLikePivotOrPinion ? pivotSteelMat : pivotBrassMat;
+    }
+  });
+  wheelGroup.add(clone);
+});
+
+            const box = new THREE.Box3().setFromObject(wheelGroup);
+            const size = box.getSize(new THREE.Vector3());
+            const center = box.getCenter(new THREE.Vector3());
+            const maxDim = Math.max(size.x, size.y, size.z) || 1;
+            const scale = 1.65 / maxDim;
+
+            wheelGroup.scale.setScalar(scale);
+            wheelGroup.position.sub(center.multiplyScalar(scale));
+
+            targetGroup.add(wheelGroup);
+            targetGroup.userData.pivotGroup = wheelGroup;
+
+            camera.near = 0.005;
+            camera.far = 200;
+            camera.position.set(0, 0.35, 1.45);
+            camera.updateProjectionMatrix();
+            controls.minDistance = 0.25;
+            controls.maxDistance = 8.0;
+            controls.target.set(0, 0, 0);
+            controls.update();
+          },
+          undefined,
+          (err) => {
+            console.error('Pivots GLB load error:', url, err);
+            const fallback = buildPiece('pivots');
+            fallback.rotation.z = 0;
+            targetGroup.add(fallback);
+            targetGroup.userData.pivotGroup = fallback;
+            camera.near = 0.005;
+            camera.far = 200;
+            camera.position.set(0, 0.35, 1.45);
+            camera.updateProjectionMatrix();
+            controls.minDistance = 0.25;
+            controls.maxDistance = 8.0;
+            controls.target.set(0, 0, 0);
+            controls.update();
+          }
+        );
+        return;
+      }
+
       const texLoader = new THREE.TextureLoader();
       const satinTex = texTraitTire();
       satinTex.repeat.set(3, 3);
@@ -1732,8 +1917,6 @@
             side: THREE.DoubleSide
           });
 
-          // Nel modello ETA 6498 le mesh con nomi __Imported1 su Barrel bridge / Train wheel bridge
-          // o __Imported1..5 su Main Plate sono i rubini; le riconosciamo per nome o dimensioni ridotte.
           const rubyMeshNames = [
             '105M Barrel bridge-1__Imported1',
             '110 Train wheel bridge-1__Imported1',
@@ -1795,15 +1978,6 @@
           });
 
           const matchedWheelNodes = [];
-          const matchedScrewNodes = [];
-          const screwBluingMat = new THREE.MeshPhysicalMaterial({
-            color: 0xeaf0f6,
-            metalness: 0.88,
-            roughness: 0.14,
-            clearcoat: 1.0,
-            clearcoatRoughness: 0.06,
-            envMapIntensity: 2.35
-          });
           model.traverse((child) => {
             if (child.isMesh && child.material) {
               const name = (child.name || '') + ' ' + (child.parent ? child.parent.name : '');
@@ -1839,23 +2013,8 @@
                 }
               }
 
-              if (slotType === 'vis') {
-                const isStandardScrew =
-                  (nameLower.includes('screw') || nameLower.includes('vis') || nameLower.includes('5425') || nameLower.includes('5445') || nameLower.includes('5105')) &&
-                  !nameLower.includes('pinion') &&
-                  !nameLower.includes('pignon') &&
-                  !nameLower.includes('barrel') &&
-                  !nameLower.includes('5415') &&
-                  !nameLower.includes('click');
-                if (isStandardScrew) {
-                  matchedScrewNodes.push(child);
-                }
-              }
-
               if (isRuby) {
                 child.material = rubyMat;
-              } else if (slotType === 'vis') {
-                child.material = screwBluingMat;
               } else if (slotType === 'roues') {
                 const isPinion =
                   nameLower.includes('pinion') ||
@@ -1891,7 +2050,6 @@
 
           if (slotType === 'roues' && matchedWheelNodes.length > 0) {
             const wheelGroup = new THREE.Group();
-            const rawMeshes = [];
             matchedWheelNodes.forEach((n) => {
               const clone = n.clone();
               clone.traverse((sub) => {
@@ -1908,169 +2066,15 @@
                     fullName.includes('square') ||
                     fullName.includes('carre');
                   sub.material = isSteelPart ? pinionSteelMat : brassCerclageMat;
-                  rawMeshes.push(sub);
                 }
               });
               wheelGroup.add(clone);
             });
-
-            // Euristica geometrica di sicurezza: se il GLB ha l'albero/quadro fuso o senza nome "195/arbor",
-            // verifica la dimensione radiale di ciascuna mesh rispetto al gruppo
-            wheelGroup.updateMatrixWorld(true);
-            const groupBox = new THREE.Box3().setFromObject(wheelGroup);
-            const groupSize = groupBox.getSize(new THREE.Vector3());
-            const groupCenter = groupBox.getCenter(new THREE.Vector3());
-            const maxSpan = Math.max(groupSize.x, groupSize.y, groupSize.z) || 1;
-
-            rawMeshes.forEach((m) => {
-              if (m.material === pinionSteelMat) return;
-              const mBox = new THREE.Box3().setFromObject(m);
-              const mSize = mBox.getSize(new THREE.Vector3());
-              const mCenter = mBox.getCenter(new THREE.Vector3());
-              const radialDist = Math.hypot(mCenter.x - groupCenter.x, mCenter.z - groupCenter.z);
-              const mSpan = Math.max(mSize.x, mSize.z);
-              if (mSpan < maxSpan * 0.28 && radialDist < maxSpan * 0.18) {
-                m.material = pinionSteelMat;
-              }
-            });
-
             model.clear();
             model.add(wheelGroup);
           } else if (slotType === 'roues') {
-            // Fallback discreto sul bariletto se il GLB non espone i nodi con quel nome
-            const fallbackBarrel = buildPiece('roues');
             model.clear();
-            model.add(fallbackBarrel);
-          } else if (slotType === 'vis') {
-            // 1. Applica il materiale termico alla vite reale esportata da Blender (testa e fente originali!)
-            const realScrewBluing = new THREE.MeshPhysicalMaterial({
-              color: 0xeaf0f6,
-              metalness: 0.92,
-              roughness: 0.16,
-              clearcoat: 0.85,
-              clearcoatRoughness: 0.08,
-              iridescence: 0.35,
-              iridescenceIOR: 1.5,
-              envMapIntensity: 2.0,
-              side: THREE.DoubleSide
-            });
-            const threadCoreMat = new THREE.MeshPhysicalMaterial({
-              color: 0x5c7296,
-              metalness: 0.88,
-              roughness: 0.32,
-              clearcoat: 0.35,
-              clearcoatRoughness: 0.26,
-              envMapIntensity: 0.45
-            });
-
-            // Appiattisce la gerarchia del GLB (evita trasformazioni nidificate dell'occurrence)
-            const rawMeshes = [];
-            model.updateMatrixWorld(true);
-            model.traverse((child) => {
-              if (child.isMesh && child.geometry) {
-                const geoClone = child.geometry.clone();
-                geoClone.applyMatrix4(child.matrixWorld);
-                const m = new THREE.Mesh(geoClone, realScrewBluing);
-                rawMeshes.push(m);
-              }
-            });
-
-            const headGroup = new THREE.Group();
-            rawMeshes.forEach((m) => headGroup.add(m));
-
-            // Centra la testa reale sull'origine
-            const rawBox = new THREE.Box3().setFromObject(headGroup);
-            const rawSize = rawBox.getSize(new THREE.Vector3());
-            const rawCenter = rawBox.getCenter(new THREE.Vector3());
-            headGroup.position.sub(rawCenter);
-
-            // Allinea la testa reale di Blender in modo che l'asse della vite sia su Y (fente in alto)
-            const headAligned = new THREE.Group();
-            headAligned.add(headGroup);
-            if (rawSize.z >= rawSize.x && rawSize.z >= rawSize.y) {
-              headAligned.rotation.x = Math.PI / 2;
-            } else if (rawSize.x >= rawSize.y && rawSize.x >= rawSize.z) {
-              headAligned.rotation.z = Math.PI / 2;
-            }
-
-            headAligned.updateMatrixWorld(true);
-            const hBox = new THREE.Box3().setFromObject(headAligned);
-            const hSize = hBox.getSize(new THREE.Vector3());
-            const hCenter = hBox.getCenter(new THREE.Vector3());
-            headAligned.position.sub(hCenter);
-
-            const headMax = Math.max(hSize.x, hSize.y, hSize.z) || 1;
-            const headScale = 0.95 / headMax;
-            headAligned.scale.setScalar(headScale);
-
-            const screwAssembly = new THREE.Group();
-            screwAssembly.add(headAligned);
-
-            // Misura l'estensione reale dello stelo/gambo nella mesh importata per coprirlo interamente col filetto
-            const scaledW = hSize.x * headScale;
-            const scaledH = hSize.y * headScale;
-            const scaledD = hSize.z * headScale;
-            const headDia = Math.max(scaledW, scaledD) || 0.95;
-
-            // Quota fissa e coerente: filetto continuo dal sottotesta fino alla punta, senza tratto liscio scoperto
-            const threadRTop = headDia * 0.255;
-            const threadRBot = threadRTop * 0.95;
-            const shaftLen = Math.max(scaledH * 1.45, headDia * 1.35);
-            const threadH = shaftLen;
-            const turns = Math.max(24, Math.round(threadH * 18));
-            const radialSegs = 72;
-            const heightSegs = turns * 5;
-
-            const threadGeo = new THREE.CylinderGeometry(threadRTop, threadRBot, threadH, radialSegs, heightSegs, true);
-            const pos = threadGeo.attributes.position;
-            for (let i = 0; i < pos.count; i++) {
-              const x = pos.getX(i);
-              const y = pos.getY(i);
-              const z = pos.getZ(i);
-              const angle = Math.atan2(z, x);
-              const normY = (y + threadH / 2) / threadH;
-              const phase = (normY * turns + angle / (Math.PI * 2)) * Math.PI * 2;
-              const ridge = Math.pow(Math.max(0, Math.cos(phase)), 4.5) * (threadRTop * 0.14);
-              const r = Math.hypot(x, z) || 1;
-              const scaleR = (r + ridge) / r;
-              pos.setX(i, x * scaleR);
-              pos.setZ(i, z * scaleR);
-            }
-            threadGeo.computeVertexNormals();
-
-            const threadMesh = new THREE.Mesh(threadGeo, realScrewBluing);
-            const coreMesh = new THREE.Mesh(
-              new THREE.CylinderGeometry(threadRTop * 0.88, threadRBot * 0.86, threadH * 0.99, 48),
-              threadCoreMat
-            );
-            const tipMesh = new THREE.Mesh(
-              new THREE.CylinderGeometry(threadRBot * 0.94, threadRBot * 0.56, threadH * 0.08, 36),
-              realScrewBluing
-            );
-
-            // Innesto a filo del sottotesta (zero gambo liscio esposto)
-            const headThickness = Math.min(scaledH * 0.28, headDia * 0.22);
-            const attachY = -headThickness * 0.5;
-            const threadY = attachY - threadH / 2;
-            threadMesh.position.y = threadY;
-            coreMesh.position.y = threadY;
-            tipMesh.position.y = attachY - threadH - threadH * 0.04;
-
-            screwAssembly.add(threadMesh);
-            screwAssembly.add(coreMesh);
-            screwAssembly.add(tipMesh);
-
-            screwAssembly.updateMatrixWorld(true);
-            const asmBox = new THREE.Box3().setFromObject(screwAssembly);
-            if (!asmBox.isEmpty()) {
-              screwAssembly.position.sub(asmBox.getCenter(new THREE.Vector3()));
-            }
-
-            model.clear();
-            model.add(screwAssembly);
-
-            targetGroup.userData.bluingMat = realScrewBluing;
-            targetGroup.userData.slotBluingMat = threadCoreMat;
+            model.add(buildPiece('roues'));
           }
 
           const box = new THREE.Box3().setFromObject(model);
@@ -2087,10 +2091,7 @@
           camera.far = 200;
           if (slotType === 'roues') {
             camera.position.set(0.0, 1.55, 2.85);
-          } else if (slotType === 'vis') {
-            camera.position.set(1.45, 1.25, 2.75);
           } else {
-            // Inquadratura più radente per evidenziare i fianchi (flancs)
             camera.position.set(1.55, 0.42, 1.85);
           }
           camera.updateProjectionMatrix();
@@ -2104,12 +2105,6 @@
           console.error('GLB load error:', url, err);
           if (slotType === 'roues') {
             targetGroup.add(buildPiece('roues'));
-          } else if (slotType === 'vis') {
-            const fallbackVis = buildPiece('vis');
-            fallbackVis.rotation.z = 0;
-            targetGroup.add(fallbackVis);
-            targetGroup.userData.bluingMat = fallbackVis.userData.bluingMat;
-            targetGroup.userData.slotBluingMat = fallbackVis.userData.slotBluingMat;
           }
         }
       );
@@ -2189,24 +2184,39 @@
           scene.add(piece);
         }
 
-        if (container.dataset.map && type === 'roues') {
+        if (container.dataset.map && (type === 'roues' || type === 'pivots')) {
           fetch(container.dataset.map)
             .then((res) => res.ok ? res.json() : null)
             .then((mapData) => {
-              const pivot = mapData?.pivots?.['180_195_415_barrel_mesh3475'] || mapData?.section_5_train_pivots?.B_barrel_180;
-              if (pivot && piece.userData.barrelGroup) {
-                // Scala millimetrica/metrica calibrata per mantenere il bariletto leggibile nella card
-                piece.userData.barrelGroup.position.set(
+              if (type === 'roues') {
+                const pivot = mapData?.pivots?.['180_195_415_barrel_mesh3475'] || mapData?.section_5_train_pivots?.B_barrel_180;
+                if (pivot && piece.userData.barrelGroup) {
+                  piece.userData.barrelGroup.position.set(
+                    pivot.x * 8,
+                    pivot.y * 8,
+                    pivot.z * 8
+                  );
+                }
+             } else if (type === 'pivots') {
+              const pivotKey = container.dataset.pivotKey || '201_centre_wheel_mesh1320';
+              const pivot =
+                mapData?.pivots?.[pivotKey] ||
+                mapData?.pivots?.['201_centre_wheel_mesh1320'] ||
+                mapData?.section_5_train_pivots?.C_centre_wheel_201;
+              const targetPivotGroup = piece.userData.pivotGroup || piece.children?.[0]?.userData?.pivotGroup;
+              if (pivot && targetPivotGroup) {
+                targetPivotGroup.position.set(
                   pivot.x * 8,
                   pivot.y * 8,
                   pivot.z * 8
                 );
               }
-            })
-            .catch(() => {});
-        }
-        entries.push({ type, scene, camera, renderer, controls, piece, container, autoRotate: true });
-      });
+            }
+          })
+          .catch(() => {});
+      }
+      entries.push({ type, scene, camera, renderer, controls, piece, container, autoRotate: true });
+      });   
 
       function onResize() {
         entries.forEach(({ camera, renderer, container }) => {
