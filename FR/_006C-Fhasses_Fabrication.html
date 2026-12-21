@@ -375,6 +375,14 @@
     }
     html[data-theme="light"] .ai-edu-badge strong { color: #1a365d; }
 
+  
+    .macro-photo-wrap { perspective: 1000px; }
+    .macro-photo-wrap img,
+    .guio-large-card img {
+      transition: transform 0.18s ease-out;
+      will-change: transform;
+    }
+
   </style>
 
   <script type="importmap">
@@ -553,22 +561,37 @@
           </ul>
         </div>
       </div>
-        <div class="blender-slot-box" data-demo="traittire">
-          <strong>Aperçu 3D interactif — Trait Tiré &amp; Sablage</strong>
-          <span>Lunette octogonale brossée trait tiré</span>
-        </div>
-      </div>
 
       <div class="macro-photo-card">
         <div class="macro-photo-top">
           <div class="macro-photo-title">Guillochage en Atelier &amp; Cadrans Décorés</div>
           <span class="blender-slot-badge">Tour, Main &amp; Cadran</span>
         </div>
-        <div class="triptych-grid">
-          <div class="triptych-item">
-            <img src="../guiotornio.jpeg" alt="Guillochage d'un composant au tour à guillocher">
-            <div class="triptych-label"><strong>Tour à guillocher</strong>Gravure géométrique de précision</div>
+        <div style="display: flex; flex-direction: column; gap: 20px; margin-top: 10px;">
+          <div style="background: #090d16; border: 1px solid #3b4c66; border-radius: 10px; overflow: hidden;">
+            <img src="../guiotornio.jpeg" alt="Guillochage d'un composant au tour à guillocher" style="width: 100%; max-height: 520px; object-fit: contain; display: block; margin: 0 auto;">
+            <div style="padding: 12px 16px; border-top: 1px solid rgba(148, 163, 184, 0.2); font-size: 0.9rem; line-height: 1.55; color: #cbd5e1;">
+              <strong style="color: #ffd43b; display: block; margin-bottom: 4px;">1. Tour à guillocher (Gravure géométrique de précision)</strong>
+              La pièce est fixée sur la broche du tour à guillocher guidé par une came ou une rosette : l'artisan actionne la rotation d'une main et applique le burin de l'autre afin de creuser des sillons réguliers et parfaitement répétitifs qui accrochent la lumière.
+            </div>
           </div>
+
+          <div style="background: #090d16; border: 1px solid #3b4c66; border-radius: 10px; overflow: hidden;">
+            <img src="../guioman.jpeg" alt="Guillochage et gravure manuelle d'une pièce horlogère" style="width: 100%; max-height: 520px; object-fit: contain; display: block; margin: 0 auto;">
+            <div style="padding: 12px 16px; border-top: 1px solid rgba(148, 163, 184, 0.2); font-size: 0.9rem; line-height: 1.55; color: #cbd5e1;">
+              <strong style="color: #ffd43b; display: block; margin-bottom: 4px;">2. Travail manuel au burin (Conduite directe du motif)</strong>
+              À main levée, le graveur guide le burin directement sur le métal pour affiner le relief, exécuter des motifs libres ou reprendre les raccords que la machine ne peut pas terminer. C'est l'essence même du <em>ciselage</em> et de la gravure artisanale.
+            </div>
+          </div>
+
+          <div style="background: #090d16; border: 1px solid #3b4c66; border-radius: 10px; overflow: hidden;">
+            <img src="../guio1.jpeg" alt="Motif guilloché terminé sur pièce horlogère" style="width: 100%; max-height: 520px; object-fit: contain; display: block; margin: 0 auto;">
+            <div style="padding: 12px 16px; border-top: 1px solid rgba(148, 163, 184, 0.2); font-size: 0.9rem; line-height: 1.55; color: #cbd5e1;">
+              <strong style="color: #ffd43b; display: block; margin-bottom: 4px;">3. Motif guilloché terminé (Relief &amp; jeux de lumière)</strong>
+              Une fois gravé, le motif rayonnant ou en vagues crée des micro-facettes qui réfléchissent la lumière selon l'angle d'observation, donnant de la profondeur à la platine, au cadran ou à la masse oscillante.
+            </div>
+          </div>
+        </div>
           <div class="triptych-item">
             <img src="../guioman.jpeg" alt="Guillochage manuel d'une pièce horlogère">
             <div class="triptych-label"><strong>Travail manuel</strong>Conduite directe du motif</div>
@@ -589,7 +612,7 @@
             <li><strong>Petit cadran (petite seconde décentrée) :</strong> décor circulaire/concentrique plus fin (<em>cerclage</em> ou <em>colimaçonnage</em> discret) créant un contraste optique immédiat avec le fond principal.</li>
             <li><strong>Contraste de lecture :</strong> l'ensemble est mis en valeur par les aiguilles en acier bleui. <em>(Réf. lexique : le <strong>colimaçonnage</strong> désigne un décor en spirale continue, et le <strong>cerclage</strong> un adoucissage circulaire au cabron ou au fusain.)</em></li>
           </ul>
-          Cliquer <a href="../steguiocadran.jpeg" target="_blank" rel="noopener" style="color:#ffd43b;">ici pour ouvrir en plein écran</a>.
+          <em>Astuce mobile : zoomez directement sur l'image avec deux doigts pour observer les détails.</em>
         </div>
       </div>
 
@@ -1010,5 +1033,27 @@
 
   <script src="../_ricerca.js"></script>
   <script src="../script.js"></script>
+
+  <!-- Effet parallaxe 3D léger (façon photo spatiale iPhone) au survol / toucher -->
+  <script>
+    (function () {
+      const imgs = document.querySelectorAll('.macro-photo-wrap img');
+      imgs.forEach(function (img) {
+        const box = img.parentElement;
+        if (!box) return;
+        box.addEventListener('pointermove', function (e) {
+          if (e.pointerType === 'touch') return;
+          const r = box.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          img.style.transform = `perspective(900px) rotateY(${(px * 6).toFixed(2)}deg) rotateX(${(-py * 6).toFixed(2)}deg) scale(1.02)`;
+        });
+        box.addEventListener('pointerleave', function () {
+          img.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) scale(1)';
+        });
+      });
+    })();
+  </script>
+
 </body>
 </html>
