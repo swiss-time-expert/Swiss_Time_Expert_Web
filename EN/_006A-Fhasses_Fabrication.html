@@ -571,7 +571,6 @@
             <a href="_004-Complications.html">Les Complications</a>
             <a href="_005-Familles_Matieres.html">Les Familles de Matières</a>
             <a href="_006A-Fhasses_Fabrication.html">Usinage Horloger Suisse, Finitions &amp; Décorations</a>
-            <a href="_006-Fhasses_Fabrication_Continu.html">📜 Lecture Continue (A–D)</a>
             <a href="_008-Histoire_Mesure_Temps.html">Histoire de la Mesure du Temps</a>
           </div>
         </div>
@@ -1251,5 +1250,27 @@
 
   <script src="../_ricerca.js"></script>
   <script src="../script.js"></script>
+
+  <!-- Prefetch del modulo successivo (006B) quando ci si avvicina al fondo -->
+  <script>
+    (function () {
+      let prefetched = false;
+      function maybePrefetchNext() {
+        if (prefetched) return;
+        const docH = document.documentElement.scrollHeight;
+        const winH = window.innerHeight;
+        if (docH <= winH || (window.scrollY + winH) / docH >= 0.72) {
+          prefetched = true;
+          const link = document.createElement('link');
+          link.rel = 'prefetch';
+          link.href = '_006B-Fhasses_Fabrication.html';
+          document.head.appendChild(link);
+        }
+      }
+      window.addEventListener('scroll', maybePrefetchNext, { passive: true });
+      window.addEventListener('load', maybePrefetchNext);
+    })();
+  </script>
+
 </body>
 </html>
