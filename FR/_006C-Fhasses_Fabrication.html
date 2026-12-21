@@ -352,6 +352,29 @@
     .mini-nav-sep { height: 1px; background: rgba(148, 163, 184, 0.22); margin: 2px 0; }
     footer { padding-left: 12px; padding-right: 12px; }
     [id] { scroll-margin-top: 24px; }
+  
+    .macro-photo-wrap { position: relative; }
+    .ai-edu-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      line-height: 1.3;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .ai-edu-badge strong { color: #ffd43b; font-weight: 700; }
+    html[data-theme="light"] .ai-edu-badge {
+      color: #334155;
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+    html[data-theme="light"] .ai-edu-badge strong { color: #1a365d; }
+
   </style>
 
   <script type="importmap">
@@ -482,6 +505,7 @@
         <div class="macro-photo-wrap">
           <img src="../soleage.jpeg" alt="Détail d'atelier du soleillage sur platine et pont horloger" style="max-height: 540px; width: 100%; object-fit: contain;">
         </div>
+        <div class="ai-edu-badge"><strong>IA • Usage pédagogique uniquement</strong> — Illustration non commerciale, marque fictive « STE » non affiliée aux manufactures.</div>
         <div class="macro-photo-caption">
           <strong>Aperçu d'atelier :</strong> Fines stries rectilignes rayonnant depuis le centre (<em>soleillage</em>).
         </div>
@@ -511,14 +535,24 @@
         <li><strong>Sablage :</strong> Projection contrôlée d'un média abrasif calibré (micro-billes ou corindon) pour obtenir un aspect mat velouté, homogène et anti-reflet.</li>
         <li><strong>Guillochage :</strong> Gravure géométrique répétitive (grain d'orge, clous de Paris, motifs rayonnants) exécutée au tour à guillocher ou à main levée sur cadrans, boîtiers ou masses oscillantes.</li>
       </ul>
-      <div class="blender-slot-card">
-        <div class="blender-slot-top">
-          <div class="blender-slot-title">Guillochage, Trait Tiré &amp; Sablage</div>
-          <div class="blender-slot-actions">
-            <button type="button" class="slot-toggle-btn" data-toggle-for="traittire">Pause</button>
-            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
-          </div>
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Trait Tiré (Satinage Brossé), Anglage &amp; Cadran Tapisserie</div>
+          <span class="blender-slot-badge">Archive • Illustration</span>
         </div>
+        <div class="macro-photo-wrap">
+          <img src="../stetraittiret.jpeg" alt="Montre de style iconique à lunette octogonale brossée trait tiré et cadran bleu texturé" style="max-height: 560px; width: 100%; object-fit: contain;">
+        </div>
+        <div class="ai-edu-badge"><strong>IA • Usage pédagogique uniquement</strong> — Illustration non commerciale, marque fictive « STE » non affiliée aux manufactures.</div>
+        <div class="macro-photo-caption">
+          <strong>Lecture des finitions :</strong>
+          <ul style="margin: 8px 0 4px 18px; padding: 0; line-height: 1.55;">
+            <li><strong>Trait tiré (satinage brossé linéaire) :</strong> fines stries parallèles et unidirectionnelles sur le plat de la lunette octogonale et les maillons du bracelet intégré.</li>
+            <li><strong>Anglage des arêtes :</strong> chanfreins polis à l'intersection des surfaces brossées, créant un filet lumineux net qui souligne la géométrie du boîtier.</li>
+            <li><strong>Cadran texturé (esprit guilloché / tapisserie) :</strong> motif géométrique en relief bleu profond contrastant avec l'acier satiné et les index appliqués.</li>
+          </ul>
+        </div>
+      </div>
         <div class="blender-slot-box" data-demo="traittire">
           <strong>Aperçu 3D interactif — Trait Tiré &amp; Sablage</strong>
           <span>Lunette octogonale brossée trait tiré</span>
@@ -547,8 +581,15 @@
         <div class="macro-photo-wrap" style="margin-top: 14px;">
           <img src="../steguiocadran.jpeg" alt="Cadran guilloché — intégration esthétique sur la face avant" style="max-height: 580px; width: 100%; object-fit: contain;">
         </div>
+        <div class="ai-edu-badge"><strong>IA • Usage pédagogique uniquement</strong> — Illustration non commerciale, marque fictive « STE » non affiliée aux manufactures.</div>
         <div class="macro-photo-caption">
-          <strong>Application sur cadran :</strong> Intégration esthétique du guillochage et des finitions sur la face avant (cliquer <a href="../steguiocadran.jpeg" target="_blank" rel="noopener" style="color:#ffd43b;">ici pour ouvrir en plein écran</a>).
+          <strong>Lecture des décorations du cadran (style Breguet) :</strong>
+          <ul style="margin: 8px 0 6px 18px; padding: 0; line-height: 1.55;">
+            <li><strong>Cadran principal (centre &amp; tour d'heures) :</strong> combinaison d'un <em>guillochage</em> géométrique gravé au tour (motif répétitif en relief pour capter la lumière) et d'un tour d'heures satiné/brossé offrant une lecture nette des chiffres romains.</li>
+            <li><strong>Petit cadran (petite seconde décentrée) :</strong> décor circulaire/concentrique plus fin (<em>cerclage</em> ou <em>colimaçonnage</em> discret) créant un contraste optique immédiat avec le fond principal.</li>
+            <li><strong>Contraste de lecture :</strong> l'ensemble est mis en valeur par les aiguilles en acier bleui. <em>(Réf. lexique : le <strong>colimaçonnage</strong> désigne un décor en spirale continue, et le <strong>cerclage</strong> un adoucissage circulaire au cabron ou au fusain.)</em></li>
+          </ul>
+          Cliquer <a href="../steguiocadran.jpeg" target="_blank" rel="noopener" style="color:#ffd43b;">ici pour ouvrir en plein écran</a>.
         </div>
       </div>
 
@@ -560,6 +601,7 @@
         <div class="macro-photo-wrap">
           <img src="../steskel.jpeg" alt="Calibre squeletté d'atelier montrant l'ajourage des ponts" style="max-height: 540px; width: 100%; object-fit: contain;">
         </div>
+        <div class="ai-edu-badge"><strong>IA • Usage pédagogique uniquement</strong> — Illustration non commerciale, marque fictive « STE » non affiliée aux manufactures.</div>
         <div class="macro-photo-caption">
           <strong>Observation d'atelier :</strong> Le <em>squelettage</em> associe l'ajourage structurel de la platine et des ponts aux décorations de surface (gravure, anglage et contrastes de matière).
         </div>
