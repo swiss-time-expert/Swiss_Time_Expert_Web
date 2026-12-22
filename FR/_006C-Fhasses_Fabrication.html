@@ -326,13 +326,6 @@
       text-align: center; padding: 16px; box-sizing: border-box;
     }
 
-    .continuous-chapter-divider {
-      margin: 42px 0 26px 0;
-      padding-top: 22px;
-      border-top: 2px solid #d4af37;
-    }
-
-    /* Menu flottant à scomparsa in basso a destra */
     .floating-mini-nav {
       position: fixed; right: 16px; bottom: 16px; z-index: 950; display: flex; align-items: flex-end; gap: 6px;
       opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
@@ -359,6 +352,37 @@
     .mini-nav-sep { height: 1px; background: rgba(148, 163, 184, 0.22); margin: 2px 0; }
     footer { padding-left: 12px; padding-right: 12px; }
     [id] { scroll-margin-top: 24px; }
+  
+    .macro-photo-wrap { position: relative; }
+    .ai-edu-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      line-height: 1.3;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .ai-edu-badge strong { color: #ffd43b; font-weight: 700; }
+    html[data-theme="light"] .ai-edu-badge {
+      color: #334155;
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+    html[data-theme="light"] .ai-edu-badge strong { color: #1a365d; }
+
+  
+    .macro-photo-wrap { perspective: 1000px; }
+    .macro-photo-wrap img,
+    .guio-large-card img {
+      transition: transform 0.18s ease-out;
+      will-change: transform;
+    }
+
   </style>
 
   <script type="importmap">
@@ -426,8 +450,8 @@
         <div class="arch-btn-grid">
           <a href="_006A-Fhasses_Fabrication.html" class="arch-btn">Ponts &amp; Anglage</a>
           <a href="_006B-Fhasses_Fabrication.html" class="arch-btn">Mobiles &amp; Pivots</a>
-          <a href="_006C-Fhasses_Fabrication.html" data-jump-part="2" class="arch-btn is-active" aria-current="page">Décorations de Surface</a>
-          <a href="_006D-Fhasses_Fabrication.html" data-jump-part="3" class="arch-btn">Synthèse &amp; UV-LIGA</a>
+          <a href="_006C-Fhasses_Fabrication.html" class="arch-btn is-active" aria-current="page">Décorations de Surface</a>
+          <a href="_006D-Fhasses_Fabrication.html" class="arch-btn">Synthèse &amp; UV-LIGA</a>
         </div>
       </div>
 
@@ -481,35 +505,35 @@
       <p>
         Fines stries rectilignes partant du centre vers la périphérie d'un composant (rochet, roue de couronne, masse oscillante), produisant un reflet tournant net.
       </p>
-      <div class="blender-slot-card">
-        <div class="blender-slot-top">
-          <div class="blender-slot-title">Soleillage</div>
-          <div class="blender-slot-actions">
-            <button type="button" class="slot-toggle-btn" data-toggle-for="soleillage">Pause</button>
-            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
-          </div>
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Soleillage</div>
+          <span class="blender-slot-badge">Archive • Atelier</span>
         </div>
-        <div class="blender-slot-box" data-demo="soleillage">
-          <strong>Aperçu 3D interactif — Soleillage</strong>
-          <span>Rendu procédural soleilé sur tambour</span>
+        <div class="macro-photo-wrap">
+          <img src="../soleage.jpeg" alt="Détail d'atelier du soleillage sur platine et pont horloger" style="max-height: 540px; width: 100%; object-fit: contain;">
+        </div>
+        <div class="ai-edu-badge"><strong>IA • Usage pédagogique uniquement</strong> — Illustration non commerciale, marque fictive « STE » non affiliée aux manufactures.</div>
+        <div class="macro-photo-caption">
+          <strong>Aperçu d'atelier :</strong> Fines stries rectilignes rayonnant depuis le centre (<em>soleillage</em>).
         </div>
       </div>
 
       <h3>Colimaçonnage</h3>
       <p>
-        Sillons en spirale concentrique continue appliqués sur tambours, rochets ou noyures par avance radiale régulière sur une pièce en rotation.
+        Décoration en forme de spirale continue appliquée généralement sur les rochets, le trottoir des ponts, les masses oscillantes, les barillets ou les couvercles de barillet par avance radiale régulière sur une pièce en rotation.
       </p>
-      <div class="blender-slot-card">
-        <div class="blender-slot-top">
-          <div class="blender-slot-title">Colimaçonnage</div>
-          <div class="blender-slot-actions">
-            <button type="button" class="slot-toggle-btn" data-toggle-for="colimaconnage">Pause</button>
-            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
-          </div>
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Colimaçonnage</div>
+          <span class="blender-slot-badge">Archive • Atelier</span>
         </div>
-        <div class="blender-slot-box" data-demo="colimaconnage">
-          <strong>Aperçu 3D interactif — Colimaçonnage</strong>
-          <span>Sillons concentriques continus en spirale</span>
+        <div class="macro-photo-wrap">
+          <img src="../colimaconnage.jpeg" alt="Détail d'atelier du colimaçonnage en spirale continue avec moulure centrale polie" style="max-height: 540px; width: 100%; object-fit: contain;">
+        </div>
+        <div class="ai-edu-badge"><strong>IA • Usage pédagogique uniquement</strong> — Illustration non commerciale, marque fictive « STE » non affiliée aux manufactures.</div>
+        <div class="macro-photo-caption">
+          <strong>Aperçu d'atelier :</strong> Décor en spirale continue (<em>colimaçonnage</em>) rayonnant depuis le centre, contrastant avec la moulure centrale polie et le bord périphérique chanfreiné.
         </div>
       </div>
 
@@ -517,19 +541,24 @@
       <ul>
         <li><strong>Trait tiré (Satinage brossé linéaire) :</strong> Fait glisser la pièce de façon parfaitement rectiligne sur une toile émeri ou un papier abrasif calibré afin de créer des stries parallèles fines et unidirectionnelles. C'est la célèbre finition brossée rendue iconique par la lunette octogonale de la <em>Royal Oak</em> d'<strong>Audemars Piguet</strong> (ainsi que sur les leviers, ponts et ressorts d'acier).</li>
         <li><strong>Sablage :</strong> Projection contrôlée d'un média abrasif calibré (micro-billes ou corindon) pour obtenir un aspect mat velouté, homogène et anti-reflet.</li>
-        <li><strong>Guillochage :</strong> Gravure géométrique répétitive (grain d'orge, clous de Paris, motifs rayonnants) exécutée au tour à guillocher ou à main levée sur cadrans, boîtiers ou masses oscillantes.</li>
+        <li><strong>Guillochage :</strong> Gravure géométrique répétitive (grain d'orge, clous de Paris, motifs rayonnants) sur cadrans, boîtiers ou masses oscillantes. Il existe deux approches complémentaires : le <em>guillochage à la main</em> (sur tour à guillocher guidé par une came ou une rosette, l'artisan contrôlant la rotation et la pression du burin) et le <em>guillochage mécanique ou CNC</em> (automatisé pour la grande série), certains décors artisanaux pouvant atteindre une régularité si élevée qu'ils rivalisent visuellement avec l'usinage machine.</li>
       </ul>
-      <div class="blender-slot-card">
-        <div class="blender-slot-top">
-          <div class="blender-slot-title">Guillochage, Trait Tiré &amp; Sablage</div>
-          <div class="blender-slot-actions">
-            <button type="button" class="slot-toggle-btn" data-toggle-for="traittire">Pause</button>
-            <span class="blender-slot-badge">3D Interactif • 30° / 360°</span>
-          </div>
+      <div class="macro-photo-card">
+        <div class="macro-photo-top">
+          <div class="macro-photo-title">Trait Tiré (Satinage Brossé), Anglage &amp; Cadran Tapisserie</div>
+          <span class="blender-slot-badge">Archive • Illustration</span>
         </div>
-        <div class="blender-slot-box" data-demo="traittire">
-          <strong>Aperçu 3D interactif — Trait Tiré &amp; Sablage</strong>
-          <span>Lunette octogonale brossée trait tiré</span>
+        <div class="macro-photo-wrap">
+          <img src="../stetraittiret.jpeg" alt="Montre de style iconique à lunette octogonale brossée trait tiré et cadran bleu texturé" style="max-height: 560px; width: 100%; object-fit: contain;">
+        </div>
+        <div class="ai-edu-badge"><strong>IA • Usage pédagogique uniquement</strong> — Illustration non commerciale, marque fictive « STE » non affiliée aux manufactures.</div>
+        <div class="macro-photo-caption">
+          <strong>Lecture des finitions :</strong>
+          <ul style="margin: 8px 0 4px 18px; padding: 0; line-height: 1.55;">
+            <li><strong>Trait tiré (satinage brossé linéaire) :</strong> fines stries parallèles et unidirectionnelles sur le plat de la lunette octogonale et les maillons du bracelet intégré.</li>
+            <li><strong>Anglage des arêtes :</strong> chanfreins polis à l'intersection des surfaces brossées, créant un filet lumineux net qui souligne la géométrie du boîtier.</li>
+            <li><strong>Cadran texturé (esprit guilloché / tapisserie) :</strong> motif géométrique en relief bleu profond contrastant avec l'acier satiné et les index appliqués.</li>
+          </ul>
         </div>
       </div>
 
@@ -538,22 +567,42 @@
           <div class="macro-photo-title">Guillochage en Atelier &amp; Cadrans Décorés</div>
           <span class="blender-slot-badge">Tour, Main &amp; Cadran</span>
         </div>
-        <div class="triptych-grid">
-          <div class="triptych-item">
-            <img src="../guiotornio.jpeg" alt="Guillochage d'un composant au tour à guillocher">
-            <div class="triptych-label"><strong>Tour à guillocher</strong>Gravure géométrique de précision</div>
+        <div style="display: flex; flex-direction: column; gap: 20px; margin-top: 10px;">
+          <div style="background: #090d16; border: 1px solid #3b4c66; border-radius: 10px; overflow: hidden;">
+            <img src="../guiotornio.jpeg" alt="Guillochage d'un composant au tour à guillocher" style="width: 100%; max-height: 520px; object-fit: contain; display: block; margin: 0 auto;">
+            <div style="padding: 12px 16px; border-top: 1px solid rgba(148, 163, 184, 0.2); font-size: 0.9rem; line-height: 1.55; color: #cbd5e1;">
+              <strong style="color: #ffd43b; display: block; margin-bottom: 4px;">1. Tour à guillocher (Gravure géométrique de précision)</strong>
+              La pièce est fixée sur la broche du tour à guillocher guidé par une came ou une rosette : l'artisan actionne la rotation d'une main et applique le burin de l'autre afin de creuser des sillons réguliers et parfaitement répétitifs qui accrochent la lumière.
+            </div>
           </div>
-          <div class="triptych-item">
-            <img src="../guioman.jpeg" alt="Guillochage manuel d'une pièce horlogère">
-            <div class="triptych-label"><strong>Travail manuel</strong>Conduite directe du motif</div>
+
+          <div style="background: #090d16; border: 1px solid #3b4c66; border-radius: 10px; overflow: hidden;">
+            <img src="../guioman.jpeg" alt="Guillochage et gravure manuelle d'une pièce horlogère" style="width: 100%; max-height: 520px; object-fit: contain; display: block; margin: 0 auto;">
+            <div style="padding: 12px 16px; border-top: 1px solid rgba(148, 163, 184, 0.2); font-size: 0.9rem; line-height: 1.55; color: #cbd5e1;">
+              <strong style="color: #ffd43b; display: block; margin-bottom: 4px;">2. Travail manuel au burin (Conduite directe du motif)</strong>
+              À main levée, le graveur guide le burin directement sur le métal pour affiner le relief, exécuter des motifs libres ou reprendre les raccords que la machine ne peut pas terminer. C'est l'essence même du <em>ciselage</em> et de la gravure artisanale.
+            </div>
           </div>
-          <div class="triptych-item">
-            <img src="../guio1.jpeg" alt="Motif guilloché terminé sur pièce horlogère">
-            <div class="triptych-label"><strong>Motif guilloché</strong>Relief et jeux de lumière</div>
+
+          <div style="background: #090d16; border: 1px solid #3b4c66; border-radius: 10px; overflow: hidden;">
+            <img src="../guio1.jpeg" alt="Motif guilloché terminé sur pièce horlogère" style="width: 100%; max-height: 520px; object-fit: contain; display: block; margin: 0 auto;">
+            <div style="padding: 12px 16px; border-top: 1px solid rgba(148, 163, 184, 0.2); font-size: 0.9rem; line-height: 1.55; color: #cbd5e1;">
+              <strong style="color: #ffd43b; display: block; margin-bottom: 4px;">3. Motif guilloché terminé (Relief &amp; jeux de lumière)</strong>
+              Une fois gravé, le motif rayonnant ou en vagues crée des micro-facettes qui réfléchissent la lumière selon l'angle d'observation, donnant de la profondeur à la platine, au cadran ou à la masse oscillante.
+            </div>
           </div>
         </div>
+        <div class="macro-photo-wrap" style="margin-top: 14px;">
+          <img src="../steguiocadran.jpeg" alt="Cadran guilloché — intégration esthétique sur la face avant" style="max-height: 580px; width: 100%; object-fit: contain;">
+        </div>
+        <div class="ai-edu-badge"><strong>IA • Usage pédagogique uniquement</strong> — Illustration non commerciale, marque fictive « STE » non affiliée aux manufactures.</div>
         <div class="macro-photo-caption">
-          <strong>Application sur cadran :</strong> Voir également <a href="../steguiocadran.jpeg" target="_blank" rel="noopener">le cadran guilloché</a> pour l'intégration esthétique du motif sur la face avant.
+          <strong>Lecture des décorations du cadran (style Breguet) :</strong>
+          <ul style="margin: 8px 0 6px 18px; padding: 0; line-height: 1.55;">
+            <li><strong>Cadran principal (centre &amp; tour d'heures) :</strong> combinaison d'un <em>guillochage</em> géométrique gravé au tour (motif répétitif en relief pour capter la lumière) et d'un tour d'heures satiné/brossé offrant une lecture nette des chiffres romains.</li>
+            <li><strong>Petit cadran (petite seconde décentrée) :</strong> décor circulaire/concentrique plus fin (<em>cerclage</em> ou <em>colimaçonnage</em> discret) créant un contraste optique immédiat avec le fond principal.</li>
+            <li><strong>Contraste de lecture :</strong> l'ensemble est mis en valeur par les aiguilles en acier bleui. <em>(Réf. lexique : le <strong>colimaçonnage</strong> désigne un décor en spirale continue, et le <strong>cerclage</strong> un adoucissage circulaire au cabron ou au fusain.)</em></li>
+          </ul>
         </div>
       </div>
 
@@ -562,16 +611,10 @@
           <div class="macro-photo-title">Squelettage, Gravure &amp; Haute Horlogerie</div>
           <span class="blender-slot-badge">Archives • Squelette</span>
         </div>
-        <div class="triptych-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
-          <div class="triptych-item">
-            <img src="../steskel.jpeg" alt="Calibre squeletté d'atelier montrant l'ajourage des ponts">
-            <div class="triptych-label"><strong>Architecture squelette</strong>Ajourage et clarté mécanique</div>
-          </div>
-          <div class="triptych-item">
-            <img src="../Audemars-Piguet-Skel.jpg" alt="Montre Audemars Piguet squelette illustrant la gravure manuelle et les décorations de surface">
-            <div class="triptych-label"><strong>Gravure &amp; finition</strong>Contraste des volumes dorés</div>
-          </div>
+        <div class="macro-photo-wrap">
+          <img src="../steskel.jpeg" alt="Calibre squeletté d'atelier montrant l'ajourage des ponts" style="max-height: 540px; width: 100%; object-fit: contain;">
         </div>
+        <div class="ai-edu-badge"><strong>IA • Usage pédagogique uniquement</strong> — Illustration non commerciale, marque fictive « STE » non affiliée aux manufactures.</div>
         <div class="macro-photo-caption">
           <strong>Observation d'atelier :</strong> Le <em>squelettage</em> associe l'ajourage structurel de la platine et des ponts aux décorations de surface (gravure, anglage et contrastes de matière).
         </div>
@@ -580,8 +623,6 @@
     </div>
   </div>
 
-  <div id="continuous-stream-sentinel" aria-hidden="true" style="height: 1px; width: 100%;"></div>
-
   <!-- Menu flottant à scomparsa en bas à droite -->
   <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation flottante">
     <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Réduire / Afficher le menu">▶</button>
@@ -589,8 +630,8 @@
       <a href="index.html" class="mini-nav-btn home-btn">🏠 Accueil</a>
       <a href="_006A-Fhasses_Fabrication.html" class="mini-nav-btn">Ponts &amp; Anglage</a>
       <a href="_006B-Fhasses_Fabrication.html" class="mini-nav-btn">Mobiles &amp; Pivots</a>
-      <a href="_006C-Fhasses_Fabrication.html" data-jump-part="2" class="mini-nav-btn is-active">Décorations de Surface</a>
-      <a href="_006D-Fhasses_Fabrication.html" data-jump-part="3" class="mini-nav-btn">Synthèse &amp; UV-LIGA</a>
+      <a href="_006C-Fhasses_Fabrication.html" class="mini-nav-btn is-active">Décorations de Surface</a>
+      <a href="_006D-Fhasses_Fabrication.html" class="mini-nav-btn">Synthèse &amp; UV-LIGA</a>
       <div class="mini-nav-sep"></div>
       <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Haut</button>
     </div>
@@ -598,7 +639,7 @@
 
   <div class="btn-nav-row" style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #b0c4de; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;">
     <a href="_006B-Fhasses_Fabrication.html" class="btn-nav" style="background-color: #5a6b7c; color: white; padding: 12px 24px; font-size: 11pt;">← Mobiles &amp; Pivots</a>
-    <a href="_006D-Fhasses_Fabrication.html" data-jump-part="3" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Suite : Synthèse &amp; UV-LIGA ➔</a>
+    <a href="_006D-Fhasses_Fabrication.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Suite : Synthèse &amp; UV-LIGA ➔</a>
   </div>
 
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
@@ -716,14 +757,10 @@
     })();
   </script>
 
-  <!-- Moteur 3D unifié et idempotent (perlage, soleillage, colimaçonnage, trait tiré) -->
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-
-    const sharedEntries = window.__steSharedEntries || (window.__steSharedEntries = []);
-    let rafStarted = Boolean(window.__steRafStarted);
 
     function makeCanvasTex(size, drawFn) {
       const c = document.createElement('canvas');
@@ -903,30 +940,76 @@
       return g;
     }
 
-    function bindToggleButtons() {
+    const demoSlots = [...document.querySelectorAll('.blender-slot-box[data-demo]')].filter((el) => el.dataset.steMounted !== '1');
+    demoSlots.forEach((el) => { el.dataset.steMounted = '1'; });
+    if (demoSlots.length > 0) {
+      const entries = [];
+      demoSlots.forEach((container) => {
+        const type = container.dataset.demo;
+        const scene = new THREE.Scene();
+        const w = container.clientWidth || 640;
+        const h = container.clientHeight || 360;
+        const camera = new THREE.PerspectiveCamera(35, w / h, 0.01, 100);
+        camera.position.set(0, 1.35, 3.05);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.45;
+        container.innerHTML = '';
+        container.style.borderStyle = 'solid';
+        container.style.padding = '0';
+        container.appendChild(renderer.domElement);
+
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.35));
+        const key = new THREE.DirectionalLight(0xfff4d6, 2.4); key.position.set(3, 5, 4); scene.add(key);
+        const rim = new THREE.DirectionalLight(0x93c5fd, 1.4); rim.position.set(-4, 2, -3); scene.add(rim);
+        const graze = new THREE.DirectionalLight(0xffffff, 1.65); graze.position.set(4.5, 0.4, 1.2); scene.add(graze);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.enableZoom = true;
+        controls.minDistance = 0.8;
+        controls.maxDistance = 8.0;
+
+        renderer.domElement.addEventListener('wheel', (e) => {
+          if (e.ctrlKey) e.preventDefault();
+        }, { passive: false });
+
+        const piece = buildPiece(type);
+        scene.add(piece);
+
+        entries.push({ type, scene, camera, renderer, controls, piece, container, autoRotate: true });
+      });
+
+      function onResize() {
+        entries.forEach(({ camera, renderer, container }) => {
+          const w = container.clientWidth || 640;
+          const h = container.clientHeight || 360;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        });
+      }
+      window.addEventListener('resize', onResize);
+
       document.querySelectorAll('.slot-toggle-btn[data-toggle-for]').forEach((btn) => {
-        if (btn.dataset.steBound === '1') return;
-        btn.dataset.steBound = '1';
         btn.addEventListener('click', () => {
           const targetType = btn.dataset.toggleFor;
-          const matching = sharedEntries.filter((item) => item.type === targetType);
-          if (!matching.length) return;
-          const nextAuto = !matching[0].autoRotate;
-          matching.forEach((item) => { item.autoRotate = nextAuto; });
-          btn.classList.toggle('is-paused', !nextAuto);
-          btn.textContent = nextAuto ? 'Pause' : 'Auto';
+          const entry = entries.find((item) => item.type === targetType);
+          if (!entry) return;
+          entry.autoRotate = !entry.autoRotate;
+          btn.classList.toggle('is-paused', !entry.autoRotate);
+          btn.textContent = entry.autoRotate ? 'Pause' : 'Auto';
         });
       });
-    }
-
-    function startRenderLoop() {
-      if (rafStarted || window.__steRafStarted) return;
-      rafStarted = true;
-      window.__steRafStarted = true;
 
       function loop() {
         requestAnimationFrame(loop);
-        sharedEntries.forEach((entry) => {
+        entries.forEach((entry) => {
           if (entry.autoRotate) {
             entry.piece.rotation.y += 0.009;
           }
@@ -936,180 +1019,31 @@
       }
       loop();
     }
-
-    if (typeof window.__steMountFabricationSlots !== 'function') {
-      window.__steMountFabricationSlots = function mountFabricationSlots(scopeEl) {
-        const root = scopeEl || document;
-        const slots = [...root.querySelectorAll('.blender-slot-box[data-demo]')].filter((el) => el.dataset.steMounted !== '1');
-        if (!slots.length) { bindToggleButtons(); return; }
-
-        slots.forEach((container) => {
-          container.dataset.steMounted = '1';
-          const type = container.dataset.demo;
-          const scene = new THREE.Scene();
-          const w = container.clientWidth || 640;
-          const h = container.clientHeight || 360;
-          const camera = new THREE.PerspectiveCamera(35, w / h, 0.01, 100);
-          camera.position.set(0, 1.35, 3.05);
-
-          const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-          renderer.setSize(w, h);
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-          renderer.toneMapping = THREE.ACESFilmicToneMapping;
-          renderer.toneMappingExposure = 1.45;
-          container.innerHTML = '';
-          container.style.borderStyle = 'solid';
-          container.style.padding = '0';
-          container.appendChild(renderer.domElement);
-
-          const pmrem = new THREE.PMREMGenerator(renderer);
-          scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-          scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.35));
-          const key = new THREE.DirectionalLight(0xfff4d6, 2.4); key.position.set(3, 5, 4); scene.add(key);
-          const rim = new THREE.DirectionalLight(0x93c5fd, 1.4); rim.position.set(-4, 2, -3); scene.add(rim);
-          const graze = new THREE.DirectionalLight(0xffffff, 1.65); graze.position.set(4.5, 0.4, 1.2); scene.add(graze);
-
-          const controls = new OrbitControls(camera, renderer.domElement);
-          controls.enableDamping = true;
-          controls.enableZoom = true;
-          controls.minDistance = 0.8;
-          controls.maxDistance = 8.0;
-
-          renderer.domElement.addEventListener('wheel', (e) => {
-            if (e.ctrlKey) e.preventDefault();
-          }, { passive: false });
-
-          const piece = buildPiece(type);
-          scene.add(piece);
-
-          sharedEntries.push({ type, scene, camera, renderer, controls, piece, container, autoRotate: true });
-        });
-
-        bindToggleButtons();
-        startRenderLoop();
-      };
-    }
-
-    window.addEventListener('resize', () => {
-      sharedEntries.forEach(({ camera, renderer, container }) => {
-        const w = container.clientWidth || 640;
-        const h = container.clientHeight || 360;
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h);
-      });
-    });
-
-    window.__steMountFabricationSlots(document);
-  </script>
-
-  <!-- Motore di lettura continua progressiva se aperto direttamente da 006C (carica 006D) -->
-  <script>
-    (function () {
-      const PARTS = [
-        { file: '_006D-Fhasses_Fabrication.html', index: 3, label: 'Synthèse & UV-LIGA' }
-      ];
-
-      const contentArea = document.getElementById('course-content-area');
-      const sentinel = document.getElementById('continuous-stream-sentinel');
-      let nextIndex = 0;
-      let isLoading = false;
-
-      function setActivePartUi(partIndex) {
-        document.querySelectorAll('.arch-btn[data-jump-part], .floating-mini-nav .mini-nav-btn[data-jump-part]').forEach((el) => {
-          const idx = Number(el.getAttribute('data-jump-part'));
-          const active = idx === partIndex;
-          el.classList.toggle('is-active', active);
-          if (el.classList.contains('arch-btn')) {
-            if (active) el.setAttribute('aria-current', 'page');
-            else el.removeAttribute('aria-current');
-          }
-        });
-      }
-
-      async function loadNextPart() {
-        if (isLoading || nextIndex >= PARTS.length || !contentArea) return false;
-        isLoading = true;
-        const part = PARTS[nextIndex];
-
-        try {
-          const res = await fetch(part.file, { cache: 'no-cache' });
-          if (!res.ok) { nextIndex = PARTS.length; isLoading = false; return false; }
-          const html = await res.text();
-          const doc = new DOMParser().parseFromString(html, 'text/html');
-          const incoming = doc.querySelector('#course-content-area') || doc.querySelector('.handwritten-body');
-          if (!incoming) { nextIndex++; isLoading = false; return false; }
-
-          const dupArch = incoming.querySelector('.arch-popup-box');
-          if (dupArch) dupArch.remove();
-
-          const sectionWrap = document.createElement('section');
-          sectionWrap.className = 'continuous-chapter-part';
-          sectionWrap.setAttribute('data-part-index', String(part.index));
-          sectionWrap.setAttribute('data-source-file', part.file);
-
-          const divider = document.createElement('div');
-          divider.className = 'continuous-chapter-divider';
-          divider.id = 'part-006-d';
-          sectionWrap.appendChild(divider);
-
-          const heading = document.createElement('h2');
-          heading.textContent = part.label;
-          sectionWrap.appendChild(heading);
-
-          while (incoming.firstChild) sectionWrap.appendChild(incoming.firstChild);
-
-          contentArea.appendChild(sectionWrap);
-          if (typeof window.__steMountFabricationSlots === 'function') {
-            window.__steMountFabricationSlots(sectionWrap);
-          }
-
-          nextIndex++;
-          isLoading = false;
-          return true;
-        } catch (err) {
-          console.info('Lecture continue 006C en attente de serveur HTTP :', err);
-          isLoading = false;
-          return false;
-        }
-      }
-
-      window.__steLoadUpToPart = async function (targetPartIndex) {
-        if (targetPartIndex <= 2) return;
-        while (nextIndex < PARTS.length && PARTS[nextIndex].index <= targetPartIndex) {
-          const ok = await loadNextPart();
-          if (!ok) break;
-        }
-      };
-
-      if ('IntersectionObserver' in window && sentinel) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => { if (entry.isIntersecting) loadNextPart(); });
-        }, { rootMargin: '500px 0px' });
-        observer.observe(sentinel);
-      }
-
-      document.addEventListener('click', async function (ev) {
-        const link = ev.target.closest('a[data-jump-part]');
-        if (!link) return;
-        const partIdx = Number(link.getAttribute('data-jump-part') || 2);
-        ev.preventDefault();
-        setActivePartUi(partIdx);
-
-        if (partIdx === 2) {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          return;
-        }
-
-        await window.__steLoadUpToPart(partIdx);
-        const target = contentArea.querySelector(`.continuous-chapter-part[data-part-index="${partIdx}"]`);
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        else window.location.href = link.getAttribute('href');
-      });
-    })();
   </script>
 
   <script src="../_ricerca.js"></script>
   <script src="../script.js"></script>
+
+  <!-- Effet parallaxe 3D léger (façon photo spatiale iPhone) au survol / toucher -->
+  <script>
+    (function () {
+      const imgs = document.querySelectorAll('.macro-photo-wrap img');
+      imgs.forEach(function (img) {
+        const box = img.parentElement;
+        if (!box) return;
+        box.addEventListener('pointermove', function (e) {
+          if (e.pointerType === 'touch') return;
+          const r = box.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          img.style.transform = `perspective(900px) rotateY(${(px * 6).toFixed(2)}deg) rotateX(${(-py * 6).toFixed(2)}deg) scale(1.02)`;
+        });
+        box.addEventListener('pointerleave', function () {
+          img.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) scale(1)';
+        });
+      });
+    })();
+  </script>
+
 </body>
 </html>

@@ -270,12 +270,6 @@
       text-align: center; padding: 16px; box-sizing: border-box;
     }
 
-    .continuous-chapter-divider {
-      margin: 42px 0 26px 0;
-      padding-top: 22px;
-      border-top: 2px solid #d4af37;
-    }
-
     /* Menu flottant à scomparsa in basso a destra */
     .floating-mini-nav {
       position: fixed; right: 16px; bottom: 16px; z-index: 950; display: flex; align-items: flex-end; gap: 6px;
@@ -369,9 +363,9 @@
         <div class="arch-popup-title">📑 Architecture du Module</div>
         <div class="arch-btn-grid">
           <a href="_006A-Fhasses_Fabrication.html" class="arch-btn">Ponts &amp; Anglage</a>
-          <a href="_006B-Fhasses_Fabrication.html" data-jump-part="1" class="arch-btn is-active" aria-current="page">Mobiles &amp; Pivots</a>
-          <a href="_006C-Fhasses_Fabrication.html" data-jump-part="2" class="arch-btn">Décorations de Surface</a>
-          <a href="_006D-Fhasses_Fabrication.html" data-jump-part="3" class="arch-btn">Synthèse &amp; UV-LIGA</a>
+          <a href="_006B-Fhasses_Fabrication.html" class="arch-btn is-active" aria-current="page">Mobiles &amp; Pivots</a>
+          <a href="_006C-Fhasses_Fabrication.html" class="arch-btn">Décorations de Surface</a>
+          <a href="_006D-Fhasses_Fabrication.html" class="arch-btn">Synthèse &amp; UV-LIGA</a>
         </div>
       </div>
 
@@ -508,17 +502,15 @@
     </div>
   </div>
 
-  <div id="continuous-stream-sentinel" aria-hidden="true" style="height: 1px; width: 100%;"></div>
-
   <!-- Menu flottant à scomparsa en bas à droite -->
   <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation flottante">
     <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Réduire / Afficher le menu">▶</button>
     <div class="mini-nav-panel" id="mini-nav-panel">
       <a href="index.html" class="mini-nav-btn home-btn">🏠 Accueil</a>
       <a href="_006A-Fhasses_Fabrication.html" class="mini-nav-btn">Ponts &amp; Anglage</a>
-      <a href="_006B-Fhasses_Fabrication.html" data-jump-part="1" class="mini-nav-btn is-active">Mobiles &amp; Pivots</a>
-      <a href="_006C-Fhasses_Fabrication.html" data-jump-part="2" class="mini-nav-btn">Décorations de Surface</a>
-      <a href="_006D-Fhasses_Fabrication.html" data-jump-part="3" class="mini-nav-btn">Synthèse &amp; UV-LIGA</a>
+      <a href="_006B-Fhasses_Fabrication.html" class="mini-nav-btn is-active">Mobiles &amp; Pivots</a>
+      <a href="_006C-Fhasses_Fabrication.html" class="mini-nav-btn">Décorations de Surface</a>
+      <a href="_006D-Fhasses_Fabrication.html" class="mini-nav-btn">Synthèse &amp; UV-LIGA</a>
       <div class="mini-nav-sep"></div>
       <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Haut</button>
     </div>
@@ -526,7 +518,7 @@
 
   <div class="btn-nav-row" style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #b0c4de; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;">
     <a href="_006A-Fhasses_Fabrication.html" class="btn-nav" style="background-color: #5a6b7c; color: white; padding: 12px 24px; font-size: 11pt;">← Ponts &amp; Anglage</a>
-    <a href="_006C-Fhasses_Fabrication.html" data-jump-part="2" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Suite : Décorations de Surface ➔</a>
+    <a href="_006C-Fhasses_Fabrication.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Suite : Décorations de Surface ➔</a>
   </div>
 
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
@@ -647,18 +639,12 @@
     })();
   </script>
 
-  <!-- Moteur 3D unifié et idempotent (roues, vis, goupilles, pivots + support 006C) -->
+  <!-- Moteur 3D (roues, vis, goupilles, pivots) -->
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-
-    const gltfLoader = new GLTFLoader();
-    const sharedEntries = [];
-    let rafStarted = false;
-    let bluingStartMs = performance.now();
-    let bluingHudBound = false;
 
     function makeCanvasTex(size, drawFn) {
       const c = document.createElement('canvas');
@@ -672,89 +658,6 @@
       return tex;
     }
 
-    function texPerlage() {
-      return makeCanvasTex(512, (ctx, s) => {
-        ctx.fillStyle = '#c8ced6'; ctx.fillRect(0, 0, s, s);
-        const step = 42, r = 24;
-        for (let y = -r; y <= s + r; y += step * 0.72) {
-          const offset = (Math.round(y / (step * 0.72)) % 2) * (step * 0.5);
-          for (let x = -r; x <= s + r; x += step) {
-            const cx = x + offset;
-            const g = ctx.createRadialGradient(cx, y, 2, cx, y, r);
-            g.addColorStop(0.0, '#f4f7fb');
-            g.addColorStop(0.35, '#9ea8b6');
-            g.addColorStop(0.65, '#edf2f7');
-            g.addColorStop(0.9, '#8b96a6');
-            g.addColorStop(1.0, '#d6dce5');
-            ctx.beginPath(); ctx.arc(cx, y, r, 0, Math.PI * 2);
-            ctx.fillStyle = g; ctx.fill();
-            ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1; ctx.stroke();
-          }
-        }
-      });
-    }
-
-    function texColimaconnage() {
-      return makeCanvasTex(512, (ctx, s) => {
-        const cx = s / 2, cy = s / 2;
-        ctx.fillStyle = '#d0d5dd'; ctx.fillRect(0, 0, s, s);
-        for (let r = 8; r < s * 0.55; r += 4.5) {
-          ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
-          ctx.strokeStyle = (Math.floor(r) % 2 === 0) ? '#f1f5f9' : '#8f9aa8';
-          ctx.lineWidth = 2.1; ctx.stroke();
-        }
-      });
-    }
-
-    function texTraitTire() {
-      return makeCanvasTex(512, (ctx, s) => {
-        ctx.fillStyle = '#b9c1cc'; ctx.fillRect(0, 0, s, s);
-        for (let y = 0; y < s; y += 2) {
-          const shade = 165 + Math.floor(Math.random() * 65);
-          ctx.fillStyle = `rgb(${shade},${shade + 3},${shade + 7})`;
-          ctx.fillRect(0, y, s, 1.5);
-        }
-      });
-    }
-
-    function texPerlageAnisotropyMap() {
-      return makeCanvasTex(512, (ctx, s) => {
-        ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, s, s);
-        const step = 48, r = 27;
-        for (let y = -r; y <= s + r; y += step * 0.72) {
-          const offset = (Math.round(y / (step * 0.72)) % 2) * (step * 0.5);
-          for (let x = -r; x <= s + r; x += step) {
-            const cx = x + offset;
-            for (let i = 0; i < 24; i++) {
-              const a0 = (i / 24) * Math.PI * 2, a1 = ((i + 1) / 24) * Math.PI * 2;
-              const shade = Math.floor(128 + 110 * Math.sin(a0 * 2 + (cx + y) * 0.03));
-              ctx.beginPath(); ctx.moveTo(cx, y); ctx.arc(cx, y, r, a0, a1); ctx.closePath();
-              ctx.fillStyle = `rgb(${shade},${shade},${shade})`; ctx.fill();
-            }
-          }
-        }
-      });
-    }
-
-    function buildPerlagePhysicalMaterial(loader, fallbackTexFn) {
-      const anisoRotTex = texPerlageAnisotropyMap();
-      anisoRotTex.wrapS = THREE.RepeatWrapping; anisoRotTex.wrapT = THREE.RepeatWrapping; anisoRotTex.repeat.set(1.4, 1.4);
-      const mat = new THREE.MeshPhysicalMaterial({
-        color: 0xd8dde6, metalness: 0.92, roughness: 0.48,
-        anisotropy: 1.0, anisotropyRotation: 0.0, anisotropyMap: anisoRotTex,
-        clearcoat: 0.25, clearcoatRoughness: 0.22, envMapIntensity: 1.65
-      });
-      loader.load('../round_brushed.jpg', (tex) => {
-        tex.wrapS = THREE.ClampToEdgeWrapping; tex.wrapT = THREE.ClampToEdgeWrapping;
-        tex.repeat.set(0.82, 0.76); tex.offset.set(0.09, 0.14); tex.anisotropy = 8;
-        mat.map = tex; mat.bumpMap = tex; mat.bumpScale = 0.024; mat.roughnessMap = tex; mat.needsUpdate = true;
-      }, undefined, () => {
-        const fb = fallbackTexFn();
-        mat.map = fb; mat.bumpMap = fb; mat.bumpScale = 0.022; mat.roughnessMap = fb; mat.needsUpdate = true;
-      });
-      return mat;
-    }
-
     function temperColorForCelsius(t) {
       const stops = [
         { temp: 20,  hex: 0xeaf0f6, label: 'Acier poli (brut)' },
@@ -766,7 +669,8 @@
         { temp: 295, hex: 0x2563eb, label: 'Bleu roi idéal (~295 °C)' }
       ];
       const clamped = Math.max(20, Math.min(295, t));
-      let c = new THREE.Color(stops[0].hex), label = stops[0].label;
+      let c = new THREE.Color(stops[0].hex);
+      let label = stops[0].label;
       for (let i = 0; i < stops.length - 1; i++) {
         const a = stops[i], b = stops[i + 1];
         if (clamped >= a.temp && clamped <= b.temp) {
@@ -804,11 +708,14 @@
         screwGroup.add(baseCyl);
 
         const buildHalfHeadGeo = (dir) => {
-          const segs = 56, shape = new THREE.Shape();
+          const segs = 56;
+          const shape = new THREE.Shape();
           for (let i = 0; i <= segs; i++) {
             const a = (i / segs) * Math.PI;
-            const x = Math.cos(a) * headRadius * dir, y = Math.sin(a) * headRadius;
-            if (i === 0) shape.moveTo(x, y); else shape.lineTo(x, y);
+            const x = Math.cos(a) * headRadius * dir;
+            const y = Math.sin(a) * headRadius;
+            if (i === 0) shape.moveTo(x, y);
+            else shape.lineTo(x, y);
           }
           shape.closePath();
           const geo = new THREE.ExtrudeGeometry(shape, { depth: slotDepth, bevelEnabled: false, curveSegments: 1 });
@@ -817,18 +724,32 @@
         };
 
         const halfGeo = buildHalfHeadGeo(1);
-        const halfA = new THREE.Mesh(halfGeo, blued); halfA.position.set(0, slotStartY, slotHalfW); screwGroup.add(halfA);
-        const halfB = new THREE.Mesh(halfGeo, blued); halfB.rotation.y = Math.PI; halfB.position.set(0, slotStartY, -slotHalfW); screwGroup.add(halfB);
+        const halfA = new THREE.Mesh(halfGeo, blued);
+        halfA.position.set(0, slotStartY, slotHalfW);
+        screwGroup.add(halfA);
 
-        const chordLen = Math.sqrt(Math.max(0.001, headRadius * headRadius - slotHalfW * slotHalfW)) * 2;
+        const halfB = new THREE.Mesh(halfGeo, blued);
+        halfB.rotation.y = Math.PI;
+        halfB.position.set(0, slotStartY, -slotHalfW);
+        screwGroup.add(halfB);
+
+        const chordHalf = Math.sqrt(Math.max(0.001, headRadius * headRadius - slotHalfW * slotHalfW));
+        const chordLen = chordHalf * 2;
         const slotFloor = new THREE.Mesh(new THREE.BoxGeometry(chordLen, 0.012, slotHalfW * 2), slotBlued);
-        slotFloor.position.set(0, slotStartY + 0.004, 0); screwGroup.add(slotFloor);
-        const wallGeo = new THREE.BoxGeometry(chordLen, slotDepth, 0.01);
-        const wallA = new THREE.Mesh(wallGeo, slotBlued); wallA.position.set(0, slotStartY + slotDepth / 2, slotHalfW * 0.96); screwGroup.add(wallA);
-        const wallB = new THREE.Mesh(wallGeo, slotBlued); wallB.position.set(0, slotStartY + slotDepth / 2, -slotHalfW * 0.96); screwGroup.add(wallB);
+        slotFloor.position.set(0, slotStartY + 0.004, 0);
+        screwGroup.add(slotFloor);
 
-        const turns = 26, threadHeight = 1.04;
-        const threadGeo = new THREE.CylinderGeometry(0.155, 0.145, threadHeight, 72, turns * 5, true);
+        const wallGeo = new THREE.BoxGeometry(chordLen, slotDepth, 0.01);
+        const wallA = new THREE.Mesh(wallGeo, slotBlued);
+        wallA.position.set(0, slotStartY + slotDepth / 2, slotHalfW * 0.96);
+        screwGroup.add(wallA);
+
+        const wallB = new THREE.Mesh(wallGeo, slotBlued);
+        wallB.position.set(0, slotStartY + slotDepth / 2, -slotHalfW * 0.96);
+        screwGroup.add(wallB);
+
+        const turns = 26, threadHeight = 1.04, radialSegments = 72, heightSegments = turns * 5;
+        const threadGeo = new THREE.CylinderGeometry(0.155, 0.145, threadHeight, radialSegments, heightSegments, true);
         const pos = threadGeo.attributes.position;
         for (let i = 0; i < pos.count; i++) {
           const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
@@ -837,54 +758,83 @@
           const phase = (normY * turns + angle / (Math.PI * 2)) * Math.PI * 2;
           const ridge = Math.pow(Math.max(0, Math.cos(phase)), 4.5) * 0.028;
           const r = Math.hypot(x, z) || 1;
-          pos.setX(i, x * ((r + ridge) / r));
-          pos.setZ(i, z * ((r + ridge) / r));
+          const scaleR = (r + ridge) / r;
+          pos.setX(i, x * scaleR);
+          pos.setZ(i, z * scaleR);
         }
         threadGeo.computeVertexNormals();
-        const threads = new THREE.Mesh(threadGeo, blued); threads.position.y = -0.10; screwGroup.add(threads);
-        const core = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 1.02, 48), slotBlued); core.position.y = -0.10; screwGroup.add(core);
-        const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.088, 0.085, 40), blued); tip.position.y = -0.65; screwGroup.add(tip);
+        const threads = new THREE.Mesh(threadGeo, blued);
+        threads.position.y = -0.10;
+        screwGroup.add(threads);
+
+        const core = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 1.02, 48), slotBlued);
+        core.position.y = -0.10;
+        screwGroup.add(core);
+
+        const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.088, 0.085, 40), blued);
+        tip.position.y = -0.65;
+        screwGroup.add(tip);
 
         screwGroup.scale.setScalar(0.84);
         g.add(screwGroup);
         g.userData.bluingMat = blued;
         g.userData.slotBluingMat = slotBlued;
-        return g;
       } else if (type === 'roues') {
         const rLoader = new THREE.TextureLoader();
         const rTex = rLoader.load('../brushed_gears_yellow.jpg', undefined, undefined, () => {});
-        rTex.wrapS = THREE.ClampToEdgeWrapping; rTex.wrapT = THREE.ClampToEdgeWrapping; rTex.center.set(0.5, 0.5); rTex.anisotropy = 8;
+        rTex.wrapS = THREE.ClampToEdgeWrapping;
+        rTex.wrapT = THREE.ClampToEdgeWrapping;
+        rTex.center.set(0.5, 0.5);
+        rTex.anisotropy = 8;
+
         const rAniso = makeCanvasTex(512, (ctx, s) => {
           const cx = s / 2, cy = s / 2, r = s * 0.52;
           ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, s, s);
           for (let i = 0; i < 64; i++) {
-            const a0 = (i / 64) * Math.PI * 2, a1 = ((i + 1) / 64) * Math.PI * 2;
+            const a0 = (i / 64) * Math.PI * 2;
+            const a1 = ((i + 1) / 64) * Math.PI * 2;
             const shade = Math.floor(128 + 42 * Math.sin(a0 * 3));
             ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a0, a1); ctx.closePath();
             ctx.fillStyle = `rgb(${shade},${shade},${shade})`; ctx.fill();
           }
         });
-        rAniso.wrapS = THREE.ClampToEdgeWrapping; rAniso.wrapT = THREE.ClampToEdgeWrapping; rAniso.center.set(0.5, 0.5);
+        rAniso.wrapS = THREE.ClampToEdgeWrapping;
+        rAniso.wrapT = THREE.ClampToEdgeWrapping;
+        rAniso.center.set(0.5, 0.5);
+
         const outerFaceMat = new THREE.MeshPhysicalMaterial({
           color: 0xd8be72, map: rTex, bumpMap: rTex, bumpScale: 0.005,
           roughness: 0.42, metalness: 0.92, anisotropy: 0.35, anisotropyMap: rAniso,
           clearcoat: 0.12, clearcoatRoughness: 0.28, envMapIntensity: 1.15
         });
         const sideEdgeMat = new THREE.MeshStandardMaterial({ color: 0xc5a858, metalness: 0.9, roughness: 0.36 });
+
         const barrelGroup = new THREE.Group();
         const radius = 0.96, height = 0.32;
         barrelGroup.add(new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, height, 96, 1, true), sideEdgeMat));
-        const faceGeo = new THREE.CircleGeometry(radius, 96); faceGeo.rotateX(-Math.PI / 2);
-        const topFace = new THREE.Mesh(faceGeo, outerFaceMat); topFace.position.y = height / 2 + 0.001; barrelGroup.add(topFace);
-        const botFaceGeo = new THREE.CircleGeometry(radius, 96); botFaceGeo.rotateX(Math.PI / 2);
-        const botFace = new THREE.Mesh(botFaceGeo, outerFaceMat); botFace.position.y = -height / 2 - 0.001; barrelGroup.add(botFace);
+
+        const faceGeo = new THREE.CircleGeometry(radius, 96);
+        faceGeo.rotateX(-Math.PI / 2);
+        const topFace = new THREE.Mesh(faceGeo, outerFaceMat);
+        topFace.position.y = height / 2 + 0.001;
+        barrelGroup.add(topFace);
+
+        const botFaceGeo = new THREE.CircleGeometry(radius, 96);
+        botFaceGeo.rotateX(Math.PI / 2);
+        const botFace = new THREE.Mesh(botFaceGeo, outerFaceMat);
+        botFace.position.y = -height / 2 - 0.001;
+        barrelGroup.add(botFace);
+
+        const teethCount = 62;
         const toothGeo = new THREE.BoxGeometry(0.06, height * 0.9, 0.045);
-        for (let i = 0; i < 62; i++) {
-          const ang = (i / 62) * Math.PI * 2;
+        for (let i = 0; i < teethCount; i++) {
+          const ang = (i / teethCount) * Math.PI * 2;
           const tooth = new THREE.Mesh(toothGeo, sideEdgeMat);
           tooth.position.set(Math.cos(ang) * (radius + 0.02), 0, Math.sin(ang) * (radius + 0.02));
-          tooth.rotation.y = -ang; barrelGroup.add(tooth);
+          tooth.rotation.y = -ang;
+          barrelGroup.add(tooth);
         }
+
         barrelGroup.add(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, height + 0.36, 32), steel));
         g.add(barrelGroup);
         g.userData.barrelGroup = barrelGroup;
@@ -893,195 +843,358 @@
         const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.45, 24), steel); p1.position.y = 0.95; g.add(p1);
         const p2 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.45, 24), steel); p2.position.y = -0.95; g.add(p2);
         const seat = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.14, 32), gold); seat.position.y = 0.15; g.add(seat);
-      } else if (type === 'perlage') {
-        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.2, 128), buildPerlagePhysicalMaterial(new THREE.TextureLoader(), texPerlage)));
-      } else if (type === 'soleillage') {
-        const sTex = new THREE.TextureLoader().load('../brushed_gears.jpg', undefined, undefined, () => {});
-        sTex.wrapS = THREE.ClampToEdgeWrapping; sTex.wrapT = THREE.ClampToEdgeWrapping; sTex.anisotropy = 8;
-        const drumMat = new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, map: sTex, bumpMap: sTex, bumpScale: 0.004, metalness: 0.93, roughness: 0.28, clearcoat: 0.18, clearcoatRoughness: 0.22, envMapIntensity: 1.35 });
-        const fakeBarrel = new THREE.Group();
-        const r = 1.08, h = 0.24;
-        fakeBarrel.add(new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), drumMat));
-        const toothGeo = new THREE.BoxGeometry(0.045, h * 0.72, 0.035);
-        for (let i = 0; i < 48; i++) {
-          const a = (i / 48) * Math.PI * 2;
-          const t = new THREE.Mesh(toothGeo, steel);
-          t.position.set(Math.cos(a) * (r + 0.015), 0, Math.sin(a) * (r + 0.015)); t.rotation.y = -a;
-          fakeBarrel.add(t);
-        }
-        fakeBarrel.add(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, h + 0.28, 32), steel));
-        g.add(fakeBarrel);
-      } else if (type === 'colimaconnage') {
-        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.2, 64), new THREE.MeshStandardMaterial({ map: texColimaconnage(), metalness: 0.9, roughness: 0.25 })));
-      } else if (type === 'traittire') {
-        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.12, 0.22, 8), new THREE.MeshStandardMaterial({ map: texTraitTire(), metalness: 0.88, roughness: 0.3 })));
-      } else {
-        const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.75, 24), steel); cyl.position.x = -0.4; g.add(cyl);
-        const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.16, 1.75, 24), steel); cone.position.x = 0.4; g.add(cone);
+      } else { // goupilles
+        const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.75, 24), steel);
+        cyl.position.x = -0.4; g.add(cyl);
+        const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.16, 1.75, 24), steel);
+        cone.position.x = 0.4; g.add(cone);
       }
 
       g.rotation.z = -Math.PI / 6;
       return g;
     }
 
+    const gltfLoader = new GLTFLoader();
+
     function loadGlbIntoGroup(url, targetGroup, camera, controls, slotType) {
       if (slotType === 'vis') {
         const procVis = buildPiece('vis');
         procVis.rotation.z = 0;
         if (procVis.userData.slotBluingMat) {
-          Object.assign(procVis.userData.slotBluingMat, {
-            metalness: 0.94, roughness: 0.19, clearcoat: 0.78, clearcoatRoughness: 0.11, envMapIntensity: 1.35
-          });
+          procVis.userData.slotBluingMat.metalness = 0.94;
+          procVis.userData.slotBluingMat.roughness = 0.19;
+          procVis.userData.slotBluingMat.clearcoat = 0.78;
+          procVis.userData.slotBluingMat.clearcoatRoughness = 0.11;
+          procVis.userData.slotBluingMat.envMapIntensity = 1.35;
         }
         targetGroup.add(procVis);
         targetGroup.userData.bluingMat = procVis.userData.bluingMat;
         targetGroup.userData.slotBluingMat = procVis.userData.slotBluingMat;
-        camera.near = 0.005; camera.far = 200; camera.position.set(1.35, 1.15, 2.65);
+        camera.near = 0.005;
+        camera.far = 200;
+        camera.position.set(1.35, 1.15, 2.65);
         camera.updateProjectionMatrix();
-        controls.minDistance = 0.5; controls.maxDistance = 8.0; controls.target.set(0, 0, 0); controls.update();
+        controls.minDistance = 0.5;
+        controls.maxDistance = 8.0;
+        controls.target.set(0, 0, 0);
+        controls.update();
         return;
       }
 
       if (slotType === 'pivots') {
-        gltfLoader.load(url, (gltf) => {
-          const pivotSteelMat = new THREE.MeshPhysicalMaterial({ color: 0xd8dee6, metalness: 0.96, roughness: 0.18, clearcoat: 0.3, envMapIntensity: 1.4 });
-          const pivotBrassMat = new THREE.MeshPhysicalMaterial({ color: 0xdec474, metalness: 0.93, roughness: 0.34, envMapIntensity: 1.2 });
-          const matchedPivotNodes = [];
-          gltf.scene.traverse((child) => {
-            if (child.isMesh) {
-              const name = ((child.name || '') + ' ' + (child.parent ? child.parent.name : '')).toLowerCase();
-              const isExcluded = name.includes('bridge') || name.includes('pont') || name.includes('screw') || name.includes('vis') || name.includes('click') || name.includes('cliquet');
-              if ((name.includes('201') || name.includes('centre') || name.includes('center')) && !isExcluded) matchedPivotNodes.push(child);
-            }
-          });
-          if (!matchedPivotNodes.length) {
-            const fallback = buildPiece('pivots'); fallback.rotation.z = 0;
-            targetGroup.add(fallback); targetGroup.userData.pivotGroup = fallback;
-            camera.position.set(0, 0.35, 1.45); camera.updateProjectionMatrix(); controls.target.set(0, 0, 0); controls.update();
-            return;
-          }
-          const wheelGroup = new THREE.Group();
-          matchedPivotNodes.forEach((n) => {
-            const clone = n.clone(); clone.updateMatrixWorld(true);
-            const size = new THREE.Box3().setFromObject(clone).getSize(new THREE.Vector3());
-            clone.traverse((sub) => {
-              if (sub.isMesh) {
-                const subName = ((sub.name || '') + ' ' + (sub.parent ? sub.parent.name : '')).toLowerCase();
-                const looksLikePivot = subName.includes('pinion') || subName.includes('pignon') || subName.includes('arbor') || subName.includes('arbre') || subName.includes('pivot') || subName.includes('axe') || subName.includes('staff') || (Math.max(size.x, size.z) > 0 && size.y / Math.max(size.x, size.z) > 1.35);
-                sub.material = looksLikePivot ? pivotSteelMat : pivotBrassMat;
+        gltfLoader.load(
+          url,
+          (gltf) => {
+            const pivotSteelMat = new THREE.MeshPhysicalMaterial({
+              color: 0xd8dee6, metalness: 0.96, roughness: 0.18, clearcoat: 0.3, envMapIntensity: 1.4
+            });
+            const pivotBrassMat = new THREE.MeshPhysicalMaterial({
+              color: 0xdec474, metalness: 0.93, roughness: 0.34, envMapIntensity: 1.2
+            });
+
+            const matchedPivotNodes = [];
+            gltf.scene.traverse((child) => {
+              if (child.isMesh) {
+                const name = ((child.name || '') + ' ' + (child.parent ? child.parent.name : '')).toLowerCase();
+                const isExcluded =
+                  name.includes('bridge') || name.includes('pont') || name.includes('screw') ||
+                  name.includes('vis') || name.includes('click') || name.includes('cliquet');
+                const isCentreWheel = name.includes('201') || name.includes('centre') || name.includes('center');
+                if (isCentreWheel && !isExcluded) {
+                  matchedPivotNodes.push(child);
+                }
               }
             });
-            wheelGroup.add(clone);
-          });
-          const box = new THREE.Box3().setFromObject(wheelGroup);
-          const size = box.getSize(new THREE.Vector3());
-          const center = box.getCenter(new THREE.Vector3());
-          const scale = 1.65 / (Math.max(size.x, size.y, size.z) || 1);
-          wheelGroup.scale.setScalar(scale); wheelGroup.position.sub(center.multiplyScalar(scale));
-          targetGroup.add(wheelGroup); targetGroup.userData.pivotGroup = wheelGroup;
-          camera.near = 0.005; camera.far = 200; camera.position.set(0, 0.35, 1.45);
-          camera.updateProjectionMatrix();
-          controls.minDistance = 0.25; controls.maxDistance = 8.0; controls.target.set(0, 0, 0); controls.update();
-        }, undefined, () => {
-          const fallback = buildPiece('pivots'); fallback.rotation.z = 0;
-          targetGroup.add(fallback); targetGroup.userData.pivotGroup = fallback;
-        });
+
+            if (matchedPivotNodes.length === 0) {
+              const fallback = buildPiece('pivots');
+              fallback.rotation.z = 0;
+              targetGroup.add(fallback);
+              targetGroup.userData.pivotGroup = fallback;
+              camera.position.set(0, 0.35, 1.45);
+              camera.updateProjectionMatrix();
+              controls.target.set(0, 0, 0);
+              controls.update();
+              return;
+            }
+
+            const wheelGroup = new THREE.Group();
+            matchedPivotNodes.forEach((n) => {
+              const clone = n.clone();
+              clone.updateMatrixWorld(true);
+              const box = new THREE.Box3().setFromObject(clone);
+              const size = box.getSize(new THREE.Vector3());
+              const radialSpan = Math.max(size.x, size.z);
+              const heightSpan = size.y;
+
+              clone.traverse((sub) => {
+                if (sub.isMesh) {
+                  const subName = ((sub.name || '') + ' ' + (sub.parent ? sub.parent.name : '')).toLowerCase();
+                  const looksLikePivotOrPinion =
+                    subName.includes('pinion') ||
+                    subName.includes('pignon') ||
+                    subName.includes('arbor') ||
+                    subName.includes('arbre') ||
+                    subName.includes('pivot') ||
+                    subName.includes('axe') ||
+                    subName.includes('staff') ||
+                    (radialSpan > 0 && heightSpan / radialSpan > 1.35);
+
+                  sub.material = looksLikePivotOrPinion ? pivotSteelMat : pivotBrassMat;
+                }
+              });
+              wheelGroup.add(clone);
+            });
+
+            const box = new THREE.Box3().setFromObject(wheelGroup);
+            const size = box.getSize(new THREE.Vector3());
+            const center = box.getCenter(new THREE.Vector3());
+            const maxDim = Math.max(size.x, size.y, size.z) || 1;
+            const scale = 1.65 / maxDim;
+
+            wheelGroup.scale.setScalar(scale);
+            wheelGroup.position.sub(center.multiplyScalar(scale));
+
+            targetGroup.add(wheelGroup);
+            targetGroup.userData.pivotGroup = wheelGroup;
+
+            camera.near = 0.005;
+            camera.far = 200;
+            camera.position.set(0, 0.35, 1.45);
+            camera.updateProjectionMatrix();
+            controls.minDistance = 0.25;
+            controls.maxDistance = 8.0;
+            controls.target.set(0, 0, 0);
+            controls.update();
+          },
+          undefined,
+          (err) => {
+            console.error('Pivots GLB load error:', url, err);
+            const fallback = buildPiece('pivots');
+            fallback.rotation.z = 0;
+            targetGroup.add(fallback);
+            targetGroup.userData.pivotGroup = fallback;
+          }
+        );
         return;
       }
 
+      // slotType === 'roues'
       const texLoader = new THREE.TextureLoader();
-      gltfLoader.load(url, (gltf) => {
-        const model = gltf.scene;
-        const brassRadialTex = texLoader.load('../brushed_gears_yellow.jpg', undefined, undefined, () => {});
-        brassRadialTex.wrapS = THREE.ClampToEdgeWrapping; brassRadialTex.wrapT = THREE.ClampToEdgeWrapping; brassRadialTex.center.set(0.5, 0.5); brassRadialTex.anisotropy = 8;
-        const brassAnisoMap = makeCanvasTex(512, (ctx, s) => {
-          const cx = s / 2, cy = s / 2, r = s * 0.52;
-          ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, s, s);
-          for (let i = 0; i < 128; i++) {
-            const a0 = (i / 128) * Math.PI * 2, a1 = ((i + 1) / 128) * Math.PI * 2;
-            const shade = Math.floor(128 + 26 * Math.sin(a0 * 2));
-            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a0, a1); ctx.closePath();
-            ctx.fillStyle = `rgb(${shade},${shade},${shade})`; ctx.fill();
-          }
-        });
-        brassAnisoMap.wrapS = THREE.ClampToEdgeWrapping; brassAnisoMap.wrapT = THREE.ClampToEdgeWrapping;
-        const brassCerclageMat = new THREE.MeshPhysicalMaterial({
-          color: 0xdec474, map: brassRadialTex, bumpMap: brassRadialTex, bumpScale: 0.0025,
-          roughness: 0.38, metalness: 0.93, anisotropy: 0.18, anisotropyRotation: 0.0, anisotropyMap: brassAnisoMap,
-          clearcoat: 0.08, clearcoatRoughness: 0.32, envMapIntensity: 1.1
-        });
-        const pinionSteelMat = new THREE.MeshPhysicalMaterial({ color: 0xd8dee6, metalness: 0.96, roughness: 0.18, clearcoat: 0.3, envMapIntensity: 1.4 });
-        const matchedWheelNodes = [];
-        model.traverse((child) => {
-          if (child.isMesh && child.material) {
-            const nameLower = ((child.name || '') + ' ' + (child.parent ? child.parent.name : '')).toLowerCase();
-            const isBridge = nameLower.includes('bridge') || nameLower.includes('pont') || nameLower.includes('105') || nameLower.includes('screw') || nameLower.includes('vis') || nameLower.includes('5415') || nameLower.includes('5105') || nameLower.includes('click') || nameLower.includes('cliquet');
-            const isBarrel = nameLower.includes('barrel') || nameLower.includes('barillet') || nameLower.includes('180') || nameLower.includes('195') || nameLower.includes('3475');
-            if (isBarrel && !isBridge) matchedWheelNodes.push(child);
-          }
-        });
-        if (matchedWheelNodes.length) {
-          const wheelGroup = new THREE.Group();
-          matchedWheelNodes.forEach((n) => {
-            const clone = n.clone();
-            clone.traverse((sub) => {
-              if (sub.isMesh) {
-                const fullName = ((sub.name || '') + ' ' + (sub.parent ? sub.parent.name : '')).toLowerCase();
-                const isSteel = fullName.includes('arbor') || fullName.includes('arbre') || fullName.includes('pinion') || fullName.includes('pignon') || fullName.includes('195') || fullName.includes('square') || fullName.includes('carre');
-                sub.material = isSteel ? pinionSteelMat : brassCerclageMat;
-              }
-            });
-            wheelGroup.add(clone);
+      gltfLoader.load(
+        url,
+        (gltf) => {
+          const model = gltf.scene;
+          const brassRadialTex = texLoader.load('../brushed_gears_yellow.jpg', undefined, undefined, () => {});
+          brassRadialTex.wrapS = THREE.ClampToEdgeWrapping;
+          brassRadialTex.wrapT = THREE.ClampToEdgeWrapping;
+          brassRadialTex.center.set(0.5, 0.5);
+          brassRadialTex.anisotropy = 8;
+
+          const brassAnisoMap = makeCanvasTex(512, (ctx, s) => {
+            const cx = s / 2, cy = s / 2, r = s * 0.52;
+            ctx.fillStyle = '#808080';
+            ctx.fillRect(0, 0, s, s);
+            const segments = 128;
+            for (let i = 0; i < segments; i++) {
+              const a0 = (i / segments) * Math.PI * 2;
+              const a1 = ((i + 1) / segments) * Math.PI * 2;
+              const shade = Math.floor(128 + 26 * Math.sin(a0 * 2));
+              ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a0, a1); ctx.closePath();
+              ctx.fillStyle = `rgb(${shade},${shade},${shade})`; ctx.fill();
+            }
           });
-          model.clear(); model.add(wheelGroup);
-        } else {
-          model.clear(); model.add(buildPiece('roues'));
+          brassAnisoMap.wrapS = THREE.ClampToEdgeWrapping;
+          brassAnisoMap.wrapT = THREE.ClampToEdgeWrapping;
+
+          const brassCerclageMat = new THREE.MeshPhysicalMaterial({
+            color: 0xdec474, map: brassRadialTex, bumpMap: brassRadialTex, bumpScale: 0.0025,
+            roughness: 0.38, metalness: 0.93, anisotropy: 0.18, anisotropyRotation: 0.0,
+            anisotropyMap: brassAnisoMap, clearcoat: 0.08, clearcoatRoughness: 0.32, envMapIntensity: 1.1
+          });
+          const pinionSteelMat = new THREE.MeshPhysicalMaterial({
+            color: 0xd8dee6, metalness: 0.96, roughness: 0.18, clearcoat: 0.3, envMapIntensity: 1.4
+          });
+
+          const matchedWheelNodes = [];
+          model.traverse((child) => {
+            if (child.isMesh && child.material) {
+              const nameLower = ((child.name || '') + ' ' + (child.parent ? child.parent.name : '')).toLowerCase();
+              const isBridgeOrFastener =
+                nameLower.includes('bridge') || nameLower.includes('pont') || nameLower.includes('105') ||
+                nameLower.includes('screw') || nameLower.includes('vis') || nameLower.includes('5415') ||
+                nameLower.includes('5105') || nameLower.includes('click') || nameLower.includes('cliquet');
+              const isBarrelPart =
+                nameLower.includes('barrel') || nameLower.includes('barillet') ||
+                nameLower.includes('180') || nameLower.includes('195') || nameLower.includes('3475');
+              if (isBarrelPart && !isBridgeOrFastener) {
+                matchedWheelNodes.push(child);
+              }
+            }
+          });
+
+          if (matchedWheelNodes.length > 0) {
+            const wheelGroup = new THREE.Group();
+            matchedWheelNodes.forEach((n) => {
+              const clone = n.clone();
+              clone.traverse((sub) => {
+                if (sub.isMesh) {
+                  const fullName = ((sub.name || '') + ' ' + (sub.parent ? sub.parent.name : '')).toLowerCase();
+                  const isSteelPart =
+                    fullName.includes('arbor') || fullName.includes('arbre') || fullName.includes('pinion') ||
+                    fullName.includes('pignon') || fullName.includes('195') || fullName.includes('square') ||
+                    fullName.includes('carre');
+                  sub.material = isSteelPart ? pinionSteelMat : brassCerclageMat;
+                }
+              });
+              wheelGroup.add(clone);
+            });
+            model.clear();
+            model.add(wheelGroup);
+          } else {
+            model.clear();
+            model.add(buildPiece('roues'));
+          }
+
+          const box = new THREE.Box3().setFromObject(model);
+          const size = box.getSize(new THREE.Vector3());
+          const center = box.getCenter(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+          const scale = 2.15 / maxDim;
+
+          model.scale.setScalar(scale);
+          model.position.sub(center.multiplyScalar(scale));
+          targetGroup.add(model);
+
+          camera.near = 0.005;
+          camera.far = 200;
+          camera.position.set(0.0, 1.55, 2.85);
+          camera.updateProjectionMatrix();
+          controls.minDistance = 0.5;
+          controls.maxDistance = 8.0;
+          controls.target.set(0, 0, 0);
+          controls.update();
+        },
+        undefined,
+        (err) => {
+          console.error('Roues GLB load error:', url, err);
+          targetGroup.add(buildPiece('roues'));
         }
-        const box = new THREE.Box3().setFromObject(model);
-        const size = box.getSize(new THREE.Vector3());
-        const center = box.getCenter(new THREE.Vector3());
-        const scale = 2.15 / (Math.max(size.x, size.y, size.z) || 1);
-        model.scale.setScalar(scale); model.position.sub(center.multiplyScalar(scale));
-        targetGroup.add(model);
-        camera.near = 0.005; camera.far = 200; camera.position.set(0.0, 1.55, 2.85);
-        camera.updateProjectionMatrix();
-        controls.minDistance = 0.5; controls.maxDistance = 8.0; controls.target.set(0, 0, 0); controls.update();
-      }, undefined, () => targetGroup.add(buildPiece('roues')));
+      );
     }
 
-    function bindToggleButtons() {
+    const demoSlots = [...document.querySelectorAll('.blender-slot-box[data-demo]')].filter((el) => el.dataset.steMounted !== '1');
+    demoSlots.forEach((el) => { el.dataset.steMounted = '1'; });
+    if (demoSlots.length > 0) {
+      const entries = [];
+      demoSlots.forEach((container) => {
+        const type = container.dataset.demo;
+        const scene = new THREE.Scene();
+        const w = container.clientWidth || 640;
+        const h = container.clientHeight || 360;
+        const camera = new THREE.PerspectiveCamera(35, w / h, 0.01, 100);
+        camera.position.set(0, 1.35, 3.05);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.45;
+        container.innerHTML = '';
+        container.style.borderStyle = 'solid';
+        container.style.padding = '0';
+        container.appendChild(renderer.domElement);
+
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.35));
+        const key = new THREE.DirectionalLight(0xfff4d6, 2.4); key.position.set(3, 5, 4); scene.add(key);
+        const rim = new THREE.DirectionalLight(0x93c5fd, 1.4); rim.position.set(-4, 2, -3); scene.add(rim);
+        const graze = new THREE.DirectionalLight(0xffffff, 1.65); graze.position.set(4.5, 0.4, 1.2); scene.add(graze);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.enableZoom = true;
+        controls.minDistance = 0.8;
+        controls.maxDistance = 8.0;
+
+        renderer.domElement.addEventListener('wheel', (e) => {
+          if (e.ctrlKey) e.preventDefault();
+        }, { passive: false });
+
+        let piece;
+        if (container.dataset.glb) {
+          piece = new THREE.Group();
+          piece.rotation.z = -Math.PI / 6;
+          scene.add(piece);
+          loadGlbIntoGroup(container.dataset.glb, piece, camera, controls, type);
+        } else {
+          piece = buildPiece(type);
+          scene.add(piece);
+        }
+
+        if (container.dataset.map && (type === 'roues' || type === 'pivots')) {
+          fetch(container.dataset.map)
+            .then((res) => res.ok ? res.json() : null)
+            .then((mapData) => {
+              if (type === 'roues') {
+                const pivot = mapData?.pivots?.['180_195_415_barrel_mesh3475'] || mapData?.section_5_train_pivots?.B_barrel_180;
+                if (pivot && piece.userData.barrelGroup) {
+                  piece.userData.barrelGroup.position.set(pivot.x * 8, pivot.y * 8, pivot.z * 8);
+                }
+              } else if (type === 'pivots') {
+                const pivotKey = container.dataset.pivotKey || '201_centre_wheel_mesh1320';
+                const pivot =
+                  mapData?.pivots?.[pivotKey] ||
+                  mapData?.pivots?.['201_centre_wheel_mesh1320'] ||
+                  mapData?.section_5_train_pivots?.C_centre_wheel_201;
+                const targetPivotGroup = piece.userData.pivotGroup || piece.children?.[0]?.userData?.pivotGroup;
+                if (pivot && targetPivotGroup) {
+                  targetPivotGroup.position.set(pivot.x * 8, pivot.y * 8, pivot.z * 8);
+                }
+              }
+            })
+            .catch(() => {});
+        }
+        entries.push({ type, scene, camera, renderer, controls, piece, container, autoRotate: true });
+      });
+
+      function onResize() {
+        entries.forEach(({ camera, renderer, container }) => {
+          const w = container.clientWidth || 640;
+          const h = container.clientHeight || 360;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        });
+      }
+      window.addEventListener('resize', onResize);
+
       document.querySelectorAll('.slot-toggle-btn[data-toggle-for]').forEach((btn) => {
-        if (btn.dataset.steBound === '1') return;
-        btn.dataset.steBound = '1';
         btn.addEventListener('click', () => {
           const targetType = btn.dataset.toggleFor;
-          const matching = sharedEntries.filter((item) => item.type === targetType);
-          if (!matching.length) return;
-          const nextAuto = !matching[0].autoRotate;
-          matching.forEach((item) => { item.autoRotate = nextAuto; });
-          btn.classList.toggle('is-paused', !nextAuto);
-          btn.textContent = nextAuto ? 'Pause' : 'Auto';
+          const entry = entries.find((item) => item.type === targetType);
+          if (!entry) return;
+          entry.autoRotate = !entry.autoRotate;
+          btn.classList.toggle('is-paused', !entry.autoRotate);
+          btn.textContent = entry.autoRotate ? 'Pause' : 'Auto';
         });
       });
-    }
 
-    function bindBluingHud() {
-      const resetBtn = document.getElementById('bluing-reset-btn');
-      if (resetBtn && !bluingHudBound) {
-        bluingHudBound = true;
-        resetBtn.addEventListener('click', () => { bluingStartMs = performance.now(); });
-      }
-    }
-
-    function startRenderLoop() {
-      if (rafStarted) return;
-      rafStarted = true;
+      let bluingStartMs = performance.now();
       const tempValEl = document.getElementById('bluing-temp-val');
       const phaseLabelEl = document.getElementById('bluing-phase-label');
       const markerEl = document.getElementById('bluing-temp-marker');
       const timerEl = document.getElementById('bluing-timer-val');
       const secHandEl = document.getElementById('chrono-hand-sec');
       const minHandEl = document.getElementById('chrono-hand-min');
+      const resetBtn = document.getElementById('bluing-reset-btn');
+      if (resetBtn && resetBtn.dataset.steBound !== '1') {
+        resetBtn.dataset.steBound = '1';
+        resetBtn.addEventListener('click', () => {
+          bluingStartMs = performance.now();
+        });
+      }
 
       function loop() {
         requestAnimationFrame(loop);
@@ -1100,206 +1213,24 @@
         if (secHandEl) secHandEl.setAttribute('transform', `rotate(${(simTotalSec % 60) * 6} 20 20)`);
         if (minHandEl) minHandEl.setAttribute('transform', `rotate(${(simTotalSec / 60) * 30} 20 20)`);
 
-        sharedEntries.forEach((entry) => {
+        entries.forEach((entry) => {
           if (entry.type === 'vis' && entry.piece.userData.bluingMat) {
             entry.piece.userData.bluingMat.color.copy(temper.color);
             if (entry.piece.userData.slotBluingMat) {
               entry.piece.userData.slotBluingMat.color.copy(temper.color).multiplyScalar(0.58);
             }
           }
-          if (entry.autoRotate) entry.piece.rotation.y += 0.009;
+          if (entry.autoRotate) {
+            entry.piece.rotation.y += 0.009;
+          }
           entry.controls.update();
           entry.renderer.render(entry.scene, entry.camera);
         });
       }
       loop();
     }
-
-    window.__steMountFabricationSlots = function mountFabricationSlots(scopeEl) {
-      const root = scopeEl || document;
-      const slots = [...root.querySelectorAll('.blender-slot-box[data-demo]')].filter((el) => el.dataset.steMounted !== '1');
-      if (!slots.length) { bindToggleButtons(); bindBluingHud(); return; }
-
-      slots.forEach((container) => {
-        container.dataset.steMounted = '1';
-        const type = container.dataset.demo;
-        const scene = new THREE.Scene();
-        const w = container.clientWidth || 640, h = container.clientHeight || 360;
-        const camera = new THREE.PerspectiveCamera(35, w / h, 0.01, 100);
-        camera.position.set(0, 1.35, 3.05);
-
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setSize(w, h);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.45;
-        container.innerHTML = ''; container.style.borderStyle = 'solid'; container.style.padding = '0';
-        container.appendChild(renderer.domElement);
-
-        const pmrem = new THREE.PMREMGenerator(renderer);
-        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-        scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.35));
-        const key = new THREE.DirectionalLight(0xfff4d6, 2.4); key.position.set(3, 5, 4); scene.add(key);
-        const rim = new THREE.DirectionalLight(0x93c5fd, 1.4); rim.position.set(-4, 2, -3); scene.add(rim);
-        const graze = new THREE.DirectionalLight(0xffffff, 1.65); graze.position.set(4.5, 0.4, 1.2); scene.add(graze);
-
-        const controls = new OrbitControls(camera, renderer.domElement);
-        controls.enableDamping = true; controls.enableZoom = true; controls.minDistance = 0.8; controls.maxDistance = 8.0;
-        renderer.domElement.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
-
-        const piece = new THREE.Group();
-        piece.rotation.z = -Math.PI / 6;
-        scene.add(piece);
-
-        if (container.dataset.glb) {
-          loadGlbIntoGroup(container.dataset.glb, piece, camera, controls, type);
-        } else {
-          piece.add(buildPiece(type));
-        }
-
-        if (container.dataset.map && (type === 'roues' || type === 'pivots')) {
-          fetch(container.dataset.map)
-            .then((res) => (res.ok ? res.json() : null))
-            .then((mapData) => {
-              if (type === 'roues') {
-                const pivot = mapData?.pivots?.['180_195_415_barrel_mesh3475'] || mapData?.section_5_train_pivots?.B_barrel_180;
-                if (pivot && piece.userData.barrelGroup) piece.userData.barrelGroup.position.set(pivot.x * 8, pivot.y * 8, pivot.z * 8);
-              } else if (type === 'pivots') {
-                const pivotKey = container.dataset.pivotKey || '201_centre_wheel_mesh1320';
-                const pivot = mapData?.pivots?.[pivotKey] || mapData?.pivots?.['201_centre_wheel_mesh1320'] || mapData?.section_5_train_pivots?.C_centre_wheel_201;
-                const targetPivotGroup = piece.userData.pivotGroup || piece.children?.[0]?.userData?.pivotGroup;
-                if (pivot && targetPivotGroup) targetPivotGroup.position.set(pivot.x * 8, pivot.y * 8, pivot.z * 8);
-              }
-            })
-            .catch(() => {});
-        }
-
-        sharedEntries.push({ type, scene, camera, renderer, controls, piece, container, autoRotate: true });
-      });
-
-      bindToggleButtons();
-      bindBluingHud();
-      startRenderLoop();
-    };
-
-    window.addEventListener('resize', () => {
-      sharedEntries.forEach(({ camera, renderer, container }) => {
-        const w = container.clientWidth || 640, h = container.clientHeight || 360;
-        camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h);
-      });
-    });
-
-    window.__steMountFabricationSlots(document);
-  </script>
-
-  <!-- Motore di lettura continua progressiva se aperto direttamente da 006B (carica 006C -> 006D) -->
-  <script>
-    (function () {
-      const PARTS = [
-        { file: '_006C-Fhasses_Fabrication.html', index: 2, label: 'Décorations de Surface' },
-        { file: '_006D-Fhasses_Fabrication.html', index: 3, label: 'Synthèse & UV-LIGA' }
-      ];
-
-      const contentArea = document.getElementById('course-content-area');
-      const sentinel = document.getElementById('continuous-stream-sentinel');
-      let nextIndex = 0;
-      let isLoading = false;
-
-      function setActivePartUi(partIndex) {
-        document.querySelectorAll('.arch-btn[data-jump-part], .floating-mini-nav .mini-nav-btn[data-jump-part]').forEach((el) => {
-          const idx = Number(el.getAttribute('data-jump-part'));
-          const active = idx === partIndex;
-          el.classList.toggle('is-active', active);
-          if (el.classList.contains('arch-btn')) {
-            if (active) el.setAttribute('aria-current', 'page');
-            else el.removeAttribute('aria-current');
-          }
-        });
-      }
-
-      async function loadNextPart() {
-        if (isLoading || nextIndex >= PARTS.length || !contentArea) return false;
-        isLoading = true;
-        const part = PARTS[nextIndex];
-
-        try {
-          const res = await fetch(part.file, { cache: 'no-cache' });
-          if (!res.ok) { nextIndex = PARTS.length; isLoading = false; return false; }
-          const html = await res.text();
-          const doc = new DOMParser().parseFromString(html, 'text/html');
-          const incoming = doc.querySelector('#course-content-area') || doc.querySelector('.handwritten-body');
-          if (!incoming) { nextIndex++; isLoading = false; return false; }
-
-          const dupArch = incoming.querySelector('.arch-popup-box');
-          if (dupArch) dupArch.remove();
-
-          const sectionWrap = document.createElement('section');
-          sectionWrap.className = 'continuous-chapter-part';
-          sectionWrap.setAttribute('data-part-index', String(part.index));
-          sectionWrap.setAttribute('data-source-file', part.file);
-
-          const divider = document.createElement('div');
-          divider.className = 'continuous-chapter-divider';
-          divider.id = 'part-006-' + (part.index === 2 ? 'c' : 'd');
-          sectionWrap.appendChild(divider);
-
-          const heading = document.createElement('h2');
-          heading.textContent = part.label;
-          sectionWrap.appendChild(heading);
-
-          while (incoming.firstChild) sectionWrap.appendChild(incoming.firstChild);
-
-          contentArea.appendChild(sectionWrap);
-          if (typeof window.__steMountFabricationSlots === 'function') {
-            window.__steMountFabricationSlots(sectionWrap);
-          }
-
-          nextIndex++;
-          isLoading = false;
-          return true;
-        } catch (err) {
-          console.info('Lecture continue 006B en attente de serveur HTTP :', err);
-          isLoading = false;
-          return false;
-        }
-      }
-
-      window.__steLoadUpToPart = async function (targetPartIndex) {
-        if (targetPartIndex <= 1) return;
-        while (nextIndex < PARTS.length && PARTS[nextIndex].index <= targetPartIndex) {
-          const ok = await loadNextPart();
-          if (!ok) break;
-        }
-      };
-
-      if ('IntersectionObserver' in window && sentinel) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => { if (entry.isIntersecting) loadNextPart(); });
-        }, { rootMargin: '500px 0px' });
-        observer.observe(sentinel);
-      }
-
-      document.addEventListener('click', async function (ev) {
-        const link = ev.target.closest('a[data-jump-part]');
-        if (!link) return;
-        const partIdx = Number(link.getAttribute('data-jump-part') || 1);
-        ev.preventDefault();
-        setActivePartUi(partIdx);
-
-        if (partIdx === 1) {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          return;
-        }
-
-        await window.__steLoadUpToPart(partIdx);
-        const target = contentArea.querySelector(`.continuous-chapter-part[data-part-index="${partIdx}"]`);
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        else window.location.href = link.getAttribute('href');
-      });
-    })();
   </script>
 
   <script src="../_ricerca.js"></script>
   <script src="../script.js"></script>
-</body>
 </html>

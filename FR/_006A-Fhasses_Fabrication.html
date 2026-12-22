@@ -159,6 +159,7 @@
     html[data-theme="light"] .dropdown-content a { color: #1a365d; border-bottom-color: #eee; }
     html[data-theme="light"] .dropdown-content a:hover { background-color: #e2e6ea; color: #d9534f; }
 
+    /* Griglia tastoni popup cliccabili per l'architettura del modulo */
     .arch-popup-box {
       background: #131c2e;
       border: 1px solid #263652;
@@ -246,49 +247,14 @@
       border-bottom: 1px solid rgba(212, 175, 55, 0.35);
       padding-bottom: 5px;
     }
-    .tech-doc-box h4 { color: #f3c64f; margin: 14px 0 6px 0; font-size: 0.98em; }
     html[data-theme="light"] .tech-doc-box {
       background: #f8f9fa;
       border-color: #e2e8f0;
       border-left-color: #b8860b;
       color: #2c3e50;
     }
-    html[data-theme="light"] .tech-doc-box h3, html[data-theme="light"] .tech-doc-box h4 {
+    html[data-theme="light"] .tech-doc-box h3 {
       color: #1a365d;
-    }
-
-    .tech-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 18px 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      font-size: 0.9rem;
-    }
-    .tech-table th, .tech-table td {
-      border: 1px solid #263652;
-      padding: 10px 12px;
-      text-align: left;
-      vertical-align: top;
-      color: #e2e8f0;
-    }
-    .tech-table th {
-      background-color: #19253c;
-      color: #ffd43b;
-      font-weight: 700;
-    }
-    .tech-table tr:nth-child(even) td {
-      background-color: #131c2e;
-    }
-    html[data-theme="light"] .tech-table th {
-      background-color: #1a365d;
-      color: #ffffff;
-    }
-    html[data-theme="light"] .tech-table td {
-      color: #1e293b;
-      border-color: #d5dfec;
-    }
-    html[data-theme="light"] .tech-table tr:nth-child(even) td {
-      background-color: #f8fafc;
     }
 
     .macro-photo-card {
@@ -499,23 +465,7 @@
       box-sizing: border-box;
     }
 
-    .continuous-chapter-divider {
-      margin: 42px 0 26px 0;
-      padding-top: 22px;
-      border-top: 2px solid #d4af37;
-    }
-    .continuous-status-note {
-      margin: 18px 0;
-      padding: 12px 16px;
-      border-radius: 8px;
-      background: #131c2e;
-      border: 1px solid #263652;
-      color: #cbd5e1;
-      font-size: 0.88rem;
-      text-align: center;
-    }
-
-    /* Menu flottant à scomparsa in basso a droite */
+    /* Menu flottant à scomparsa in basso a destra */
     .floating-mini-nav {
       position: fixed;
       right: 16px;
@@ -642,10 +592,10 @@
       <div class="arch-popup-box">
         <div class="arch-popup-title">📑 Architecture du Module</div>
         <div class="arch-btn-grid">
-          <a href="_006A-Fhasses_Fabrication.html" data-jump-part="0" class="arch-btn is-active" aria-current="page">Ponts &amp; Anglage</a>
-          <a href="_006B-Fhasses_Fabrication.html" data-jump-part="1" class="arch-btn">Mobiles &amp; Pivots</a>
-          <a href="_006C-Fhasses_Fabrication.html" data-jump-part="2" class="arch-btn">Décorations de Surface</a>
-          <a href="_006D-Fhasses_Fabrication.html" data-jump-part="3" class="arch-btn">Synthèse &amp; UV-LIGA</a>
+          <a href="_006A-Fhasses_Fabrication.html" class="arch-btn is-active" aria-current="page">Ponts &amp; Anglage</a>
+          <a href="_006B-Fhasses_Fabrication.html" class="arch-btn">Mobiles &amp; Pivots</a>
+          <a href="_006C-Fhasses_Fabrication.html" class="arch-btn">Décorations de Surface</a>
+          <a href="_006D-Fhasses_Fabrication.html" class="arch-btn">Synthèse &amp; UV-LIGA</a>
         </div>
       </div>
 
@@ -653,6 +603,7 @@
         Dans l'<strong>usinage horloger suisse</strong>, la terminaison d'un calibre distingue clairement deux logiques complémentaires : la <strong>finition fonctionnelle</strong> — qui élimine les bavures, sécurise les jeux de fonctionnement et prépare les surfaces aux traitements galvaniques — et la <strong>finition / décoration esthétique</strong>, conçue pour contrôler les réflexions lumineuses sur chaque composant du mouvement.
       </p>
 
+      <!-- Comparaison en vedette : Pont brut vs Pont fini (Côtes de Genève & Anglage) -->
       <div class="macro-photo-card">
         <div class="macro-photo-top">
           <div class="macro-photo-title">Du Pont Brut à la Terminaison Haute Horlogerie</div>
@@ -682,7 +633,7 @@
           </div>
         </div>
         <div class="macro-photo-caption">
-          <strong>Synthèse d'atelier :</strong> la valeur objective de la haute horlogerie ne tient pas seulement à la complexité, mais à la maîtrise des finitions : <em>adoucissage</em> (cabron, pierres Degussit, limes adaptées), <em>anglage</em> (coins rentrants/sortants et <em>berçage</em> maîtrisé) et <em>poli noir</em> (planéité absolue, plaque de zinc pour l'acier ; l'Arcap et le maillechort nécessitant des supports adaptés comme l'oxyde d'alumine). L'ouverture centrale est ensuite prête pour la finition des <strong>perçages / moulures</strong> en fin de page.
+          <strong>Synthèse d'atelier:</strong> la valeur objective de la haute horlogerie ne tient pas seulement à la complexité, mais à la maîtrise des finitions : <em>adoucissage</em> (cabron, pierres Degussit, limes adaptées), <em>anglage</em> (coins rentrants/sortants et <em>berçage</em> maîtrisé) et <em>poli noir</em> (planéité absolue, plaque de zinc pour l'acier ; l'Arcap et le maillechort nécessitant des supports adaptés comme l'oxyde d'alumine). L'ouverture centrale est ensuite prête pour la finition des <strong>perçages / moulures</strong> en fin de page.
         </div>
       </div>
 
@@ -816,6 +767,7 @@
     </div>
   </div>
 
+
   <div id="continuous-stream-sentinel" aria-hidden="true" style="height: 1px; width: 100%;"></div>
 
   <!-- Menu flottant à scomparsa en bas à droite -->
@@ -823,17 +775,17 @@
     <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Réduire / Afficher le menu">▶</button>
     <div class="mini-nav-panel" id="mini-nav-panel">
       <a href="index.html" class="mini-nav-btn home-btn">🏠 Accueil</a>
-      <a href="_006A-Fhasses_Fabrication.html" data-jump-part="0" class="mini-nav-btn is-active">Ponts &amp; Anglage</a>
-      <a href="_006B-Fhasses_Fabrication.html" data-jump-part="1" class="mini-nav-btn">Mobiles &amp; Pivots</a>
-      <a href="_006C-Fhasses_Fabrication.html" data-jump-part="2" class="mini-nav-btn">Décorations de Surface</a>
-      <a href="_006D-Fhasses_Fabrication.html" data-jump-part="3" class="mini-nav-btn">Synthèse &amp; UV-LIGA</a>
+      <a href="_006A-Fhasses_Fabrication.html" class="mini-nav-btn is-active">Ponts &amp; Anglage</a>
+      <a href="_006B-Fhasses_Fabrication.html" class="mini-nav-btn">Mobiles &amp; Pivots</a>
+      <a href="_006C-Fhasses_Fabrication.html" class="mini-nav-btn">Décorations de Surface</a>
+      <a href="_006D-Fhasses_Fabrication.html" class="mini-nav-btn">Synthèse &amp; UV-LIGA</a>
       <div class="mini-nav-sep"></div>
       <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Haut</button>
     </div>
   </nav>
 
   <div class="btn-nav-row" style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #b0c4de; display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end;">
-    <a href="_006B-Fhasses_Fabrication.html" data-jump-part="1" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Suite : Mobiles &amp; Pivots ➔</a>
+    <a href="_006B-Fhasses_Fabrication.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Suite : Mobiles &amp; Pivots ➔</a>
   </div>
 
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
@@ -954,18 +906,12 @@
     })();
   </script>
 
-  <!-- Moteur 3D unifié et idempotent (006A + 006B + 006C) -->
+  <!-- Moteur 3D (flancs, polinoir, percages) -->
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-
-    const gltfLoader = new GLTFLoader();
-    const sharedEntries = [];
-    let rafStarted = false;
-    let bluingStartMs = performance.now();
-    let bluingHudBound = false;
 
     function makeCanvasTex(size, drawFn) {
       const c = document.createElement('canvas');
@@ -997,18 +943,6 @@
             ctx.fillStyle = g; ctx.fill();
             ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1; ctx.stroke();
           }
-        }
-      });
-    }
-
-    function texColimaconnage() {
-      return makeCanvasTex(512, (ctx, s) => {
-        const cx = s / 2, cy = s / 2;
-        ctx.fillStyle = '#d0d5dd'; ctx.fillRect(0, 0, s, s);
-        for (let r = 8; r < s * 0.55; r += 4.5) {
-          ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
-          ctx.strokeStyle = (Math.floor(r) % 2 === 0) ? '#f1f5f9' : '#8f9aa8';
-          ctx.lineWidth = 2.1; ctx.stroke();
         }
       });
     }
@@ -1091,405 +1025,128 @@
       return mat;
     }
 
-    function temperColorForCelsius(t) {
-      const stops = [
-        { temp: 20,  hex: 0xeaf0f6, label: 'Acier poli (brut)' },
-        { temp: 180, hex: 0xe4e8ee, label: 'Préchauffage' },
-        { temp: 220, hex: 0xf2de9b, label: 'Jaune paille' },
-        { temp: 240, hex: 0xe0ac42, label: 'Jaune brun' },
-        { temp: 260, hex: 0xb85e26, label: 'Brun / Pourpre' },
-        { temp: 275, hex: 0x7c3aed, label: 'Violet' },
-        { temp: 295, hex: 0x2563eb, label: 'Bleu roi idéal (~295 °C)' }
-      ];
-      const clamped = Math.max(20, Math.min(295, t));
-      let c = new THREE.Color(stops[0].hex);
-      let label = stops[0].label;
-      for (let i = 0; i < stops.length - 1; i++) {
-        const a = stops[i], b = stops[i + 1];
-        if (clamped >= a.temp && clamped <= b.temp) {
-          const f = (clamped - a.temp) / (b.temp - a.temp);
-          c = new THREE.Color(a.hex).lerp(new THREE.Color(b.hex), f);
-          label = f < 0.5 ? a.label : b.label;
-          break;
-        }
-      }
-      return { color: c, label };
-    }
-
     function buildPiece(type) {
       const g = new THREE.Group();
-      const steel = new THREE.MeshStandardMaterial({ color: 0xd9dee6, metalness: 0.92, roughness: 0.22 });
-      const gold = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.9, roughness: 0.24 });
 
       if (type === 'polinoir') {
         const diskGeo = new THREE.CylinderGeometry(1.08, 1.08, 0.14, 128);
         const mirrorSteel = new THREE.MeshPhysicalMaterial({
-          color: 0xe2e8f0, metalness: 1.0, roughness: 0.008,
-          clearcoat: 1.0, clearcoatRoughness: 0.005, envMapIntensity: 1.5
+          color: 0xe2e8f0,
+          metalness: 1.0,
+          roughness: 0.008,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.005,
+          envMapIntensity: 1.5
         });
         g.add(new THREE.Mesh(diskGeo, mirrorSteel));
       } else if (type === 'percages') {
         const pLoader = new THREE.TextureLoader();
-        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.16, 128), buildPerlagePhysicalMaterial(pLoader, texPerlage)));
-      } else if (type === 'perlage') {
-        const pLoader = new THREE.TextureLoader();
-        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.2, 128), buildPerlagePhysicalMaterial(pLoader, texPerlage)));
-      } else if (type === 'soleillage') {
-        const sLoader = new THREE.TextureLoader();
-        const sTex = sLoader.load('../brushed_gears.jpg', undefined, undefined, () => {});
-        sTex.wrapS = THREE.ClampToEdgeWrapping;
-        sTex.wrapT = THREE.ClampToEdgeWrapping;
-        sTex.anisotropy = 8;
-        const drumMat = new THREE.MeshPhysicalMaterial({
-          color: 0xe2e8f0, map: sTex, bumpMap: sTex, bumpScale: 0.004,
-          metalness: 0.93, roughness: 0.28, clearcoat: 0.18, clearcoatRoughness: 0.22, envMapIntensity: 1.35
-        });
-        const fakeBarrel = new THREE.Group();
-        const r = 1.08, h = 0.24;
-        fakeBarrel.add(new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), drumMat));
-        const toothGeo = new THREE.BoxGeometry(0.045, h * 0.72, 0.035);
-        for (let i = 0; i < 48; i++) {
-          const a = (i / 48) * Math.PI * 2;
-          const t = new THREE.Mesh(toothGeo, steel);
-          t.position.set(Math.cos(a) * (r + 0.015), 0, Math.sin(a) * (r + 0.015));
-          t.rotation.y = -a;
-          fakeBarrel.add(t);
-        }
-        fakeBarrel.add(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, h + 0.28, 32), steel));
-        g.add(fakeBarrel);
-      } else if (type === 'colimaconnage') {
-        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.2, 64), new THREE.MeshStandardMaterial({ map: texColimaconnage(), metalness: 0.9, roughness: 0.25 })));
-      } else if (type === 'traittire') {
-        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.12, 0.22, 8), new THREE.MeshStandardMaterial({ map: texTraitTire(), metalness: 0.88, roughness: 0.3 })));
-      } else if (type === 'vis') {
-        const blued = new THREE.MeshPhysicalMaterial({
-          color: 0xeaf0f6, metalness: 0.93, roughness: 0.16,
-          clearcoat: 0.85, clearcoatRoughness: 0.09, envMapIntensity: 1.95
-        });
-        const slotBlued = new THREE.MeshPhysicalMaterial({
-          color: 0x5c7296, metalness: 0.88, roughness: 0.34,
-          clearcoat: 0.35, clearcoatRoughness: 0.28, envMapIntensity: 0.35
-        });
-        const screwGroup = new THREE.Group();
-        const headRadius = 0.34, headHeight = 0.14, slotHalfW = 0.052, slotDepth = 0.074, headCenterY = 0.45;
-        const baseH = Math.max(0.03, headHeight - slotDepth);
-        const slotStartY = headCenterY - headHeight / 2 + baseH;
-        const baseCyl = new THREE.Mesh(new THREE.CylinderGeometry(headRadius, headRadius, baseH, 80), blued);
-        baseCyl.position.y = headCenterY - headHeight / 2 + baseH / 2;
-        screwGroup.add(baseCyl);
-        const buildHalfHeadGeo = (dir) => {
-          const segs = 56, shape = new THREE.Shape();
-          for (let i = 0; i <= segs; i++) {
-            const a = (i / segs) * Math.PI;
-            const x = Math.cos(a) * headRadius * dir, y = Math.sin(a) * headRadius;
-            if (i === 0) shape.moveTo(x, y); else shape.lineTo(x, y);
-          }
-          shape.closePath();
-          const geo = new THREE.ExtrudeGeometry(shape, { depth: slotDepth, bevelEnabled: false, curveSegments: 1 });
-          geo.rotateX(-Math.PI / 2);
-          return geo;
-        };
-        const halfGeo = buildHalfHeadGeo(1);
-        const halfA = new THREE.Mesh(halfGeo, blued); halfA.position.set(0, slotStartY, slotHalfW); screwGroup.add(halfA);
-        const halfB = new THREE.Mesh(halfGeo, blued); halfB.rotation.y = Math.PI; halfB.position.set(0, slotStartY, -slotHalfW); screwGroup.add(halfB);
-        const chordLen = Math.sqrt(Math.max(0.001, headRadius * headRadius - slotHalfW * slotHalfW)) * 2;
-        const slotFloor = new THREE.Mesh(new THREE.BoxGeometry(chordLen, 0.012, slotHalfW * 2), slotBlued);
-        slotFloor.position.set(0, slotStartY + 0.004, 0); screwGroup.add(slotFloor);
-        const wallGeo = new THREE.BoxGeometry(chordLen, slotDepth, 0.01);
-        const wallA = new THREE.Mesh(wallGeo, slotBlued); wallA.position.set(0, slotStartY + slotDepth / 2, slotHalfW * 0.96); screwGroup.add(wallA);
-        const wallB = new THREE.Mesh(wallGeo, slotBlued); wallB.position.set(0, slotStartY + slotDepth / 2, -slotHalfW * 0.96); screwGroup.add(wallB);
-        const turns = 26, threadHeight = 1.04;
-        const threadGeo = new THREE.CylinderGeometry(0.155, 0.145, threadHeight, 72, turns * 5, true);
-        const pos = threadGeo.attributes.position;
-        for (let i = 0; i < pos.count; i++) {
-          const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
-          const angle = Math.atan2(z, x);
-          const normY = (y + threadHeight / 2) / threadHeight;
-          const phase = (normY * turns + angle / (Math.PI * 2)) * Math.PI * 2;
-          const ridge = Math.pow(Math.max(0, Math.cos(phase)), 4.5) * 0.028;
-          const r = Math.hypot(x, z) || 1;
-          pos.setX(i, x * ((r + ridge) / r));
-          pos.setZ(i, z * ((r + ridge) / r));
-        }
-        threadGeo.computeVertexNormals();
-        const threads = new THREE.Mesh(threadGeo, blued); threads.position.y = -0.10; screwGroup.add(threads);
-        const core = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 1.02, 48), slotBlued); core.position.y = -0.10; screwGroup.add(core);
-        const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.088, 0.085, 40), blued); tip.position.y = -0.65; screwGroup.add(tip);
-        screwGroup.scale.setScalar(0.84);
-        g.add(screwGroup);
-        g.userData.bluingMat = blued;
-        g.userData.slotBluingMat = slotBlued;
-        return g;
-      } else if (type === 'pivots') {
-        const staff = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 1.6, 32), steel); g.add(staff);
-        const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.45, 24), steel); p1.position.y = 0.95; g.add(p1);
-        const p2 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.45, 24), steel); p2.position.y = -0.95; g.add(p2);
-        const seat = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.14, 32), gold); seat.position.y = 0.15; g.add(seat);
-      } else if (type === 'goupilles') {
-        const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.75, 24), steel); cyl.position.x = -0.4; g.add(cyl);
-        const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.16, 1.75, 24), steel); cone.position.x = 0.4; g.add(cone);
-      } else {
-        g.add(new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.36, 0.72), new THREE.MeshStandardMaterial({ map: texTraitTire(), metalness: 0.88, roughness: 0.34 })));
+        const pMat = buildPerlagePhysicalMaterial(pLoader, texPerlage);
+        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.16, 128), pMat));
+      } else { // flancs fallback
+        const m = new THREE.MeshStandardMaterial({ map: texTraitTire(), metalness: 0.88, roughness: 0.34 });
+        g.add(new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.36, 0.72), m));
       }
 
       g.rotation.z = -Math.PI / 6;
       return g;
     }
 
+    const gltfLoader = new GLTFLoader();
+
     function loadFlancsGlb(url, targetGroup, camera, controls) {
       const satinTex = texTraitTire();
       satinTex.repeat.set(3, 3);
+
       const rubyMat = new THREE.MeshPhysicalMaterial({
-        color: 0xd90429, emissive: 0x4a0412, emissiveIntensity: 0.35,
-        metalness: 0.1, roughness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.04, reflectivity: 0.95, side: THREE.DoubleSide
+        color: 0xd90429,
+        emissive: 0x4a0412,
+        emissiveIntensity: 0.35,
+        metalness: 0.1,
+        roughness: 0.08,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.04,
+        reflectivity: 0.95,
+        side: THREE.DoubleSide
       });
+
       const rubyMeshNames = [
-        '105M Barrel bridge-1__Imported1', '110 Train wheel bridge-1__Imported1',
-        '110 Train wheel bridge-1__Imported3', '110 Train wheel bridge-1__Imported4',
-        'mesh4494_mesh', 'mesh1953_mesh', 'mesh1963_mesh', 'mesh1973_mesh'
+        '105M Barrel bridge-1__Imported1',
+        '110 Train wheel bridge-1__Imported1',
+        '110 Train wheel bridge-1__Imported3',
+        '110 Train wheel bridge-1__Imported4',
+        'mesh4494_mesh',
+        'mesh1953_mesh',
+        'mesh1963_mesh',
+        'mesh1973_mesh'
       ];
-      gltfLoader.load(url, (gltf) => {
-        const model = gltf.scene;
-        model.traverse((child) => {
-          if (child.isMesh && child.material) {
-            const name = (child.name || '') + ' ' + (child.parent ? child.parent.name : '');
-            const matName = (child.material.name || '').toLowerCase();
-            const nameLower = name.toLowerCase();
-            const isRuby = matName.includes('rubin') || matName.includes('ruby') ||
-              nameLower.includes('rubin') || nameLower.includes('ruby') ||
-              nameLower.includes('jewel') || nameLower.includes('pierre') ||
-              rubyMeshNames.some((n) => name.includes(n));
-            if (isRuby) {
-              child.material = rubyMat;
-            } else {
-              child.material = child.material.clone();
-              if (!child.material.bumpMap) { child.material.bumpMap = satinTex; child.material.bumpScale = 0.006; }
-              child.material.roughness = Math.min(0.45, Math.max(0.28, child.material.roughness || 0.36));
-              child.material.metalness = 0.92;
-              child.material.envMapIntensity = 1.25;
-              child.material.needsUpdate = true;
-            }
-          }
-        });
-        const box = new THREE.Box3().setFromObject(model);
-        const size = box.getSize(new THREE.Vector3());
-        const center = box.getCenter(new THREE.Vector3());
-        const scale = 2.15 / (Math.max(size.x, size.y, size.z) || 1);
-        model.scale.setScalar(scale);
-        model.position.sub(center.multiplyScalar(scale));
-        targetGroup.add(model);
-        camera.near = 0.005; camera.far = 200; camera.position.set(1.55, 0.42, 1.85);
-        camera.updateProjectionMatrix();
-        controls.minDistance = 0.5; controls.maxDistance = 8.0; controls.target.set(0, 0, 0); controls.update();
-      }, undefined, () => targetGroup.add(buildPiece('flancs')));
-    }
 
-    function loadGlbIntoGroup(url, targetGroup, camera, controls, slotType) {
-      if (slotType === 'vis') {
-        const procVis = buildPiece('vis');
-        procVis.rotation.z = 0;
-        if (procVis.userData.slotBluingMat) {
-          Object.assign(procVis.userData.slotBluingMat, {
-            metalness: 0.94, roughness: 0.19, clearcoat: 0.78, clearcoatRoughness: 0.11, envMapIntensity: 1.35
-          });
-        }
-        targetGroup.add(procVis);
-        targetGroup.userData.bluingMat = procVis.userData.bluingMat;
-        targetGroup.userData.slotBluingMat = procVis.userData.slotBluingMat;
-        camera.near = 0.005; camera.far = 200; camera.position.set(1.35, 1.15, 2.65);
-        camera.updateProjectionMatrix();
-        controls.minDistance = 0.5; controls.maxDistance = 8.0; controls.target.set(0, 0, 0); controls.update();
-        return;
-      }
+      gltfLoader.load(
+        url,
+        (gltf) => {
+          const model = gltf.scene;
+          model.traverse((child) => {
+            if (child.isMesh && child.material) {
+              const name = (child.name || '') + ' ' + (child.parent ? child.parent.name : '');
+              const matName = child.material.name || '';
+              const nameLower = name.toLowerCase();
+              const isRuby =
+                matName.toLowerCase().includes('rubin') ||
+                matName.toLowerCase().includes('ruby') ||
+                nameLower.includes('rubin') ||
+                nameLower.includes('ruby') ||
+                nameLower.includes('jewel') ||
+                nameLower.includes('pierre') ||
+                rubyMeshNames.some((n) => name.includes(n));
 
-      if (slotType === 'pivots') {
-        gltfLoader.load(url, (gltf) => {
-          const pivotSteelMat = new THREE.MeshPhysicalMaterial({ color: 0xd8dee6, metalness: 0.96, roughness: 0.18, clearcoat: 0.3, envMapIntensity: 1.4 });
-          const pivotBrassMat = new THREE.MeshPhysicalMaterial({ color: 0xdec474, metalness: 0.93, roughness: 0.34, envMapIntensity: 1.2 });
-          const matchedPivotNodes = [];
-          gltf.scene.traverse((child) => {
-            if (child.isMesh) {
-              const name = ((child.name || '') + ' ' + (child.parent ? child.parent.name : '')).toLowerCase();
-              const isExcluded = name.includes('bridge') || name.includes('pont') || name.includes('screw') || name.includes('vis') || name.includes('click') || name.includes('cliquet');
-              if ((name.includes('201') || name.includes('centre') || name.includes('center')) && !isExcluded) matchedPivotNodes.push(child);
-            }
-          });
-          if (!matchedPivotNodes.length) {
-            const fallback = buildPiece('pivots'); fallback.rotation.z = 0;
-            targetGroup.add(fallback); targetGroup.userData.pivotGroup = fallback;
-            camera.position.set(0, 0.35, 1.45); camera.updateProjectionMatrix(); controls.target.set(0, 0, 0); controls.update();
-            return;
-          }
-          const wheelGroup = new THREE.Group();
-          matchedPivotNodes.forEach((n) => {
-            const clone = n.clone();
-            clone.updateMatrixWorld(true);
-            const size = new THREE.Box3().setFromObject(clone).getSize(new THREE.Vector3());
-            clone.traverse((sub) => {
-              if (sub.isMesh) {
-                const subName = ((sub.name || '') + ' ' + (sub.parent ? sub.parent.name : '')).toLowerCase();
-                const looksLikePivot = subName.includes('pinion') || subName.includes('pignon') || subName.includes('arbor') || subName.includes('arbre') || subName.includes('pivot') || subName.includes('axe') || subName.includes('staff') || (Math.max(size.x, size.z) > 0 && size.y / Math.max(size.x, size.z) > 1.35);
-                sub.material = looksLikePivot ? pivotSteelMat : pivotBrassMat;
+              if (isRuby) {
+                child.material = rubyMat;
+              } else {
+                child.material = child.material.clone();
+                if (!child.material.bumpMap) {
+                  child.material.bumpMap = satinTex;
+                  child.material.bumpScale = 0.006;
+                }
+                child.material.roughness = Math.min(0.45, Math.max(0.28, child.material.roughness || 0.36));
+                child.material.metalness = 0.92;
+                child.material.envMapIntensity = 1.25;
+                child.material.needsUpdate = true;
               }
-            });
-            wheelGroup.add(clone);
+            }
           });
-          const box = new THREE.Box3().setFromObject(wheelGroup);
+
+          const box = new THREE.Box3().setFromObject(model);
           const size = box.getSize(new THREE.Vector3());
           const center = box.getCenter(new THREE.Vector3());
-          const scale = 1.65 / (Math.max(size.x, size.y, size.z) || 1);
-          wheelGroup.scale.setScalar(scale);
-          wheelGroup.position.sub(center.multiplyScalar(scale));
-          targetGroup.add(wheelGroup); targetGroup.userData.pivotGroup = wheelGroup;
-          camera.near = 0.005; camera.far = 200; camera.position.set(0, 0.35, 1.45);
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+          const scale = 2.15 / maxDim;
+
+          model.scale.setScalar(scale);
+          model.position.sub(center.multiplyScalar(scale));
+          targetGroup.add(model);
+
+          camera.near = 0.005;
+          camera.far = 200;
+          camera.position.set(1.55, 0.42, 1.85);
           camera.updateProjectionMatrix();
-          controls.minDistance = 0.25; controls.maxDistance = 8.0; controls.target.set(0, 0, 0); controls.update();
-        }, undefined, () => {
-          const fallback = buildPiece('pivots'); fallback.rotation.z = 0;
-          targetGroup.add(fallback); targetGroup.userData.pivotGroup = fallback;
-        });
-        return;
-      }
-
-      const texLoader = new THREE.TextureLoader();
-      gltfLoader.load(url, (gltf) => {
-        const model = gltf.scene;
-        const brassRadialTex = texLoader.load('../brushed_gears_yellow.jpg', undefined, undefined, () => {});
-        brassRadialTex.wrapS = THREE.ClampToEdgeWrapping; brassRadialTex.wrapT = THREE.ClampToEdgeWrapping; brassRadialTex.center.set(0.5, 0.5); brassRadialTex.anisotropy = 8;
-        const brassAnisoMap = makeCanvasTex(512, (ctx, s) => {
-          const cx = s / 2, cy = s / 2, r = s * 0.52;
-          ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, s, s);
-          for (let i = 0; i < 128; i++) {
-            const a0 = (i / 128) * Math.PI * 2, a1 = ((i + 1) / 128) * Math.PI * 2;
-            const shade = Math.floor(128 + 26 * Math.sin(a0 * 2));
-            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a0, a1); ctx.closePath();
-            ctx.fillStyle = `rgb(${shade},${shade},${shade})`; ctx.fill();
-          }
-        });
-        brassAnisoMap.wrapS = THREE.ClampToEdgeWrapping; brassAnisoMap.wrapT = THREE.ClampToEdgeWrapping;
-        const brassCerclageMat = new THREE.MeshPhysicalMaterial({
-          color: 0xdec474, map: brassRadialTex, bumpMap: brassRadialTex, bumpScale: 0.0025,
-          roughness: 0.38, metalness: 0.93, anisotropy: 0.18, anisotropyRotation: 0.0, anisotropyMap: brassAnisoMap,
-          clearcoat: 0.08, clearcoatRoughness: 0.32, envMapIntensity: 1.1
-        });
-        const pinionSteelMat = new THREE.MeshPhysicalMaterial({ color: 0xd8dee6, metalness: 0.96, roughness: 0.18, clearcoat: 0.3, envMapIntensity: 1.4 });
-        const matchedWheelNodes = [];
-        model.traverse((child) => {
-          if (child.isMesh && child.material) {
-            const nameLower = ((child.name || '') + ' ' + (child.parent ? child.parent.name : '')).toLowerCase();
-            const isBridge = nameLower.includes('bridge') || nameLower.includes('pont') || nameLower.includes('105') || nameLower.includes('screw') || nameLower.includes('vis') || nameLower.includes('5415') || nameLower.includes('5105') || nameLower.includes('click') || nameLower.includes('cliquet');
-            const isBarrel = nameLower.includes('barrel') || nameLower.includes('barillet') || nameLower.includes('180') || nameLower.includes('195') || nameLower.includes('3475');
-            if (isBarrel && !isBridge) matchedWheelNodes.push(child);
-          }
-        });
-        if (matchedWheelNodes.length) {
-          const wheelGroup = new THREE.Group();
-          matchedWheelNodes.forEach((n) => {
-            const clone = n.clone();
-            clone.traverse((sub) => {
-              if (sub.isMesh) {
-                const fullName = ((sub.name || '') + ' ' + (sub.parent ? sub.parent.name : '')).toLowerCase();
-                const isSteel = fullName.includes('arbor') || fullName.includes('arbre') || fullName.includes('pinion') || fullName.includes('pignon') || fullName.includes('195') || fullName.includes('square') || fullName.includes('carre');
-                sub.material = isSteel ? pinionSteelMat : brassCerclageMat;
-              }
-            });
-            wheelGroup.add(clone);
-          });
-          model.clear(); model.add(wheelGroup);
-        } else {
-          model.clear(); model.add(buildPiece('roues'));
+          controls.minDistance = 0.5;
+          controls.maxDistance = 8.0;
+          controls.target.set(0, 0, 0);
+          controls.update();
+        },
+        undefined,
+        (err) => {
+          console.error('Flancs GLB load error:', url, err);
+          targetGroup.add(buildPiece('flancs'));
         }
-        const box = new THREE.Box3().setFromObject(model);
-        const size = box.getSize(new THREE.Vector3());
-        const center = box.getCenter(new THREE.Vector3());
-        const scale = 2.15 / (Math.max(size.x, size.y, size.z) || 1);
-        model.scale.setScalar(scale); model.position.sub(center.multiplyScalar(scale));
-        targetGroup.add(model);
-        camera.near = 0.005; camera.far = 200; camera.position.set(0.0, 1.55, 2.85);
-        camera.updateProjectionMatrix();
-        controls.minDistance = 0.5; controls.maxDistance = 8.0; controls.target.set(0, 0, 0); controls.update();
-      }, undefined, () => targetGroup.add(buildPiece('roues')));
+      );
     }
 
-    function bindToggleButtons() {
-      document.querySelectorAll('.slot-toggle-btn[data-toggle-for]').forEach((btn) => {
-        if (btn.dataset.steBound === '1') return;
-        btn.dataset.steBound = '1';
-        btn.addEventListener('click', () => {
-          const targetType = btn.dataset.toggleFor;
-          const matching = sharedEntries.filter((item) => item.type === targetType);
-          if (!matching.length) return;
-          const nextAuto = !matching[0].autoRotate;
-          matching.forEach((item) => { item.autoRotate = nextAuto; });
-          btn.classList.toggle('is-paused', !nextAuto);
-          btn.textContent = nextAuto ? 'Pause' : 'Auto';
-        });
-      });
-    }
-
-    function bindBluingHud() {
-      const resetBtn = document.getElementById('bluing-reset-btn');
-      if (resetBtn && !bluingHudBound) {
-        bluingHudBound = true;
-        resetBtn.addEventListener('click', () => {
-          bluingStartMs = performance.now();
-        });
-      }
-    }
-
-    function startRenderLoop() {
-      if (rafStarted) return;
-      rafStarted = true;
-      const tempValEl = document.getElementById('bluing-temp-val');
-      const phaseLabelEl = document.getElementById('bluing-phase-label');
-      const markerEl = document.getElementById('bluing-temp-marker');
-      const timerEl = document.getElementById('bluing-timer-val');
-      const secHandEl = document.getElementById('chrono-hand-sec');
-      const minHandEl = document.getElementById('chrono-hand-min');
-
-      function loop() {
-        requestAnimationFrame(loop);
-        const elapsedSec = (performance.now() - bluingStartMs) / 1000;
-        const progress = Math.min(1, elapsedSec / 18);
-        const currentTemp = 20 + progress * 275;
-        const simTotalSec = Math.round(progress * 210);
-        const mm = String(Math.floor(simTotalSec / 60)).padStart(2, '0');
-        const ss = String(simTotalSec % 60).padStart(2, '0');
-        const temper = temperColorForCelsius(currentTemp);
-
-        if (tempValEl) tempValEl.textContent = `${Math.round(currentTemp)} °C`;
-        if (phaseLabelEl) phaseLabelEl.textContent = temper.label;
-        if (markerEl) markerEl.style.left = `${Math.min(98, progress * 100)}%`;
-        if (timerEl) timerEl.textContent = `${mm}:${ss}`;
-        if (secHandEl) secHandEl.setAttribute('transform', `rotate(${(simTotalSec % 60) * 6} 20 20)`);
-        if (minHandEl) minHandEl.setAttribute('transform', `rotate(${(simTotalSec / 60) * 30} 20 20)`);
-
-        sharedEntries.forEach((entry) => {
-          if (entry.type === 'vis' && entry.piece.userData.bluingMat) {
-            entry.piece.userData.bluingMat.color.copy(temper.color);
-            if (entry.piece.userData.slotBluingMat) {
-              entry.piece.userData.slotBluingMat.color.copy(temper.color).multiplyScalar(0.58);
-            }
-          }
-          if (entry.autoRotate) entry.piece.rotation.y += 0.009;
-          entry.controls.update();
-          entry.renderer.render(entry.scene, entry.camera);
-        });
-      }
-      loop();
-    }
-
-    window.__steMountFabricationSlots = function mountFabricationSlots(scopeEl) {
-      const root = scopeEl || document;
-      const slots = [...root.querySelectorAll('.blender-slot-box[data-demo]')].filter((el) => el.dataset.steMounted !== '1');
-      if (!slots.length) {
-        bindToggleButtons();
-        bindBluingHud();
-        return;
-      }
-
-      slots.forEach((container) => {
-        container.dataset.steMounted = '1';
+    const demoSlots = [...document.querySelectorAll('.blender-slot-box[data-demo]')].filter((el) => el.dataset.steMounted !== '1');
+    demoSlots.forEach((el) => { el.dataset.steMounted = '1'; });
+    if (demoSlots.length > 0) {
+      const entries = [];
+      demoSlots.forEach((container) => {
         const type = container.dataset.demo;
         const scene = new THREE.Scene();
         const w = container.clientWidth || 640;
@@ -1511,201 +1168,90 @@
         if (type === 'polinoir') {
           const studioScene = new THREE.Scene();
           studioScene.background = new THREE.Color(0xd1d9e6);
-          const darkWall = new THREE.Mesh(new THREE.PlaneGeometry(18, 12), new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide }));
-          darkWall.position.set(0, 4.5, -5.5); darkWall.lookAt(0, 0, 0);
+          const darkWallMat = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
+          const darkWall = new THREE.Mesh(new THREE.PlaneGeometry(18, 12), darkWallMat);
+          darkWall.position.set(0, 4.5, -5.5);
+          darkWall.lookAt(0, 0, 0);
           studioScene.add(darkWall);
           scene.environment = pmrem.fromScene(studioScene, 0.015).texture;
           scene.add(new THREE.HemisphereLight(0xffffff, 0x0f172a, 0.25));
-          const key = new THREE.DirectionalLight(0xffffff, 0.35); key.position.set(3, 5, 4); scene.add(key);
+          const key = new THREE.DirectionalLight(0xffffff, 0.35);
+          key.position.set(3, 5, 4);
+          scene.add(key);
         } else {
           scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
           scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.35));
-          const key = new THREE.DirectionalLight(0xfff4d6, 2.4); key.position.set(3, 5, 4); scene.add(key);
-          const rim = new THREE.DirectionalLight(0x93c5fd, 1.4); rim.position.set(-4, 2, -3); scene.add(rim);
-          const graze = new THREE.DirectionalLight(0xffffff, 1.65); graze.position.set(4.5, 0.4, 1.2); scene.add(graze);
+          const key = new THREE.DirectionalLight(0xfff4d6, 2.4);
+          key.position.set(3, 5, 4);
+          scene.add(key);
+          const rim = new THREE.DirectionalLight(0x93c5fd, 1.4);
+          rim.position.set(-4, 2, -3);
+          scene.add(rim);
+          const graze = new THREE.DirectionalLight(0xffffff, 1.65);
+          graze.position.set(4.5, 0.4, 1.2);
+          scene.add(graze);
         }
 
         const controls = new OrbitControls(camera, renderer.domElement);
-        controls.enableDamping = true; controls.enableZoom = true; controls.minDistance = 0.8; controls.maxDistance = 8.0;
-        renderer.domElement.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+        controls.enableDamping = true;
+        controls.enableZoom = true;
+        controls.minDistance = 0.8;
+        controls.maxDistance = 8.0;
 
-        const piece = new THREE.Group();
-        piece.rotation.z = -Math.PI / 6;
-        scene.add(piece);
+        renderer.domElement.addEventListener('wheel', (e) => {
+          if (e.ctrlKey) e.preventDefault();
+        }, { passive: false });
 
+        let piece;
         if (type === 'flancs' && container.dataset.glb) {
+          piece = new THREE.Group();
+          piece.rotation.z = -Math.PI / 6;
+          scene.add(piece);
           loadFlancsGlb(container.dataset.glb, piece, camera, controls);
-        } else if (container.dataset.glb) {
-          loadGlbIntoGroup(container.dataset.glb, piece, camera, controls, type);
         } else {
-          piece.add(buildPiece(type));
+          piece = buildPiece(type);
+          scene.add(piece);
         }
 
-        if (container.dataset.map && (type === 'roues' || type === 'pivots')) {
-          fetch(container.dataset.map)
-            .then((res) => (res.ok ? res.json() : null))
-            .then((mapData) => {
-              if (type === 'roues') {
-                const pivot = mapData?.pivots?.['180_195_415_barrel_mesh3475'] || mapData?.section_5_train_pivots?.B_barrel_180;
-                if (pivot && piece.userData.barrelGroup) piece.userData.barrelGroup.position.set(pivot.x * 8, pivot.y * 8, pivot.z * 8);
-              } else if (type === 'pivots') {
-                const pivotKey = container.dataset.pivotKey || '201_centre_wheel_mesh1320';
-                const pivot = mapData?.pivots?.[pivotKey] || mapData?.pivots?.['201_centre_wheel_mesh1320'] || mapData?.section_5_train_pivots?.C_centre_wheel_201;
-                const targetPivotGroup = piece.userData.pivotGroup || piece.children?.[0]?.userData?.pivotGroup;
-                if (pivot && targetPivotGroup) targetPivotGroup.position.set(pivot.x * 8, pivot.y * 8, pivot.z * 8);
-              }
-            })
-            .catch(() => {});
-        }
-
-        sharedEntries.push({ type, scene, camera, renderer, controls, piece, container, autoRotate: true });
+        entries.push({ type, scene, camera, renderer, controls, piece, container, autoRotate: true });
       });
 
-      bindToggleButtons();
-      bindBluingHud();
-      startRenderLoop();
-    };
-
-    window.addEventListener('resize', () => {
-      sharedEntries.forEach(({ camera, renderer, container }) => {
-        const w = container.clientWidth || 640;
-        const h = container.clientHeight || 360;
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h);
-      });
-    });
-
-    window.__steMountFabricationSlots(document);
-  </script>
-
-  <!-- Motore di lettura continua progressiva (006B -> 006C -> 006D) -->
-  <script>
-    (function () {
-      const PARTS = [
-        { file: '_006B-Fhasses_Fabrication.html', index: 1, label: 'Mobiles & Pivots' },
-        { file: '_006C-Fhasses_Fabrication.html', index: 2, label: 'Décorations de Surface' },
-        { file: '_006D-Fhasses_Fabrication.html', index: 3, label: 'Synthèse & UV-LIGA' }
-      ];
-
-      const contentArea = document.getElementById('course-content-area');
-      const sentinel = document.getElementById('continuous-stream-sentinel');
-      let nextIndex = 0;
-      let isLoading = false;
-
-      function setActivePartUi(partIndex) {
-        document.querySelectorAll('.arch-btn[data-jump-part], .floating-mini-nav .mini-nav-btn[data-jump-part]').forEach((el) => {
-          const idx = Number(el.getAttribute('data-jump-part'));
-          const active = idx === partIndex;
-          el.classList.toggle('is-active', active);
-          if (el.classList.contains('arch-btn')) {
-            if (active) el.setAttribute('aria-current', 'page');
-            else el.removeAttribute('aria-current');
-          }
+      function onResize() {
+        entries.forEach(({ camera, renderer, container }) => {
+          const w = container.clientWidth || 640;
+          const h = container.clientHeight || 360;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
         });
       }
+      window.addEventListener('resize', onResize);
 
-      async function loadNextPart() {
-        if (isLoading || nextIndex >= PARTS.length || !contentArea) return false;
-        isLoading = true;
-        const part = PARTS[nextIndex];
-
-        try {
-          const res = await fetch(part.file, { cache: 'no-cache' });
-          if (!res.ok) {
-            nextIndex = PARTS.length;
-            isLoading = false;
-            return false;
-          }
-
-          const html = await res.text();
-          const doc = new DOMParser().parseFromString(html, 'text/html');
-          const incoming = doc.querySelector('#course-content-area') || doc.querySelector('.handwritten-body');
-          if (!incoming) {
-            nextIndex++;
-            isLoading = false;
-            return false;
-          }
-
-          const dupArch = incoming.querySelector('.arch-popup-box');
-          if (dupArch) dupArch.remove();
-
-          const sectionWrap = document.createElement('section');
-          sectionWrap.className = 'continuous-chapter-part';
-          sectionWrap.setAttribute('data-part-index', String(part.index));
-          sectionWrap.setAttribute('data-source-file', part.file);
-
-          const divider = document.createElement('div');
-          divider.className = 'continuous-chapter-divider';
-          divider.id = 'part-006-' + (part.index === 1 ? 'b' : part.index === 2 ? 'c' : 'd');
-          sectionWrap.appendChild(divider);
-
-          const heading = document.createElement('h2');
-          heading.textContent = part.label;
-          sectionWrap.appendChild(heading);
-
-          while (incoming.firstChild) {
-            sectionWrap.appendChild(incoming.firstChild);
-          }
-
-          contentArea.appendChild(sectionWrap);
-          if (typeof window.__steMountFabricationSlots === 'function') {
-            window.__steMountFabricationSlots(sectionWrap);
-          }
-
-          nextIndex++;
-          isLoading = false;
-          return true;
-        } catch (err) {
-          console.info('Lecture continue 006 en attente de serveur HTTP :', err);
-          isLoading = false;
-          return false;
-        }
-      }
-
-      window.__steLoadUpToPart = async function (targetPartIndex) {
-        if (targetPartIndex <= 0) return;
-        while (nextIndex < PARTS.length && PARTS[nextIndex].index <= targetPartIndex) {
-          const ok = await loadNextPart();
-          if (!ok) break;
-        }
-      };
-
-      if ('IntersectionObserver' in window && sentinel) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              loadNextPart();
-            }
-          });
-        }, { rootMargin: '500px 0px' });
-        observer.observe(sentinel);
-      }
-
-      document.addEventListener('click', async function (ev) {
-        const link = ev.target.closest('a[data-jump-part]');
-        if (!link) return;
-        const partIdx = Number(link.getAttribute('data-jump-part') || 0);
-        ev.preventDefault();
-        setActivePartUi(partIdx);
-
-        if (partIdx === 0) {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          return;
-        }
-
-        await window.__steLoadUpToPart(partIdx);
-        const target = contentArea.querySelector(`.continuous-chapter-part[data-part-index="${partIdx}"]`);
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else {
-          window.location.href = link.getAttribute('href');
-        }
+      document.querySelectorAll('.slot-toggle-btn[data-toggle-for]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetType = btn.dataset.toggleFor;
+          const entry = entries.find((item) => item.type === targetType);
+          if (!entry) return;
+          entry.autoRotate = !entry.autoRotate;
+          btn.classList.toggle('is-paused', !entry.autoRotate);
+          btn.textContent = entry.autoRotate ? 'Pause' : 'Auto';
+        });
       });
-    })();
+
+      function loop() {
+        requestAnimationFrame(loop);
+        entries.forEach((entry) => {
+          if (entry.autoRotate) {
+            entry.piece.rotation.y += 0.009;
+          }
+          entry.controls.update();
+          entry.renderer.render(entry.scene, entry.camera);
+        });
+      }
+      loop();
+    }
   </script>
 
   <script src="../_ricerca.js"></script>
   <script src="../script.js"></script>
-</body>
 </html>
