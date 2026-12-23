@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auguri dal Grinch dolce 💚</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(160deg,#0b2e1f,#14532d 55%,#7f1d1d);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
+  .snow{position:fixed;inset:0;pointer-events:none}
+  .flake{position:absolute;top:-10px;color:#fff;opacity:.85;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+  .card{position:relative;max-width:560px;width:100%;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  h1{margin:.2em 0;font-size:2rem} .sub{opacity:.9;line-height:1.5}
+  #count{font-size:1.05rem;font-weight:700;background:rgba(0,0,0,.25);border-radius:999px;padding:10px 14px;display:inline-block;margin:14px 0}
+  .tones{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+  button{border:0;border-radius:999px;padding:11px 18px;font-size:1rem;font-weight:700;cursor:pointer}
+  .tone{background:rgba(255,255,255,.18);color:#fff} .tone.active{background:#facc15;color:#422006}
+  #wish{background:#fff;color:#14532d;border-radius:16px;padding:20px;font-size:1.12rem;line-height:1.55;min-height:110px;display:flex;align-items:center;justify-content:center}
+  .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  #new{background:#22c55e;color:#052e16} #copy{background:#fff;color:#14532d}
+  #msg{height:1.4em;margin-top:10px;font-weight:700;color:#fde68a}
+  footer{opacity:.75;font-size:.9rem;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main class="card">
+  <div style="font-size:3rem">💚🎄</div>
+  <h1>Buongiorno, Alexander!</h1>
+  <p class="sub">Domani è la Vigilia. Il Grinch dolce non ruba il Natale: ti prepara gli auguri da copiare e mandare a chi vuoi.</p>
+  <div id="count">Calcolo il conto alla rovescia…</div>
+  <div class="tones">
+    <button class="tone active" data-tone="dolce">🥰 Dolce</button>
+    <button class="tone" data-tone="grinch">💚 Da Grinch</button>
+    <button class="tone" data-tone="formale">✨ Elegante</button>
+  </div>
+  <div id="wish"></div>
+  <div class="actions">
+    <button id="new">🔀 Un altro augurio</button>
+    <button id="copy">📋 Copia augurio</button>
+  </div>
+  <div id="msg"></div>
+  <footer>Fatto da Grinch, in un unico file HTML con CSS e JavaScript.</footer>
+</main>
+<script>
+const wishes={
+ dolce:["Ti auguro un Natale sereno, pieno di persone care, buon cibo e momenti che scaldano il cuore. Buon Natale! 🎄✨","Che questo Natale ti porti pace, sorrisi e un po' di quella magia che fa bene all'anima. Auguri di cuore! 💫","Buon Natale! Ti auguro giorni leggeri, abbracci veri e tante piccole gioie da custodire. 🎁"],
+ grinch:["Volevo rubarti il Natale, ma poi mi sei diventato simpatico. Buon Natale, e non dirlo in giro! 💚🎄","Il Grinch ha controllato: quest'anno sei nella lista dei buoni. Goditi il Natale… io faccio finta di brontolare. 😏💚","Auguri! Che il tuo Natale sia così bello da far sciogliere perfino il cuore di un Grinch. 💚✨"],
+ formale:["Le auguro un sereno Natale e un nuovo anno ricco di salute, soddisfazioni e tranquillità. Cordiali auguri. ✨","Con i migliori auguri di Buon Natale e di un felice anno nuovo. 🎄","Auguri di un Natale sereno e di un nuovo anno prospero e ricco di opportunità. ✨"]
+};
+let tone='dolce', idx=0;
+const wish=document.getElementById('wish'), msg=document.getElementById('msg');
+function show(){ wish.textContent=wishes[tone][idx%wishes[tone].length]; }
+document.querySelectorAll('.tone').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tone').forEach(x=>x.classList.remove('active'));b.classList.add('active');tone=b.dataset.tone;idx=Math.floor(Math.random()*3);show();});
+document.getElementById('new').onclick=()=>{idx++;show();msg.textContent='';};
+document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(wish.textContent);msg.textContent='Copiato! Ora puoi incollarlo dove vuoi ✅';}catch(e){msg.textContent='Seleziona il testo e copialo manualmente.';}};
+function tick(){const now=new Date();let x=new Date(now.getFullYear(),11,25);if(now>x)x=new Date(now.getFullYear()+1,11,25);const d=x-now;const g=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;document.getElementById('count').textContent=`⏳ A Natale mancano ${g} giorni, ${h} ore, ${m} min e ${s} sec`;}
+setInterval(tick,1000);tick();show();
+const snow=document.getElementById('snow');for(let i=0;i<70;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'vw';f.style.fontSize=(8+Math.random()*16)+'px';f.style.animationDuration=(6+Math.random()*8)+'s';f.style.animationDelay=(-Math.random()*8)+'s';snow.appendChild(f);}
+</script>
+</body>
+</html>
