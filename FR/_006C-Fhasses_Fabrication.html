@@ -253,8 +253,8 @@
     }
     .macro-photo-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
     .macro-photo-title { margin: 0; font-size: 1rem; font-weight: 700; color: #ffd43b; }
-    .macro-photo-wrap { width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid #3b4c66; background: #090d16; text-align: center; }
-    .macro-photo-wrap img { display: block; width: 100%; max-height: 460px; object-fit: contain; margin: 0 auto; }
+    .macro-photo-wrap { width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid #3b4c66; background: #090d16; text-align: center; position: relative; perspective: 1000px; }
+    .macro-photo-wrap img { display: block; width: 100%; max-height: 460px; object-fit: contain; margin: 0 auto; transition: transform 0.18s ease-out; will-change: transform; }
     .triptych-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -326,6 +326,12 @@
       text-align: center; padding: 16px; box-sizing: border-box;
     }
 
+    .continuous-chapter-divider {
+      margin: 42px 0 26px 0;
+      padding-top: 22px;
+      border-top: 2px solid #d4af37;
+    }
+
     .floating-mini-nav {
       position: fixed; right: 16px; bottom: 16px; z-index: 950; display: flex; align-items: flex-end; gap: 6px;
       opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
@@ -352,8 +358,7 @@
     .mini-nav-sep { height: 1px; background: rgba(148, 163, 184, 0.22); margin: 2px 0; }
     footer { padding-left: 12px; padding-right: 12px; }
     [id] { scroll-margin-top: 24px; }
-  
-    .macro-photo-wrap { position: relative; }
+
     .ai-edu-badge {
       display: inline-flex;
       align-items: center;
@@ -374,15 +379,6 @@
       border-color: #cbd5e1;
     }
     html[data-theme="light"] .ai-edu-badge strong { color: #1a365d; }
-
-  
-    .macro-photo-wrap { perspective: 1000px; }
-    .macro-photo-wrap img,
-    .guio-large-card img {
-      transition: transform 0.18s ease-out;
-      will-change: transform;
-    }
-
   </style>
 
   <script type="importmap">
@@ -450,8 +446,8 @@
         <div class="arch-btn-grid">
           <a href="_006A-Fhasses_Fabrication.html" class="arch-btn">Ponts &amp; Anglage</a>
           <a href="_006B-Fhasses_Fabrication.html" class="arch-btn">Mobiles &amp; Pivots</a>
-          <a href="_006C-Fhasses_Fabrication.html" class="arch-btn is-active" aria-current="page">Décorations de Surface</a>
-          <a href="_006D-Fhasses_Fabrication.html" class="arch-btn">Synthèse &amp; UV-LIGA</a>
+          <a href="_006C-Fhasses_Fabrication.html" data-jump-part="2" class="arch-btn is-active" aria-current="page">Décorations de Surface</a>
+          <a href="_006D-Fhasses_Fabrication.html" data-jump-part="3" class="arch-btn">Synthèse &amp; UV-LIGA</a>
         </div>
       </div>
 
@@ -623,6 +619,8 @@
     </div>
   </div>
 
+  <div id="continuous-stream-sentinel" aria-hidden="true" style="height: 1px; width: 100%;"></div>
+
   <!-- Menu flottant à scomparsa en bas à droite -->
   <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation flottante">
     <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Réduire / Afficher le menu">▶</button>
@@ -630,8 +628,8 @@
       <a href="index.html" class="mini-nav-btn home-btn">🏠 Accueil</a>
       <a href="_006A-Fhasses_Fabrication.html" class="mini-nav-btn">Ponts &amp; Anglage</a>
       <a href="_006B-Fhasses_Fabrication.html" class="mini-nav-btn">Mobiles &amp; Pivots</a>
-      <a href="_006C-Fhasses_Fabrication.html" class="mini-nav-btn is-active">Décorations de Surface</a>
-      <a href="_006D-Fhasses_Fabrication.html" class="mini-nav-btn">Synthèse &amp; UV-LIGA</a>
+      <a href="_006C-Fhasses_Fabrication.html" data-jump-part="2" class="mini-nav-btn is-active">Décorations de Surface</a>
+      <a href="_006D-Fhasses_Fabrication.html" data-jump-part="3" class="mini-nav-btn">Synthèse &amp; UV-LIGA</a>
       <div class="mini-nav-sep"></div>
       <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Haut</button>
     </div>
@@ -639,7 +637,7 @@
 
   <div class="btn-nav-row" style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #b0c4de; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;">
     <a href="_006B-Fhasses_Fabrication.html" class="btn-nav" style="background-color: #5a6b7c; color: white; padding: 12px 24px; font-size: 11pt;">← Mobiles &amp; Pivots</a>
-    <a href="_006D-Fhasses_Fabrication.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Suite : Synthèse &amp; UV-LIGA ➔</a>
+    <a href="_006D-Fhasses_Fabrication.html" data-jump-part="3" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Suite : Synthèse &amp; UV-LIGA ➔</a>
   </div>
 
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
@@ -757,10 +755,14 @@
     })();
   </script>
 
+  <!-- Moteur 3D unifié et idempotent (compatible lecture continue 006A/006B/006C) -->
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const sharedEntries = window.__steSharedEntries || (window.__steSharedEntries = []);
+    let rafStarted = Boolean(window.__steRafStarted);
 
     function makeCanvasTex(size, drawFn) {
       const c = document.createElement('canvas');
@@ -792,29 +794,6 @@
             ctx.fillStyle = g; ctx.fill();
             ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1; ctx.stroke();
           }
-        }
-      });
-    }
-
-    function texColimaconnage() {
-      return makeCanvasTex(512, (ctx, s) => {
-        const cx = s / 2, cy = s / 2;
-        ctx.fillStyle = '#d0d5dd'; ctx.fillRect(0, 0, s, s);
-        for (let r = 8; r < s * 0.55; r += 4.5) {
-          ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
-          ctx.strokeStyle = (Math.floor(r) % 2 === 0) ? '#f1f5f9' : '#8f9aa8';
-          ctx.lineWidth = 2.1; ctx.stroke();
-        }
-      });
-    }
-
-    function texTraitTire() {
-      return makeCanvasTex(512, (ctx, s) => {
-        ctx.fillStyle = '#b9c1cc'; ctx.fillRect(0, 0, s, s);
-        for (let y = 0; y < s; y += 2) {
-          const shade = 165 + Math.floor(Math.random() * 65);
-          ctx.fillStyle = `rgb(${shade},${shade + 3},${shade + 7})`;
-          ctx.fillRect(0, y, s, 1.5);
         }
       });
     }
@@ -888,128 +867,39 @@
 
     function buildPiece(type) {
       const g = new THREE.Group();
-      const steel = new THREE.MeshStandardMaterial({ color: 0xd9dee6, metalness: 0.92, roughness: 0.22 });
-
       if (type === 'perlage') {
         const perlageLoader = new THREE.TextureLoader();
         const m = buildPerlagePhysicalMaterial(perlageLoader, texPerlage);
         g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.2, 128), m));
-      } else if (type === 'soleillage') {
-        const sLoader = new THREE.TextureLoader();
-        const sTex = sLoader.load('../brushed_gears.jpg', undefined, undefined, () => {});
-        sTex.wrapS = THREE.ClampToEdgeWrapping;
-        sTex.wrapT = THREE.ClampToEdgeWrapping;
-        sTex.anisotropy = 8;
-
-        const drumMat = new THREE.MeshPhysicalMaterial({
-          color: 0xe2e8f0,
-          map: sTex,
-          bumpMap: sTex,
-          bumpScale: 0.004,
-          metalness: 0.93,
-          roughness: 0.28,
-          clearcoat: 0.18,
-          clearcoatRoughness: 0.22,
-          envMapIntensity: 1.35
-        });
-
-        const fakeBarrel = new THREE.Group();
-        const r = 1.08, h = 0.24;
-        fakeBarrel.add(new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), drumMat));
-
-        const teeth = 48;
-        const toothGeo = new THREE.BoxGeometry(0.045, h * 0.72, 0.035);
-        for (let i = 0; i < teeth; i++) {
-          const a = (i / teeth) * Math.PI * 2;
-          const t = new THREE.Mesh(toothGeo, steel);
-          t.position.set(Math.cos(a) * (r + 0.015), 0, Math.sin(a) * (r + 0.015));
-          t.rotation.y = -a;
-          fakeBarrel.add(t);
-        }
-        fakeBarrel.add(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, h + 0.28, 32), steel));
-        g.add(fakeBarrel);
-      } else if (type === 'colimaconnage') {
-        const m = new THREE.MeshStandardMaterial({ map: texColimaconnage(), metalness: 0.9, roughness: 0.25 });
-        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.2, 64), m));
-      } else {
-        const m = new THREE.MeshStandardMaterial({ map: texTraitTire(), metalness: 0.88, roughness: 0.3 });
-        g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.12, 0.22, 8), m));
       }
-
       g.rotation.z = -Math.PI / 6;
       return g;
     }
 
-    const demoSlots = [...document.querySelectorAll('.blender-slot-box[data-demo]')].filter((el) => el.dataset.steMounted !== '1');
-    demoSlots.forEach((el) => { el.dataset.steMounted = '1'; });
-    if (demoSlots.length > 0) {
-      const entries = [];
-      demoSlots.forEach((container) => {
-        const type = container.dataset.demo;
-        const scene = new THREE.Scene();
-        const w = container.clientWidth || 640;
-        const h = container.clientHeight || 360;
-        const camera = new THREE.PerspectiveCamera(35, w / h, 0.01, 100);
-        camera.position.set(0, 1.35, 3.05);
-
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setSize(w, h);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.45;
-        container.innerHTML = '';
-        container.style.borderStyle = 'solid';
-        container.style.padding = '0';
-        container.appendChild(renderer.domElement);
-
-        const pmrem = new THREE.PMREMGenerator(renderer);
-        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-        scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.35));
-        const key = new THREE.DirectionalLight(0xfff4d6, 2.4); key.position.set(3, 5, 4); scene.add(key);
-        const rim = new THREE.DirectionalLight(0x93c5fd, 1.4); rim.position.set(-4, 2, -3); scene.add(rim);
-        const graze = new THREE.DirectionalLight(0xffffff, 1.65); graze.position.set(4.5, 0.4, 1.2); scene.add(graze);
-
-        const controls = new OrbitControls(camera, renderer.domElement);
-        controls.enableDamping = true;
-        controls.enableZoom = true;
-        controls.minDistance = 0.8;
-        controls.maxDistance = 8.0;
-
-        renderer.domElement.addEventListener('wheel', (e) => {
-          if (e.ctrlKey) e.preventDefault();
-        }, { passive: false });
-
-        const piece = buildPiece(type);
-        scene.add(piece);
-
-        entries.push({ type, scene, camera, renderer, controls, piece, container, autoRotate: true });
-      });
-
-      function onResize() {
-        entries.forEach(({ camera, renderer, container }) => {
-          const w = container.clientWidth || 640;
-          const h = container.clientHeight || 360;
-          camera.aspect = w / h;
-          camera.updateProjectionMatrix();
-          renderer.setSize(w, h);
-        });
-      }
-      window.addEventListener('resize', onResize);
-
+    function bindToggleButtons() {
       document.querySelectorAll('.slot-toggle-btn[data-toggle-for]').forEach((btn) => {
+        if (btn.dataset.steBound === '1') return;
+        btn.dataset.steBound = '1';
         btn.addEventListener('click', () => {
           const targetType = btn.dataset.toggleFor;
-          const entry = entries.find((item) => item.type === targetType);
-          if (!entry) return;
-          entry.autoRotate = !entry.autoRotate;
-          btn.classList.toggle('is-paused', !entry.autoRotate);
-          btn.textContent = entry.autoRotate ? 'Pause' : 'Auto';
+          const matching = sharedEntries.filter((item) => item.type === targetType);
+          if (!matching.length) return;
+          const nextAuto = !matching[0].autoRotate;
+          matching.forEach((item) => { item.autoRotate = nextAuto; });
+          btn.classList.toggle('is-paused', !nextAuto);
+          btn.textContent = nextAuto ? 'Pause' : 'Auto';
         });
       });
+    }
+
+    function startRenderLoop() {
+      if (rafStarted || window.__steRafStarted) return;
+      rafStarted = true;
+      window.__steRafStarted = true;
 
       function loop() {
         requestAnimationFrame(loop);
-        entries.forEach((entry) => {
+        sharedEntries.forEach((entry) => {
           if (entry.autoRotate) {
             entry.piece.rotation.y += 0.009;
           }
@@ -1019,6 +909,177 @@
       }
       loop();
     }
+
+    if (typeof window.__steMountFabricationSlots !== 'function') {
+      window.__steMountFabricationSlots = function mountFabricationSlots(scopeEl) {
+        const root = scopeEl || document;
+        const slots = [...root.querySelectorAll('.blender-slot-box[data-demo]')].filter((el) => el.dataset.steMounted !== '1');
+        if (!slots.length) { bindToggleButtons(); return; }
+
+        slots.forEach((container) => {
+          container.dataset.steMounted = '1';
+          const type = container.dataset.demo;
+          const scene = new THREE.Scene();
+          const w = container.clientWidth || 640;
+          const h = container.clientHeight || 360;
+          const camera = new THREE.PerspectiveCamera(35, w / h, 0.01, 100);
+          camera.position.set(0, 1.35, 3.05);
+
+          const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+          renderer.setSize(w, h);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = 1.45;
+          container.innerHTML = '';
+          container.style.borderStyle = 'solid';
+          container.style.padding = '0';
+          container.appendChild(renderer.domElement);
+
+          const pmrem = new THREE.PMREMGenerator(renderer);
+          scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+          scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.35));
+          const key = new THREE.DirectionalLight(0xfff4d6, 2.4); key.position.set(3, 5, 4); scene.add(key);
+          const rim = new THREE.DirectionalLight(0x93c5fd, 1.4); rim.position.set(-4, 2, -3); scene.add(rim);
+          const graze = new THREE.DirectionalLight(0xffffff, 1.65); graze.position.set(4.5, 0.4, 1.2); scene.add(graze);
+
+          const controls = new OrbitControls(camera, renderer.domElement);
+          controls.enableDamping = true;
+          controls.enableZoom = true;
+          controls.minDistance = 0.8;
+          controls.maxDistance = 8.0;
+
+          renderer.domElement.addEventListener('wheel', (e) => {
+            if (e.ctrlKey) e.preventDefault();
+          }, { passive: false });
+
+          const piece = buildPiece(type);
+          scene.add(piece);
+
+          sharedEntries.push({ type, scene, camera, renderer, controls, piece, container, autoRotate: true });
+        });
+
+        bindToggleButtons();
+        startRenderLoop();
+      };
+    }
+
+    window.addEventListener('resize', () => {
+      sharedEntries.forEach(({ camera, renderer, container }) => {
+        const w = container.clientWidth || 640;
+        const h = container.clientHeight || 360;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+    });
+
+    window.__steMountFabricationSlots(document);
+  </script>
+
+  <!-- Motore di lettura continua progressiva se aperto direttamente da 006C (carica 006D) -->
+  <script>
+    (function () {
+      const PARTS = [
+        { file: '_006D-Fhasses_Fabrication.html', index: 3, label: 'Synthèse & UV-LIGA' }
+      ];
+
+      const contentArea = document.getElementById('course-content-area');
+      const sentinel = document.getElementById('continuous-stream-sentinel');
+      let nextIndex = 0;
+      let isLoading = false;
+
+      function setActivePartUi(partIndex) {
+        document.querySelectorAll('.arch-btn[data-jump-part], .floating-mini-nav .mini-nav-btn[data-jump-part]').forEach((el) => {
+          const idx = Number(el.getAttribute('data-jump-part'));
+          const active = idx === partIndex;
+          el.classList.toggle('is-active', active);
+          if (el.classList.contains('arch-btn')) {
+            if (active) el.setAttribute('aria-current', 'page');
+            else el.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      async function loadNextPart() {
+        if (isLoading || nextIndex >= PARTS.length || !contentArea) return false;
+        isLoading = true;
+        const part = PARTS[nextIndex];
+
+        try {
+          const res = await fetch(part.file, { cache: 'no-cache' });
+          if (!res.ok) { nextIndex = PARTS.length; isLoading = false; return false; }
+          const html = await res.text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const incoming = doc.querySelector('#course-content-area') || doc.querySelector('.handwritten-body');
+          if (!incoming) { nextIndex++; isLoading = false; return false; }
+
+          const dupArch = incoming.querySelector('.arch-popup-box');
+          if (dupArch) dupArch.remove();
+
+          const sectionWrap = document.createElement('section');
+          sectionWrap.className = 'continuous-chapter-part';
+          sectionWrap.setAttribute('data-part-index', String(part.index));
+          sectionWrap.setAttribute('data-source-file', part.file);
+
+          const divider = document.createElement('div');
+          divider.className = 'continuous-chapter-divider';
+          divider.id = 'part-006-d';
+          sectionWrap.appendChild(divider);
+
+          const heading = document.createElement('h2');
+          heading.textContent = part.label;
+          sectionWrap.appendChild(heading);
+
+          while (incoming.firstChild) sectionWrap.appendChild(incoming.firstChild);
+
+          contentArea.appendChild(sectionWrap);
+          if (typeof window.__steMountFabricationSlots === 'function') {
+            window.__steMountFabricationSlots(sectionWrap);
+          }
+
+          nextIndex++;
+          isLoading = false;
+          return true;
+        } catch (err) {
+          console.info('Lecture continue 006C en attente de serveur HTTP :', err);
+          isLoading = false;
+          return false;
+        }
+      }
+
+      window.__steLoadUpToPart = async function (targetPartIndex) {
+        if (targetPartIndex <= 2) return;
+        while (nextIndex < PARTS.length && PARTS[nextIndex].index <= targetPartIndex) {
+          const ok = await loadNextPart();
+          if (!ok) break;
+        }
+      };
+
+      if ('IntersectionObserver' in window && sentinel) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => { if (entry.isIntersecting) loadNextPart(); });
+        }, { rootMargin: '500px 0px' });
+        observer.observe(sentinel);
+      }
+
+      document.addEventListener('click', async function (ev) {
+        const link = ev.target.closest('a[data-jump-part]');
+        if (!link) return;
+        const partIdx = Number(link.getAttribute('data-jump-part') || 2);
+        ev.preventDefault();
+        setActivePartUi(partIdx);
+
+        if (partIdx === 2) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        await window.__steLoadUpToPart(partIdx);
+        const target = contentArea.querySelector(`.continuous-chapter-part[data-part-index="${partIdx}"]`);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else window.location.href = link.getAttribute('href');
+      });
+    })();
   </script>
 
   <script src="../_ricerca.js"></script>
@@ -1027,21 +1088,27 @@
   <!-- Effet parallaxe 3D léger (façon photo spatiale iPhone) au survol / toucher -->
   <script>
     (function () {
-      const imgs = document.querySelectorAll('.macro-photo-wrap img');
-      imgs.forEach(function (img) {
-        const box = img.parentElement;
-        if (!box) return;
-        box.addEventListener('pointermove', function (e) {
-          if (e.pointerType === 'touch') return;
-          const r = box.getBoundingClientRect();
-          const px = (e.clientX - r.left) / r.width - 0.5;
-          const py = (e.clientY - r.top) / r.height - 0.5;
-          img.style.transform = `perspective(900px) rotateY(${(px * 6).toFixed(2)}deg) rotateX(${(-py * 6).toFixed(2)}deg) scale(1.02)`;
+      function bindParallax(scope) {
+        const imgs = (scope || document).querySelectorAll('.macro-photo-wrap img');
+        imgs.forEach(function (img) {
+          if (img.dataset.steParallax === '1') return;
+          img.dataset.steParallax = '1';
+          const box = img.parentElement;
+          if (!box) return;
+          box.addEventListener('pointermove', function (e) {
+            if (e.pointerType === 'touch') return;
+            const r = box.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            img.style.transform = `perspective(900px) rotateY(${(px * 6).toFixed(2)}deg) rotateX(${(-py * 6).toFixed(2)}deg) scale(1.02)`;
+          });
+          box.addEventListener('pointerleave', function () {
+            img.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) scale(1)';
+          });
         });
-        box.addEventListener('pointerleave', function () {
-          img.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) scale(1)';
-        });
-      });
+      }
+      bindParallax(document);
+      window.__steBindParallax = bindParallax;
     })();
   </script>
 
