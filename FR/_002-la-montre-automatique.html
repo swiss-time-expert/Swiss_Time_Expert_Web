@@ -1,15 +1,152 @@
-html = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert - 2. La Montre Automatique</title>
+  <title>Swiss Time Expert — La Montre Automatique</title>
 
-  <link rel="icon" type="image/png" href="../favicon.png?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png?v=3">
+  <link rel="shortcut icon" href="../favicon.png?v=3">
+  <link rel="apple-touch-icon" href="../favicon.png?v=3">
   <link rel="stylesheet" href="../_stile.css">
 
   <style>
-    /* Allineamento forzato */
+    /* Banner di riferimento (stile scudo STE + Home diretta) */
+    .header-card {
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 24px !important;
+      padding: 20px 26px !important;
+      margin-bottom: 24px !important;
+    }
+    .header-left-block {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      text-align: left !important;
+    }
+    .header-left-block h1 {
+      font-size: 1.55rem !important;
+      line-height: 1.25 !important;
+      margin: 8px 0 6px 0 !important;
+    }
+    .header-left-block .subtitle {
+      margin: 0 !important;
+      font-size: 0.95rem !important;
+    }
+    .header-right-block {
+      flex: 0 0 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-end !important;
+      justify-content: center !important;
+      gap: 10px !important;
+    }
+    .header-right-block .header-logo-link img {
+      max-height: 54px !important;
+      width: auto !important;
+      display: block !important;
+      border-radius: 8px;
+    }
+    .header-controls {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      gap: 8px !important;
+      margin-top: 0 !important;
+    }
+    .home-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.2s;
+    }
+    .home-link-btn:hover {
+      background: rgba(212, 175, 55, 0.25);
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    .theme-toggle-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .theme-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Badge IA educativo discreto */
+    .ai-edu-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      line-height: 1.3;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .ai-edu-badge strong { color: #ffd43b; font-weight: 700; }
+
+    /* Ottimizzazione mobile completa */
+    @media (max-width: 768px) {
+      html, body {
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      .header-card {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 16px !important;
+        gap: 14px !important;
+      }
+      .header-right-block {
+        order: -1;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100% !important;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      }
+      .header-right-block .header-logo-link img { max-height: 42px !important; }
+      .header-controls { justify-content: flex-start !important; gap: 6px !important; }
+      .notebook-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+      }
+      .exploded-showcase {
+        padding: 12px;
+        margin: 18px 0 24px 0;
+      }
+      .exploded-showcase img {
+        max-height: 56vh;
+      }
+    }
+
+        /* Allineamento forzato */
     .header-card, .notebook-container {
       max-width: 1100px !important;
       margin: 0 auto !important;
@@ -22,15 +159,6 @@ html = """<!DOCTYPE html>
     .lang-btn { background: rgba(255,255,255,0.15); color: #fff; text-decoration: none; padding: 5px 12px; border-radius: 6px; font-weight: 700; font-size: 9pt; border: 1px solid rgba(255,255,255,0.3); transition: all 0.2s; }
     .lang-btn:hover { background: rgba(255,255,255,0.3); }
     .lang-btn.active { background: #d9534f; border-color: #d9534f; box-shadow: 0 0 10px rgba(217, 83, 79, 0.5); pointer-events: none; }
-
-    .dropdown { position: relative; display: inline-block; margin-right: 15px; }
-    .dropbtn { background: rgba(255,255,255,0.15); color: #fff; text-decoration: none; padding: 6px 14px; border-radius: 6px; font-weight: 700; font-size: 10pt; border: 1px solid rgba(255,255,255,0.3); cursor: pointer; transition: all 0.2s; }
-    .dropbtn:hover { background: rgba(255,255,255,0.3); }
-    .dropdown-content { display: none; position: absolute; background-color: #f9f9f9; min-width: 320px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); z-index: 10; border-radius: 6px; top: 100%; left: 0; margin-top: 5px; }
-    .dropdown-content a { color: #1a365d; padding: 12px 16px; text-decoration: none; display: block; font-size: 14px; border-bottom: 1px solid #eee; font-family: sans-serif; font-weight: bold; }
-    .dropdown-content a:last-child { border-bottom: none; }
-    .dropdown-content a:hover { background-color: #e2e6ea; border-radius: 6px; color: #d9534f; }
-    .dropdown:hover .dropdown-content { display: block; }
 
     /* Prevenzione rottura anomala dei titoli e scorrimento libero (verticale e orizzontale) senza blocchi */
     html, body {
@@ -213,32 +341,24 @@ html = """<!DOCTYPE html>
   <div class="header-card">
     <div class="header-left-block">
       <div class="badge">Haute Horlogerie — Brevet Fédéral</div>
-      <h1>2. La Montre Automatique</h1>
+      <h1>La Montre Automatique</h1>
       <p class="subtitle">Cours d'expertise horlogère — Masses oscillantes &amp; Inverseurs</p>
-      
+    </div>
+
+    <div class="header-right-block">
+      <a href="index.html" class="header-logo-link" title="Accueil Swiss Time Expert">
+        <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
+      </a>
+
       <div class="header-controls">
-        <div class="dropdown">
-          <button class="dropbtn">☰ Menu principal</button>
-          <div class="dropdown-content">
-            <a href="_001A-Mouvement_Manuel.html">1. Le Mouvement à Remontage Manuel</a>
-            <a href="_002-la-montre-automatique.html">2. La Montre Automatique</a>
-            <a href="_003-Horloge_Electronique.html">3. L'Horloge Électronique &amp; Quartz</a>
-            <a href="_004-Complications.html">4. Les Complications</a>
-            <a href="_005-Familles_Matieres.html">5. Les Familles de Matières</a>
-            <a href="_006-Fhasses_Fabrication.html">6. Phases et Technologies de Fabrication</a>
-            <a href="_007-Habillage.html">7. L'Habillage de la Montre</a>
-            <a href="_008-Histoire_Mesure_Temps.html">8. Histoire de la Mesure du Temps</a>
-          </div>
-        </div>
         <div class="lang-switcher">
           <a href="#" class="lang-btn active">FR</a>
           <a href="../EN/_002-la-montre-automatique.html" class="lang-btn">EN</a>
           <a href="../DE/_002-la-montre-automatique.html" class="lang-btn">DE</a>
         </div>
+        <button type="button" id="ste-theme-toggle" class="theme-toggle-btn" aria-label="Basculer entre thème sombre et clair">Light</button>
+        <a href="index.html" class="home-link-btn" title="Retour à l'accueil">🏠 Home</a>
       </div>
-    </div>
-    <div class="header-right-block">
-     <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
     </div>
   </div>
 
@@ -247,7 +367,7 @@ html = """<!DOCTYPE html>
     
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Module 02 : La Montre Automatique</h2>
+        <h2 class="handwritten-heading">La Montre Automatique</h2>
       </div>
       <div class="tag-chic">⚡ Remontage &amp; Cinématique</div>
     </div>
@@ -255,9 +375,18 @@ html = """<!DOCTYPE html>
     <div class="handwritten-body" id="course-content-area">
 
       <!-- 1. HISTORIQUE -->
-      <h2 id="a1">1. Historique du remontage automatique</h2>
+      <h2 id="a1">Historique du remontage automatique</h2>
       <ul>
         <li><strong>1770 — Les débuts (montres à secousses et perpétuelles de poche) :</strong> Initié par le maître horloger <em>Abraham-Louis Perrelet</em>, puis perfectionné par Hubert Sarton, Abraham-Louis Breguet et les frères Berthoud. À l'époque, le remontage des montres de poche se faisait à l'aide d'une clé.</li>
+      </ul>
+      <div class="img-always-visible exploded-showcase">
+        <img src="../secusse.jpeg" alt="Calibre ancien à secousses (montre perpétuelle de poche) avec masse oscillante">
+        <div class="img-caption">
+          📷 MONTRE À SECOUSSES (PERPÉTUELLE DE POCHE) — Conçue à l'origine pour un garde-temps de poche (notamment dans le sillage des travaux de Perrelet et des recherches de Saclay), ce système exploitait les <strong>impulsions cinétiques liées à la marche</strong> : à chaque pas, l'accélération transmise au boîtier mettait la masse oscillante en oscillation, réarmant progressivement le ressort de barillet.
+        </div>
+        <div class="ai-edu-badge"><strong>IA • Usage pédagogique uniquement</strong> — Illustration non commerciale, marque fictive « STE » non affiliée aux manufactures.</div>
+      </div>
+      <ul>
         <li><strong>1845 — Invention de la couronne :</strong> Mise au point du système combiné de remontage manuel et de mise à l'heure sans clé.</li>
         <li><strong>1923 — 1re montre-bracelet automatique (John Harwood) :</strong> Utilisation d'une masse oscillante à <i>rotation limitée</i> (à butées / automatique à marteau). Principal inconvénient : les micro-vis se desserraient à cause des chocs répétés. La mise à l'heure s'effectuait alors en tournant la lunette.</li>
         <li><strong>1926 — Movado Ermeto :</strong> Introduction de l'ingénieux système à boîtier coulissant, dans lequel chaque mouvement d'ouverture et de fermeture arme le ressort moteur.</li>
@@ -268,16 +397,16 @@ html = """<!DOCTYPE html>
       </details>
 
       <!-- 2. TYPES DE MÉCANISMES -->
-      <h2 id="a2">2. Types de mécanismes de remontage automatique</h2>
+      <h2 id="a2">Types de mécanismes de remontage automatique</h2>
       <ul>
-        <li><strong>1. Rotor central (masse oscillante suspendue) :</strong>
+        <li><strong>Rotor central (masse oscillante suspendue) :</strong>
           <ul>
             <li>Un grand diamètre de rotation garantit un couple de remontage élevé.</li>
             <li>Unité modulaire additionnelle : construction simple et adaptable sur un mouvement mécanique de base.</li>
             <li>Positionnement traditionnel <strong>côté ponts</strong>.</li>
           </ul>
         </li>
-        <li><strong>2. Rotor excentré (micro-rotor / mécanisme intégré) :</strong>
+        <li><strong>Rotor excentré (micro-rotor / mécanisme intégré) :</strong>
           <ul>
             <li>Exemple emblématique : le prestigieux calibre <em>Patek Philippe 240</em>.</li>
             <li>Mécanisme entièrement logé et intégré dans l'épaisseur de la platine et des ponts.</li>
@@ -292,7 +421,7 @@ html = """<!DOCTYPE html>
       </div>
 
       <!-- 3. LA MASSE OSCILLANTE -->
-      <h2 id="a3">3. Composants : La masse oscillante (matériaux &amp; fixation)</h2>
+      <h2 id="a3">Composants : La masse oscillante (matériaux &amp; fixation)</h2>
       <table class="table-custom">
         <thead>
           <tr><th>Structure</th><th>Matériau</th><th>Spécificités &amp; exigences d'atelier</th></tr>
@@ -315,13 +444,13 @@ html = """<!DOCTYPE html>
       </div>
 
       <!-- 4. LES INVERSEURS (INTRO) -->
-      <h2 id="a4">4. Les inverseurs : Le cœur cinématique du remontage</h2>
+      <h2 id="a4">Les inverseurs : Le cœur cinématique du remontage</h2>
       <p>
         La masse oscillante tourne librement dans les deux sens de rotation. Toutefois, le ressort de barillet ne peut être armé que dans un seul sens. L'<strong>inverseur</strong> est le mécanisme chargé de redresser ce mouvement bidirectionnel.
       </p>
 
       <!-- 5. TYPOLOGIE DES INVERSEURS -->
-      <h2 id="a5">5. Typologie et rôle des inverseurs</h2>
+      <h2 id="a5">Typologie et rôle des inverseurs</h2>
       <p>
         Ils sont soumis à plus de <strong>10 millions de sollicitations par an</strong> et doivent fonctionner avec un frottement minimal.
       </p>
@@ -339,14 +468,14 @@ html = """<!DOCTYPE html>
       </details>
 
       <!-- 6. LE MOBILE DE RÉDUCTION -->
-      <h2 id="a6">6. Le mobile de réduction (démultiplication)</h2>
+      <h2 id="a6">Le mobile de réduction (démultiplication)</h2>
       <ul>
         <li><strong>Le principe :</strong> La vitesse de rotation est réduite afin d'obtenir une augmentation proportionnelle du couple de remontage.</li>
         <li><strong>Le rapport de réduction (1/150) :</strong> Il faut en moyenne <strong>150 tours complets de la masse oscillante</strong> pour que l'arbre de barillet effectue <strong>1 seul tour</strong>.</li>
       </ul>
 
       <!-- 7. LE BÂTI & LE DÉBRAYAGE -->
-      <h2 id="a7">7. Bâti automatique &amp; débrayage manuel</h2>
+      <h2 id="a7">Bâti automatique &amp; débrayage manuel</h2>
       <p>
         Le « bâti automatique » est le module structurel (ponts) qui renferme les inverseurs et le mobile de réduction. Il s'agit souvent d'un <strong>module additionnel rapporté sur le mouvement de base</strong>.
       </p>
@@ -357,7 +486,7 @@ html = """<!DOCTYPE html>
       </ul>
 
       <!-- 8. LA BRIDE GLISSANTE -->
-      <h2 id="a8">8. Sécurité de surtension : La bride glissante</h2>
+      <h2 id="a8">Sécurité de surtension : La bride glissante</h2>
       <p>
         Pour éviter la rupture du ressort lorsque la tension maximale est atteinte au poignet, on utilise la <em>bride glissante</em>.
       </p>
@@ -376,7 +505,7 @@ html = """<!DOCTYPE html>
   <div style="margin-top: 40px; padding-top: 24px; border-top: 2px dashed #b0c4de; text-align: center;">
     
     <p style="font-family: 'Kalam', cursive, sans-serif; font-size: 15pt; color: #900c3f; font-weight: 700; margin-bottom: 20px;">
-      🏁 Fin du Module 02 : Les bases de la montre automatique sont posées, mais le véritable voyage ne fait que commencer.
+      🏁 Fin du chapitre : Les bases de la montre automatique sont posées, mais le véritable voyage ne fait que commencer.
     </p>
 
     <!-- ENCADRÉ SUPPORT EXPERT -->
@@ -395,7 +524,7 @@ html = """<!DOCTYPE html>
     <!-- BOUTONS DE NAVIGATION -->
     <div class="btn-nav-row" style="justify-content: center; gap: 20px;">
       <a href="index.html" class="btn-nav" style="background-color: #5a6b7c; color: white; padding: 12px 24px; font-size: 11pt;">📋 Retour à l'index</a>
-      <a href="_003-Horloge_Electronique.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Passer au Module 03 : Électronique &amp; Quartz ➔</a>
+      <a href="_003-Horloge_Electronique.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Suite : Électronique &amp; Quartz ➔</a>
     </div>
     
   </div>
@@ -406,11 +535,11 @@ html = """<!DOCTYPE html>
     <button type="button" class="ste-nav-toggle" id="ste-nav-toggle" aria-expanded="true" aria-label="Afficher ou masquer le menu" title="Afficher / Masquer le menu">▶</button>
     <div class="ste-nav-panel" id="ste-nav-panel">
       <a href="index.html" class="ste-nav-btn home-btn">🏠 Accueil</a>
-      <a href="#a1" class="ste-nav-btn">1. Historique</a>
-      <a href="#a2" class="ste-nav-btn">2. Types de remontage</a>
-      <a href="#a3" class="ste-nav-btn">3. Masse oscillante</a>
-      <a href="#a5" class="ste-nav-btn">5. Inverseurs</a>
-      <a href="#a8" class="ste-nav-btn">8. Bride glissante</a>
+      <a href="#a1" class="ste-nav-btn">Historique</a>
+      <a href="#a2" class="ste-nav-btn">Types de remontage</a>
+      <a href="#a3" class="ste-nav-btn">Masse oscillante</a>
+      <a href="#a5" class="ste-nav-btn">Inverseurs</a>
+      <a href="#a8" class="ste-nav-btn">Bride glissante</a>
       <div class="ste-nav-sep"></div>
       <button type="button" class="ste-nav-btn" id="ste-scroll-top">↑ Haut de page</button>
     </div>
