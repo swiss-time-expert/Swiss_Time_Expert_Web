@@ -275,6 +275,104 @@
       background-color: #f8fafc;
     }
 
+    /* Card di chiusura e contatto — Dark Atelier STE */
+    .ste-closing-section {
+      margin: 34px 0 10px 0;
+      padding-top: 22px;
+      border-top: 1px dashed rgba(212, 175, 55, 0.45);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .ste-closing-banner {
+      margin: 0 0 18px 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #ffd43b;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+    .ste-contact-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #0d131f;
+      border: 1px solid #263652;
+      border-left: 5px solid #d4af37;
+      border-radius: 10px;
+      padding: 24px 26px;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      color: #e2e8f0;
+    }
+    .ste-contact-card h3 {
+      margin: 0 0 12px 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #ffd43b;
+    }
+    .ste-contact-card p {
+      margin: 0 0 18px 0;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+    }
+    .ste-contact-email {
+      color: #ffd43b;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(255, 212, 59, 0.55);
+    }
+    .ste-contact-email:hover {
+      border-bottom-style: solid;
+    }
+    .ste-contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #19253c;
+      color: #ffd43b;
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 10px 22px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    }
+    .ste-contact-btn:hover {
+      background: #d4af37;
+      color: #0d131f;
+      transform: translateY(-1px);
+    }
+    html[data-theme="light"] .ste-closing-banner {
+      color: #1a365d;
+    }
+    html[data-theme="light"] .ste-contact-card {
+      background: #f8f9fa;
+      border-color: #d5dfec;
+      border-left-color: #b8860b;
+      color: #2c3e50;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+    html[data-theme="light"] .ste-contact-card h3 {
+      color: #1a365d;
+    }
+    html[data-theme="light"] .ste-contact-card p {
+      color: #334155;
+    }
+    html[data-theme="light"] .ste-contact-email {
+      color: #9a6b00;
+      border-bottom-color: rgba(154, 107, 0, 0.45);
+    }
+    html[data-theme="light"] .ste-contact-btn {
+      background: #1a365d;
+      color: #ffd43b;
+      border-color: #1a365d;
+    }
+    html[data-theme="light"] .ste-contact-btn:hover {
+      background: #b8860b;
+      color: #ffffff;
+      border-color: #b8860b;
+    }
+
     .floating-mini-nav {
       position: fixed; right: 16px; bottom: 16px; z-index: 950; display: flex; align-items: flex-end; gap: 6px;
       opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
@@ -447,6 +545,19 @@
         <p style="margin-bottom:0;">
           La maîtrise des finitions horlogères repose sur l'équilibre entre précision dimensionnelle, continuité des surfaces et respect de la fonction mécanique : un calibre abouti se reconnaît autant à la régularité de ses angles et de ses traitements de surface qu'à la fiabilité de sa marche dans le temps.
         </p>
+      </div>
+
+      <!-- Card di chiusura & contatto STE -->
+      <div class="ste-closing-section">
+        <p class="ste-closing-banner">🏁 Fin de la section Usinage, Finitions &amp; Décorations : l'exploration du monde horloger ne fait que commencer.</p>
+        <div class="ste-contact-card">
+          <h3>L'univers horloger est infini… Poursuivons la discussion !</h3>
+          <p>
+            Ce chapitre rassemble les bases essentielles de l'usinage, des finitions et des décorations, mais il est impossible de résumer toute la richesse de ce savoir-faire en quelques pages. Si vous avez des questions, des doutes ou l'envie d'approfondir un procédé particulier au fil de votre apprentissage, ma porte vous est toujours ouverte. Écrivez-moi à
+            <a href="mailto:swisstime.expert@gmail.com" class="ste-contact-email">swisstime.expert@gmail.com</a>.
+          </p>
+          <a href="mailto:swisstime.expert@gmail.com" class="ste-contact-btn">✉️ Contacter l'expert</a>
+        </div>
       </div>
 
     </div>
