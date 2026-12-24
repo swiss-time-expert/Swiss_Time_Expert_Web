@@ -333,6 +333,160 @@
       margin: 2px 0;
     }
 
+  
+    /* Light theme override (compatibile con _stile.css e inline styles) */
+    html[data-theme="light"] body {
+      background: #f4f7fb !important;
+      color: #1e293b !important;
+    }
+    html[data-theme="light"] .header-card,
+    html[data-theme="light"] .notebook-container {
+      background: #ffffff !important;
+      color: #1e293b !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    }
+    html[data-theme="light"] .header-left-block h1,
+    html[data-theme="light"] .handwritten-heading,
+    html[data-theme="light"] h2,
+    html[data-theme="light"] h3 {
+      color: #1a365d !important;
+    }
+    html[data-theme="light"] .header-left-block .subtitle,
+    html[data-theme="light"] .handwritten-body,
+    html[data-theme="light"] p,
+    html[data-theme="light"] li {
+      color: #334155 !important;
+    }
+    html[data-theme="light"] .home-link-btn,
+    html[data-theme="light"] .theme-toggle-btn {
+      background: #eef2f7 !important;
+      color: #1a365d !important;
+      border-color: #cbd5e1 !important;
+    }
+    html[data-theme="light"] .lang-btn {
+      background: #eef2f7 !important;
+      color: #1a365d !important;
+      border-color: #cbd5e1 !important;
+    }
+    html[data-theme="light"] .lang-btn.active {
+      background: #d9534f !important;
+      color: #ffffff !important;
+      border-color: #d9534f !important;
+    }
+    html[data-theme="light"] .exploded-showcase {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08) !important;
+    }
+    html[data-theme="light"] .exploded-showcase .img-caption {
+      color: #334155 !important;
+      border-top-color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] .ai-edu-badge {
+      background: #f1f5f9 !important;
+      color: #334155 !important;
+      border-color: #cbd5e1 !important;
+    }
+    html[data-theme="light"] .ai-edu-badge strong {
+      color: #1a365d !important;
+    }
+    html[data-theme="light"] .ste-end-banner {
+      color: #1a365d !important;
+    }
+    html[data-theme="light"] .ste-expert-card {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #1e293b !important;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08) !important;
+    }
+    html[data-theme="light"] .ste-expert-card h3 {
+      color: #1a365d !important;
+    }
+    html[data-theme="light"] .ste-expert-card p {
+      color: #334155 !important;
+    }
+    html[data-theme="light"] .table-custom th {
+      background: #eef2f7 !important;
+      color: #1a365d !important;
+    }
+    html[data-theme="light"] .table-custom td {
+      background: #ffffff !important;
+      color: #334155 !important;
+      border-color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] .formula-box {
+      background: #f8fafc !important;
+      color: #1e293b !important;
+    }
+    html[data-theme="light"] details.image-popover {
+      background: #f8fafc !important;
+      color: #1a365d !important;
+      border-color: #cbd5e1 !important;
+    }
+    html[data-theme="light"] .ste-nav-panel,
+    html[data-theme="light"] .ste-nav-toggle {
+      background: #ffffff !important;
+      color: #1a365d !important;
+      border-color: #cbd5e1 !important;
+    }
+    html[data-theme="light"] .ste-nav-btn {
+      background: #f1f5f9 !important;
+      color: #1e293b !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    /* End-of-chapter styled card (matches dark/gold design & supports light theme) */
+    .ste-end-section {
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px dashed rgba(212, 175, 55, 0.45);
+      text-align: center;
+    }
+    .ste-end-banner {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffd43b;
+      margin: 0 0 18px 0;
+    }
+    .ste-expert-card {
+      background: #0d131f;
+      border: 1px solid #24324a;
+      border-left: 5px solid #d4af37;
+      border-radius: 12px;
+      padding: 22px 24px;
+      max-width: 680px;
+      margin: 0 auto 24px auto;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      color: #e2e8f0;
+    }
+    .ste-expert-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 1.08rem;
+      color: #ffd43b;
+    }
+    .ste-expert-card p {
+      margin: 0 0 16px 0;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+    .ste-expert-cta {
+      display: inline-block;
+      background: #d9534f;
+      color: #ffffff !important;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .ste-next-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
   </style>
 </head>
 <body>
@@ -377,7 +531,7 @@
       <!-- 1. HISTORIQUE -->
       <h2 id="a1">Historique du remontage automatique</h2>
       <ul>
-        <li><strong>1770 — Les débuts (montres à secousses et perpétuelles de poche) :</strong> Initié par le maître horloger <em>Abraham-Louis Perrelet</em>, puis perfectionné par Hubert Sarton, Abraham-Louis Breguet et les frères Berthoud. À l'époque, le remontage des montres de poche se faisait à l'aide d'une clé.</li>
+        <li><strong>1770 — Les débuts (montres à secousses et perpétuelles de poche) :</strong> Initié par le maître horloger suisse <em>Abraham-Louis Perrelet</em>, puis perfectionné par Hubert Sarton, Abraham-Louis Breguet et les frères Berthoud. À l'origine, le remontage des montres de poche se faisait à l'aide d'une clé.</li>
       </ul>
       <div class="img-always-visible exploded-showcase">
         <img src="../secusse.jpeg" alt="Calibre ancien à secousses (montre perpétuelle de poche) avec masse oscillante">
@@ -386,11 +540,40 @@
         </div>
         <div class="ai-edu-badge"><strong>IA • Usage pédagogique uniquement</strong> — Illustration non commerciale, marque fictive « STE » non affiliée aux manufactures.</div>
       </div>
+
       <ul>
-        <li><strong>1845 — Invention de la couronne :</strong> Mise au point du système combiné de remontage manuel et de mise à l'heure sans clé.</li>
-        <li><strong>1923 — 1re montre-bracelet automatique (John Harwood) :</strong> Utilisation d'une masse oscillante à <i>rotation limitée</i> (à butées / automatique à marteau). Principal inconvénient : les micro-vis se desserraient à cause des chocs répétés. La mise à l'heure s'effectuait alors en tournant la lunette.</li>
-        <li><strong>1926 — Movado Ermeto :</strong> Introduction de l'ingénieux système à boîtier coulissant, dans lequel chaque mouvement d'ouverture et de fermeture arme le ressort moteur.</li>
+        <li><strong>1845 — Invention de la couronne de remontoir :</strong> Attribuée à <em>Jean-Adrien Philippe</em> (co-fondateur de Patek Philippe, après les premières recherches d'Antoine Louis Bovet et de Louis Audemars). Elle a permis de combiner le remontage manuel et la mise à l'heure directement par la tige/couronne, sans clé séparée.</li>
       </ul>
+      <div class="img-always-visible exploded-showcase">
+        <img src="../cipollacorona.jpeg" alt="Calibre de montre de poche à remontage par couronne et engrenages dorés">
+        <div class="img-caption">
+          📷 REMONTAGE PAR COURONNE — Architecture de calibre de poche illustrant l'intégration du remontoir à couronne avec les roues de transmission et le balancier, supprimant la dépendance à la clé externe.
+        </div>
+        <div class="ai-edu-badge"><strong>IA • Usage pédagogique uniquement</strong> — Illustration non commerciale, marque fictive « STE » non affiliée aux manufactures.</div>
+      </div>
+
+      <ul>
+        <li><strong>1923 — Première montre-bracelet automatique (John Harwood) :</strong> Brevetée par l'horloger britannique <em>John Harwood</em> (produite en série avec Fortis et Blancpain). Elle utilisait une masse oscillante à <i>rotation limitée</i> (à butées / automatique à marteau) sur un angle d'environ 130°. Inconvénients majeurs : les micro-vis se desserraient sous les chocs répétés et la mise à l'heure s'effectuait en tournant la lunette.</li>
+      </ul>
+      <div class="img-always-visible exploded-showcase">
+        <img src="../pirmobraccialecorona.jpeg" alt="Montre-bracelet historique à boîtier coussin et couronne cannelée">
+        <div class="img-caption">
+          📷 PREMIÈRE GÉNÉRATION DE MONTRE-BRACELET AUTOMATIQUE — Illustration d'inspiration historique (boîtier coussin et couronne cannelée) rappelant la transition du remontage de poche vers le poignet et l'évolution vers des systèmes plus robustes que les butées rigides.
+        </div>
+        <div class="ai-edu-badge"><strong>IA • Usage pédagogique uniquement</strong> — Illustration non commerciale, marque fictive « STE » non affiliée aux manufactures.</div>
+      </div>
+
+      <ul>
+        <li><strong>1926 — Movado Ermeto :</strong> Développé par <em>Movado</em> (en collaboration avec les ateliers Ditesheim / Golay-Spierer), ce garde-temps de poche/voyage ingénieux repose sur un <strong>boîtier coulissant télescopique</strong> : chaque ouverture et fermeture fait coulisser la cage et arme progressivement le ressort moteur.</li>
+      </ul>
+      <div class="img-always-visible exploded-showcase">
+        <img src="../ermeto.jpeg" alt="Montre à boîtier coulissant inspirée du système Ermeto">
+        <div class="img-caption">
+          📷 SYSTÈME À BOÎTIER COULISSANT (ESPRIT ERMETO) — Le mouvement d'ouverture et de fermeture de l'enveloppe protectrice est converti en énergie mécanique pour armer le barillet, tout en protégeant le cadran lors des déplacements.
+        </div>
+        <div class="ai-edu-badge"><strong>IA • Usage pédagogique uniquement</strong> — Illustration non commerciale, marque fictive « STE » non affiliée aux manufactures.</div>
+      </div>
+
       <details class="image-popover">
         <summary>📷 FICHE MANUSCRITE ORIGINALE (01-54) — Historique &amp; types de mécanismes</summary>
         <div class="img-container"><img src="../01-54 La Montre Automatique - Historique.jpg" alt="Fiche 01-54"></div>
@@ -502,48 +685,25 @@
   </div>
 
   <!-- ================= NAVIGATION INFÉRIEURE ET CONTACT ================= -->
-  <div style="margin-top: 40px; padding-top: 24px; border-top: 2px dashed #b0c4de; text-align: center;">
-    
-    <p style="font-family: 'Kalam', cursive, sans-serif; font-size: 15pt; color: #900c3f; font-weight: 700; margin-bottom: 20px;">
+  <div class="ste-end-section">
+    <p class="ste-end-banner">
       🏁 Fin du chapitre : Les bases de la montre automatique sont posées, mais le véritable voyage ne fait que commencer.
     </p>
 
-    <!-- ENCADRÉ SUPPORT EXPERT -->
-    <div style="background-color: #f4f7fa; border: 1px solid #c8d7e6; border-radius: 8px; padding: 20px; max-width: 650px; margin: 0 auto 28px auto; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
-      <p style="font-family: 'Inter', sans-serif; font-size: 11pt; color: #1b365d; margin: 0 0 8px 0; font-weight: 700;">
-        L'univers horloger est infini... Poursuivons la discussion !
-      </p>
-      <p style="font-family: 'Inter', sans-serif; font-size: 9.5pt; color: #5a6b7c; margin: 0 0 16px 0; line-height: 1.5;">
+    <div class="ste-expert-card">
+      <h3>L'univers horloger est infini... Poursuivons la discussion !</h3>
+      <p>
         Ce guide rassemble les principes fondamentaux du remontage automatique, mais il serait impossible de résumer toute la richesse de ce domaine en quelques chapitres. Je vous encourage à poursuivre vos propres recherches. Si vous avez des questions, des doutes ou simplement envie de partager une découverte au fil de votre apprentissage, ma porte vous est toujours ouverte. Écrivez-moi à <strong>swisstime.expert@gmail.com</strong>.
       </p>
-      <a href="mailto:swisstime.expert@gmail.com" style="display: inline-block; background-color: #d9534f; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 9.5pt; font-weight: 600; transition: background-color 0.2s;">
+      <a href="mailto:swisstime.expert@gmail.com" class="ste-expert-cta">
         ✉️ Contacter l'expert
       </a>
     </div>
-    
-    <!-- BOUTONS DE NAVIGATION -->
-    <div class="btn-nav-row" style="justify-content: center; gap: 20px;">
-      <a href="index.html" class="btn-nav" style="background-color: #5a6b7c; color: white; padding: 12px 24px; font-size: 11pt;">📋 Retour à l'index</a>
+
+    <div class="ste-next-row">
       <a href="_003-Horloge_Electronique.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Suite : Électronique &amp; Quartz ➔</a>
     </div>
-    
   </div>
-  
-
-  <!-- Menu flottant a scomparsa con freccia in basso a destra -->
-  <nav class="ste-floating-nav" id="ste-floating-nav" aria-label="Navigation flottante">
-    <button type="button" class="ste-nav-toggle" id="ste-nav-toggle" aria-expanded="true" aria-label="Afficher ou masquer le menu" title="Afficher / Masquer le menu">▶</button>
-    <div class="ste-nav-panel" id="ste-nav-panel">
-      <a href="index.html" class="ste-nav-btn home-btn">🏠 Accueil</a>
-      <a href="#a1" class="ste-nav-btn">Historique</a>
-      <a href="#a2" class="ste-nav-btn">Types de remontage</a>
-      <a href="#a3" class="ste-nav-btn">Masse oscillante</a>
-      <a href="#a5" class="ste-nav-btn">Inverseurs</a>
-      <a href="#a8" class="ste-nav-btn">Bride glissante</a>
-      <div class="ste-nav-sep"></div>
-      <button type="button" class="ste-nav-btn" id="ste-scroll-top">↑ Haut de page</button>
-    </div>
-  </nav>
 
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
   
