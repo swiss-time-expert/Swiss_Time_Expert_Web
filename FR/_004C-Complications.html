@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Swiss Time Expert — Chronographie &amp; Mesure</title>
   <link rel="icon" type="image/png" href="../favicon.png?v=3">
-  <style>    :root {
+  <style>
+    :root {
       --bg: #070b14;
       --card: #0d131f;
       --card-2: #131c2e;
@@ -31,11 +32,11 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      padding: 20px 14px 96px;
+      padding: 20px 14px 110px;
       background: var(--bg);
       color: var(--text);
       font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
-      line-height: 1.65;
+      line-height: 1.7;
     }
     .ste-header, .ste-main, .ste-closing, .ste-footer {
       max-width: 1120px;
@@ -73,8 +74,15 @@
     html[data-theme="light"] .ste-title { color: #1a365d; }
     .ste-subtitle { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; }
     .ste-brand-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
-    .ste-logo-box { background: #fff; padding: 6px 12px; border-radius: 8px; border: 1px solid #e2e8f0; }
-    .ste-logo-box img { height: 38px; width: auto; display: block; }
+    .ste-logo-link {
+      display: inline-flex;
+      background: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      text-decoration: none;
+    }
+    .ste-logo-link img { height: 38px; width: auto; display: block; }
     .ste-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .ste-lang { display: flex; gap: 4px; }
     .ste-lang a {
@@ -92,275 +100,366 @@
     .ste-btn:hover, .ste-lang a:hover { border-color: var(--gold); color: var(--gold-bright); }
     .ste-home-btn { border-color: rgba(212,175,55,0.6); color: var(--gold-bright); }
 
+    /* Menu a tendina nell'incipit */
+    .ste-incipit-nav {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148,163,184,0.2);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .ste-dd-menu { position: relative; }
+    .ste-dd-trigger {
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .ste-dd-trigger:hover, .ste-dd-menu.open .ste-dd-trigger {
+      border-color: var(--gold); color: var(--gold-bright);
+    }
+    .ste-dd-panel {
+      display: none; position: absolute; left: 0; top: calc(100% + 6px);
+      min-width: 270px; z-index: 900;
+      background: var(--card); border: 1px solid var(--gold);
+      border-radius: 10px; padding: 8px; box-shadow: 0 14px 32px rgba(0,0,0,0.6);
+    }
+    .ste-dd-menu.open .ste-dd-panel { display: flex; flex-direction: column; gap: 3px; }
+    .ste-dd-panel a {
+      text-decoration: none; color: var(--text); font-size: 0.84rem;
+      padding: 7px 11px; border-radius: 6px; font-weight: 600;
+    }
+    .ste-dd-panel a:hover { background: rgba(212,175,55,0.14); color: var(--gold-bright); }
+
     .ste-main {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 24px;
+      padding: 26px;
       box-shadow: 0 14px 36px rgba(0,0,0,0.35);
     }
     .ste-module-bar {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
-      gap: 12px; padding-bottom: 16px; margin-bottom: 20px;
+      gap: 12px; padding-bottom: 16px; margin-bottom: 22px;
       border-bottom: 1px solid var(--border);
     }
-    .ste-module-bar h2 { margin: 0; font-size: 1.35rem; color: var(--gold-bright); }
+    .ste-module-bar h2 { margin: 0; font-size: 1.4rem; color: var(--gold-bright); }
     .ste-chip {
       font-size: 0.8rem; font-weight: 700; color: var(--gold-bright);
       background: rgba(212,175,55,0.12); border: 1px solid rgba(212,175,55,0.4);
       padding: 5px 12px; border-radius: 999px;
     }
+    .ste-lead {
+      background: rgba(212,175,55,0.08); border-left: 4px solid var(--gold);
+      border-radius: 8px; padding: 14px 18px; margin-bottom: 24px; font-size: 0.96rem;
+    }
 
-    /* Dropdown / Accordion per sotto-tematiche */
-    .ste-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-    .ste-tab-btn {
-      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 8px; font-size: 0.86rem; font-weight: 700;
-      cursor: pointer; text-decoration: none;
-    }
-    .ste-tab-btn.active, .ste-tab-btn:hover {
-      border-color: var(--gold); color: var(--gold-bright);
-      background: rgba(212,175,55,0.14);
-    }
-    details.ste-dd {
+    /* Blocchi a piena larghezza */
+    .ste-section {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-left: 4px solid var(--gold);
-      border-radius: 10px;
-      margin-bottom: 14px;
-      overflow: hidden;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 26px;
+      scroll-margin-top: 24px;
     }
-    details.ste-dd > summary {
-      list-style: none; cursor: pointer; padding: 14px 18px;
-      font-weight: 700; color: var(--gold-bright); font-size: 1rem;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    details.ste-dd > summary::-webkit-details-marker { display: none; }
-    details.ste-dd > summary::after { content: "▾"; font-size: 0.9rem; opacity: 0.85; }
-    details.ste-dd[open] > summary::after { content: "▴"; }
-    .ste-dd-body { padding: 4px 18px 18px; border-top: 1px solid rgba(148,163,184,0.16); }
+    .ste-section h3 { margin: 0 0 12px; font-size: 1.24rem; color: var(--gold-bright); }
+    .ste-section p { margin: 0 0 12px; font-size: 0.96rem; }
+    .ste-tech-list { margin: 0 0 14px 20px; padding: 0; }
+    .ste-tech-list li { margin-bottom: 7px; font-size: 0.94rem; }
 
-    .ste-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
-    @media (max-width: 768px) { .ste-grid-2 { grid-template-columns: 1fr; } }
-
-    .ste-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 16px;
-    }
-    .ste-card h3 { margin: 0 0 8px; font-size: 1.02rem; color: var(--gold-bright); }
-    .ste-card p { margin: 0 0 8px; font-size: 0.92rem; }
-    .ste-meta { font-size: 0.8rem; color: var(--muted); }
-
-    /* Slot foto da riempire */
-    .ste-photo-slot {
-      margin: 14px 0 4px;
-      border: 1.5px dashed rgba(212,175,55,0.55);
-      border-radius: 10px;
-      background: rgba(9,13,22,0.72);
-      padding: 16px;
+    /* Slot foto SEMPRE a pagina intera (100% larghezza) */
+    .ste-photo-full {
+      width: 100%;
+      margin: 18px 0 6px;
+      border: 1.5px dashed rgba(212,175,55,0.6);
+      border-radius: 12px;
+      background: rgba(9,13,22,0.82);
+      padding: 24px 20px;
       text-align: center;
     }
-    html[data-theme="light"] .ste-photo-slot { background: #f1f5f9; }
-    .ste-photo-slot .slot-tag {
-      display: inline-block; font-size: 0.72rem; font-weight: 800;
-      color: var(--gold-bright); text-transform: uppercase; letter-spacing: 0.06em;
+    html[data-theme="light"] .ste-photo-full { background: #f1f5f9; }
+    .ste-photo-full .slot-tag {
+      display: inline-block; font-size: 0.75rem; font-weight: 800;
+      color: var(--gold-bright); text-transform: uppercase; letter-spacing: 0.08em;
       margin-bottom: 6px;
     }
-    .ste-photo-slot .slot-file { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; color: #f8fafc; }
-    html[data-theme="light"] .ste-photo-slot .slot-file { color: #0f172a; }
-    .ste-photo-slot .slot-note { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
-    .ste-ai-badge {
-      display: inline-block; margin-top: 8px; font-size: 0.7rem;
-      padding: 3px 9px; border-radius: 999px;
-      border: 1px solid rgba(212,175,55,0.35); color: var(--muted);
+    .ste-photo-full .slot-file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem; color: #f8fafc; font-weight: 600;
     }
-
-    .ste-standby-note {
-      background: rgba(212,175,55,0.08); border: 1px solid rgba(212,175,55,0.35);
-      border-radius: 10px; padding: 14px 18px; margin-bottom: 18px; font-size: 0.92rem;
+    html[data-theme="light"] .ste-photo-full .slot-file { color: #0f172a; }
+    .ste-photo-full .slot-note { font-size: 0.86rem; color: var(--muted); margin-top: 6px; }
+    .ste-ai-badge {
+      display: inline-block; margin-top: 10px; font-size: 0.72rem;
+      padding: 4px 11px; border-radius: 999px;
+      border: 1px solid rgba(212,175,55,0.4); color: var(--muted);
     }
 
     /* Chiusura & Footer */
     .ste-closing { text-align: center; padding-top: 8px; }
-    .ste-closing-banner { font-weight: 700; color: var(--gold-bright); margin-bottom: 14px; font-size: 1.04rem; }
+    .ste-closing-banner { font-weight: 700; color: var(--gold-bright); margin-bottom: 14px; font-size: 1.06rem; }
     .ste-expert-box {
       background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--gold);
-      border-radius: 12px; padding: 20px 24px; max-width: 720px; margin: 0 auto 20px;
+      border-radius: 12px; padding: 22px 26px; max-width: 740px; margin: 0 auto 20px;
     }
-    .ste-expert-box h3 { margin: 0 0 8px; color: var(--gold-bright); font-size: 1.06rem; }
-    .ste-expert-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.93rem; }
+    .ste-expert-box h3 { margin: 0 0 8px; color: var(--gold-bright); font-size: 1.08rem; }
+    .ste-expert-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.94rem; }
     .ste-mail-btn {
       display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
-      padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 0.9rem;
+      padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 0.92rem;
     }
     .ste-next-btn {
       display: inline-block; background: #1e3a5f; color: #fff; text-decoration: none;
-      padding: 11px 22px; border-radius: 8px; font-weight: 700; border: 1px solid rgba(212,175,55,0.45);
+      padding: 12px 24px; border-radius: 8px; font-weight: 700; border: 1px solid rgba(212,175,55,0.45);
     }
     .ste-footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-bottom: 0; }
 
-    /* Menu flottante */
+    /* Menu flottante con 4 tematiche e sottomenu a scomparsa */
     .ste-float-nav {
       position: fixed; right: 16px; bottom: 16px; z-index: 950;
       display: flex; align-items: flex-end; gap: 6px;
     }
     .ste-float-toggle {
-      width: 38px; height: 42px; border-radius: 10px; cursor: pointer;
+      width: 40px; height: 44px; border-radius: 10px; cursor: pointer;
       background: var(--card); color: var(--gold-bright); border: 1px solid var(--gold);
-      font-weight: 800; box-shadow: 0 8px 22px rgba(0,0,0,0.5);
+      font-weight: 800; box-shadow: 0 8px 22px rgba(0,0,0,0.55);
     }
     .ste-float-panel {
       display: flex; flex-direction: column; gap: 6px;
       background: var(--card); border: 1px solid var(--gold);
-      border-radius: 10px; padding: 8px; box-shadow: 0 10px 26px rgba(0,0,0,0.55);
+      border-radius: 10px; padding: 8px; box-shadow: 0 10px 28px rgba(0,0,0,0.65);
+      min-width: 196px;
     }
     .ste-float-nav.collapsed .ste-float-panel { display: none; }
     .ste-float-btn {
       background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 6px; padding: 6px 10px; font-size: 0.78rem; font-weight: 700;
-      text-decoration: none; text-align: center; cursor: pointer; white-space: nowrap;
+      border-radius: 6px; padding: 7px 10px; font-size: 0.78rem; font-weight: 700;
+      text-decoration: none; text-align: left; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .ste-float-btn.home, .ste-float-btn.next { color: var(--gold-bright); border-color: rgba(212,175,55,0.55); }
-    .ste-float-sub { display: none; flex-direction: column; gap: 4px; padding-left: 6px; border-left: 2px solid var(--gold); }
-    .ste-float-sub.open { display: flex; }
-    .ste-float-sub a { color: var(--muted); text-decoration: none; font-size: 0.75rem; padding: 3px 6px; border-radius: 4px; }
-    .ste-float-sub a:hover { color: var(--gold-bright); background: rgba(212,175,55,0.12); }
-</style>
+    .ste-float-btn:hover, .ste-float-btn.active { border-color: var(--gold); color: var(--gold-bright); }
+    .ste-float-btn.home { justify-content: center; color: var(--gold-bright); border-color: rgba(212,175,55,0.6); }
+    .ste-theme-group { border: 1px solid rgba(148,163,184,0.2); border-radius: 7px; overflow: hidden; }
+    .ste-theme-sub { display: none; flex-direction: column; background: rgba(7,11,20,0.65); padding: 4px 6px; gap: 2px; }
+    .ste-theme-group.open .ste-theme-sub { display: flex; }
+    .ste-theme-sub a {
+      text-decoration: none; color: var(--muted); font-size: 0.74rem;
+      padding: 4px 7px; border-radius: 4px;
+    }
+    .ste-theme-sub a:hover { color: var(--gold-bright); background: rgba(212,175,55,0.14); }
+  </style>
 </head>
 <body>
   <header class="ste-header">
     <div class="ste-header-inner">
       <div class="ste-brand-left">
         <div class="ste-badge">Haute Horlogerie — Brevet Fédéral</div>
-        <h1 class="ste-title">Les Complications — Chronographie &amp; Mesure</h1>
-        <p class="ste-subtitle">Cours d'expertise horlogère — Roue à colonnes, embrayage, flyback, rattrapante &amp; haute fréquence</p>
+        <h1 class="ste-title">Chronographie &amp; Mesure</h1>
+        <p class="ste-subtitle">Cours d'expertise horlogère — Roue à colonnes, embrayages, flyback, rattrapante &amp; haute fréquence</p>
       </div>
       <div class="ste-brand-right">
-        <div class="ste-logo-box">
+        <a href="index.html" class="ste-logo-link" title="Accueil Swiss Time Expert">
           <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
-        </div>
+        </a>
         <div class="ste-controls">
           <div class="ste-lang">
             <a href="#" class="active">FR</a>
             <a href="../EN/_004C-Complications.html">EN</a>
             <a href="../DE/_004C-Complications.html">DE</a>
           </div>
-          <button type="button" class="ste-btn ste-theme-btn" id="ste-theme-toggle" aria-label="Basculer thème clair/sombre">Light</button>
+          <button type="button" class="ste-btn" id="ste-theme-toggle">Light</button>
           <a href="index.html" class="ste-btn ste-home-btn">🏠 Home</a>
         </div>
       </div>
     </div>
+
+    <!-- Menu a tendina nell'incipit -->
+    <nav class="ste-incipit-nav" aria-label="Menu thématique des complications">
+      <div class="ste-dd-menu" data-dd>
+        <button type="button" class="ste-dd-trigger">▾ Quantièmes &amp; Calendriers</button>
+        <div class="ste-dd-panel">
+          <a href="_004A-Complications.html#sec-simple">Quantième simple</a>
+          <a href="_004A-Complications.html#sec-daydate">Jour &amp; Date (Day-Date)</a>
+          <a href="_004A-Complications.html#sec-grandedate">Grande date</a>
+          <a href="_004A-Complications.html#sec-complet">Quantième complet</a>
+          <a href="_004A-Complications.html#sec-annuel">Quantième annuel</a>
+          <a href="_004A-Complications.html#sec-perpetuel">Quantième perpétuel</a>
+          <a href="_004A-Complications.html#sec-seculaire">Quantième séculaire</a>
+          <a href="_004A-Complications.html#sec-retrograde">Affichage rétrograde</a>
+        </div>
+      </div>
+      <div class="ste-dd-menu" data-dd>
+        <button type="button" class="ste-dd-trigger">▾ Astronomie &amp; Temps</button>
+        <div class="ste-dd-panel">
+          <a href="_004B-Complications.html#sec-lune">Phases de lune</a>
+          <a href="_004B-Complications.html#sec-equation">Équation du temps</a>
+          <a href="_004B-Complications.html#sec-gmt">GMT &amp; Dual Time</a>
+          <a href="_004B-Complications.html#sec-worldtimer">Heure universelle</a>
+          <a href="_004B-Complications.html#sec-ciel">Lever/coucher &amp; cartes célestes</a>
+        </div>
+      </div>
+      <div class="ste-dd-menu" data-dd>
+        <button type="button" class="ste-dd-trigger">▾ Chronographie &amp; Mesure</button>
+        <div class="ste-dd-panel">
+          <a href="#sec-chrono">Chronographe simple</a>
+          <a href="#sec-flyback">Flyback (retour en vol)</a>
+          <a href="#sec-rattrapante">Rattrapante (split-seconds)</a>
+          <a href="#sec-hf">Haute fréquence</a>
+        </div>
+      </div>
+      <div class="ste-dd-menu" data-dd>
+        <button type="button" class="ste-dd-trigger">▾ Régulation &amp; Acoustique</button>
+        <div class="ste-dd-panel">
+          <a href="_004D-Complications.html#sec-tourbillon">Tourbillon</a>
+          <a href="_004D-Complications.html#sec-force">Remontoir d'égalité</a>
+          <a href="_004D-Complications.html#sec-foudroyante">Seconde foudroyante</a>
+          <a href="_004D-Complications.html#sec-repetition">Répétition minutes</a>
+        </div>
+      </div>
+    </nav>
   </header>
 
   <main class="ste-main">
     <div class="ste-module-bar">
       <h2>Chronographie &amp; Mesure</h2>
-      <span class="ste-chip">Section 004C • Base thématique</span>
+      <span class="ste-chip">Complications de chronométrie</span>
     </div>
 
-    <div class="ste-standby-note">
-      <strong>Mode atelier (slegato) :</strong> architettura pronta per i dettagli di comando, embrayage e misure frazionate.
+    <div class="ste-lead">
+      <strong>Repère d'atelier :</strong> un chronographe est un mécanisme de mesure des temps courts superposé ou intégré au mouvement de base. Il doit démarrer, arrêter et remettre à zéro ses compteurs sans perturber l'amplitude du balancier ni le couple du barillet.
     </div>
 
-    <div class="ste-tabs">
-      <a href="#dd-chrono" class="ste-tab-btn active">Chronographe</a>
-      <a href="#dd-flyback" class="ste-tab-btn">Flyback</a>
-      <a href="#dd-rattrapante" class="ste-tab-btn">Rattrapante</a>
-      <a href="#dd-hf" class="ste-tab-btn">Haute fréquence</a>
-    </div>
-
-    <details class="ste-dd" id="dd-chrono" open>
-      <summary>Chronographe (monopoussoir / bipoussoir, roue à colonnes vs came)</summary>
-      <div class="ste-dd-body">
-        <div class="ste-card">
-          <h3>Commande &amp; embrayage</h3>
-          <p>Gestion marche/arrêt/remise à zéro via roue à colonnes ou came, avec embrayage horizontal ou vertical.</p>
-                        <div class="ste-photo-slot">
-                <div class="slot-tag">📷 Slot foto da inserire — Roue à colonnes</div>
-                <div class="slot-file">assets/img/complications/chrono-roue-colonnes-ste.jpg</div>
-                <div class="slot-note">Macro del comando cronografico e dei martelli di azzeramento.</div>
-                <div class="ste-ai-badge">Badge previsto: IA / Archivio • Usage pédagogique (STE)</div>
-              </div>
-        </div>
+    <section class="ste-section" id="sec-chrono">
+      <h3>Chronographe simple (roue à colonnes vs came, embrayages)</h3>
+      <p>Le chronographe classique se commande par un seul poussoir (<strong>monopoussoir</strong>, séquence cyclique marche–arrêt–zéro) ou par deux poussoirs (<strong>bipoussoir</strong>, permettant la reprise cumulée d'une mesure). La logique de commande repose sur deux architectures :</p>
+      <ul class="ste-tech-list">
+        <li><strong>Roue à colonnes :</strong> pièce en acier usinée en plusieurs piliers (souvent 6 à 9) qui coordonne simultanément le levier d'embrayage, le frein et le marteau de remise à zéro. Elle offre un toucher souple et net au poussoir, très apprécié en Haute Horlogerie.</li>
+        <li><strong>Came (ou navette) :</strong> plaques estampées et pivotantes assurant les mêmes fonctions à un coût de fabrication et de réglage plus contenu, au prix d'une sensation au poussoir généralement plus ferme.</li>
+        <li><strong>Embrayage horizontal vs vertical :</strong> l'embrayage <em>horizontal</em> (roue oscillante ou à pignon latéral) laisse admirer les engrenages en action mais peut provoquer un léger saut d'aiguille au démarrage ; l'embrayage <em>vertical</em> (à friction entre deux disques) élimine le saut initial et limite la perte d'amplitude.</li>
+      </ul>
+      <div class="ste-photo-full">
+        <div class="slot-tag">📷 Visuel pleine page à intégrer — Chronographe &amp; roue à colonnes</div>
+        <div class="slot-file">assets/img/complications/chrono-roue-colonnes-ste.jpg</div>
+        <div class="slot-note">Macro du pont de chronographe, de la roue à colonnes, du frein et des marteaux sur cœurs de remise à zéro.</div>
+        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
-    </details>
+    </section>
 
-    <details class="ste-dd" id="dd-flyback" open>
-      <summary>Chronographe Flyback (retour en vol)</summary>
-      <div class="ste-dd-body">
-        <div class="ste-card">
-          <h3>Remise à zéro et redémarrage instantanés</h3>
-          <p>Une seule impulsion déclenche le découplage, le retour à zéro des aiguilles et la reprise immédiate du comptage.</p>
-                        <div class="ste-photo-slot">
-                <div class="slot-tag">📷 Slot foto da inserire — Levier flyback</div>
-                <div class="slot-file">assets/img/complications/chrono-flyback-ste.jpg</div>
-                <div class="slot-note">Spazio per schema o dettaglio del comando flyback.</div>
-                <div class="ste-ai-badge">Badge previsto: IA / Archivio • Usage pédagogique (STE)</div>
-              </div>
-        </div>
+    <section class="ste-section" id="sec-flyback">
+      <h3>Chronographe Flyback (retour en vol)</h3>
+      <p>Conçu à l'origine pour la navigation aérienne afin de chronométrer des caps successifs sans perdre de secondes, le <strong>flyback</strong> permet d'exécuter trois actions en une seule pression sur le poussoir de remise à zéro :</p>
+      <ul class="ste-tech-list">
+        <li><strong>Débrayage instantané :</strong> le mobile de chronographe est immédiatement désolidarisé du rouage de marche.</li>
+        <li><strong>Remise à zéro :</strong> les marteaux frappent les cœurs pour ramener l'aiguille des secondes (et souvent le compteur des minutes) à 12 h.</li>
+        <li><strong>Redémarrage continu :</strong> dès le relâchement du poussoir, l'embrayage se réenclenche et le comptage reprend instantanément sans arrêt préalable.</li>
+      </ul>
+      <div class="ste-photo-full">
+        <div class="slot-tag">📷 Visuel pleine page à intégrer — Chronographe Flyback</div>
+        <div class="slot-file">assets/img/complications/chrono-flyback-ste.jpg</div>
+        <div class="slot-note">Détail du levier bascule de retour en vol et de la synchronisation entre marteau et embrayage.</div>
+        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
-    </details>
+    </section>
 
-    <details class="ste-dd" id="dd-rattrapante">
-      <summary>Chronographe Rattrapante (split-seconds)</summary>
-      <div class="ste-dd-body">
-        <div class="ste-card">
-          <h3>Temps intermédiaires</h3>
-          <p>Deux aiguilles de chronographe superposées; la pince immobilise la rattrapante pendant que la trotteuse poursuit.</p>
-                        <div class="ste-photo-slot">
-                <div class="slot-tag">📷 Slot foto da inserire — Pinces rattrapantes</div>
-                <div class="slot-file">assets/img/complications/chrono-rattrapante-ste.jpg</div>
-                <div class="slot-note">Dettaglio delle pinze e dell'asse coassiale.</div>
-                <div class="ste-ai-badge">Badge previsto: IA / Archivio • Usage pédagogique (STE)</div>
-              </div>
-        </div>
+    <section class="ste-section" id="sec-rattrapante">
+      <h3>Chronographe Rattrapante (split-seconds)</h3>
+      <p>La <strong>rattrapante</strong> compte parmi les complications les plus délicates à régler. Elle superpose deux aiguilles centrales de chronographe : la trotteuse principale et l'aiguille de rattrapante, portées par deux axes coaxiaux reliés par un mécanisme à pince et un cœur dédié.</p>
+      <ul class="ste-tech-list">
+        <li><strong>Mesure d'un temps intermédiaire :</strong> une pression sur le poussoir supplémentaire actionne la <em>pince</em> qui bloque le disque de rattrapante, tandis que la trotteuse continue sa course.</li>
+        <li><strong>Action de rattrapage :</strong> à la pression suivante, la pince s'ouvre et le galet du levier retombe dans le creux du cœur, faisant « rattraper » instantanément l'aiguille principale.</li>
+        <li><strong>Enjeu d'atelier :</strong> les jeux coaxiaux, le frottement du galet et la force des pinces doivent être ajustés au micron pour éviter toute perte d'amplitude.</li>
+      </ul>
+      <div class="ste-photo-full">
+        <div class="slot-tag">📷 Visuel pleine page à intégrer — Chronographe Rattrapante</div>
+        <div class="slot-file">assets/img/complications/chrono-rattrapante-ste.jpg</div>
+        <div class="slot-note">Vue pleine largeur des pinces de rattrapante, du cœur coaxial et de la roue à colonnes dédiée.</div>
+        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
-    </details>
+    </section>
 
-    <details class="ste-dd" id="dd-hf">
-      <summary>Chronographe haute fréquence (1/10 s, 1/100 s)</summary>
-      <div class="ste-dd-body">
-        <div class="ste-card">
-          <h3>Résolution temporelle</h3>
-          <p>Organes réglants dédiés ou fréquences élevées pour réduire l'incertitude de lecture.</p>
-                        <div class="ste-photo-slot">
-                <div class="slot-tag">📷 Slot foto da inserire — Haute fréquence</div>
-                <div class="slot-file">assets/img/complications/chrono-hf-ste.jpg</div>
-                <div class="slot-note">Spazio per visuale comparativa delle frequenze.</div>
-                <div class="ste-ai-badge">Badge previsto: IA / Archivio • Usage pédagogique (STE)</div>
-              </div>
-        </div>
+    <section class="ste-section" id="sec-hf">
+      <h3>Chronographe haute fréquence (1/10 s, 1/100 s)</h3>
+      <p>La résolution maximale d'un chronographe mécanique dépend directement de la fréquence de son organe réglant. Pour mesurer des intervalles très courts avec une lecture nette, les manufactures augmentent la cadence d'oscillation :</p>
+      <ul class="ste-tech-list">
+        <li><strong>5 Hz (36'000 Ah / 10 alternances par seconde) :</strong> permet de lire le <strong>1/10 de seconde</strong> (ex. architectures inspirées d'El Primero).</li>
+        <li><strong>50 Hz et au-delà (double échappement) :</strong> certains calibres emploient un train indépendant dédié au chronographe afin d'atteindre le <strong>1/100 de seconde</strong> sans épuiser la réserve de marche de l'heure de base.</li>
+      </ul>
+      <div class="ste-photo-full">
+        <div class="slot-tag">📷 Visuel pleine page à intégrer — Haute fréquence</div>
+        <div class="slot-file">assets/img/complications/chrono-hf-ste.jpg</div>
+        <div class="slot-note">Comparatif d'échelle des graduations (1/8 s, 1/10 s, 1/100 s) et architecture à haute cadence.</div>
+        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
-    </details>
+    </section>
   </main>
 
   <section class="ste-closing">
-    <div class="ste-closing-banner">🏁 Fin de la section 004C : Chronographie &amp; Mesure.</div>
+    <div class="ste-closing-banner">Fin de la partie chronographie &amp; mesure — passons à la régulation et à l'acoustique.</div>
     <div class="ste-expert-box">
       <h3>L'univers horloger est infini... Poursuivons la discussion !</h3>
-      <p>Dernière section thématique : régulation, force constante, foudroyante et acoustique.</p>
+      <p>Cette base est prête pour recevoir vos planches de commande chronographique et vos schémas d'embrayage. Écrivez-moi à <strong>swisstime.expert@gmail.com</strong>.</p>
       <a href="mailto:swisstime.expert@gmail.com" class="ste-mail-btn">✉️ Contacter l'expert</a>
     </div>
-    <div class="ste-next-wrap">
-      <a href="_004D-Complications.html" class="ste-next-btn">Section suivante : Régulation &amp; Acoustique ➔</a>
-    </div>
+    <a href="_004D-Complications.html" class="ste-next-btn">Poursuivre vers Régulation &amp; Acoustique ➔</a>
   </section>
 
   <footer class="ste-footer">© 2026 Swiss Time Expert. Tous droits réservés.</footer>
 
-  <nav class="ste-float-nav" id="ste-float-nav" aria-label="Navigation rapide">
-    <button type="button" class="ste-float-toggle" id="ste-float-toggle" aria-expanded="true" title="Réduire / Afficher">▶</button>
+  <!-- Menu flottant : 4 tematiche con sottomenu a scomparsa -->
+  <nav class="ste-float-nav" id="ste-float-nav" aria-label="Navigation thématique flottante">
+    <button type="button" class="ste-float-toggle" id="ste-float-toggle" aria-expanded="true" title="Réduire / Afficher le menu">▶</button>
     <div class="ste-float-panel">
       <a href="index.html" class="ste-float-btn home">🏠 Home</a>
-      <button type="button" class="ste-float-btn" id="ste-sub-toggle" aria-expanded="false">▾ Thèmes</button>
-      <div class="ste-float-sub" id="ste-float-sub">
-        <a href="#dd-chrono">Chronographe</a>
-        <a href="#dd-flyback">Flyback</a>
-        <a href="#dd-rattrapante">Rattrapante</a>
-        <a href="#dd-hf">Haute fréquence</a>
+
+      <div class="ste-theme-group">
+        <button type="button" class="ste-float-btn" data-theme-toggle>Quantièmes &amp; Calendriers <span>▸</span></button>
+        <div class="ste-theme-sub">
+          <a href="_004A-Complications.html#sec-simple">Quantième simple</a>
+          <a href="_004A-Complications.html#sec-daydate">Jour &amp; Date</a>
+          <a href="_004A-Complications.html#sec-grandedate">Grande date</a>
+          <a href="_004A-Complications.html#sec-complet">Quantième complet</a>
+          <a href="_004A-Complications.html#sec-annuel">Quantième annuel</a>
+          <a href="_004A-Complications.html#sec-perpetuel">Quantième perpétuel</a>
+          <a href="_004A-Complications.html#sec-seculaire">Quantième séculaire</a>
+          <a href="_004A-Complications.html#sec-retrograde">Rétrograde</a>
+        </div>
       </div>
-      <a href="_004D-Complications.html" class="ste-float-btn next">004D ➔</a>
-      <button type="button" class="ste-float-btn" id="ste-top-btn">↑ Haut</button>
+
+      <div class="ste-theme-group">
+        <button type="button" class="ste-float-btn" data-theme-toggle>Astronomie &amp; Temps <span>▸</span></button>
+        <div class="ste-theme-sub">
+          <a href="_004B-Complications.html#sec-lune">Phases de lune</a>
+          <a href="_004B-Complications.html#sec-equation">Équation du temps</a>
+          <a href="_004B-Complications.html#sec-gmt">GMT &amp; Dual Time</a>
+          <a href="_004B-Complications.html#sec-worldtimer">Heure universelle</a>
+          <a href="_004B-Complications.html#sec-ciel">Lever/coucher &amp; ciel</a>
+        </div>
+      </div>
+
+      <div class="ste-theme-group open">
+        <button type="button" class="ste-float-btn active" data-theme-toggle>Chronographie &amp; Mesure <span>▾</span></button>
+        <div class="ste-theme-sub">
+          <a href="#sec-chrono">Chronographe simple</a>
+          <a href="#sec-flyback">Flyback</a>
+          <a href="#sec-rattrapante">Rattrapante</a>
+          <a href="#sec-hf">Haute fréquence</a>
+        </div>
+      </div>
+
+      <div class="ste-theme-group">
+        <button type="button" class="ste-float-btn" data-theme-toggle>Régulation &amp; Acoustique <span>▸</span></button>
+        <div class="ste-theme-sub">
+          <a href="_004D-Complications.html#sec-tourbillon">Tourbillon</a>
+          <a href="_004D-Complications.html#sec-force">Remontoir d'égalité</a>
+          <a href="_004D-Complications.html#sec-foudroyante">Seconde foudroyante</a>
+          <a href="_004D-Complications.html#sec-repetition">Répétition minutes</a>
+        </div>
+      </div>
+
+      <button type="button" class="ste-float-btn" id="ste-top-btn">↑ Haut de page</button>
     </div>
   </nav>
 
@@ -368,39 +467,59 @@
     (function () {
       const KEY = 'ste_theme_mode';
       const root = document.documentElement;
-      const btn = document.getElementById('ste-theme-toggle');
-      function apply(mode) {
+      const themeBtn = document.getElementById('ste-theme-toggle');
+      function applyTheme(mode) {
         if (mode === 'light') {
           root.setAttribute('data-theme', 'light');
-          if (btn) btn.textContent = 'Dark';
+          themeBtn.textContent = 'Dark';
         } else {
           root.removeAttribute('data-theme');
-          if (btn) btn.textContent = 'Light';
+          themeBtn.textContent = 'Light';
         }
       }
-      apply(localStorage.getItem(KEY) || 'dark');
-      btn?.addEventListener('click', () => {
+      applyTheme(localStorage.getItem(KEY) || 'dark');
+      themeBtn?.addEventListener('click', () => {
         const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
         localStorage.setItem(KEY, next);
-        apply(next);
+        applyTheme(next);
       });
 
-      const nav = document.getElementById('ste-float-nav');
-      const toggle = document.getElementById('ste-float-toggle');
-      const subToggle = document.getElementById('ste-sub-toggle');
-      const sub = document.getElementById('ste-float-sub');
-      const topBtn = document.getElementById('ste-top-btn');
+      document.querySelectorAll('[data-dd] .ste-dd-trigger').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const wrap = btn.closest('[data-dd]');
+          document.querySelectorAll('[data-dd]').forEach((el) => {
+            if (el !== wrap) el.classList.remove('open');
+          });
+          wrap.classList.toggle('open');
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('[data-dd]')) {
+          document.querySelectorAll('[data-dd]').forEach((el) => el.classList.remove('open'));
+        }
+      });
 
-      toggle?.addEventListener('click', () => {
-        const collapsed = nav.classList.toggle('collapsed');
-        toggle.textContent = collapsed ? '◀' : '▶';
-        toggle.setAttribute('aria-expanded', String(!collapsed));
+      const floatNav = document.getElementById('ste-float-nav');
+      const floatToggle = document.getElementById('ste-float-toggle');
+      floatToggle?.addEventListener('click', () => {
+        const collapsed = floatNav.classList.toggle('collapsed');
+        floatToggle.textContent = collapsed ? '◀' : '▶';
+        floatToggle.setAttribute('aria-expanded', String(!collapsed));
       });
-      subToggle?.addEventListener('click', () => {
-        const open = sub.classList.toggle('open');
-        subToggle.setAttribute('aria-expanded', String(open));
+
+      document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const group = btn.closest('.ste-theme-group');
+          const open = group.classList.toggle('open');
+          const arrow = btn.querySelector('span');
+          if (arrow) arrow.textContent = open ? '▾' : '▸';
+        });
       });
-      topBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      document.getElementById('ste-top-btn')?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     })();
   </script>
 </body>
