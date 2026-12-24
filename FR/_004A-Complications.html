@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Swiss Time Expert — Quantièmes, Calendriers &amp; Rétrograde</title>
   <link rel="icon" type="image/png" href="../favicon.png?v=3">
-  <style>    :root {
+  <style>
+    :root {
       --bg: #070b14;
       --card: #0d131f;
       --card-2: #131c2e;
@@ -31,11 +32,11 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      padding: 20px 14px 96px;
+      padding: 20px 14px 110px;
       background: var(--bg);
       color: var(--text);
       font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
-      line-height: 1.65;
+      line-height: 1.7;
     }
     .ste-header, .ste-main, .ste-closing, .ste-footer {
       max-width: 1120px;
@@ -92,148 +93,165 @@
     .ste-btn:hover, .ste-lang a:hover { border-color: var(--gold); color: var(--gold-bright); }
     .ste-home-btn { border-color: rgba(212,175,55,0.6); color: var(--gold-bright); }
 
+    /* Menu a tendina nell'incipit */
+    .ste-incipit-nav {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148,163,184,0.2);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .ste-dd-menu { position: relative; }
+    .ste-dd-trigger {
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .ste-dd-trigger:hover, .ste-dd-menu.open .ste-dd-trigger {
+      border-color: var(--gold); color: var(--gold-bright);
+    }
+    .ste-dd-panel {
+      display: none; position: absolute; left: 0; top: calc(100% + 6px);
+      min-width: 270px; z-index: 900;
+      background: var(--card); border: 1px solid var(--gold);
+      border-radius: 10px; padding: 8px; box-shadow: 0 14px 32px rgba(0,0,0,0.6);
+    }
+    .ste-dd-menu.open .ste-dd-panel { display: flex; flex-direction: column; gap: 3px; }
+    .ste-dd-panel a {
+      text-decoration: none; color: var(--text); font-size: 0.84rem;
+      padding: 7px 11px; border-radius: 6px; font-weight: 600;
+    }
+    .ste-dd-panel a:hover { background: rgba(212,175,55,0.14); color: var(--gold-bright); }
+
     .ste-main {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 24px;
+      padding: 26px;
       box-shadow: 0 14px 36px rgba(0,0,0,0.35);
     }
     .ste-module-bar {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
-      gap: 12px; padding-bottom: 16px; margin-bottom: 20px;
+      gap: 12px; padding-bottom: 16px; margin-bottom: 22px;
       border-bottom: 1px solid var(--border);
     }
-    .ste-module-bar h2 { margin: 0; font-size: 1.35rem; color: var(--gold-bright); }
+    .ste-module-bar h2 { margin: 0; font-size: 1.4rem; color: var(--gold-bright); }
     .ste-chip {
       font-size: 0.8rem; font-weight: 700; color: var(--gold-bright);
       background: rgba(212,175,55,0.12); border: 1px solid rgba(212,175,55,0.4);
       padding: 5px 12px; border-radius: 999px;
     }
+    .ste-lead {
+      background: rgba(212,175,55,0.08); border-left: 4px solid var(--gold);
+      border-radius: 8px; padding: 14px 18px; margin-bottom: 24px; font-size: 0.96rem;
+    }
 
-    /* Dropdown / Accordion per sotto-tematiche */
-    .ste-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-    .ste-tab-btn {
-      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 8px; font-size: 0.86rem; font-weight: 700;
-      cursor: pointer; text-decoration: none;
-    }
-    .ste-tab-btn.active, .ste-tab-btn:hover {
-      border-color: var(--gold); color: var(--gold-bright);
-      background: rgba(212,175,55,0.14);
-    }
-    details.ste-dd {
+    /* Blocchi a piena larghezza */
+    .ste-section {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-left: 4px solid var(--gold);
-      border-radius: 10px;
-      margin-bottom: 14px;
-      overflow: hidden;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 26px;
+      scroll-margin-top: 24px;
     }
-    details.ste-dd > summary {
-      list-style: none; cursor: pointer; padding: 14px 18px;
-      font-weight: 700; color: var(--gold-bright); font-size: 1rem;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    details.ste-dd > summary::-webkit-details-marker { display: none; }
-    details.ste-dd > summary::after { content: "▾"; font-size: 0.9rem; opacity: 0.85; }
-    details.ste-dd[open] > summary::after { content: "▴"; }
-    .ste-dd-body { padding: 4px 18px 18px; border-top: 1px solid rgba(148,163,184,0.16); }
+    .ste-section h3 { margin: 0 0 12px; font-size: 1.24rem; color: var(--gold-bright); }
+    .ste-section p { margin: 0 0 12px; font-size: 0.96rem; }
+    .ste-tech-list { margin: 0 0 14px 20px; padding: 0; }
+    .ste-tech-list li { margin-bottom: 7px; font-size: 0.94rem; }
 
-    .ste-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
-    @media (max-width: 768px) { .ste-grid-2 { grid-template-columns: 1fr; } }
-
-    .ste-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 16px;
-    }
-    .ste-card h3 { margin: 0 0 8px; font-size: 1.02rem; color: var(--gold-bright); }
-    .ste-card p { margin: 0 0 8px; font-size: 0.92rem; }
-    .ste-meta { font-size: 0.8rem; color: var(--muted); }
-
-    /* Slot foto da riempire */
-    .ste-photo-slot {
-      margin: 14px 0 4px;
-      border: 1.5px dashed rgba(212,175,55,0.55);
-      border-radius: 10px;
-      background: rgba(9,13,22,0.72);
-      padding: 16px;
+    /* Slot foto SEMPRE a pagina intera (100% larghezza) */
+    .ste-photo-full {
+      width: 100%;
+      margin: 18px 0 6px;
+      border: 1.5px dashed rgba(212,175,55,0.6);
+      border-radius: 12px;
+      background: rgba(9,13,22,0.82);
+      padding: 24px 20px;
       text-align: center;
     }
-    html[data-theme="light"] .ste-photo-slot { background: #f1f5f9; }
-    .ste-photo-slot .slot-tag {
-      display: inline-block; font-size: 0.72rem; font-weight: 800;
-      color: var(--gold-bright); text-transform: uppercase; letter-spacing: 0.06em;
+    html[data-theme="light"] .ste-photo-full { background: #f1f5f9; }
+    .ste-photo-full .slot-tag {
+      display: inline-block; font-size: 0.75rem; font-weight: 800;
+      color: var(--gold-bright); text-transform: uppercase; letter-spacing: 0.08em;
       margin-bottom: 6px;
     }
-    .ste-photo-slot .slot-file { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; color: #f8fafc; }
-    html[data-theme="light"] .ste-photo-slot .slot-file { color: #0f172a; }
-    .ste-photo-slot .slot-note { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
-    .ste-ai-badge {
-      display: inline-block; margin-top: 8px; font-size: 0.7rem;
-      padding: 3px 9px; border-radius: 999px;
-      border: 1px solid rgba(212,175,55,0.35); color: var(--muted);
+    .ste-photo-full .slot-file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem; color: #f8fafc; font-weight: 600;
     }
-
-    .ste-standby-note {
-      background: rgba(212,175,55,0.08); border: 1px solid rgba(212,175,55,0.35);
-      border-radius: 10px; padding: 14px 18px; margin-bottom: 18px; font-size: 0.92rem;
+    html[data-theme="light"] .ste-photo-full .slot-file { color: #0f172a; }
+    .ste-photo-full .slot-note { font-size: 0.86rem; color: var(--muted); margin-top: 6px; }
+    .ste-ai-badge {
+      display: inline-block; margin-top: 10px; font-size: 0.72rem;
+      padding: 4px 11px; border-radius: 999px;
+      border: 1px solid rgba(212,175,55,0.4); color: var(--muted);
     }
 
     /* Chiusura & Footer */
     .ste-closing { text-align: center; padding-top: 8px; }
-    .ste-closing-banner { font-weight: 700; color: var(--gold-bright); margin-bottom: 14px; font-size: 1.04rem; }
+    .ste-closing-banner { font-weight: 700; color: var(--gold-bright); margin-bottom: 14px; font-size: 1.06rem; }
     .ste-expert-box {
       background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--gold);
-      border-radius: 12px; padding: 20px 24px; max-width: 720px; margin: 0 auto 20px;
+      border-radius: 12px; padding: 22px 26px; max-width: 740px; margin: 0 auto 20px;
     }
-    .ste-expert-box h3 { margin: 0 0 8px; color: var(--gold-bright); font-size: 1.06rem; }
-    .ste-expert-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.93rem; }
+    .ste-expert-box h3 { margin: 0 0 8px; color: var(--gold-bright); font-size: 1.08rem; }
+    .ste-expert-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.94rem; }
     .ste-mail-btn {
       display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
-      padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 0.9rem;
+      padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 0.92rem;
     }
     .ste-next-btn {
       display: inline-block; background: #1e3a5f; color: #fff; text-decoration: none;
-      padding: 11px 22px; border-radius: 8px; font-weight: 700; border: 1px solid rgba(212,175,55,0.45);
+      padding: 12px 24px; border-radius: 8px; font-weight: 700; border: 1px solid rgba(212,175,55,0.45);
     }
     .ste-footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-bottom: 0; }
 
-    /* Menu flottante */
+    /* Menu flottante con 4 tematiche e sottomenu a scomparsa */
     .ste-float-nav {
       position: fixed; right: 16px; bottom: 16px; z-index: 950;
       display: flex; align-items: flex-end; gap: 6px;
     }
     .ste-float-toggle {
-      width: 38px; height: 42px; border-radius: 10px; cursor: pointer;
+      width: 40px; height: 44px; border-radius: 10px; cursor: pointer;
       background: var(--card); color: var(--gold-bright); border: 1px solid var(--gold);
-      font-weight: 800; box-shadow: 0 8px 22px rgba(0,0,0,0.5);
+      font-weight: 800; box-shadow: 0 8px 22px rgba(0,0,0,0.55);
     }
     .ste-float-panel {
       display: flex; flex-direction: column; gap: 6px;
       background: var(--card); border: 1px solid var(--gold);
-      border-radius: 10px; padding: 8px; box-shadow: 0 10px 26px rgba(0,0,0,0.55);
+      border-radius: 10px; padding: 8px; box-shadow: 0 10px 28px rgba(0,0,0,0.65);
+      min-width: 196px;
     }
     .ste-float-nav.collapsed .ste-float-panel { display: none; }
     .ste-float-btn {
       background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 6px; padding: 6px 10px; font-size: 0.78rem; font-weight: 700;
-      text-decoration: none; text-align: center; cursor: pointer; white-space: nowrap;
+      border-radius: 6px; padding: 7px 10px; font-size: 0.78rem; font-weight: 700;
+      text-decoration: none; text-align: left; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .ste-float-btn.home, .ste-float-btn.next { color: var(--gold-bright); border-color: rgba(212,175,55,0.55); }
-    .ste-float-sub { display: none; flex-direction: column; gap: 4px; padding-left: 6px; border-left: 2px solid var(--gold); }
-    .ste-float-sub.open { display: flex; }
-    .ste-float-sub a { color: var(--muted); text-decoration: none; font-size: 0.75rem; padding: 3px 6px; border-radius: 4px; }
-    .ste-float-sub a:hover { color: var(--gold-bright); background: rgba(212,175,55,0.12); }
-</style>
+    .ste-float-btn:hover, .ste-float-btn.active { border-color: var(--gold); color: var(--gold-bright); }
+    .ste-float-btn.home { justify-content: center; color: var(--gold-bright); border-color: rgba(212,175,55,0.6); }
+    .ste-theme-group { border: 1px solid rgba(148,163,184,0.2); border-radius: 7px; overflow: hidden; }
+    .ste-theme-sub { display: none; flex-direction: column; background: rgba(7,11,20,0.65); padding: 4px 6px; gap: 2px; }
+    .ste-theme-group.open .ste-theme-sub { display: flex; }
+    .ste-theme-sub a {
+      text-decoration: none; color: var(--muted); font-size: 0.74rem;
+      padding: 4px 7px; border-radius: 4px;
+    }
+    .ste-theme-sub a:hover { color: var(--gold-bright); background: rgba(212,175,55,0.14); }
+  </style>
 </head>
 <body>
   <header class="ste-header">
     <div class="ste-header-inner">
       <div class="ste-brand-left">
         <div class="ste-badge">Haute Horlogerie — Brevet Fédéral</div>
-        <h1 class="ste-title">Les Complications — Quantièmes &amp; Calendriers</h1>
-        <p class="ste-subtitle">Cours d'expertise horlogère — Quantièmes simples, perpétuels, séculaires &amp; affichages rétrogrades</p>
+        <h1 class="ste-title">Les Complications Horlogères</h1>
+        <p class="ste-subtitle">Cours d'expertise horlogère — Calendriers, quantième perpétuel, rétrograde &amp; lecture continue</p>
       </div>
       <div class="ste-brand-right">
         <div class="ste-logo-box">
@@ -245,146 +263,227 @@
             <a href="../EN/_004A-Complications.html">EN</a>
             <a href="../DE/_004A-Complications.html">DE</a>
           </div>
-          <button type="button" class="ste-btn ste-theme-btn" id="ste-theme-toggle" aria-label="Basculer thème clair/sombre">Light</button>
+          <button type="button" class="ste-btn" id="ste-theme-toggle">Light</button>
           <a href="index.html" class="ste-btn ste-home-btn">🏠 Home</a>
         </div>
       </div>
     </div>
+
+    <!-- Menu a tendina nell'incipit -->
+    <nav class="ste-incipit-nav" aria-label="Menu thématique des complications">
+      <div class="ste-dd-menu" data-dd>
+        <button type="button" class="ste-dd-trigger">▾ Quantièmes &amp; Calendriers</button>
+        <div class="ste-dd-panel">
+          <a href="#sec-simple">Quantième simple</a>
+          <a href="#sec-daydate">Jour &amp; Date (Day-Date)</a>
+          <a href="#sec-grandedate">Grande date</a>
+          <a href="#sec-complet">Quantième complet</a>
+          <a href="#sec-annuel">Quantième annuel</a>
+          <a href="#sec-perpetuel">Quantième perpétuel</a>
+          <a href="#sec-seculaire">Quantième séculaire</a>
+          <a href="#sec-retrograde">Affichage rétrograde</a>
+        </div>
+      </div>
+      <div class="ste-dd-menu" data-dd>
+        <button type="button" class="ste-dd-trigger">▾ Astronomie &amp; Temps</button>
+        <div class="ste-dd-panel">
+          <a href="_004B-Complications.html#sec-lune">Phases de lune</a>
+          <a href="_004B-Complications.html#sec-equation">Équation du temps</a>
+          <a href="_004B-Complications.html#sec-gmt">GMT &amp; Dual Time</a>
+          <a href="_004B-Complications.html#sec-worldtimer">Heure universelle</a>
+        </div>
+      </div>
+      <div class="ste-dd-menu" data-dd>
+        <button type="button" class="ste-dd-trigger">▾ Chronographie &amp; Mesure</button>
+        <div class="ste-dd-panel">
+          <a href="_004C-Complications.html#sec-chrono">Chronographe</a>
+          <a href="_004C-Complications.html#sec-flyback">Flyback</a>
+          <a href="_004C-Complications.html#sec-rattrapante">Rattrapante</a>
+          <a href="_004C-Complications.html#sec-hf">Haute fréquence</a>
+        </div>
+      </div>
+      <div class="ste-dd-menu" data-dd>
+        <button type="button" class="ste-dd-trigger">▾ Régulation &amp; Acoustique</button>
+        <div class="ste-dd-panel">
+          <a href="_004D-Complications.html#sec-tourbillon">Tourbillon</a>
+          <a href="_004D-Complications.html#sec-force">Remontoir d'égalité</a>
+          <a href="_004D-Complications.html#sec-foudroyante">Seconde foudroyante</a>
+          <a href="_004D-Complications.html#sec-repetition">Répétition minutes</a>
+        </div>
+      </div>
+    </nav>
   </header>
 
   <main class="ste-main">
     <div class="ste-module-bar">
       <h2>Quantièmes, Calendriers &amp; Rétrograde</h2>
-      <span class="ste-chip">Section 004A • Base thématique</span>
+      <span class="ste-chip">Lecture continue • Base atelier</span>
     </div>
 
-    <div class="ste-standby-note">
-      <strong>Mode atelier (slegato) :</strong> struttura pronta per l'inserimento progressivo delle foto e dei futuri link di lettura continua (<code>004A → 004B → 004C → 004D</code>).
+    <div class="ste-lead">
+      <strong>Définition d'atelier :</strong> une complication ajoute une fonction ou une lecture au-delà des heures, minutes et secondes. Selon les notes de la <em>Watch Sales Academy</em>, le changement de date peut être <strong>traînant</strong> (~2 h), <strong>semi-instantané</strong> ou <strong>instantané</strong> (armement progressif puis saut sec piloté par le doigt de 24 h).<br>
+      <em>Note commune à tous les quantièmes :</em> ne jamais effectuer de correction manuelle rapide pendant la phase d'engagement automatique (généralement entre 20 h 00 et 3 h 00).
     </div>
 
-    <div class="ste-tabs">
-      <a href="#dd-base" class="ste-tab-btn active">Quantièmes de base</a>
-      <a href="#dd-retro" class="ste-tab-btn">Rétrograde</a>
-      <a href="#dd-annuel" class="ste-tab-btn">Annuel &amp; Perpétuel</a>
-      <a href="#dd-seculaire" class="ste-tab-btn">Séculaire</a>
-    </div>
-
-    <details class="ste-dd" id="dd-base" open>
-      <summary>Quantièmes de base (Simple, Day-Date, Grande Date, Aiguille, Complet)</summary>
-      <div class="ste-dd-body">
-        <div class="ste-grid-2">
-          <div class="ste-card">
-            <h3>Quantième simple &amp; Jour/Date</h3>
-            <p>Disque 1–31 à guichet et couplage jour de la semaine; correction manuelle sur les mois courts.</p>
-                          <div class="ste-photo-slot">
-                <div class="slot-tag">📷 Slot foto da inserire — Guichet &amp; disque</div>
-                <div class="slot-file">assets/img/complications/quantieme-simple-ste.jpg</div>
-                <div class="slot-note">Inquadratura macro del disco data e del salto a mezzanotte.</div>
-                <div class="ste-ai-badge">Badge previsto: IA / Archivio • Usage pédagogique (STE)</div>
-              </div>
-          </div>
-          <div class="ste-card">
-            <h3>Grande date &amp; Quantième complet</h3>
-            <p>Double disque (dizaines/unités ou coplanaires) e triplo calendario (date, jour, mois senza memoria dei mesi).</p>
-                          <div class="ste-photo-slot">
-                <div class="slot-tag">📷 Slot foto da inserire — Double disque</div>
-                <div class="slot-file">assets/img/complications/grande-date-ste.jpg</div>
-                <div class="slot-note">Vista del meccanismo a doppio disco o came di sincronizzazione.</div>
-                <div class="ste-ai-badge">Badge previsto: IA / Archivio • Usage pédagogique (STE)</div>
-              </div>
-          </div>
-        </div>
+    <section class="ste-section" id="sec-simple">
+      <h3>Quantième simple</h3>
+      <p>Le quantième simple est la première complication calendaire : il affiche la date de 1 à 31 par l'intermédiaire d'un disque rotatif visible à travers un guichet. Le mécanisme ne disposant d'aucune mémoire de la durée variable des mois, il impose une correction manuelle à la fin de chaque mois de moins de 31 jours (février, avril, juin, septembre et novembre).</p>
+      <p>En atelier, on distingue trois modes de passage : <strong>traînant</strong> (lent sur ~2 heures), <strong>semi-instantané</strong> et <strong>instantané</strong> (armement progressif puis libération sèche à minuit).</p>
+      <div class="ste-photo-full">
+        <div class="slot-tag">📷 Visuel pleine page à intégrer — Quantième simple</div>
+        <div class="slot-file">assets/img/complications/quantieme-simple-ste.jpg</div>
+        <div class="slot-note">Macro du guichet de date et du disque 1–31 (plein cadre, sans découpe en colonne).</div>
+        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
-    </details>
+    </section>
 
-    <details class="ste-dd" id="dd-retro" open>
-      <summary>Affichage rétrograde (Date, Jour, Réserve de marche)</summary>
-      <div class="ste-dd-body">
-        <div class="ste-card">
-          <h3>Principe mécanique</h3>
-          <p>L'aiguille progresse sur un secteur angulaire (souvent 120°–180°) puis revient instantanément à zéro sous l'action d'un ressort de rappel et d'un limaçon/came de remise à zéro.</p>
-                        <div class="ste-photo-slot">
-                <div class="slot-tag">📷 Slot foto da inserire — Secteur &amp; rappel</div>
-                <div class="slot-file">assets/img/complications/retrograde-came-ste.jpg</div>
-                <div class="slot-note">Dettaglio del settore graduato e del ritorno a zero.</div>
-                <div class="ste-ai-badge">Badge previsto: IA / Archivio • Usage pédagogique (STE)</div>
-              </div>
-        </div>
+    <section class="ste-section" id="sec-daydate">
+      <h3>Jour &amp; Date (Day-Date)</h3>
+      <p>Cette complication associe au quantième simple l'affichage du jour de la semaine, en toutes lettres ou en abrégé, sur un second disque indépendant. La première montre-bracelet réunissant la date et le jour en toutes lettres à saut instantané dans un guichet en arc de cercle à 12 h a été développée par Rolex (modèle Day-Date).</p>
+      <div class="ste-photo-full">
+        <div class="slot-tag">📷 Visuel pleine page à intégrer — Jour &amp; Date</div>
+        <div class="slot-file">assets/img/complications/day-date-ste.jpg</div>
+        <div class="slot-note">Vue d'ensemble des disques jour/date et de leur cinématique.</div>
+        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
-    </details>
+    </section>
 
-    <details class="ste-dd" id="dd-annuel">
-      <summary>Quantième annuel &amp; Quantième perpétuel</summary>
-      <div class="ste-dd-body">
-        <div class="ste-grid-2">
-          <div class="ste-card">
-            <h3>Quantième annuel</h3>
-            <p>Distingue automatiquement 30 et 31 jours; une seule correction manuelle par an (fin février).</p>
-                          <div class="ste-photo-slot">
-                <div class="slot-tag">📷 Slot foto da inserire — Architecture</div>
-                <div class="slot-file">assets/img/complications/quantieme-annuel-ste.jpg</div>
-                <div class="slot-note">Schema o vista del treno calendario annuale.</div>
-                <div class="ste-ai-badge">Badge previsto: IA / Archivio • Usage pédagogique (STE)</div>
-              </div>
-          </div>
-          <div class="ste-card">
-            <h3>Quantième perpétuel</h3>
-            <p>Came/roue de 48 mois sur 4 ans (bissextiles incluses); correction séculaire sur 2100, 2200 et 2300.</p>
-                          <div class="ste-photo-slot">
-                <div class="slot-tag">📷 Slot foto da inserire — Grande roue 48 mois</div>
-                <div class="slot-file">assets/img/complications/quantieme-perpetuel-ste.jpg</div>
-                <div class="slot-note">Vista d'insieme del leviame perenne e del gradino di febbraio.</div>
-                <div class="ste-ai-badge">Badge previsto: IA / Archivio • Usage pédagogique (STE)</div>
-              </div>
-          </div>
-        </div>
+    <section class="ste-section" id="sec-grandedate">
+      <h3>Grande date</h3>
+      <p>Conçue pour maximiser la lisibilité sans alourdir le cadran, la grande date repose sur deux disques distincts — l'un pour les dizaines (0 à 3) et l'autre pour les unités (0 à 9) — disposés soit de manière superposée, soit dans le même plan (coplanaires). La transition du 31 au 1er implique une came de synchronisation et un blocage sélectif empêchant les dizaines de passer au chiffre 4.</p>
+      <div class="ste-photo-full">
+        <div class="slot-tag">📷 Visuel pleine page à intégrer — Grande date</div>
+        <div class="slot-file">assets/img/complications/grande-date-ste.jpg</div>
+        <div class="slot-note">Détail des disques dizaines/unités et du pont de synchronisation.</div>
+        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
-    </details>
+    </section>
 
-    <details class="ste-dd" id="dd-seculaire">
-      <summary>Quantième séculaire</summary>
-      <div class="ste-dd-body">
-        <div class="ste-card">
-          <h3>Exceptions de siècles</h3>
-          <p>Intègre les règles des années séculaires non divisibles par 400 (ex. 2100, 2200, 2300) via des démultiplications dédiées.</p>
-                        <div class="ste-photo-slot">
-                <div class="slot-tag">📷 Slot foto da inserire — Rouage 400 ans</div>
-                <div class="slot-file">assets/img/complications/quantieme-seculaire-ste.jpg</div>
-                <div class="slot-note">Spazio per dettaglio o diagramma del ciclo secolare.</div>
-                <div class="ste-ai-badge">Badge previsto: IA / Archivio • Usage pédagogique (STE)</div>
-              </div>
-        </div>
+    <section class="ste-section" id="sec-complet">
+      <h3>Quantième complet (Triplo Calendario)</h3>
+      <p>Le quantième complet affiche simultanément le jour de la semaine, la date (souvent indiquée par une aiguille centrale à pointe en croissant de lune ou par guichet) et le mois. Bien que l'information calendaire soit complète, le mouvement ne distingue pas la longueur des mois et exige donc cinq corrections manuelles par an.</p>
+      <div class="ste-photo-full">
+        <div class="slot-tag">📷 Visuel pleine page à intégrer — Quantième complet</div>
+        <div class="slot-file">assets/img/complications/quantieme-complet-ste.jpg</div>
+        <div class="slot-note">Cadran ou planche des leviers de correction mensuelle.</div>
+        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
-    </details>
+    </section>
+
+    <section class="ste-section" id="sec-annuel">
+      <h3>Quantième annuel</h3>
+      <p>Situé entre le quantième complet et le quantième perpétuel, le quantième annuel est doté d'une mémoire mécanique lui permettant de reconnaître automatiquement les mois de 30 et de 31 jours. Il ne nécessite qu'une seule correction manuelle par an, à la fin du mois de février.</p>
+      <div class="ste-photo-full">
+        <div class="slot-tag">📷 Visuel pleine page à intégrer — Quantième annuel</div>
+        <div class="slot-file">assets/img/complications/quantieme-annuel-ste.jpg</div>
+        <div class="slot-note">Architecture du module annuel et comparaison avec le quantième perpétuel.</div>
+        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
+      </div>
+    </section>
+
+    <section class="ste-section" id="sec-perpetuel">
+      <h3>Quantième perpétuel</h3>
+      <p>Véritable sommet de la micromécanique, le quantième perpétuel reproduit mécaniquement les irrégularités du calendrier grégorien sur un cycle de 4 ans (mois de 28, 29, 30 et 31 jours, années bissextiles comprises). La première montre-bracelet à quantième perpétuel est réalisée par Patek Philippe en 1925.</p>
+      <p>Le mécanisme s'appuie sur une « came programme » (souvent une roue de 48 mois accomplissant un tour en 4 ans, ou une came de 12 mois couplée à une roue des années bissextiles). <strong>Pourquoi 2100 ?</strong> Le calendrier grégorien supprime une année bissextile tous les 100 ans, sauf pour les années séculaires divisibles par 400 : 2100, 2200 et 2300 ne seront donc pas bissextiles, ce qui obligera un quantième perpétuel classique à être corrigé d'un jour.</p>
+      <div class="ste-photo-full">
+        <div class="slot-tag">📷 Visuel pleine page à intégrer — Quantième perpétuel</div>
+        <div class="slot-file">assets/img/complications/quantieme-perpetuel-ste.jpg</div>
+        <div class="slot-note">Vue pleine largeur de la grande roue programme et du grand levier.</div>
+        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
+      </div>
+    </section>
+
+    <section class="ste-section" id="sec-seculaire">
+      <h3>Quantième séculaire</h3>
+      <p>Le quantième perpétuel séculaire est l'aboutissement ultime des calendriers mécaniques. En plus du cycle quadriennal classique, il intègre une <strong>roue séculaire quadricentenaire</strong> (effectuant un tour complet en 400 ans). Durant 397 années sur 400, cette roue reste inactive et le calibre se comporte comme un quantième perpétuel ordinaire ; elle n'intervient que lors des trois années séculaires non bissextiles du cycle (2100, 2200, 2300) pour supprimer le 29 février. L'un des exemples historiques majeurs de correction séculaire est le Calibre 89 de Patek Philippe (1989).</p>
+      <div class="ste-photo-full">
+        <div class="slot-tag">📷 Visuel pleine page à intégrer — Quantième séculaire</div>
+        <div class="slot-file">assets/img/complications/quantieme-seculaire-ste.jpg</div>
+        <div class="slot-note">Schéma cinématique des cycles séculaires.</div>
+        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
+      </div>
+    </section>
+
+    <section class="ste-section" id="sec-retrograde">
+      <h3>Affichage rétrograde</h3>
+      <p>Au lieu de parcourir un cercle complet de 360°, l'aiguille balaie un secteur angulaire gradué (souvent 90°, 120° ou 180°) puis revient instantanément à son point de départ. Ce retour net repose sur trois organes principaux :</p>
+      <ul class="ste-tech-list">
+        <li><strong>La came en limaçon (ou l'engrenage à dent manquante) :</strong> elle tourne régulièrement et fait progresser le palpeur (bascule) le long de l'échelle graduée.</li>
+        <li><strong>Le ressort de rappel :</strong> il se tend progressivement au fil de l'avancée de l'aiguille (certains calibres modernes remplacent le spiral par un ressort fendu de quelques centièmes).</li>
+        <li><strong>La bascule de libération et la butée :</strong> en fin de course, le bec tombe dans le cran du limaçon (ou la dent manquante libère le pignon) et le ressort ramène immédiatement l'aiguille à zéro contre sa butée.</li>
+      </ul>
+      <div class="ste-photo-full">
+        <div class="slot-tag">📷 Visuel pleine page à intégrer — Affichage rétrograde</div>
+        <div class="slot-file">assets/img/complications/retrograde-came-ste.jpg</div>
+        <div class="slot-note">Secteur gradué, came de remise à zéro et ressort antagoniste.</div>
+        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
+      </div>
+    </section>
   </main>
 
   <section class="ste-closing">
-    <div class="ste-closing-banner">🏁 Fin de la section 004A : Quantièmes &amp; Calendriers.</div>
+    <div class="ste-closing-banner">Fin de la partie calendriers &amp; rétrograde — la suite est prête à être explorée.</div>
     <div class="ste-expert-box">
       <h3>L'univers horloger est infini... Poursuivons la discussion !</h3>
-      <p>Base prête pour l'ajout des visuels techniques et l'assemblage futur en lecture continue.</p>
+      <p>Cette base éditoriale est pensée pour évoluer vers une lecture continue avec vos planches d'atelier et vos visuels haute définition. Écrivez-moi à <strong>swisstime.expert@gmail.com</strong>.</p>
       <a href="mailto:swisstime.expert@gmail.com" class="ste-mail-btn">✉️ Contacter l'expert</a>
     </div>
-    <div class="ste-next-wrap">
-      <a href="_004B-Complications.html" class="ste-next-btn">Section suivante : Astronomie &amp; Temps ➔</a>
-    </div>
+    <a href="_004B-Complications.html" class="ste-next-btn">Poursuivre vers Astronomie &amp; Temps ➔</a>
   </section>
 
   <footer class="ste-footer">© 2026 Swiss Time Expert. Tous droits réservés.</footer>
 
-  <nav class="ste-float-nav" id="ste-float-nav" aria-label="Navigation rapide">
-    <button type="button" class="ste-float-toggle" id="ste-float-toggle" aria-expanded="true" title="Réduire / Afficher">▶</button>
+  <!-- Menu flottant : 4 tematiche con sottomenu a scomparsa -->
+  <nav class="ste-float-nav" id="ste-float-nav" aria-label="Navigation thématique flottante">
+    <button type="button" class="ste-float-toggle" id="ste-float-toggle" aria-expanded="true" title="Réduire / Afficher le menu">▶</button>
     <div class="ste-float-panel">
       <a href="index.html" class="ste-float-btn home">🏠 Home</a>
-      <button type="button" class="ste-float-btn" id="ste-sub-toggle" aria-expanded="false">▾ Thèmes</button>
-      <div class="ste-float-sub" id="ste-float-sub">
-        <a href="#dd-base">Quantièmes de base</a>
-        <a href="#dd-retro">Rétrograde</a>
-        <a href="#dd-annuel">Annuel &amp; Perpétuel</a>
-        <a href="#dd-seculaire">Séculaire</a>
+
+      <div class="ste-theme-group open">
+        <button type="button" class="ste-float-btn active" data-theme-toggle>Quantièmes &amp; Calendriers <span>▾</span></button>
+        <div class="ste-theme-sub">
+          <a href="#sec-simple">Quantième simple</a>
+          <a href="#sec-daydate">Jour &amp; Date</a>
+          <a href="#sec-grandedate">Grande date</a>
+          <a href="#sec-complet">Quantième complet</a>
+          <a href="#sec-annuel">Quantième annuel</a>
+          <a href="#sec-perpetuel">Quantième perpétuel</a>
+          <a href="#sec-seculaire">Quantième séculaire</a>
+          <a href="#sec-retrograde">Rétrograde</a>
+        </div>
       </div>
-      <a href="_004B-Complications.html" class="ste-float-btn next">004B ➔</a>
-      <button type="button" class="ste-float-btn" id="ste-top-btn">↑ Haut</button>
+
+      <div class="ste-theme-group">
+        <button type="button" class="ste-float-btn" data-theme-toggle>Astronomie &amp; Temps <span>▸</span></button>
+        <div class="ste-theme-sub">
+          <a href="_004B-Complications.html#sec-lune">Phases de lune</a>
+          <a href="_004B-Complications.html#sec-equation">Équation du temps</a>
+          <a href="_004B-Complications.html#sec-gmt">GMT &amp; Dual Time</a>
+          <a href="_004B-Complications.html#sec-worldtimer">Heure universelle</a>
+        </div>
+      </div>
+
+      <div class="ste-theme-group">
+        <button type="button" class="ste-float-btn" data-theme-toggle>Chronographie &amp; Mesure <span>▸</span></button>
+        <div class="ste-theme-sub">
+          <a href="_004C-Complications.html#sec-chrono">Chronographe</a>
+          <a href="_004C-Complications.html#sec-flyback">Flyback</a>
+          <a href="_004C-Complications.html#sec-rattrapante">Rattrapante</a>
+          <a href="_004C-Complications.html#sec-hf">Haute fréquence</a>
+        </div>
+      </div>
+
+      <div class="ste-theme-group">
+        <button type="button" class="ste-float-btn" data-theme-toggle>Régulation &amp; Acoustique <span>▸</span></button>
+        <div class="ste-theme-sub">
+          <a href="_004D-Complications.html#sec-tourbillon">Tourbillon</a>
+          <a href="_004D-Complications.html#sec-force">Remontoir d'égalité</a>
+          <a href="_004D-Complications.html#sec-foudroyante">Seconde foudroyante</a>
+          <a href="_004D-Complications.html#sec-repetition">Répétition minutes</a>
+        </div>
+      </div>
+
+      <button type="button" class="ste-float-btn" id="ste-top-btn">↑ Haut de page</button>
     </div>
   </nav>
 
@@ -392,39 +491,61 @@
     (function () {
       const KEY = 'ste_theme_mode';
       const root = document.documentElement;
-      const btn = document.getElementById('ste-theme-toggle');
-      function apply(mode) {
+      const themeBtn = document.getElementById('ste-theme-toggle');
+      function applyTheme(mode) {
         if (mode === 'light') {
           root.setAttribute('data-theme', 'light');
-          if (btn) btn.textContent = 'Dark';
+          themeBtn.textContent = 'Dark';
         } else {
           root.removeAttribute('data-theme');
-          if (btn) btn.textContent = 'Light';
+          themeBtn.textContent = 'Light';
         }
       }
-      apply(localStorage.getItem(KEY) || 'dark');
-      btn?.addEventListener('click', () => {
+      applyTheme(localStorage.getItem(KEY) || 'dark');
+      themeBtn?.addEventListener('click', () => {
         const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
         localStorage.setItem(KEY, next);
-        apply(next);
+        applyTheme(next);
       });
 
-      const nav = document.getElementById('ste-float-nav');
-      const toggle = document.getElementById('ste-float-toggle');
-      const subToggle = document.getElementById('ste-sub-toggle');
-      const sub = document.getElementById('ste-float-sub');
-      const topBtn = document.getElementById('ste-top-btn');
+      // Dropdowns nell'incipit
+      document.querySelectorAll('[data-dd] .ste-dd-trigger').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const wrap = btn.closest('[data-dd]');
+          document.querySelectorAll('[data-dd]').forEach((el) => {
+            if (el !== wrap) el.classList.remove('open');
+          });
+          wrap.classList.toggle('open');
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('[data-dd]')) {
+          document.querySelectorAll('[data-dd]').forEach((el) => el.classList.remove('open'));
+        }
+      });
 
-      toggle?.addEventListener('click', () => {
-        const collapsed = nav.classList.toggle('collapsed');
-        toggle.textContent = collapsed ? '◀' : '▶';
-        toggle.setAttribute('aria-expanded', String(!collapsed));
+      // Menu flottante
+      const floatNav = document.getElementById('ste-float-nav');
+      const floatToggle = document.getElementById('ste-float-toggle');
+      floatToggle?.addEventListener('click', () => {
+        const collapsed = floatNav.classList.toggle('collapsed');
+        floatToggle.textContent = collapsed ? '◀' : '▶';
+        floatToggle.setAttribute('aria-expanded', String(!collapsed));
       });
-      subToggle?.addEventListener('click', () => {
-        const open = sub.classList.toggle('open');
-        subToggle.setAttribute('aria-expanded', String(open));
+
+      document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const group = btn.closest('.ste-theme-group');
+          const open = group.classList.toggle('open');
+          const arrow = btn.querySelector('span');
+          if (arrow) arrow.textContent = open ? '▾' : '▸';
+        });
       });
-      topBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      document.getElementById('ste-top-btn')?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     })();
   </script>
 </body>
