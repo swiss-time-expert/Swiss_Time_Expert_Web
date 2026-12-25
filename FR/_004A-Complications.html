@@ -166,6 +166,7 @@
       scroll-margin-top: 24px;
     }
     .ste-section h3 { margin: 0 0 12px; font-size: 1.24rem; color: var(--gold-bright); }
+    .ste-section h4 { margin: 16px 0 8px; font-size: 1.02rem; color: var(--gold); }
     .ste-section p { margin: 0 0 12px; font-size: 0.96rem; }
     .ste-tech-list { margin: 0 0 14px 20px; padding: 0; }
     .ste-tech-list li { margin-bottom: 7px; font-size: 0.94rem; }
@@ -289,10 +290,10 @@
       <div class="ste-dd-menu" data-dd>
         <button type="button" class="ste-dd-trigger">▾ Quantièmes &amp; Calendriers</button>
         <div class="ste-dd-panel">
-          <a href="#sec-simple">Quantième simple (types de passage)</a>
+          <a href="#sec-simple">Quantième simple (types de passage &amp; correction)</a>
           <a href="#sec-aiguille">Quantième à aiguille &amp; lunette interne</a>
           <a href="#sec-daydate">Jour &amp; Date (Day-Date)</a>
-          <a href="#sec-grandedate">Grande date (2 disques)</a>
+          <a href="#sec-grandedate">Grande date (coplanaires vs superposés)</a>
           <a href="#sec-complet">Quantième complet</a>
           <a href="#sec-annuel">Quantième annuel</a>
           <a href="#sec-perpetuel">Quantième perpétuel</a>
@@ -345,13 +346,18 @@
 
     <!-- 1. Quantième simple & 3 types de passage -->
     <section class="ste-section" id="sec-simple">
-      <h3>Quantième simple (et les 3 modes de passage)</h3>
-      <p>Le quantième simple est la première complication calendaire : il affiche la date de 1 à 31 par l'intermédiaire d'un disque rotatif visible à travers un guichet. Le mécanisme ne disposant d'aucune mémoire de la durée variable des mois, il impose une correction manuelle à la fin des mois de moins de 31 jours (février, avril, juin, septembre et novembre).</p>
-      <p>Sur le plan cinématique, on distingue <strong>trois modes de passage de la date</strong> :</p>
+      <h3>Quantième simple (chaîne cinématique, 3 passages &amp; correction)</h3>
+      <p>Le quantième simple est la première complication calendaire : il affiche la date de 1 à 31 par l'intermédiaire d'un disque rotatif visible à travers un guichet. Sa chaîne cinématique part de la <strong>roue des heures</strong> et, via une roue intermédiaire, entraîne une <strong>roue de 24 heures</strong> munie d'un doigt qui fait avancer le disque de date d'un cran chaque jour. Le mécanisme ne disposant d'aucune mémoire de la durée variable des mois, il impose une correction manuelle à la fin des mois de moins de 31 jours (février, avril, juin, septembre et novembre).</p>
+      <h4>Les 3 modes de passage de la date</h4>
       <ul class="ste-tech-list">
-        <li><strong>Passage traînant (lento) :</strong> le disque avance progressivement et de manière continue sur une plage d'environ 2 heures autour de minuit (généralement entre 22 h et minuit/1 h). C'est le système le plus simple et le moins gourmand en énergie instantanée.</li>
-        <li><strong>Passage semi-instantané (semi-traînant) :</strong> le mécanisme amorce lentement le déplacement dans la dernière heure, puis effectue un saut franc et rapide lorsque la tension du ressort ou du sautoir bascule.</li>
-        <li><strong>Passage instantané (immediato) :</strong> le doigt de 24 h arme progressivement un ressort d'accumulation pendant la journée/soirée puis libère brusquement l'énergie exactement à minuit : le chiffre change en une fraction de seconde.</li>
+        <li><strong>Passage traînant (lento) :</strong> le disque avance progressivement et de manière continue sur une plage d'environ <strong>2 heures</strong> autour de minuit (généralement entre 22 h et minuit/1 h). C'est le système le plus simple et le moins gourmand en énergie instantanée (ex. Swatch).</li>
+        <li><strong>Passage semi-instantané (semi-traînant) :</strong> le mécanisme amorce lentement le déplacement dans la dernière heure (environ <strong>45 minutes</strong> visibles), puis effectue un saut franc et rapide lorsque la tension du ressort ou du sautoir bascule.</li>
+        <li><strong>Passage instantané (immediato) :</strong> le doigt de 24 h arme progressivement une bascule et un ressort d'accumulation pendant la journée/soirée, puis libère brusquement l'énergie exactement à minuit : le chiffre change en une fraction de seconde (ex. Rolex).</li>
+      </ul>
+      <h4>Les 2 systèmes de correction rapide</h4>
+      <ul class="ste-tech-list">
+        <li><strong>Par poussoir / correcteur latéral :</strong> actionné par un petit outil sur le flanc de la carrure. Avantages : simple et économique à construire, mais moins pratique au quotidien et plus sensible sur le plan de l'étanchéité.</li>
+        <li><strong>Par la tige de remontoir (couronne) :</strong> une position intermédiaire dédiée permet de corriger rapidement la date sans déplacer les aiguilles de l'heure.</li>
       </ul>
       <div class="ste-photo-full">
         <img src="../quantieme-simple-ste.jpeg" alt="Quantième simple — montre STE Le Locle côté cadran">
@@ -392,19 +398,27 @@
       </div>
     </section>
 
-    <!-- 4. Grande date (2 dischi: sovrapposti vs stesso piano) -->
+    <!-- 4. Grande date (2 dischi: juxtaposés vs superposés vs saphir) -->
     <section class="ste-section" id="sec-grandedate">
       <h3>Grande date (à deux disques)</h3>
-      <p>Conçue pour maximiser la lisibilité sans alourdir le cadran, la <strong>grande date</strong> repose sur deux disques indépendants — l'un pour les <strong>dizaines</strong> (0 à 3) et l'autre pour les <strong>unités</strong> (0 à 9). La transition du 31 au 1er implique une came de synchronisation et un blocage sélectif empêchant le disque des dizaines de passer au chiffre 4. On distingue deux architectures d'assemblage :</p>
+      <p>Complication d'affichage pensée pour offrir une lisibilité immédiate sans recourir à une loupe sur le verre, la <strong>grande date</strong> repose sur deux disques indépendants : l'un pour les <strong>dizaines</strong> (0 à 3) et l'autre pour les <strong>unités</strong> (0 à 9). Popularisée à l'époque contemporaine par A. Lange &amp; Söhne (1995), elle demande une synchronisation précise lors du passage du 31 au 01 afin de bloquer le saut incorrect des dizaines.</p>
       <ul class="ste-tech-list">
-        <li><strong>Disques superposés (différence de niveau / <em>sovrapposti</em>) :</strong> le disque des unités et celui des dizaines se chevauchent sur deux plans superposés. Cette solution est compacte mais crée une légère <em>marche</em> (ombre / différence de hauteur) entre les deux chiffres visibles dans le guichet.</li>
-        <li><strong>Disques coplanaires (au même plan / <em>stesso piano</em>) :</strong> les deux disques évoluent strictement dans le même plan, sans aucune marche ni ombre centrale entre les chiffres (esthétique très recherchée en Haute Horlogerie). En contrepartie, <strong>toutes les positions sur le cadran ne sont pas possibles</strong> : l'absence de chevauchement impose une géométrie et un encombrement plus stricts autour des axes de rotation.</li>
+        <li><strong>Disques juxtaposés / coplanaires (au même plan) :</strong> les deux disques évoluent strictement dans le même plan, sans aucune marche ni ombre centrale entre les chiffres (ex. ETA 2896, IWC, F.P. Journe, Pequignet). En contrepartie, <strong>toutes les positions sur le cadran ne sont pas possibles</strong> : l'absence de chevauchement impose une géométrie et un encombrement plus stricts autour des axes de rotation.</li>
+        <li><strong>Disques superposés non transparents (différence de niveau) :</strong> le disque des dizaines passe physiquement au-dessus du disque des unités (ex. A. Lange &amp; Söhne, Audemars Piguet cal. 2869 où le disque des dizaines à 7 positions recouvre et dévoile le disque des unités à 9 positions). Cette architecture est très compacte en diamètre, mais crée une légère <em>marche</em> — et donc une <strong>micro-ombra di profondità</strong> — perceptible sous lumière rasante.</li>
+        <li><strong>Variante à disque transparent en saphir :</strong> certains calibres (ex. Girard-Perregaux) superposent un disque des dizaines en saphir décalqué sur sa face supérieure afin d'atténuer l'effet de décalage vertical et de donner l'illusion visuelle d'un affichage sur un même plan.</li>
       </ul>
       <div class="ste-photo-full">
-        <img src="../grande-date-ste.jpeg" alt="Grande date à deux disques STE">
-        <div class="slot-tag">📷 Visuel pleine page à intégrer — Grande date</div>
-        <div class="slot-file">../grande-date-ste.jpeg</div>
-        <div class="slot-note">Cadran STE avec double guichet grande date parfaitement lisible (sans ombre centrale).</div>
+        <img src="../grande-date-lineari-ste.jpeg" alt="Grande date à deux disques coplanaires STE Le Locle">
+        <div class="slot-tag">📷 Visuel pleine page à intégrer — Grande date (Disques coplanaires / juxtaposés)</div>
+        <div class="slot-file">../grande-date-lineari-ste.jpeg</div>
+        <div class="slot-note">Cadran STE LE LOCLE, date <strong>23</strong> sur deux disques au même plan (aucune ombre centrale). Réf. pièce unique 1972.</div>
+        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
+      </div>
+      <div class="ste-photo-full">
+        <img src="../grande-date-sovrapposti-ste.jpeg" alt="Grande date à deux disques superposés STE Le Locle">
+        <div class="slot-tag">📷 Visuel pleine page à intégrer — Grande date (Disques superposés)</div>
+        <div class="slot-file">../grande-date-sovrapposti-ste.jpeg</div>
+        <div class="slot-note">Cadran STE LE LOCLE, date <strong>23</strong> avec lumière rasante montrant la légère différence de niveau et micro-ombre entre le 2 et le 3.</div>
         <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
     </section>
@@ -426,6 +440,7 @@
     <section class="ste-section" id="sec-annuel">
       <h3>Quantième annuel</h3>
       <p>Situé entre le quantième complet et le quantième perpétuel, le quantième annuel est doté d'une mémoire mécanique lui permettant de reconnaître automatiquement les mois de 30 et de 31 jours. Il ne nécessite qu'une seule correction manuelle par an, le matin du 1er mars, pour compenser la durée particulière de février.</p>
+      <p><strong>Repères historiques :</strong> apparu dans les années 1980 (notamment via Dubois Dépraz pour Kelek), le quantième annuel connaît un véritable essor après 1996 lorsque Patek Philippe présente un mécanisme simplifié fondé sur des roues et des pivots plutôt que sur de nombreuses bascules. À l'expiration du brevet vers 2006, la complication se généralise chez de nombreuses manufactures (Omega, Cartier, A. Lange &amp; Söhne, Zenith). Une variante voisine est le calendrier bissextile (ex. Breitling Navitimer 1461), qui ne demande qu'une correction tous les quatre ans.</p>
       <div class="ste-photo-full">
         <img src="../quantieme-annuel-ste.jpeg" alt="Quantième annuel STE">
         <div class="slot-tag">📷 Visuel pleine page à intégrer — Quantième annuel</div>
@@ -439,7 +454,8 @@
     <section class="ste-section" id="sec-perpetuel">
       <h3>Quantième perpétuel</h3>
       <p>Véritable sommet de la micromécanique, le quantième perpétuel reproduit mécaniquement les irrégularités du calendrier grégorien sur un cycle de 4 ans (mois de 28, 29, 30 et 31 jours, années bissextiles comprises). La première montre-bracelet à quantième perpétuel est réalisée par Patek Philippe en 1925.</p>
-      <p>Le mécanisme s'appuie sur une « came programme » (souvent une roue de 48 mois accomplissant un tour en 4 ans, ou une came de 12 mois couplée à une roue des années bissextiles). <strong>Pourquoi 2100 ?</strong> Le calendrier grégorien supprime une année bissextile tous les 100 ans, sauf pour les années séculaires divisibles par 400 : 2100, 2200 et 2300 ne seront donc pas bissextiles, ce qui obligera un quantième perpétuel classique à être corrigé d'un jour.</p>
+      <p>Le mécanisme s'appuie sur une « came programme » (souvent une <strong>came de 48 mois</strong> accomplissant un tour en 4 ans et solidaire d'une étoile de 48, ou une came de 12 mois couplée à un levier et une croix de Malte pour l'année bissextile). <strong>Pourquoi 2100 ?</strong> Le calendrier grégorien supprime une année bissextile tous les 100 ans, sauf pour les années séculaires divisibles par 400 : 2100, 2200 et 2300 ne seront donc pas bissextiles, ce qui obligera un quantième perpétuel classique à être corrigé d'un jour.</p>
+      <p><em>Précaution d'atelier :</em> en raison du nombre élevé d'interactions entre la grande bascule perpétuelle, le palpeur, les cames et les étoiles, le quantième perpétuel est fiable lorsqu'il est porté avec soin, mais reste déconseillé pour les sports violents ou les chocs répétés.</p>
       <div class="ste-photo-full">
         <img src="../quantieme-perpetuel-ste.jpeg" alt="Quantième perpétuel STE">
         <div class="slot-tag">📷 Visuel pleine page à intégrer — Quantième perpétuel</div>
@@ -505,7 +521,7 @@
           <a href="#sec-simple">Quantième simple (3 passages)</a>
           <a href="#sec-aiguille">À aiguille &amp; lunette interne</a>
           <a href="#sec-daydate">Jour &amp; Date (Day-Date)</a>
-          <a href="#sec-grandedate">Grande date (2 disques)</a>
+          <a href="#sec-grandedate">Grande date (coplanaires / superposés)</a>
           <a href="#sec-complet">Quantième complet</a>
           <a href="#sec-annuel">Quantième annuel</a>
           <a href="#sec-perpetuel">Quantième perpétuel</a>
