@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert — Quantièmes, Calendriers &amp; Rétrograde</title>
+  <title>Swiss Time Expert — Quantièmes &amp; Calendriers</title>
   <link rel="icon" type="image/png" href="../favicon.png?v=3">
   <style>
     :root {
@@ -171,14 +171,14 @@
     .ste-tech-list { margin: 0 0 14px 20px; padding: 0; }
     .ste-tech-list li { margin-bottom: 7px; font-size: 0.94rem; }
 
-    /* Slot foto SEMPRE a pagina intera (100% larghezza) */
+    /* Slot foto pulito (senza scritte superflue) */
     .ste-photo-full {
       width: 100%;
       margin: 18px 0 6px;
-      border: 1.5px dashed rgba(212,175,55,0.6);
+      border: 1px solid var(--border);
       border-radius: 12px;
       background: rgba(9,13,22,0.82);
-      padding: 20px;
+      padding: 16px;
       text-align: center;
       overflow: hidden;
     }
@@ -188,23 +188,16 @@
       height: auto;
       display: block;
       border-radius: 8px;
-      margin-bottom: 10px;
     }
-    .ste-photo-full .slot-tag {
-      display: inline-block; font-size: 0.75rem; font-weight: 800;
-      color: var(--gold-bright); text-transform: uppercase; letter-spacing: 0.08em;
-      margin-bottom: 6px;
-    }
-    .ste-photo-full .slot-file {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.9rem; color: #f8fafc; font-weight: 600;
-    }
-    html[data-theme="light"] .ste-photo-full .slot-file { color: #0f172a; }
-    .ste-photo-full .slot-note { font-size: 0.86rem; color: var(--muted); margin-top: 6px; }
-    .ste-ai-badge {
-      display: inline-block; margin-top: 10px; font-size: 0.72rem;
-      padding: 4px 11px; border-radius: 999px;
-      border: 1px solid rgba(212,175,55,0.4); color: var(--muted);
+    .ste-photo-full .slot-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 12px;
+      text-align: left;
+      max-width: 960px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.65;
     }
 
     /* Widget interactif Came de 48 mois (compact & mobile-first) */
@@ -389,7 +382,7 @@
     <div class="ste-header-inner">
       <div class="ste-brand-left">
         <div class="ste-badge">Haute Horlogerie — Brevet Fédéral</div>
-        <h1 class="ste-title">Quantièmes, Calendriers &amp; Rétrograde</h1>
+        <h1 class="ste-title">Quantièmes &amp; Calendriers</h1>
         <p class="ste-subtitle">Cours d'expertise horlogère — Types de passage, modes d'affichage, grande date &amp; calendriers complexes</p>
       </div>
       <div class="ste-brand-right">
@@ -408,7 +401,6 @@
       </div>
     </div>
 
-    <!-- Menu a tendina nell'incipit -->
     <nav class="ste-incipit-nav" aria-label="Menu thématique des complications">
       <div class="ste-dd-menu" data-dd>
         <button type="button" class="ste-dd-trigger">▾ Quantièmes &amp; Calendriers</button>
@@ -421,7 +413,6 @@
           <a href="#sec-annuel">Quantième annuel</a>
           <a href="#sec-perpetuel">Quantième perpétuel</a>
           <a href="#sec-seculaire">Quantième séculaire</a>
-          <a href="#sec-retrograde">Affichage rétrograde</a>
         </div>
       </div>
       <div class="ste-dd-menu" data-dd>
@@ -458,7 +449,7 @@
 
   <main class="ste-main">
     <div class="ste-module-bar">
-      <h2>Quantièmes, Calendriers &amp; Rétrograde</h2>
+      <h2>Quantièmes &amp; Calendriers</h2>
       <span class="ste-chip">Complications calendaires</span>
     </div>
 
@@ -484,10 +475,6 @@
       </ul>
       <div class="ste-photo-full">
         <img src="../quantieme-simple-ste.jpeg" alt="Quantième simple — montre STE Le Locle côté cadran">
-        <div class="slot-tag">📷 Visuel pleine page — Quantième simple (côté cadran STE Le Locle)</div>
-        <div class="slot-file">../quantieme-simple-ste.jpeg</div>
-        <div class="slot-note">Montre or/laiton sur velours bleu, guichet 27–28–29, gravure STE LE LOCLE.</div>
-        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
     </section>
 
@@ -501,10 +488,6 @@
       </ul>
       <div class="ste-photo-full">
         <img src="../quantieme-aiguille-ste.jpeg" alt="Quantième à aiguille et lunette interne STE">
-        <div class="slot-tag">📷 Visuel pleine page à intégrer — Quantième à aiguille &amp; lunette interne</div>
-        <div class="slot-file">../quantieme-aiguille-ste.jpeg</div>
-        <div class="slot-note">Cadran STE avec graduation périphérique 1–31 sur lunette interne et aiguille à croissant.</div>
-        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
     </section>
 
@@ -514,52 +497,34 @@
       <p>Cette complication associe au quantième simple l'affichage du jour de la semaine, en toutes lettres ou en abrégé, sur un second disque indépendant. Les deux guichets peuvent être juxtaposés à 3 h ou séparés (par exemple, jour en arc de cercle à 12 h et date à 3 h). La première montre-bracelet réunissant le jour en toutes lettres et la date à saut instantané à minuit est la célèbre Day-Date de Rolex.</p>
       <div class="ste-photo-full">
         <img src="../quantieme-daydate-ste.jpeg" alt="Jour &amp; Date (Day-Date) — montre STE Le Locle côté cadran">
-        <div class="slot-tag">📷 Visuel pleine page — Jour &amp; Date (Day-Date)</div>
-        <div class="slot-file">../quantieme-daydate-ste.jpeg</div>
-        <div class="slot-note">Montre or/laiton sur velours bleu, guichet jour DIMANCHE à 12 h et date 28 à 3 h, gravure STE LE LOCLE.</div>
-        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
     </section>
 
-    <!-- 4. Grande date (2 dischi: juxtaposés vs superposés vs saphir) -->
+    <!-- 4. Grande date -->
     <section class="ste-section" id="sec-grandedate">
       <h3>Grande date (à deux disques)</h3>
       <p>Complication d'affichage pensée pour offrir une lisibilité immédiate sans recourir à une loupe sur le verre, la <strong>grande date</strong> repose sur deux disques indépendants : l'un pour les <strong>dizaines</strong> (0 à 3) et l'autre pour les <strong>unités</strong> (0 à 9). Popularisée à l'époque contemporaine par A. Lange &amp; Söhne (1995), elle demande une synchronisation précise lors du passage du 31 au 01 afin de bloquer le saut incorrect des dizaines.</p>
       <ul class="ste-tech-list">
         <li><strong>Disques juxtaposés / coplanaires (au même plan) :</strong> les deux disques évoluent strictement dans le même plan, sans aucune marche ni ombre centrale entre les chiffres (ex. ETA 2896, IWC, F.P. Journe, Pequignet). En contrepartie, <strong>toutes les positions sur le cadran ne sont pas possibles</strong> : l'absence de chevauchement impose une géométrie et un encombrement plus stricts autour des axes de rotation.</li>
-        <li><strong>Disques superposés non transparents (différence de niveau) :</strong> le disque des dizaines passe physiquement au-dessus du disque des unités (ex. A. Lange &amp; Söhne, Audemars Piguet cal. 2869 où le disque des dizaines à 7 positions recouvre et dévoile le disque des unités à 9 positions). Cette architecture est très compacte en diamètre, mais crée une légère <em>marche</em> — et donc une <strong>micro-ombra di profondità</strong> — perceptible sous lumière rasante.</li>
+        <li><strong>Disques superposés non transparents (différence de niveau) :</strong> le disque des dizaines passe physiquement au-dessus du disque des unités (ex. A. Lange &amp; Söhne, Audemars Piguet cal. 2869 où le disque des dizaines à 7 positions recouvre et dévoile le disque des unités à 9 positions). Cette architecture est très compacte en diamètre, mais crée une légère <em>marche</em> — et donc une <strong>micro-ombre de profondeur</strong> — perceptible sous lumière rasante.</li>
         <li><strong>Variante à disque transparent en saphir :</strong> certains calibres (ex. Girard-Perregaux) superposent un disque des dizaines en saphir décalqué sur sa face supérieure afin d'atténuer l'effet de décalage vertical et de donner l'illusion visuelle d'un affichage sur un même plan.</li>
       </ul>
       <div class="ste-photo-full">
         <img src="../grande-date-lineari-ste.jpeg" alt="Grande date — montre STE Le Locle Réf. 1972">
-        <div class="slot-tag">📷 Visuel pleine page — Grande date (Montre STE Le Locle)</div>
-        <div class="slot-file">../grande-date-lineari-ste.jpeg</div>
-        <div class="slot-note">Cadran STE LE LOCLE, guichet grande date <strong>23</strong>, Réf. pièce unique 1972.</div>
-        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
 
       <div class="ste-photo-full">
         <img src="../grandedatacomplanare.jpeg" alt="Schéma mécanique — Grande date à deux disques coplanaires (plan unique)">
-        <div class="slot-tag">📐 Schéma pleine page — Grande date coplanaire (disques juxtaposés / plan unique)</div>
-        <div class="slot-file">../grandedatacomplanare.jpeg</div>
-        <div class="slot-note" style="text-align:left; max-width:920px; margin:12px auto 0; line-height:1.65;">
-          <strong>Architecture :</strong> les deux disques évoluent strictement dans le <strong>même plan horizontal</strong> (ex. ETA 2896, IWC, F.P. Journe, Pequignet). À gauche, le <em>disque des dizaines</em> (croix octogonale portant 1, 2, 3 et une position vide) ; à droite, l'anneau du <em>disque des unités</em> (0 à 9).<br>
-          <strong>Cinématique :</strong> pilotage par une roue de 24 h munie d'un doigt et synchronisation du passage 31 → 01 pour bloquer le saut incorrect des dizaines (empêchant l'affichage du 4).<br>
-          <strong>Avantages &amp; contraintes :</strong> esthétique parfaitement plane, sans aucune marche ni ombre centrale entre les deux chiffres (« 23 »). En contrepartie, l'absence de chevauchement impose un encombrement plus important et limite les positions possibles du guichet sur le cadran.
+        <div class="slot-note">
+          <strong>Architecture coplanaire :</strong> les deux disques évoluent strictement dans le <strong>même plan horizontal</strong> (ex. ETA 2896, IWC, F.P. Journe, Pequignet). À gauche, le <em>disque des dizaines</em> (croix octogonale portant 1, 2, 3 et une position vide) ; à droite, l'anneau du <em>disque des unités</em> (0 à 9). Esthétique parfaitement plane, sans marche ni ombre centrale entre les chiffres, mais encombrement plus important.
         </div>
-        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
 
       <div class="ste-photo-full">
         <img src="../grandedatasovrapposta.jpeg" alt="Schéma mécanique — Grande date à deux disques superposés">
-        <div class="slot-tag">📐 Schéma pleine page — Grande date à disques superposés (différence de niveau)</div>
-        <div class="slot-file">../grandedatasovrapposta.jpeg</div>
-        <div class="slot-note" style="text-align:left; max-width:920px; margin:12px auto 0; line-height:1.65;">
-          <strong>Architecture :</strong> le <em>disque des dizaines</em> (supérieur, en croix de Malte) se superpose physiquement au <em>disque des unités</em> (inférieur, anneau 0–9). Popularisée à l'époque moderne par A. Lange &amp; Söhne (1995), cette construction existe aussi dans des calibres historiques tels qu'Audemars Piguet (cal. 2869, où un disque des dizaines à 7 positions recouvre et dévoile le disque des unités à 9 positions).<br>
-          <strong>Avantages &amp; compromis :</strong> mécanisme très compact permettant de loger des chiffres nettement plus grands (env. 1,7 × 2,6 mm) sans déborder du calibre. En revanche, la différence de hauteur crée une légère <em>marche</em> et une micro-ombre perceptible sous lumière rasante.<br>
-          <strong>Variante saphir :</strong> certains calibres (ex. Girard-Perregaux) utilisent un disque supérieur en saphir transparent avec décalque sur la face supérieure pour atténuer visuellement l'effet de décalage vertical.
+        <div class="slot-note">
+          <strong>Architecture superposée :</strong> le <em>disque des dizaines</em> (supérieur, en croix de Malte) se superpose physiquement au <em>disque des unités</em> (inférieur, anneau 0–9). Très compacte, elle permet des chiffres plus grands tout en créant une légère marche perceptible sous lumière rasante (atténuée sur certains calibres via un disque supérieur en saphir transparent).
         </div>
-        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
     </section>
 
@@ -569,10 +534,6 @@
       <p>Le quantième complet affiche simultanément le jour de la semaine, la date (souvent par aiguille centrale ou guichet) et le mois. Bien que l'information calendaire soit complète, le mouvement ne distingue pas la longueur des mois et exige donc cinq corrections manuelles par an (après chaque mois de moins de 31 jours).</p>
       <div class="ste-photo-full">
         <img src="../quantieme-complet-ste.jpeg" alt="Quantième complet STE">
-        <div class="slot-tag">📷 Visuel pleine page à intégrer — Quantième complet</div>
-        <div class="slot-file">../quantieme-complet-ste.jpeg</div>
-        <div class="slot-note">Cadran STE affichant jour, mois, date périphérique et équilibre classique.</div>
-        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
     </section>
 
@@ -590,29 +551,22 @@
 
       <h4>Repères historiques : une invention discrète devenue un phénomène après 2006</h4>
       <p>Apparu dans les <strong>années 1980</strong> (notamment grâce au sous-traitant <strong>Dubois Dépraz</strong> installé au Lieu, qui en fournit à la marque <strong>Kelek</strong>, absorbée ensuite par Breitling), le quantième annuel passe d'abord relativement inaperçu et ne connaît pas un grand succès immédiat. C'est en <strong>1996</strong> que <strong>Patek Philippe</strong> relance la complication en présentant un mécanisme breveté entièrement repensé autour de roues et de pivots (conçu sous la direction technique de Jean-Pierre Musy à partir d'un travail de diplôme de l'École d'ingénieurs de Genève), plus simple à construire et plus fiable qu'un quantième perpétuel.</p>
-      <p>Le véritable essor commercial intervient à partir de <strong>2006</strong> — date correspondant à l'expiration du brevet Patek Philippe : la complication devient libre de contraintes de brevet et est rapidement adoptée par plus de vingt-cinq manufactures. Offrant un mécanisme nettement plus simple et accessible qu'un quantième perpétuel tout en n'exigeant qu'<strong>une seule intervention manuelle par an</strong>, le quantième annuel s'impose alors comme un véritable phénomène horloger.</p>
+      <p>Le véritable essor commercial intervient à partir de <strong>2006</strong> — date correspondant à l'expiration du brevet Patek Philippe : la complication devient libre de contraintes de brevet et est rapidement adoptée par plus de vingt-cinq manufactures.</p>
 
       <h4>Principaux calibres &amp; exemples emblématiques</h4>
       <ul class="ste-tech-list">
         <li><strong>Omega (calibre 8500 / 8601 &amp; 8611) :</strong> mouvement automatique certifié chronomètre COSC conçu dès l'origine pour accueillir des complications, utilisé sur la <em>De Ville Hour Vision Annual Calendar</em> (2008) puis la <em>Seamaster Aqua Terra Annual Calendar</em> (2010).</li>
-        <li><strong>Zenith (El Primero Annual Calendar) :</strong> mécanisme innovant développé avec <strong>Ludwig Oechslin</strong> (alors directeur du MIH de La Chaux-de-Fonds), fondé sur <strong>trois disques concentriques</strong> avec très peu de composants et associé au chronographe El Primero.</li>
-        <li><strong>Cartier (calibre 1904-MC) :</strong> sur la <em>Rotonde de Cartier Quantième Annuel</em>, le mécanisme est directement intégré à la platine avec grande date à deux chiffres indépendants et réglage rapide en cascade par la couronne.</li>
+        <li><strong>Zenith (El Primero Annual Calendar) :</strong> mécanisme innovant développé avec <strong>Ludwig Oechslin</strong>, fondé sur <strong>trois disques concentriques</strong> avec très peu de composants et associé au chronographe El Primero.</li>
+        <li><strong>Cartier (calibre 1904-MC) :</strong> mécanisme directement intégré à la platine avec grande date à deux chiffres indépendants et réglage rapide en cascade par la couronne.</li>
         <li><strong>Vacheron Constantin (calibre 2460 QRA) :</strong> associé à un quantième annuel à date rétrograde et phase de lune de précision (1 jour de décalage tous les 122 ans) sur la <em>Quai de l'Île</em> (2011).</li>
-        <li><strong>Autres réalisations notables :</strong> <strong>Dubois Dépraz</strong> (modules pour Baume &amp; Mercier <em>Classima</em> 2011, Pierre DeRoche <em>GrandCliff</em> 2007), <strong>A. Lange &amp; Söhne</strong> (<em>Saxonia</em> 2011), <strong>Parmigiani</strong> (<em>Tonda Quantième Annuel Rétrograde</em>, passant automatiquement du 29 février au 1er mars les années bissextiles). Une variante voisine est le <strong>calendrier bissextile</strong> (<em>quantième 1461 jours</em>, ex. <strong>Breitling Navitimer 1461</strong>), qui ne demande qu'une correction tous les quatre ans.</li>
+        <li><strong>Autres réalisations notables :</strong> <strong>Dubois Dépraz</strong> (Baume &amp; Mercier <em>Classima</em> 2011, Pierre DeRoche <em>GrandCliff</em> 2007), <strong>A. Lange &amp; Söhne</strong> (<em>Saxonia</em> 2011), <strong>Parmigiani</strong> (<em>Tonda Quantième Annuel Rétrograde</em>). Une variante voisine est le <strong>calendrier bissextile</strong> (<em>quantième 1461 jours</em>, ex. <strong>Breitling Navitimer 1461</strong>).</li>
       </ul>
-
-      <h4>Précaution d'atelier &amp; réglage</h4>
-      <p>Comme pour tous les quantièmes mécaniques, il faut éviter toute correction manuelle rapide pendant la phase d'engagement automatique (généralement entre <strong>20 h 00 et 3 h 00</strong>) et respecter l'ordre de correction indiqué par la manufacture afin de ne pas contraindre les doigts d'entraînement.</p>
 
       <div class="ste-photo-full">
         <img src="../quantieme-annuel-ste.jpeg" alt="Quantième annuel STE — Principe de fonctionnement et correction unique du 1er mars">
-        <div class="slot-tag">📐 Infographie pleine page — Quantième annuel (4 passages automatiques &amp; 1 correction unique)</div>
-        <div class="slot-file">../quantieme-annuel-ste.jpeg</div>
-        <div class="slot-note" style="text-align:left; max-width:920px; margin:12px auto 0; line-height:1.65;">
-          <strong>Au centre — L'unique intervention manuelle (1er mars) :</strong> le mécanisme compense mécaniquement février (28 ou 29 jours) par une seule correction annuelle le matin du 1er mars.<br>
-          <strong>Aux quatre angles — Les 4 passages automatiques (30 → 1er) :</strong> reconnaissance automatique des mois de 30 jours (<em>30 avril → 1er mai</em>, <em>30 juin → 1er juillet</em>, <em>30 septembre → 1er octobre</em>, <em>30 novembre → 1er décembre</em>) grâce à la mémoire mécanique à roues et bascules.
+        <div class="slot-note">
+          <strong>Au centre — L'unique intervention manuelle (1er mars) :</strong> correction annuelle pour février (28 ou 29 jours). <strong>Aux quatre angles — Les 4 passages automatiques (30 → 1er) :</strong> avril, juin, septembre et novembre.
         </div>
-        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
     </section>
 
@@ -717,36 +671,32 @@
     <section class="ste-section" id="sec-seculaire">
       <h3>Quantième séculaire</h3>
       <p>Le quantième perpétuel séculaire est l'aboutissement ultime des calendriers mécaniques. En plus du cycle quadriennal classique, il intègre une <strong>roue séculaire quadricentenaire</strong> (effectuant un tour complet en 400 ans). Durant 397 années sur 400, cette roue reste inactive et le calibre se comporte comme un quantième perpétuel ordinaire ; elle n'intervient que lors des trois années séculaires non bissextiles du cycle (2100, 2200, 2300) pour supprimer le 29 février. L'un des exemples historiques majeurs de correction séculaire est le Calibre 89 de Patek Philippe (1989).</p>
-      <div class="ste-photo-full">
-        <img src="../quantieme-seculaire-ste.jpeg" alt="Quantième séculaire STE">
-        <div class="slot-tag">📷 Visuel pleine page à intégrer — Quantième séculaire</div>
-        <div class="slot-file">../quantieme-seculaire-ste.jpeg</div>
-        <div class="slot-note">Cadran STE de haute complication avec affichage de l'année sur quatre chiffres.</div>
-        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
-      </div>
-    </section>
 
-    <!-- 9. Affichage rétrograde -->
-    <section class="ste-section" id="sec-retrograde">
-      <h3>Affichage rétrograde</h3>
-      <p>Au lieu de parcourir un cercle complet de 360°, l'aiguille balaie un secteur angulaire gradué (souvent 90°, 120° ou 180°) puis revient instantanément à son point de départ. Ce retour net repose sur trois organes principaux :</p>
-      <ul class="ste-tech-list">
-        <li><strong>La came en limaçon (ou l'engrenage à dent manquante) :</strong> elle tourne régulièrement et fait progresser le palpeur (bascule) le long de l'échelle graduée.</li>
-        <li><strong>Le ressort de rappel :</strong> il se tend progressivement au fil de l'avancée de l'aiguille (certains calibres modernes remplacent le spiral par un ressort fendu de quelques centièmes).</li>
-        <li><strong>La bascule de libération et la butée :</strong> en fin de course, le bec tombe dans le cran du limaçon (ou la dent manquante libère le pignon) et le ressort ramène immédiatement l'aiguille à zéro contre sa butée.</li>
-      </ul>
       <div class="ste-photo-full">
-        <img src="../retrograde-came-ste.jpeg" alt="Affichage rétrograde STE">
-        <div class="slot-tag">📷 Visuel pleine page à intégrer — Affichage rétrograde</div>
-        <div class="slot-file">../retrograde-came-ste.jpeg</div>
-        <div class="slot-note">Cadran STE avec secteur gradué 1–31 en arc de cercle et aiguille rétrograde.</div>
-        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
+        <img src="../quantieme-seculaire-ste.jpeg" alt="Schéma conceptuel du cycle grégorien de 400 ans">
+        <div class="slot-note">
+          <strong>Comment lire ce schéma conceptuel :</strong><br>
+          • <strong>Anneau intérieur (cycle de 4 ans : 1–2–3–B) :</strong> représente le fonctionnement ordinaire d'un quantième perpétuel, qui ajoute un 29 février tous les quatre ans.<br>
+          • <strong>Anneau intermédiaire (les siècles) :</strong> met en évidence la règle grégorienne : les années séculaires <strong>2100, 2200 et 2300</strong> ne sont <em>pas</em> bissextiles (suppression du 29 février).<br>
+          • <strong>Anneau extérieur (roue séculaire de 400 ans) :</strong> rétablit l'année bissextile en <strong>2400</strong> (divisible par 400).<br>
+          <em>Note :</em> le cadran présenté à droite avec le guichet « 2100 » est purement illustratif afin de visualiser la logique de l'exception séculaire.
+        </div>
+      </div>
+
+      <div class="ste-lead" style="margin-top:18px;">
+        <h4>Épilogue : petite histoire d'un compromis (des 10 mois romains à l'horloge atomique)</h4>
+        <p>Derrière la précision des rouages se cache une longue série d'ajustements humains pour faire coïncider l'année civile avec l'<strong>année tropique</strong> réelle (environ <strong>365,2422 jours</strong>, soit ≈ 365 j 5 h 48 min 46 s) :</p>
+        <ul class="ste-tech-list">
+          <li><strong>L'héritage romain :</strong> le calendrier archaïque ne comptait que <strong>10 mois</strong>, ce qui explique pourquoi <em>septembre</em> (7e), <em>octobre</em> (8e), <em>novembre</em> (9e) et <em>décembre</em> (10e) ont conservé leurs noms numériques malgré l'ajout ultérieur de janvier et février. Plus tard, Jules César donna son nom au mois de juillet (<em>Iulius</em>) et Auguste à août (<em>Augustus</em>) — la célèbre anecdote voulant qu'Auguste ait exigé 31 jours comme son père adoptif reste un clin d'œil savoureux sur la dimension politique du temps.</li>
+          <li><strong>Du calendrier julien (46 av. J.-C.) à la réforme grégorienne (1582) :</strong> le système julien (un bissextile tous les 4 ans, moyenne de 365,25 jours) accumulait environ 11 minutes de dérive par an. En 1582, le pape Grégoire XIII corrigea ce décalage en supprimant des jours et en instaurant l'exception des siècles (moyenne de 365,2425 jours). La réforme fut adoptée progressivement selon les pays (la Russie y passa pour l'usage civil en 1918), et certaines traditions liturgiques orthodoxes conservent aujourd'hui encore des dates différentes pour Noël ou Pâques.</li>
+          <li><strong>Quand l'horloge rattrape le cosmos :</strong> à l'époque contemporaine, les <strong>horloges atomiques</strong> ont rendu la mesure du temps (TAI) encore plus régulière que la rotation de la Terre (UT1), légèrement freinée par les marées. Pour maintenir l'heure civile (UTC) alignée avec le globe, des <strong>secondes intercalaires</strong> ont été ajoutées depuis 1972 — preuve ultime que même à l'ère atomique, la mesure du temps demeure un compromis entre le ciel et la mécanique.</li>
+        </ul>
       </div>
     </section>
   </main>
 
   <section class="ste-closing">
-    <div class="ste-closing-banner">Fin de la partie calendriers &amp; rétrograde — la suite est prête à être explorée.</div>
+    <div class="ste-closing-banner">Fin du chapitre sur les quantièmes et calendriers — la suite est prête à être explorée.</div>
     <div class="ste-expert-box">
       <h3>L'univers horloger est infini... Poursuivons la discussion !</h3>
       <p>Si vous avez des questions ou souhaitez partager vos observations d'atelier, ma porte reste toujours ouverte. Écrivez-moi à <strong>swisstime.expert@gmail.com</strong>.</p>
@@ -757,7 +707,6 @@
 
   <footer class="ste-footer">© 2026 Swiss Time Expert. Tous droits réservés.</footer>
 
-  <!-- Menu flottant : 4 tematiche con sottomenu a scomparsa -->
   <nav class="ste-float-nav" id="ste-float-nav" aria-label="Navigation thématique flottante">
     <button type="button" class="ste-float-toggle" id="ste-float-toggle" aria-expanded="true" title="Réduire / Afficher le menu">▶</button>
     <div class="ste-float-panel">
@@ -774,7 +723,6 @@
           <a href="#sec-annuel">Quantième annuel</a>
           <a href="#sec-perpetuel">Quantième perpétuel</a>
           <a href="#sec-seculaire">Quantième séculaire</a>
-          <a href="#sec-retrograde">Rétrograde</a>
         </div>
       </div>
 
