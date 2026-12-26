@@ -207,6 +207,129 @@
       border: 1px solid rgba(212,175,55,0.4); color: var(--muted);
     }
 
+    /* Widget interactif Came de 48 mois (compact & mobile-first) */
+    .ste-cam-widget {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 16px 0 6px;
+      text-align: left;
+    }
+    .ste-cam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .ste-cam-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+    .ste-cam-legend { font-size: 0.78rem; color: var(--muted); }
+    .ste-cam-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.75fr);
+      gap: 14px;
+      align-items: center;
+    }
+    .ste-cam-stage {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .ste-cam-svg-wrap {
+      width: 100%;
+      max-width: 420px;
+      max-height: 52dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ste-cam-svg { width: 100%; height: auto; max-height: 52dvh; display: block; }
+    .ste-cam-side {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ste-cam-year-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .ste-year-tab {
+      background: #070b14; color: var(--muted); border: 1px solid var(--border);
+      border-radius: 6px; padding: 5px 4px; font-size: 0.74rem; font-weight: 800; cursor: pointer;
+    }
+    .ste-year-tab.active {
+      background: rgba(212,175,55,0.18); border-color: var(--gold); color: var(--gold-bright);
+    }
+    .ste-months-list {
+      display: flex; flex-direction: column; gap: 3px; max-height: 40dvh; overflow-y: auto;
+    }
+    .ste-month-row {
+      display: flex; justify-content: space-between; align-items: center; width: 100%;
+      background: #070b14; border: 1px solid rgba(148,163,184,0.18); border-radius: 7px;
+      padding: 5px 9px; color: var(--text); font-size: 0.78rem; cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .ste-month-row.active {
+      background: rgba(212,175,55,0.16); border-color: var(--gold-bright);
+      transform: scale(1.03); padding: 8px 11px; box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+    .ste-month-name { font-weight: 700; }
+    .ste-month-row.active .ste-month-name { font-size: 0.94rem; color: var(--gold-bright); }
+    .ste-month-days {
+      font-size: 0.73rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      background: rgba(148,163,184,0.14); color: #cbd5e1; white-space: nowrap;
+    }
+    .ste-month-row.active .ste-month-days {
+      font-size: 0.92rem; padding: 3px 10px; background: var(--gold); color: #070b14;
+    }
+    .ste-month-days.d28 { background: rgba(248,113,113,0.18); color: #fca5a5; }
+    .ste-month-days.d29 { background: rgba(56,189,248,0.2); color: #7dd3fc; }
+    .ste-month-days.d30 { background: rgba(250,204,21,0.16); color: #fde047; }
+    .ste-month-row.active .ste-month-days.d28,
+    .ste-month-row.active .ste-month-days.d29,
+    .ste-month-row.active .ste-month-days.d30 { background: var(--gold-bright); color: #070b14; }
+    .ste-cam-readout {
+      margin-top: 8px; padding: 7px 12px; width: 100%; background: #070b14;
+      border: 1px solid var(--border); border-radius: 8px; font-size: 0.84rem;
+      font-weight: 700; color: var(--gold-bright); text-align: center;
+    }
+    .ste-cam-controls {
+      margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+    }
+    .ste-cam-btn {
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; min-height: 36px;
+    }
+    .ste-cam-btn.primary { background: var(--gold); color: #070b14; border-color: var(--gold); font-weight: 800; }
+    .ste-cam-btn.feb28 { color: #fca5a5; border-color: rgba(248,113,113,0.45); }
+    .ste-cam-btn.feb29 { color: #7dd3fc; border-color: rgba(56,189,248,0.45); }
+    @media (max-width: 780px) {
+      .ste-cam-layout { grid-template-columns: 1fr; gap: 10px; }
+      .ste-cam-svg-wrap { max-width: 340px; max-height: 42dvh; }
+      .ste-cam-svg { max-height: 42dvh; }
+      .ste-months-list { display: grid; grid-template-columns: repeat(3, 1fr); max-height: none; gap: 4px; }
+      .ste-month-row { flex-direction: column; align-items: flex-start; padding: 5px 6px; gap: 2px; }
+      .ste-month-row.active { transform: scale(1.04); padding: 6px 7px; }
+      .ste-month-name { font-size: 0.72rem; }
+      .ste-month-row.active .ste-month-name { font-size: 0.82rem; }
+      .ste-month-days, .ste-month-row.active .ste-month-days { font-size: 0.74rem; padding: 1px 6px; }
+    }
+
     /* Chiusura & Footer */
     .ste-closing { text-align: center; padding-top: 8px; }
     .ste-closing-banner { font-weight: 700; color: var(--gold-bright); margin-bottom: 14px; font-size: 1.06rem; }
@@ -513,16 +636,80 @@
       <h4>Pourquoi 2100 ? Le pont vers le calendrier séculaire</h4>
       <p>Bien que qualifié de « perpétuel », le mécanisme classique ne tient pas compte de la règle grégorienne des années séculaires : <em>les années se terminant par 00 ne sont bissextiles que si elles sont divisibles par 400</em>. L'année <strong>2100</strong> (non divisible par 400) ne sera pas bissextile, mais le QP la traitera par défaut comme bissextile (29 jours). Il devra donc être corrigé d'un jour le 1er mars 2100 — une limite mécanique franchie uniquement par le <strong>quantième séculaire</strong>.</p>
 
-      <div class="ste-photo-full">
-        <img src="../quantieme-perpetuel-ste.jpeg" alt="Mécanisme du Quantième Perpétuel — Came de 48 mois">
-        <div class="slot-tag">📐 Schéma technique — Quantième perpétuel (Mécanisme de la came de 48 mois)</div>
-        <div class="slot-file">../quantieme-perpetuel-ste.jpeg</div>
-        <div class="slot-note" style="text-align:left; max-width:920px; margin:12px auto 0; line-height:1.65;">
-          <strong>Fonctionnement :</strong> La came de 48 mois tourne d'un cran par mois et accomplit 1 tour en 4 ans. Les quatre quadrants correspondent aux années 1, 2, 3 et bissextile (4).<br>
-          <strong>Cinématique :</strong> Le <em>palpeur de la grande bascule</em> lit en continu la profondeur des encoches. En fin de mois, cette profondeur détermine la course de la bascule et le saut automatique directement au 1er du mois suivant (saut de 1, 2, 3 ou 4 jours).<br>
-          <strong>Indication :</strong> Renvoyé au cadran via un compteur quadriennal 1–2–3–B (Bissextile).
+      <div class="ste-cam-widget" data-ste-cam>
+        <div class="ste-cam-header">
+          <div class="ste-cam-title">📐 Came de 48 mois — Schéma vectoriel interactif (1 tour = 4 ans)</div>
+          <div class="ste-cam-legend">48 secteurs (7,5°) • <strong>31</strong> / <strong>30</strong> / <strong>29 (B)</strong> / <strong>28 j</strong></div>
         </div>
-        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
+        <div class="ste-cam-layout">
+          <div class="ste-cam-stage">
+            <div class="ste-cam-svg-wrap">
+              <svg class="ste-cam-svg" viewBox="0 0 460 440" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Came de 48 mois interactive">
+                <defs>
+                  <radialGradient id="steBrassGradA" cx="40%" cy="35%" r="70%">
+                    <stop offset="0%" stop-color="#f5d76e"/>
+                    <stop offset="45%" stop-color="#d4af37"/>
+                    <stop offset="100%" stop-color="#8c6914"/>
+                  </radialGradient>
+                  <linearGradient id="steSteelGradA" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f1f5f9"/>
+                    <stop offset="50%" stop-color="#94a3b8"/>
+                    <stop offset="100%" stop-color="#475569"/>
+                  </linearGradient>
+                  <radialGradient id="steRubyGradA" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#ff8fa3"/>
+                    <stop offset="45%" stop-color="#e11d48"/>
+                    <stop offset="100%" stop-color="#680a22"/>
+                  </radialGradient>
+                  <filter id="steSoftShadowA" x="-15%" y="-15%" width="130%" height="130%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.55"/>
+                  </filter>
+                </defs>
+                <circle cx="220" cy="230" r="185" fill="#070b14" stroke="#24324a" stroke-width="1.5"/>
+                <circle cx="220" cy="230" r="172" fill="none" stroke="rgba(212,175,55,0.18)" stroke-dasharray="3 4"/>
+                <g class="ste-cam-rotor" transform="rotate(0 220 230)" filter="url(#steSoftShadowA)">
+                  <path class="ste-cam-path" d="" fill="url(#steBrassGradA)" stroke="#5c4308" stroke-width="1.5"/>
+                  <circle cx="220" cy="230" r="102" fill="none" stroke="#5c4308" stroke-width="1" opacity="0.5"/>
+                  <circle cx="220" cy="230" r="56" fill="none" stroke="#5c4308" stroke-width="0.9" opacity="0.45"/>
+                  <line x1="220" y1="128" x2="220" y2="174" stroke="#5c4308" stroke-width="1.4" opacity="0.7"/>
+                  <line x1="322" y1="230" x2="276" y2="230" stroke="#5c4308" stroke-width="1.4" opacity="0.7"/>
+                  <line x1="220" y1="332" x2="220" y2="286" stroke="#5c4308" stroke-width="1.4" opacity="0.7"/>
+                  <line x1="118" y1="230" x2="164" y2="230" stroke="#5c4308" stroke-width="1.4" opacity="0.7"/>
+                  <text x="275" y="182" fill="#3a2903" font-size="22" font-weight="800" text-anchor="middle" font-family="Segoe UI, sans-serif">1</text>
+                  <text x="275" y="292" fill="#3a2903" font-size="22" font-weight="800" text-anchor="middle" font-family="Segoe UI, sans-serif">2</text>
+                  <text x="165" y="292" fill="#3a2903" font-size="22" font-weight="800" text-anchor="middle" font-family="Segoe UI, sans-serif">3</text>
+                  <text x="165" y="182" fill="#7f1d1d" font-size="20" font-weight="800" text-anchor="middle" font-family="Segoe UI, sans-serif">4 B</text>
+                  <circle cx="220" cy="230" r="24" fill="url(#steSteelGradA)" stroke="#1e293b" stroke-width="1.2"/>
+                  <circle cx="220" cy="230" r="10" fill="url(#steRubyGradA)" stroke="#4c0519" stroke-width="1"/>
+                  <circle cx="217" cy="227" r="2.2" fill="#ffe4e6" opacity="0.8"/>
+                </g>
+                <g class="ste-feeler-group" transform="rotate(0 378 54)" filter="url(#steSoftShadowA)">
+                  <path d="M 392 54 L 226 54 L 220 74 L 214 54 L 214 48 L 392 48 Z" fill="url(#steSteelGradA)" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round"/>
+                  <circle cx="378" cy="54" r="14" fill="url(#steSteelGradA)" stroke="#0f172a" stroke-width="1.2"/>
+                  <circle cx="378" cy="54" r="6" fill="url(#steRubyGradA)" stroke="#4c0519" stroke-width="1"/>
+                </g>
+                <text x="378" y="32" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">PIVOT DU PALPEUR</text>
+                <text x="220" y="32" fill="#ffd43b" font-size="12" font-weight="800" text-anchor="middle" font-family="Segoe UI, sans-serif">ZONE DE LECTURE (12 H)</text>
+              </svg>
+            </div>
+            <div class="ste-cam-readout">Année 1 — Février (28 jours) • Encoche profonde (−3 jours)</div>
+            <div class="ste-cam-controls">
+              <button type="button" class="ste-cam-btn ste-cam-prev">◀ Préc.</button>
+              <button type="button" class="ste-cam-btn primary ste-cam-next">Suiv. ▶</button>
+              <button type="button" class="ste-cam-btn feb28 ste-cam-feb28">Fév. 28 j</button>
+              <button type="button" class="ste-cam-btn feb29 ste-cam-feb29">Fév. 29 j (B)</button>
+            </div>
+          </div>
+          <aside class="ste-cam-side" aria-label="Liste des mois du cycle de 48 mois">
+            <div class="ste-cam-year-tabs" role="tablist">
+              <button type="button" class="ste-year-tab active" data-year="1">An 1</button>
+              <button type="button" class="ste-year-tab" data-year="2">An 2</button>
+              <button type="button" class="ste-year-tab" data-year="3">An 3</button>
+              <button type="button" class="ste-year-tab" data-year="4">An 4 (B)</button>
+            </div>
+            <div class="ste-months-list"></div>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -686,5 +873,6 @@
       });
     })();
   </script>
+  <script src="came-48.js"></script>
 </body>
 </html>
