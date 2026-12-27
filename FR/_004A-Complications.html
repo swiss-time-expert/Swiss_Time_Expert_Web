@@ -311,17 +311,6 @@
     .ste-cam-btn.primary { background: var(--gold); color: #070b14; border-color: var(--gold); font-weight: 800; }
     .ste-cam-btn.feb28 { color: #fca5a5; border-color: rgba(248,113,113,0.45); }
     .ste-cam-btn.feb29 { color: #7dd3fc; border-color: rgba(56,189,248,0.45); }
-    @media (max-width: 780px) {
-      .ste-cam-layout { grid-template-columns: 1fr; gap: 10px; }
-      .ste-cam-svg-wrap { max-width: 340px; max-height: 42dvh; }
-      .ste-cam-svg { max-height: 42dvh; }
-      .ste-months-list { display: grid; grid-template-columns: repeat(3, 1fr); max-height: none; gap: 4px; }
-      .ste-month-row { flex-direction: column; align-items: flex-start; padding: 5px 6px; gap: 2px; }
-      .ste-month-row.active { transform: scale(1.04); padding: 6px 7px; }
-      .ste-month-name { font-size: 0.72rem; }
-      .ste-month-row.active .ste-month-name { font-size: 0.82rem; }
-      .ste-month-days, .ste-month-row.active .ste-month-days { font-size: 0.74rem; padding: 1px 6px; }
-    }
 
     /* Chiusura & Footer */
     .ste-closing { text-align: center; padding-top: 8px; }
@@ -375,6 +364,32 @@
       padding: 4px 7px; border-radius: 4px;
     }
     .ste-theme-sub a:hover { color: var(--gold-bright); background: rgba(212,175,55,0.14); }
+
+    /* Ottimizzazione mobile */
+    @media (max-width: 780px) {
+      body { padding: 12px 10px 96px; }
+      .ste-header { padding: 16px; }
+      .ste-header-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .ste-brand-right { align-items: flex-start; width: 100%; }
+      .ste-title { font-size: 1.38rem; }
+      .ste-main { padding: 16px 14px; }
+      .ste-section { padding: 16px 14px; }
+      .ste-section h3 { font-size: 1.12rem; }
+      .ste-photo-full { padding: 10px; }
+      .ste-dd-panel { min-width: 240px; max-width: calc(100vw - 44px); }
+      .ste-float-nav { right: 10px; bottom: 10px; }
+      .ste-float-panel { min-width: 190px; }
+      .ste-expert-box { padding: 18px 16px; }
+      .ste-cam-layout { grid-template-columns: 1fr; gap: 10px; }
+      .ste-cam-svg-wrap { max-width: 340px; max-height: 42dvh; }
+      .ste-cam-svg { max-height: 42dvh; }
+      .ste-months-list { display: grid; grid-template-columns: repeat(3, 1fr); max-height: none; gap: 4px; }
+      .ste-month-row { flex-direction: column; align-items: flex-start; padding: 5px 6px; gap: 2px; }
+      .ste-month-row.active { transform: scale(1.04); padding: 6px 7px; }
+      .ste-month-name { font-size: 0.72rem; }
+      .ste-month-row.active .ste-month-name { font-size: 0.82rem; }
+      .ste-month-days, .ste-month-row.active .ste-month-days { font-size: 0.74rem; padding: 1px 6px; }
+    }
   </style>
 </head>
 <body>
@@ -454,19 +469,19 @@
     </div>
 
     <div class="ste-lead">
-      <strong>Définition d'atelier :</strong> une complication désigne toute fonction ou indication supplémentaire au-delà de l'affichage de l'heure de base (heures, minutes, secondes).<br>
+      <strong>Définition d'atelier :</strong> une complication désigne toute fonction ou indication supplémentaire au-delà de l'affichage de l'heure de base (heures, minutes, secondes). En horlogerie, on parle de <strong>quantième</strong> dès qu'une montre affiche des informations calendaires ou astronomiques (jour, date, mois, année, zodiaque, phase et âge de la lune, équation du temps, carte du ciel, lever/coucher du soleil).<br>
       <em>Règle commune à tous les quantièmes :</em> ne jamais effectuer de correction manuelle rapide pendant la phase d'engagement automatique (généralement entre 20 h 00 et 3 h 00) afin d'éviter de contraindre le doigt d'entraînement ou les leviers du mécanisme.
     </div>
 
     <!-- 1. Quantième simple & 3 types de passage -->
     <section class="ste-section" id="sec-simple">
       <h3>Quantième simple (chaîne cinématique, 3 passages &amp; correction)</h3>
-      <p>Le quantième simple est la première complication calendaire : il affiche la date de 1 à 31 par l'intermédiaire d'un disque rotatif visible à travers un guichet. Sa chaîne cinématique part de la <strong>roue des heures</strong> et, via une roue intermédiaire, entraîne une <strong>roue de 24 heures</strong> munie d'un doigt qui fait avancer le disque de date d'un cran chaque jour. Le mécanisme ne disposant d'aucune mémoire de la durée variable des mois, il impose une correction manuelle à la fin des mois de moins de 31 jours (février, avril, juin, septembre et novembre).</p>
+      <p>Le quantième simple est la première complication calendaire : il affiche la date de 1 à 31 par l'intermédiaire d'un disque rotatif visible à travers un guichet (ou d'une aiguille). Sa chaîne cinématique part de la <strong>roue des heures</strong> (qui effectue 1 tour en 12 h) et, via une roue et un pignon intermédiaires servant à réduire la vitesse de <strong>1/12 à 1/24</strong> (rapport de 1/2), entraîne une <strong>roue de 24 heures</strong> munie d'un doigt qui fait avancer le disque de date d'un cran chaque jour. Le mécanisme ne disposant d'aucune mémoire de la durée variable des mois, il impose une correction manuelle à la fin des mois de moins de 31 jours (février, avril, juin, septembre et novembre).</p>
       <h4>Les 3 modes de passage de la date</h4>
       <ul class="ste-tech-list">
-        <li><strong>Passage traînant (lento) :</strong> le disque avance progressivement et de manière continue sur une plage d'environ <strong>2 heures</strong> autour de minuit (généralement entre 22 h et minuit/1 h). C'est le système le plus simple et le moins gourmand en énergie instantanée (ex. Swatch).</li>
-        <li><strong>Passage semi-instantané (semi-traînant) :</strong> le mécanisme amorce lentement le déplacement dans la dernière heure (environ <strong>45 minutes</strong> visibles), puis effectue un saut franc et rapide lorsque la tension du ressort ou du sautoir bascule.</li>
-        <li><strong>Passage instantané (immediato) :</strong> le doigt de 24 h arme progressivement une bascule et un ressort d'accumulation pendant la journée/soirée, puis libère brusquement l'énergie exactement à minuit : le chiffre change en une fraction de seconde (ex. Rolex).</li>
+        <li><strong>Passage traînant (lento) :</strong> le disque avance progressivement et de manière continue par engrenage sur une plage d'environ <strong>2 heures</strong> autour de minuit (généralement entre 22 h et minuit/1 h). Il ne produit aucun à-coup, demande moins de force et perturbe moins la précision de l'organe réglant (ex. Swatch).</li>
+        <li><strong>Passage semi-instantané (semi-traînant) :</strong> le mécanisme amorce lentement le déplacement dans la dernière heure (environ <strong>45 minutes</strong> visibles) en trois phases : le doigt pousse la denture du disque, puis lorsque la dent franchit le sommet du sautoir, la tension du ressort fait effectuer un saut franc et rapide.</li>
+        <li><strong>Passage instantané (immediato) :</strong> le doigt de 24 h arme progressivement une bascule et son ressort d'accumulation pendant la journée/soirée (environ <strong>7 heures</strong> d'armage), puis libère brusquement l'énergie exactement à minuit : le chiffre change en une fraction de seconde (ex. Rolex).</li>
       </ul>
       <h4>Les 2 systèmes de correction rapide</h4>
       <ul class="ste-tech-list">
@@ -670,7 +685,7 @@
     <!-- 8. Quantième séculaire -->
     <section class="ste-section" id="sec-seculaire">
       <h3>Quantième séculaire</h3>
-      <p>Le quantième perpétuel séculaire est l'aboutissement ultime des calendriers mécaniques. En plus du cycle quadriennal classique, il intègre une <strong>roue séculaire quadricentenaire</strong> (effectuant un tour complet en 400 ans). Durant 397 années sur 400, cette roue reste inactive et le calibre se comporte comme un quantième perpétuel ordinaire ; elle n'intervient que lors des trois années séculaires non bissextiles du cycle (2100, 2200, 2300) pour supprimer le 29 février. L'un des exemples historiques majeurs de correction séculaire est le Calibre 89 de Patek Philippe (1989).</p>
+      <p>Le quantième perpétuel séculaire est l'aboutissement ultime des calendriers mécaniques. En plus du cycle quadriennal classique, il intègre une <strong>roue séculaire quadricentenaire</strong> (effectuant un tour complet en 400 ans). Durant 397 années sur 400, cette roue reste inactive et le calibre se comporte comme un quantième perpétuel ordinaire ; elle n'intervient que lors des trois années séculaires non bissextiles du cycle (2100, 2200, 2300) pour supprimer le 29 février. Parmi les réalisations historiques et contemporaines majeures de correction séculaire figurent notamment <strong>Andersen Genève</strong>, le <strong>Calibre 89 de Patek Philippe (1989)</strong>, la <strong>Vacheron Constantin 57260</strong> et l'<strong>IWC Portugieser Eternal Calendar</strong>.</p>
 
       <div class="ste-photo-full">
         <img src="../quantieme-seculaire-ste.jpeg" alt="Schéma conceptuel du cycle grégorien de 400 ans">

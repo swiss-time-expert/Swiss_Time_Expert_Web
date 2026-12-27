@@ -166,6 +166,7 @@
       scroll-margin-top: 24px;
     }
     .ste-section h3 { margin: 0 0 12px; font-size: 1.24rem; color: var(--gold-bright); }
+    .ste-section h4 { margin: 16px 0 8px; font-size: 1.02rem; color: var(--gold); }
     .ste-section p { margin: 0 0 12px; font-size: 0.96rem; }
     .ste-tech-list { margin: 0 0 14px 20px; padding: 0; }
     .ste-tech-list li { margin-bottom: 7px; font-size: 0.94rem; }
@@ -231,7 +232,7 @@
       display: flex; flex-direction: column; gap: 6px;
       background: var(--card); border: 1px solid var(--gold);
       border-radius: 10px; padding: 8px; box-shadow: 0 10px 28px rgba(0,0,0,0.65);
-      min-width: 196px;
+      min-width: 210px;
     }
     .ste-float-nav.collapsed .ste-float-panel { display: none; }
     .ste-float-btn {
@@ -250,6 +251,23 @@
       padding: 4px 7px; border-radius: 4px;
     }
     .ste-theme-sub a:hover { color: var(--gold-bright); background: rgba(212,175,55,0.14); }
+
+    /* Ottimizzazione mobile */
+    @media (max-width: 780px) {
+      body { padding: 12px 10px 96px; }
+      .ste-header { padding: 16px; }
+      .ste-header-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .ste-brand-right { align-items: flex-start; width: 100%; }
+      .ste-title { font-size: 1.38rem; }
+      .ste-main { padding: 16px 14px; }
+      .ste-section { padding: 16px 14px; }
+      .ste-section h3 { font-size: 1.12rem; }
+      .ste-photo-full { padding: 16px 12px; }
+      .ste-dd-panel { min-width: 240px; max-width: calc(100vw - 44px); }
+      .ste-float-nav { right: 10px; bottom: 10px; }
+      .ste-float-panel { min-width: 190px; }
+      .ste-expert-box { padding: 18px 16px; }
+    }
   </style>
 </head>
 <body>
@@ -282,13 +300,13 @@
         <button type="button" class="ste-dd-trigger">▾ Quantièmes &amp; Calendriers</button>
         <div class="ste-dd-panel">
           <a href="_004A-Complications.html#sec-simple">Quantième simple</a>
+          <a href="_004A-Complications.html#sec-aiguille">À aiguille &amp; lunette interne</a>
           <a href="_004A-Complications.html#sec-daydate">Jour &amp; Date (Day-Date)</a>
           <a href="_004A-Complications.html#sec-grandedate">Grande date</a>
           <a href="_004A-Complications.html#sec-complet">Quantième complet</a>
           <a href="_004A-Complications.html#sec-annuel">Quantième annuel</a>
           <a href="_004A-Complications.html#sec-perpetuel">Quantième perpétuel</a>
           <a href="_004A-Complications.html#sec-seculaire">Quantième séculaire</a>
-          <a href="_004A-Complications.html#sec-retrograde">Affichage rétrograde</a>
         </div>
       </div>
       <div class="ste-dd-menu" data-dd>
@@ -335,7 +353,7 @@
 
     <section class="ste-section" id="sec-tourbillon">
       <h3>Tourbillon (classique, volant, multi-axes)</h3>
-      <p>Breveté par <strong>Abraham-Louis Breguet</strong> en 1801, le tourbillon loge l'ensemble de l'organe réglant (balancier, spiral, ancre et roue d'échappement) à l'intérieur d'une cage légère accomplissant généralement un tour par minute. Conçu à l'origine pour les montres de poche portées verticalement, il moyenne les écarts dus à la gravité.</p>
+      <p>Breveté par <strong>Abraham-Louis Breguet</strong> en 1801 (<strong>7 messidor an IX</strong>), le tourbillon loge l'ensemble de l'organe réglant (balancier, spiral, ancre et roue d'échappement) à l'intérieur d'une cage légère accomplissant généralement un tour par minute. Conçu à l'origine pour les montres de poche portées verticalement, il moyenne les écarts de marche dus à la gravité.</p>
       <ul class="ste-tech-list">
         <li><strong>Tourbillon classique :</strong> la cage est maintenue par deux pivots opposés (pont supérieur côté cadran et pont inférieur côté platine).</li>
         <li><strong>Tourbillon volant :</strong> le pont supérieur est supprimé ; la cage est portée uniquement en porte-à-faux par un roulement ou pivot inférieur, offrant une vue dégagée sur l'organe réglant.</li>
@@ -343,7 +361,7 @@
       </ul>
       <div class="ste-photo-full">
         <div class="slot-tag">📷 Visuel pleine page à intégrer — Tourbillon</div>
-        <div class="slot-file">assets/img/complications/tourbillon-cage-ste.jpg</div>
+        <div class="slot-file">../tourbillon-cage-ste.jpeg</div>
         <div class="slot-note">Macro pleine largeur de la cage de tourbillon, des ponts anglés et du balancier-spiral.</div>
         <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
@@ -358,7 +376,7 @@
       </ul>
       <div class="ste-photo-full">
         <div class="slot-tag">📷 Visuel pleine page à intégrer — Remontoir d'égalité</div>
-        <div class="slot-file">assets/img/complications/remontoir-egalite-ste.jpg</div>
+        <div class="slot-file">../remontoir-egalite-ste.jpeg</div>
         <div class="slot-note">Schéma cinématique du ressort tampon et de l'étoile d'arrêt périodique.</div>
         <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
@@ -372,7 +390,7 @@
       </ul>
       <div class="ste-photo-full">
         <div class="slot-tag">📷 Visuel pleine page à intégrer — Seconde foudroyante</div>
-        <div class="slot-file">assets/img/complications/foudroyante-ste.jpg</div>
+        <div class="slot-file">../foudroyante-ste.jpeg</div>
         <div class="slot-note">Détail du compteur foudroyante et de son étoile d'entraînement rapide.</div>
         <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
@@ -383,7 +401,7 @@
       <p>L'indicateur de <strong>réserve de marche</strong> affiche l'autonomie restante du ressort moteur (en heures ou en jours). Il mesure en permanence la différence angulaire entre l'<em>arbre de barillet</em> (entraîné lors du remontage) et le <em>tambour de barillet</em> (qui se détend pendant la marche) grâce à un engrenage <strong>différentiel</strong>.</p>
       <div class="ste-photo-full">
         <div class="slot-tag">📷 Visuel pleine page à intégrer — Réserve de marche</div>
-        <div class="slot-file">assets/img/complications/reserve-marche-ste.jpg</div>
+        <div class="slot-file">../reserve-marche-ste.jpeg</div>
         <div class="slot-note">Vue pleine largeur du train différentiel et du secteur gradué de réserve de marche.</div>
         <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
@@ -400,7 +418,7 @@
       </ul>
       <div class="ste-photo-full">
         <div class="slot-tag">📷 Visuel pleine page à intégrer — Répétition minutes &amp; Sonneries</div>
-        <div class="slot-file">assets/img/complications/repetition-minutes-ste.jpg</div>
+        <div class="slot-file">../repetition-minutes-ste.jpeg</div>
         <div class="slot-note">Vue côté fond des marteaux, timbres cathédrale, limaçons et régulateur centrifuge.</div>
         <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
       </div>
@@ -429,13 +447,13 @@
         <button type="button" class="ste-float-btn" data-theme-toggle>Quantièmes &amp; Calendriers <span>▸</span></button>
         <div class="ste-theme-sub">
           <a href="_004A-Complications.html#sec-simple">Quantième simple</a>
+          <a href="_004A-Complications.html#sec-aiguille">À aiguille &amp; lunette interne</a>
           <a href="_004A-Complications.html#sec-daydate">Jour &amp; Date</a>
           <a href="_004A-Complications.html#sec-grandedate">Grande date</a>
           <a href="_004A-Complications.html#sec-complet">Quantième complet</a>
           <a href="_004A-Complications.html#sec-annuel">Quantième annuel</a>
           <a href="_004A-Complications.html#sec-perpetuel">Quantième perpétuel</a>
           <a href="_004A-Complications.html#sec-seculaire">Quantième séculaire</a>
-          <a href="_004A-Complications.html#sec-retrograde">Rétrograde</a>
         </div>
       </div>
 

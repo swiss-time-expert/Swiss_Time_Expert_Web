@@ -166,36 +166,38 @@
       scroll-margin-top: 24px;
     }
     .ste-section h3 { margin: 0 0 12px; font-size: 1.24rem; color: var(--gold-bright); }
+    .ste-section h4 { margin: 16px 0 8px; font-size: 1.02rem; color: var(--gold); }
     .ste-section p { margin: 0 0 12px; font-size: 0.96rem; }
     .ste-tech-list { margin: 0 0 14px 20px; padding: 0; }
     .ste-tech-list li { margin-bottom: 7px; font-size: 0.94rem; }
 
-    /* Slot foto SEMPRE a pagina intera (100% larghezza) */
+    /* Slot foto pulito */
     .ste-photo-full {
       width: 100%;
       margin: 18px 0 6px;
-      border: 1.5px dashed rgba(212,175,55,0.6);
+      border: 1px solid var(--border);
       border-radius: 12px;
       background: rgba(9,13,22,0.82);
-      padding: 24px 20px;
+      padding: 16px;
       text-align: center;
+      overflow: hidden;
     }
     html[data-theme="light"] .ste-photo-full { background: #f1f5f9; }
-    .ste-photo-full .slot-tag {
-      display: inline-block; font-size: 0.75rem; font-weight: 800;
-      color: var(--gold-bright); text-transform: uppercase; letter-spacing: 0.08em;
-      margin-bottom: 6px;
+    .ste-photo-full img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
     }
-    .ste-photo-full .slot-file {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.9rem; color: #f8fafc; font-weight: 600;
-    }
-    html[data-theme="light"] .ste-photo-full .slot-file { color: #0f172a; }
-    .ste-photo-full .slot-note { font-size: 0.86rem; color: var(--muted); margin-top: 6px; }
-    .ste-ai-badge {
-      display: inline-block; margin-top: 10px; font-size: 0.72rem;
-      padding: 4px 11px; border-radius: 999px;
-      border: 1px solid rgba(212,175,55,0.4); color: var(--muted);
+    .ste-photo-full .slot-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 12px;
+      text-align: left;
+      max-width: 960px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.65;
     }
 
     /* Chiusura & Footer */
@@ -231,7 +233,7 @@
       display: flex; flex-direction: column; gap: 6px;
       background: var(--card); border: 1px solid var(--gold);
       border-radius: 10px; padding: 8px; box-shadow: 0 10px 28px rgba(0,0,0,0.65);
-      min-width: 196px;
+      min-width: 210px;
     }
     .ste-float-nav.collapsed .ste-float-panel { display: none; }
     .ste-float-btn {
@@ -250,6 +252,23 @@
       padding: 4px 7px; border-radius: 4px;
     }
     .ste-theme-sub a:hover { color: var(--gold-bright); background: rgba(212,175,55,0.14); }
+
+    /* Ottimizzazione mobile */
+    @media (max-width: 780px) {
+      body { padding: 12px 10px 96px; }
+      .ste-header { padding: 16px; }
+      .ste-header-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .ste-brand-right { align-items: flex-start; width: 100%; }
+      .ste-title { font-size: 1.38rem; }
+      .ste-main { padding: 16px 14px; }
+      .ste-section { padding: 16px 14px; }
+      .ste-section h3 { font-size: 1.12rem; }
+      .ste-photo-full { padding: 10px; }
+      .ste-dd-panel { min-width: 240px; max-width: calc(100vw - 44px); }
+      .ste-float-nav { right: 10px; bottom: 10px; }
+      .ste-float-panel { min-width: 190px; }
+      .ste-expert-box { padding: 18px 16px; }
+    }
   </style>
 </head>
 <body>
@@ -282,13 +301,13 @@
         <button type="button" class="ste-dd-trigger">▾ Quantièmes &amp; Calendriers</button>
         <div class="ste-dd-panel">
           <a href="_004A-Complications.html#sec-simple">Quantième simple</a>
+          <a href="_004A-Complications.html#sec-aiguille">À aiguille &amp; lunette interne</a>
           <a href="_004A-Complications.html#sec-daydate">Jour &amp; Date (Day-Date)</a>
           <a href="_004A-Complications.html#sec-grandedate">Grande date</a>
           <a href="_004A-Complications.html#sec-complet">Quantième complet</a>
           <a href="_004A-Complications.html#sec-annuel">Quantième annuel</a>
           <a href="_004A-Complications.html#sec-perpetuel">Quantième perpétuel</a>
           <a href="_004A-Complications.html#sec-seculaire">Quantième séculaire</a>
-          <a href="_004A-Complications.html#sec-retrograde">Affichage rétrograde</a>
         </div>
       </div>
       <div class="ste-dd-menu" data-dd>
@@ -329,38 +348,59 @@
     </div>
 
     <div class="ste-lead">
-      <strong>Repère d'atelier :</strong> un chronographe est un mécanisme de mesure des temps courts superposé ou intégré au mouvement de base. Il doit démarrer, arrêter et remettre à zéro ses compteurs sans perturber l'amplitude du balancier ni le couple du barillet.
+      <strong>Repère historique &amp; d'atelier :</strong> né au début du XIXe siècle avec le <em>compteur de tierces</em> de <strong>Louis Moinet (1816)</strong>, le chronographe à encre de <strong>Nicolas Rieussec (1821/1822)</strong> et la remise à zéro par <strong>cœur</strong> d'<strong>Adolphe Nicole</strong>, le chronographe moderne est un mécanisme de mesure des temps courts superposé ou intégré au mouvement de base. Il doit démarrer, arrêter et remettre à zéro ses compteurs sans perturber l'amplitude du balancier ni le couple du barillet.
     </div>
 
     <section class="ste-section" id="sec-chrono">
-      <h3>Chronographe simple (roue à colonnes vs came, embrayages)</h3>
-      <p>Le chronographe classique se commande par un seul poussoir (<strong>monopoussoir</strong>, séquence cyclique marche–arrêt–zéro) ou par deux poussoirs (<strong>bipoussoir</strong>, permettant la reprise cumulée d'une mesure). La logique de commande repose sur deux architectures :</p>
+      <h3>Chronographe simple (roue à colonnes vs came, embrayages &amp; architectures)</h3>
+      <p>Le chronographe classique se commande par un seul poussoir (<strong>monopoussoir</strong>, séquence cyclique marche–arrêt–zéro) ou par deux poussoirs (<strong>bipoussoir</strong> : poussoir à 2 h pour départ/arrêt, poussoir à 4 h pour remise à zéro, permettant la reprise cumulée d'une mesure). La logique de commande et de construction repose sur plusieurs choix d'atelier :</p>
+
+      <h4>1. Commande : roue à colonnes vs came (navette)</h4>
       <ul class="ste-tech-list">
         <li><strong>Roue à colonnes :</strong> pièce en acier usinée en plusieurs piliers (souvent 6 à 9) qui coordonne simultanément le levier d'embrayage, le frein et le marteau de remise à zéro. Elle offre un toucher souple et net au poussoir, très apprécié en Haute Horlogerie.</li>
-        <li><strong>Came (ou navette) :</strong> plaques estampées et pivotantes assurant les mêmes fonctions à un coût de fabrication et de réglage plus contenu, au prix d'une sensation au poussoir généralement plus ferme.</li>
-        <li><strong>Embrayage horizontal vs vertical :</strong> l'embrayage <em>horizontal</em> (roue oscillante ou à pignon latéral) laisse admirer les engrenages en action mais peut provoquer un léger saut d'aiguille au démarrage ; l'embrayage <em>vertical</em> (à friction entre deux disques) élimine le saut initial et limite la perte d'amplitude.</li>
+        <li><strong>Came (ou navette) :</strong> plaques estampées et pivotantes (comme sur le classique ETA 7750 standard) assurant les mêmes fonctions à un coût de fabrication et de réglage plus contenu, au prix d'une sensation au poussoir généralement plus ferme.</li>
       </ul>
+
+      <h4>2. Construction : intégré vs module additionnel</h4>
+      <ul class="ste-tech-list">
+        <li><strong>Chronographe intégré :</strong> le mécanisme est conçu dès l'origine dans l'architecture du calibre (côté mouvement, souvent sous un grand pont 3/4), optimisant la transmission de couple et la finesse de la chaîne cinématique.</li>
+        <li><strong>Module additionnel (sandwich) :</strong> l'ensemble des pièces du chronographe est assemblé entre deux platines indépendantes posées côté cadran sur un mouvement de base (ex. ETA 2892 + module 2894). <em>Indice visuel d'atelier :</em> la tige de remontoir (couronne) et l'axe des poussoirs ne sont pas alignés à la même hauteur sur la carrure.</li>
+      </ul>
+
+      <h4>3. Les 3 types d'embrayage</h4>
+      <ul class="ste-tech-list">
+        <li><strong>Embrayage latéral (horizontal) :</strong> la roue entraîneuse et la roue de chronographe se situent dans le même plan horizontal. L'engagement des dentures triangulaires laisse admirer la mécanique en action mais peut provoquer un léger <em>saut d'aiguille</em> au démarrage.</li>
+        <li><strong>Embrayage à pignon oscillant (ex. ETA 7750) :</strong> un pignon à double denture reste en prise permanente avec le rouage horaire et bascule pour engrener avec la roue de chronographe. Il permet un gain de place appréciable et atténue le saut initial.</li>
+        <li><strong>Embrayage vertical :</strong> deux disques pressés ensemble par un ressort assurent la transmission par friction (débrayage par pince). Il supprime tout saut d'aiguille au départ et limite la perte d'amplitude, bien que sa mise au point et son service après-vente soient plus délicats.</li>
+      </ul>
+
+      <h4>4. Échelles de lecture : tachymètre &amp; télémètre</h4>
+      <ul class="ste-tech-list">
+        <li><strong>Échelle tachymétrique :</strong> permet de lire une <em>vitesse moyenne</em> (généralement sur une base de 1 km).</li>
+        <li><strong>Échelle télémétrique :</strong> mesure une <em>distance</em> en exploitant l'écart entre une observation visuelle (vitesse de la lumière ≈ 300'000 km/s) et son observation acoustique (vitesse du son dans l'air ≈ 331,2 m/s, soit environ 3 secondes par kilomètre).</li>
+      </ul>
+
       <div class="ste-photo-full">
-        <div class="slot-tag">📷 Visuel pleine page à intégrer — Chronographe &amp; roue à colonnes</div>
-        <div class="slot-file">assets/img/complications/chrono-roue-colonnes-ste.jpg</div>
-        <div class="slot-note">Macro du pont de chronographe, de la roue à colonnes, du frein et des marteaux sur cœurs de remise à zéro.</div>
-        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
+        <img src="../chrono-roue-colonnes-ste.jpeg" alt="Montre Swiss Time Expert Le Locle — Chronographe à roue à colonnes">
+        <div class="slot-note">
+          <strong>Configuration bipoussoir classique :</strong> petite seconde à 9 h, compteur de 30 minutes à 3 h, échelle tachymétrique périphérique et poussoirs à 2 h (marche/arrêt) et 4 h (remise à zéro).
+        </div>
       </div>
     </section>
 
     <section class="ste-section" id="sec-flyback">
       <h3>Chronographe Flyback (retour en vol)</h3>
-      <p>Conçu à l'origine pour la navigation aérienne afin de chronométrer des caps successifs sans perdre de secondes, le <strong>flyback</strong> permet d'exécuter trois actions en une seule pression sur le poussoir de remise à zéro :</p>
+      <p>Conçu à l'origine pour la navigation aérienne afin de chronométrer des caps successifs sans perdre de secondes, le <strong>flyback</strong> permet d'exécuter trois actions en une seule pression sur le poussoir de remise à zéro (à 4 h) :</p>
       <ul class="ste-tech-list">
         <li><strong>Débrayage instantané :</strong> le mobile de chronographe est immédiatement désolidarisé du rouage de marche.</li>
         <li><strong>Remise à zéro :</strong> les marteaux frappent les cœurs pour ramener l'aiguille des secondes (et souvent le compteur des minutes) à 12 h.</li>
         <li><strong>Redémarrage continu :</strong> dès le relâchement du poussoir, l'embrayage se réenclenche et le comptage reprend instantanément sans arrêt préalable.</li>
       </ul>
       <div class="ste-photo-full">
-        <div class="slot-tag">📷 Visuel pleine page à intégrer — Chronographe Flyback</div>
-        <div class="slot-file">assets/img/complications/chrono-flyback-ste.jpg</div>
-        <div class="slot-note">Détail du levier bascule de retour en vol et de la synchronisation entre marteau et embrayage.</div>
-        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
+        <img src="../chrono-flyback-ste.jpeg" alt="Montre Swiss Time Expert Le Locle — Chronographe Flyback (retour en vol)">
+        <div class="slot-note">
+          <strong>Signature visuelle du flyback :</strong> le poussoir à 4 h (bagué de rouge) et la mention <em>RETOUR EN VOL</em> signalent la remise à zéro et le redémarrage instantanés en une seule pression.
+        </div>
       </div>
     </section>
 
@@ -368,15 +408,15 @@
       <h3>Chronographe Rattrapante (split-seconds)</h3>
       <p>La <strong>rattrapante</strong> compte parmi les complications les plus délicates à régler. Elle superpose deux aiguilles centrales de chronographe : la trotteuse principale et l'aiguille de rattrapante, portées par deux axes coaxiaux reliés par un mécanisme à pince et un cœur dédié.</p>
       <ul class="ste-tech-list">
-        <li><strong>Mesure d'un temps intermédiaire :</strong> une pression sur le poussoir supplémentaire actionne la <em>pince</em> qui bloque le disque de rattrapante, tandis que la trotteuse continue sa course.</li>
+        <li><strong>Mesure d'un temps intermédiaire :</strong> une pression sur le troisième poussoir actionne la <em>pince</em> qui bloque le disque de rattrapante, tandis que la trotteuse continue sa course.</li>
         <li><strong>Action de rattrapage :</strong> à la pression suivante, la pince s'ouvre et le galet du levier retombe dans le creux du cœur, faisant « rattraper » instantanément l'aiguille principale.</li>
         <li><strong>Enjeu d'atelier :</strong> les jeux coaxiaux, le frottement du galet et la force des pinces doivent être ajustés au micron pour éviter toute perte d'amplitude.</li>
       </ul>
       <div class="ste-photo-full">
-        <div class="slot-tag">📷 Visuel pleine page à intégrer — Chronographe Rattrapante</div>
-        <div class="slot-file">assets/img/complications/chrono-rattrapante-ste.jpg</div>
-        <div class="slot-note">Vue pleine largeur des pinces de rattrapante, du cœur coaxial et de la roue à colonnes dédiée.</div>
-        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
+        <img src="../chrono-rattrapante-ste.jpeg" alt="Montre Swiss Time Expert Le Locle — Chronographe Rattrapante (split-seconds)">
+        <div class="slot-note">
+          <strong>Double aiguille centrale :</strong> la trotteuse principale et l'aiguille de rattrapante sont commandées par le poussoir additionnel à 10 h (<em>SPLIT</em>) permettant de figer un temps intermédiaire puis de rattraper l'aiguille en marche.
+        </div>
       </div>
     </section>
 
@@ -388,10 +428,10 @@
         <li><strong>50 Hz et au-delà (double échappement) :</strong> certains calibres emploient un train indépendant dédié au chronographe afin d'atteindre le <strong>1/100 de seconde</strong> sans épuiser la réserve de marche de l'heure de base.</li>
       </ul>
       <div class="ste-photo-full">
-        <div class="slot-tag">📷 Visuel pleine page à intégrer — Haute fréquence</div>
-        <div class="slot-file">assets/img/complications/chrono-hf-ste.jpg</div>
-        <div class="slot-note">Comparatif d'échelle des graduations (1/8 s, 1/10 s, 1/100 s) et architecture à haute cadence.</div>
-        <div class="ste-ai-badge">IA / Archive • Usage pédagogique uniquement (STE)</div>
+        <img src="../chrono-hf-ste.jpeg" alt="Montre Swiss Time Expert Le Locle — Chronographe Haute Fréquence (1/100 s)">
+        <div class="slot-note">
+          <strong>Lecture au 1/100e de seconde :</strong> échelle périphérique centésimale, aiguille centrale rapide (rouge) faisant le tour en 1 seconde à 50 Hz (360'000 alt/h), indicateur de réserve de marche dédiée au chronographe à 12 h et compteur des secondes à 6 h.
+        </div>
       </div>
     </section>
   </main>
@@ -400,7 +440,7 @@
     <div class="ste-closing-banner">Fin de la partie chronographie &amp; mesure — passons à la régulation et à l'acoustique.</div>
     <div class="ste-expert-box">
       <h3>L'univers horloger est infini... Poursuivons la discussion !</h3>
-      <p>Cette base est prête pour recevoir vos planches de commande chronographique et vos schémas d'embrayage. Écrivez-moi à <strong>swisstime.expert@gmail.com</strong>.</p>
+      <p>Si vous avez des questions ou souhaitez partager vos observations d'atelier, ma porte reste toujours ouverte. Écrivez-moi à <strong>swisstime.expert@gmail.com</strong>.</p>
       <a href="mailto:swisstime.expert@gmail.com" class="ste-mail-btn">✉️ Contacter l'expert</a>
     </div>
     <a href="_004D-Complications.html" class="ste-next-btn">Poursuivre vers Régulation &amp; Acoustique ➔</a>
@@ -418,13 +458,13 @@
         <button type="button" class="ste-float-btn" data-theme-toggle>Quantièmes &amp; Calendriers <span>▸</span></button>
         <div class="ste-theme-sub">
           <a href="_004A-Complications.html#sec-simple">Quantième simple</a>
+          <a href="_004A-Complications.html#sec-aiguille">À aiguille &amp; lunette interne</a>
           <a href="_004A-Complications.html#sec-daydate">Jour &amp; Date</a>
           <a href="_004A-Complications.html#sec-grandedate">Grande date</a>
           <a href="_004A-Complications.html#sec-complet">Quantième complet</a>
           <a href="_004A-Complications.html#sec-annuel">Quantième annuel</a>
           <a href="_004A-Complications.html#sec-perpetuel">Quantième perpétuel</a>
           <a href="_004A-Complications.html#sec-seculaire">Quantième séculaire</a>
-          <a href="_004A-Complications.html#sec-retrograde">Rétrograde</a>
         </div>
       </div>
 
