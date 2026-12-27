@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swiss Time Expert — Chronographie &amp; Mesure</title>
+  <link rel="icon" type="image/png" href="../favicon.png?v=3">
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0d131f;
+      --card-2: #131c2e;
+      --border: #24324a;
+      --gold: #d4af37;
+      --gold-bright: #ffd43b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #d9534f;
+    }
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --border: #cbd5e1;
+      --gold: #b8860b;
+      --gold-bright: #1a365d;
+      --text: #1e293b;
+      --muted: #475569;
+      --accent: #d9534f;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 20px 14px 110px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+    }
+    .ste-header, .ste-main, .ste-closing, .ste-footer {
+      max-width: 1120px;
+      margin: 0 auto 22px;
+    }
+    .ste-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+    .ste-header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .ste-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: rgba(212,175,55,0.12);
+      border: 1px solid rgba(212,175,55,0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .ste-title { margin: 0; font-size: 1.65rem; color: #f8fafc; line-height: 1.2; }
+    html[data-theme="light"] .ste-title { color: #1a365d; }
+    .ste-subtitle { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .ste-brand-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .ste-logo-link {
+      display: inline-flex;
+      background: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      text-decoration: none;
+    }
+    .ste-logo-link img { height: 38px; width: auto; display: block; }
+    .ste-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .ste-lang { display: flex; gap: 4px; }
+    .ste-lang a {
+      text-decoration: none; color: var(--text); background: var(--card-2);
+      border: 1px solid var(--border); padding: 5px 10px; border-radius: 6px;
+      font-size: 0.78rem; font-weight: 700;
+    }
+    .ste-lang a.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .ste-btn {
+      text-decoration: none; cursor: pointer; background: var(--card-2);
+      color: var(--text); border: 1px solid var(--border); padding: 6px 12px;
+      border-radius: 7px; font-size: 0.82rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .ste-btn:hover, .ste-lang a:hover { border-color: var(--gold); color: var(--gold-bright); }
+    .ste-home-btn { border-color: rgba(212,175,55,0.6); color: var(--gold-bright); }
+
+    /* Menu a tendina nell'incipit */
+    .ste-incipit-nav {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148,163,184,0.2);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .ste-dd-menu { position: relative; }
+    .ste-dd-trigger {
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .ste-dd-trigger:hover, .ste-dd-menu.open .ste-dd-trigger {
+      border-color: var(--gold); color: var(--gold-bright);
+    }
+    .ste-dd-panel {
+      display: none; position: absolute; left: 0; top: calc(100% + 6px);
+      min-width: 270px; z-index: 900;
+      background: var(--card); border: 1px solid var(--gold);
+      border-radius: 10px; padding: 8px; box-shadow: 0 14px 32px rgba(0,0,0,0.6);
+    }
+    .ste-dd-menu.open .ste-dd-panel { display: flex; flex-direction: column; gap: 3px; }
+    .ste-dd-panel a {
+      text-decoration: none; color: var(--text); font-size: 0.84rem;
+      padding: 7px 11px; border-radius: 6px; font-weight: 600;
+    }
+    .ste-dd-panel a:hover { background: rgba(212,175,55,0.14); color: var(--gold-bright); }
+
+    .ste-main {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+    }
+    .ste-module-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 12px; padding-bottom: 16px; margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ste-module-bar h2 { margin: 0; font-size: 1.4rem; color: var(--gold-bright); }
+    .ste-chip {
+      font-size: 0.8rem; font-weight: 700; color: var(--gold-bright);
+      background: rgba(212,175,55,0.12); border: 1px solid rgba(212,175,55,0.4);
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .ste-lead {
+      background: rgba(212,175,55,0.08); border-left: 4px solid var(--gold);
+      border-radius: 8px; padding: 14px 18px; margin-bottom: 24px; font-size: 0.96rem;
+    }
+
+    /* Blocchi a piena larghezza */
+    .ste-section {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 26px;
+      scroll-margin-top: 24px;
+    }
+    .ste-section h3 { margin: 0 0 12px; font-size: 1.24rem; color: var(--gold-bright); }
+    .ste-section h4 { margin: 16px 0 8px; font-size: 1.02rem; color: var(--gold); }
+    .ste-section p { margin: 0 0 12px; font-size: 0.96rem; }
+    .ste-tech-list { margin: 0 0 14px 20px; padding: 0; }
+    .ste-tech-list li { margin-bottom: 7px; font-size: 0.94rem; }
+
+    /* Slot foto pulito */
+    .ste-photo-full {
+      width: 100%;
+      margin: 18px 0 6px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(9,13,22,0.82);
+      padding: 16px;
+      text-align: center;
+      overflow: hidden;
+    }
+    html[data-theme="light"] .ste-photo-full { background: #f1f5f9; }
+    .ste-photo-full img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+    .ste-photo-full .slot-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 12px;
+      text-align: left;
+      max-width: 960px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.65;
+    }
+
+    /* Chiusura & Footer */
+    .ste-closing { text-align: center; padding-top: 8px; }
+    .ste-closing-banner { font-weight: 700; color: var(--gold-bright); margin-bottom: 14px; font-size: 1.06rem; }
+    .ste-expert-box {
+      background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--gold);
+      border-radius: 12px; padding: 22px 26px; max-width: 740px; margin: 0 auto 20px;
+    }
+    .ste-expert-box h3 { margin: 0 0 8px; color: var(--gold-bright); font-size: 1.08rem; }
+    .ste-expert-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.94rem; }
+    .ste-mail-btn {
+      display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+      padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 0.92rem;
+    }
+    .ste-next-btn {
+      display: inline-block; background: #1e3a5f; color: #fff; text-decoration: none;
+      padding: 12px 24px; border-radius: 8px; font-weight: 700; border: 1px solid rgba(212,175,55,0.45);
+    }
+    .ste-footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-bottom: 0; }
+
+    /* Menu flottante con 4 tematiche e sottomenu a scomparsa */
+    .ste-float-nav {
+      position: fixed; right: 16px; bottom: 16px; z-index: 950;
+      display: flex; align-items: flex-end; gap: 6px;
+    }
+    .ste-float-toggle {
+      width: 40px; height: 44px; border-radius: 10px; cursor: pointer;
+      background: var(--card); color: var(--gold-bright); border: 1px solid var(--gold);
+      font-weight: 800; box-shadow: 0 8px 22px rgba(0,0,0,0.55);
+    }
+    .ste-float-panel {
+      display: flex; flex-direction: column; gap: 6px;
+      background: var(--card); border: 1px solid var(--gold);
+      border-radius: 10px; padding: 8px; box-shadow: 0 10px 28px rgba(0,0,0,0.65);
+      min-width: 210px;
+    }
+    .ste-float-nav.collapsed .ste-float-panel { display: none; }
+    .ste-float-btn {
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 7px 10px; font-size: 0.78rem; font-weight: 700;
+      text-decoration: none; text-align: left; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .ste-float-btn:hover, .ste-float-btn.active { border-color: var(--gold); color: var(--gold-bright); }
+    .ste-float-btn.home { justify-content: center; color: var(--gold-bright); border-color: rgba(212,175,55,0.6); }
+    .ste-theme-group { border: 1px solid rgba(148,163,184,0.2); border-radius: 7px; overflow: hidden; }
+    .ste-theme-sub { display: none; flex-direction: column; background: rgba(7,11,20,0.65); padding: 4px 6px; gap: 2px; }
+    .ste-theme-group.open .ste-theme-sub { display: flex; }
+    .ste-theme-sub a {
+      text-decoration: none; color: var(--muted); font-size: 0.74rem;
+      padding: 4px 7px; border-radius: 4px;
+    }
+    .ste-theme-sub a:hover { color: var(--gold-bright); background: rgba(212,175,55,0.14); }
+
+    /* Ottimizzazione mobile */
+    @media (max-width: 780px) {
+      body { padding: 12px 10px 96px; }
+      .ste-header { padding: 16px; }
+      .ste-header-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .ste-brand-right { align-items: flex-start; width: 100%; }
+      .ste-title { font-size: 1.38rem; }
+      .ste-main { padding: 16px 14px; }
+      .ste-section { padding: 16px 14px; }
+      .ste-section h3 { font-size: 1.12rem; }
+      .ste-photo-full { padding: 10px; }
+      .ste-dd-panel { min-width: 240px; max-width: calc(100vw - 44px); }
+      .ste-float-nav { right: 10px; bottom: 10px; }
+      .ste-float-panel { min-width: 190px; }
+      .ste-expert-box { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="ste-header">
+    <div class="ste-header-inner">
+      <div class="ste-brand-left">
+        <div class="ste-badge">Haute Horlogerie — Brevet Fédéral</div>
+        <h1 class="ste-title">Chronographie &amp; Mesure</h1>
+        <p class="ste-subtitle">Cours d'expertise horlogère — Roue à colonnes, embrayages, flyback, rattrapante &amp; haute fréquence</p>
+      </div>
+      <div class="ste-brand-right">
+        <a href="index.html" class="ste-logo-link" title="Accueil Swiss Time Expert">
+          <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
+        </a>
+        <div class="ste-controls">
+          <div class="ste-lang">
+            <a href="#" class="active">FR</a>
+            <a href="../EN/_004C-Complications.html">EN</a>
+            <a href="../DE/_004C-Complications.html">DE</a>
+          </div>
+          <button type="button" class="ste-btn" id="ste-theme-toggle">Light</button>
+          <a href="index.html" class="ste-btn ste-home-btn">🏠 Home</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu a tendina nell'incipit -->
+    <nav class="ste-incipit-nav" aria-label="Menu thématique des complications">
+      <div class="ste-dd-menu" data-dd>
+        <button type="button" class="ste-dd-trigger">▾ Quantièmes &amp; Calendriers</button>
+        <div class="ste-dd-panel">
+          <a href="_004A-Complications.html#sec-simple">Quantième simple</a>
+          <a href="_004A-Complications.html#sec-aiguille">À aiguille &amp; lunette interne</a>
+          <a href="_004A-Complications.html#sec-daydate">Jour &amp; Date (Day-Date)</a>
+          <a href="_004A-Complications.html#sec-grandedate">Grande date</a>
+          <a href="_004A-Complications.html#sec-complet">Quantième complet</a>
+          <a href="_004A-Complications.html#sec-annuel">Quantième annuel</a>
+          <a href="_004A-Complications.html#sec-perpetuel">Quantième perpétuel</a>
+          <a href="_004A-Complications.html#sec-seculaire">Quantième séculaire</a>
+        </div>
+      </div>
+      <div class="ste-dd-menu" data-dd>
+        <button type="button" class="ste-dd-trigger">▾ Astronomie &amp; Temps</button>
+        <div class="ste-dd-panel">
+          <a href="_004B-Complications.html#sec-lune">Phases de lune</a>
+          <a href="_004B-Complications.html#sec-equation">Équation du temps</a>
+          <a href="_004B-Complications.html#sec-gmt">GMT &amp; Dual Time</a>
+          <a href="_004B-Complications.html#sec-worldtimer">Heure universelle</a>
+          <a href="_004B-Complications.html#sec-ciel">Lever/coucher &amp; cartes célestes</a>
+        </div>
+      </div>
+      <div class="ste-dd-menu" data-dd>
+        <button type="button" class="ste-dd-trigger">▾ Chronographie &amp; Mesure</button>
+        <div class="ste-dd-panel">
+          <a href="#sec-chrono">Chronographe simple</a>
+          <a href="#sec-flyback">Flyback (retour en vol)</a>
+          <a href="#sec-rattrapante">Rattrapante (split-seconds)</a>
+          <a href="#sec-hf">Haute fréquence</a>
+        </div>
+      </div>
+      <div class="ste-dd-menu" data-dd>
+        <button type="button" class="ste-dd-trigger">▾ Régulation &amp; Acoustique</button>
+        <div class="ste-dd-panel">
+          <a href="_004D-Complications.html#sec-tourbillon">Tourbillon</a>
+          <a href="_004D-Complications.html#sec-force">Remontoir d'égalité</a>
+          <a href="_004D-Complications.html#sec-foudroyante">Seconde foudroyante</a>
+          <a href="_004D-Complications.html#sec-repetition">Répétition minutes</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="ste-main">
+    <div class="ste-module-bar">
+      <h2>Chronographie &amp; Mesure</h2>
+      <span class="ste-chip">Complications de chronométrie</span>
+    </div>
+
+    <div class="ste-lead">
+      <strong>Repère historique &amp; d'atelier :</strong> né au début du XIXe siècle avec le <em>compteur de tierces</em> de <strong>Louis Moinet (1816)</strong>, le chronographe à encre de <strong>Nicolas Rieussec (1821/1822)</strong> et la remise à zéro par <strong>cœur</strong> d'<strong>Adolphe Nicole</strong>, le chronographe moderne est un mécanisme de mesure des temps courts superposé ou intégré au mouvement de base. Il doit démarrer, arrêter et remettre à zéro ses compteurs sans perturber l'amplitude du balancier ni le couple du barillet.
+    </div>
+
+    <section class="ste-section" id="sec-chrono">
+      <h3>Chronographe simple (roue à colonnes vs came, embrayages &amp; architectures)</h3>
+      <p>Le chronographe classique se commande par un seul poussoir (<strong>monopoussoir</strong>, séquence cyclique marche–arrêt–zéro) ou par deux poussoirs (<strong>bipoussoir</strong> : poussoir à 2 h pour départ/arrêt, poussoir à 4 h pour remise à zéro, permettant la reprise cumulée d'une mesure). La logique de commande et de construction repose sur plusieurs choix d'atelier :</p>
+
+      <h4>1. Commande : roue à colonnes vs came (navette)</h4>
+      <ul class="ste-tech-list">
+        <li><strong>Roue à colonnes :</strong> pièce en acier usinée en plusieurs piliers (souvent 6 à 9) qui coordonne simultanément le levier d'embrayage, le frein et le marteau de remise à zéro. Elle offre un toucher souple et net au poussoir, très apprécié en Haute Horlogerie.</li>
+        <li><strong>Came (ou navette) :</strong> plaques estampées et pivotantes (comme sur le classique ETA 7750 standard) assurant les mêmes fonctions à un coût de fabrication et de réglage plus contenu, au prix d'une sensation au poussoir généralement plus ferme.</li>
+      </ul>
+
+      <h4>2. Construction : intégré vs module additionnel</h4>
+      <ul class="ste-tech-list">
+        <li><strong>Chronographe intégré :</strong> le mécanisme est conçu dès l'origine dans l'architecture du calibre (côté mouvement, souvent sous un grand pont 3/4), optimisant la transmission de couple et la finesse de la chaîne cinématique.</li>
+        <li><strong>Module additionnel (sandwich) :</strong> l'ensemble des pièces du chronographe est assemblé entre deux platines indépendantes posées côté cadran sur un mouvement de base (ex. ETA 2892 + module 2894). <em>Indice visuel d'atelier :</em> la tige de remontoir (couronne) et l'axe des poussoirs ne sont pas alignés à la même hauteur sur la carrure.</li>
+      </ul>
+
+      <h4>3. Les 3 types d'embrayage</h4>
+      <ul class="ste-tech-list">
+        <li><strong>Embrayage latéral (horizontal) :</strong> la roue entraîneuse et la roue de chronographe se situent dans le même plan horizontal. L'engagement des dentures triangulaires laisse admirer la mécanique en action mais peut provoquer un léger <em>saut d'aiguille</em> au démarrage.</li>
+        <li><strong>Embrayage à pignon oscillant (ex. ETA 7750) :</strong> un pignon à double denture reste en prise permanente avec le rouage horaire et bascule pour engrener avec la roue de chronographe. Il permet un gain de place appréciable et atténue le saut initial.</li>
+        <li><strong>Embrayage vertical :</strong> deux disques pressés ensemble par un ressort assurent la transmission par friction (débrayage par pince). Il supprime tout saut d'aiguille au départ et limite la perte d'amplitude, bien que sa mise au point et son service après-vente soient plus délicats.</li>
+      </ul>
+
+      <h4>4. Échelles de lecture : tachymètre &amp; télémètre</h4>
+      <ul class="ste-tech-list">
+        <li><strong>Échelle tachymétrique :</strong> permet de lire une <em>vitesse moyenne</em> (généralement sur une base de 1 km).</li>
+        <li><strong>Échelle télémétrique :</strong> mesure une <em>distance</em> en exploitant l'écart entre une observation visuelle (vitesse de la lumière ≈ 300'000 km/s) et son observation acoustique (vitesse du son dans l'air ≈ 331,2 m/s, soit environ 3 secondes par kilomètre).</li>
+      </ul>
+
+      <div class="ste-photo-full">
+        <img src="../chrono-roue-colonnes-ste.jpeg" alt="Montre Swiss Time Expert Le Locle — Chronographe à roue à colonnes">
+        <div class="slot-note">
+          <strong>Configuration bipoussoir classique :</strong> petite seconde à 9 h, compteur de 30 minutes à 3 h, échelle tachymétrique périphérique et poussoirs à 2 h (marche/arrêt) et 4 h (remise à zéro).
+        </div>
+      </div>
+    </section>
+
+    <section class="ste-section" id="sec-flyback">
+      <h3>Chronographe Flyback (retour en vol)</h3>
+      <p>Conçu à l'origine pour la navigation aérienne afin de chronométrer des caps successifs sans perdre de secondes, le <strong>flyback</strong> permet d'exécuter trois actions en une seule pression sur le poussoir de remise à zéro (à 4 h) :</p>
+      <ul class="ste-tech-list">
+        <li><strong>Débrayage instantané :</strong> le mobile de chronographe est immédiatement désolidarisé du rouage de marche.</li>
+        <li><strong>Remise à zéro :</strong> les marteaux frappent les cœurs pour ramener l'aiguille des secondes (et souvent le compteur des minutes) à 12 h.</li>
+        <li><strong>Redémarrage continu :</strong> dès le relâchement du poussoir, l'embrayage se réenclenche et le comptage reprend instantanément sans arrêt préalable.</li>
+      </ul>
+      <div class="ste-photo-full">
+        <img src="../chrono-flyback-ste.jpeg" alt="Montre Swiss Time Expert Le Locle — Chronographe Flyback (retour en vol)">
+        <div class="slot-note">
+          <strong>Signature visuelle du flyback :</strong> le poussoir à 4 h (bagué de rouge) et la mention <em>RETOUR EN VOL</em> signalent la remise à zéro et le redémarrage instantanés en une seule pression.
+        </div>
+      </div>
+    </section>
+
+    <section class="ste-section" id="sec-rattrapante">
+      <h3>Chronographe Rattrapante (split-seconds)</h3>
+      <p>La <strong>rattrapante</strong> compte parmi les complications les plus délicates à régler. Elle superpose deux aiguilles centrales de chronographe : la trotteuse principale et l'aiguille de rattrapante, portées par deux axes coaxiaux reliés par un mécanisme à pince et un cœur dédié.</p>
+      <ul class="ste-tech-list">
+        <li><strong>Mesure d'un temps intermédiaire :</strong> une pression sur le troisième poussoir actionne la <em>pince</em> qui bloque le disque de rattrapante, tandis que la trotteuse continue sa course.</li>
+        <li><strong>Action de rattrapage :</strong> à la pression suivante, la pince s'ouvre et le galet du levier retombe dans le creux du cœur, faisant « rattraper » instantanément l'aiguille principale.</li>
+        <li><strong>Enjeu d'atelier :</strong> les jeux coaxiaux, le frottement du galet et la force des pinces doivent être ajustés au micron pour éviter toute perte d'amplitude.</li>
+      </ul>
+      <div class="ste-photo-full">
+        <img src="../chrono-rattrapante-ste.jpeg" alt="Montre Swiss Time Expert Le Locle — Chronographe Rattrapante (split-seconds)">
+        <div class="slot-note">
+          <strong>Double aiguille centrale :</strong> la trotteuse principale et l'aiguille de rattrapante sont commandées par le poussoir additionnel à 10 h (<em>SPLIT</em>) permettant de figer un temps intermédiaire puis de rattraper l'aiguille en marche.
+        </div>
+      </div>
+    </section>
+
+    <section class="ste-section" id="sec-hf">
+      <h3>Chronographe haute fréquence (1/10 s, 1/100 s)</h3>
+      <p>La résolution maximale d'un chronographe mécanique dépend directement de la fréquence de son organe réglant. Pour mesurer des intervalles très courts avec une lecture nette, les manufactures augmentent la cadence d'oscillation :</p>
+      <ul class="ste-tech-list">
+        <li><strong>5 Hz (36'000 Ah / 10 alternances par seconde) :</strong> permet de lire le <strong>1/10 de seconde</strong> (ex. architectures inspirées d'El Primero).</li>
+        <li><strong>50 Hz et au-delà (double échappement) :</strong> certains calibres emploient un train indépendant dédié au chronographe afin d'atteindre le <strong>1/100 de seconde</strong> sans épuiser la réserve de marche de l'heure de base.</li>
+      </ul>
+      <div class="ste-photo-full">
+        <img src="../chrono-hf-ste.jpeg" alt="Montre Swiss Time Expert Le Locle — Chronographe Haute Fréquence (1/100 s)">
+        <div class="slot-note">
+          <strong>Lecture au 1/100e de seconde :</strong> échelle périphérique centésimale, aiguille centrale rapide (rouge) faisant le tour en 1 seconde à 50 Hz (360'000 alt/h), indicateur de réserve de marche dédiée au chronographe à 12 h et compteur des secondes à 6 h.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="ste-closing">
+    <div class="ste-closing-banner">Fin de la partie chronographie &amp; mesure — passons à la régulation et à l'acoustique.</div>
+    <div class="ste-expert-box">
+      <h3>L'univers horloger est infini... Poursuivons la discussion !</h3>
+      <p>Si vous avez des questions ou souhaitez partager vos observations d'atelier, ma porte reste toujours ouverte. Écrivez-moi à <strong>swisstime.expert@gmail.com</strong>.</p>
+      <a href="mailto:swisstime.expert@gmail.com" class="ste-mail-btn">✉️ Contacter l'expert</a>
+    </div>
+    <a href="_004D-Complications.html" class="ste-next-btn">Poursuivre vers Régulation &amp; Acoustique ➔</a>
+  </section>
+
+  <footer class="ste-footer">© 2026 Swiss Time Expert. Tous droits réservés.</footer>
+
+  <!-- Menu flottant : 4 tematiche con sottomenu a scomparsa -->
+  <nav class="ste-float-nav" id="ste-float-nav" aria-label="Navigation thématique flottante">
+    <button type="button" class="ste-float-toggle" id="ste-float-toggle" aria-expanded="true" title="Réduire / Afficher le menu">▶</button>
+    <div class="ste-float-panel">
+      <a href="index.html" class="ste-float-btn home">🏠 Home</a>
+
+      <div class="ste-theme-group">
+        <button type="button" class="ste-float-btn" data-theme-toggle>Quantièmes &amp; Calendriers <span>▸</span></button>
+        <div class="ste-theme-sub">
+          <a href="_004A-Complications.html#sec-simple">Quantième simple</a>
+          <a href="_004A-Complications.html#sec-aiguille">À aiguille &amp; lunette interne</a>
+          <a href="_004A-Complications.html#sec-daydate">Jour &amp; Date</a>
+          <a href="_004A-Complications.html#sec-grandedate">Grande date</a>
+          <a href="_004A-Complications.html#sec-complet">Quantième complet</a>
+          <a href="_004A-Complications.html#sec-annuel">Quantième annuel</a>
+          <a href="_004A-Complications.html#sec-perpetuel">Quantième perpétuel</a>
+          <a href="_004A-Complications.html#sec-seculaire">Quantième séculaire</a>
+        </div>
+      </div>
+
+      <div class="ste-theme-group">
+        <button type="button" class="ste-float-btn" data-theme-toggle>Astronomie &amp; Temps <span>▸</span></button>
+        <div class="ste-theme-sub">
+          <a href="_004B-Complications.html#sec-lune">Phases de lune</a>
+          <a href="_004B-Complications.html#sec-equation">Équation du temps</a>
+          <a href="_004B-Complications.html#sec-gmt">GMT &amp; Dual Time</a>
+          <a href="_004B-Complications.html#sec-worldtimer">Heure universelle</a>
+          <a href="_004B-Complications.html#sec-ciel">Lever/coucher &amp; ciel</a>
+        </div>
+      </div>
+
+      <div class="ste-theme-group open">
+        <button type="button" class="ste-float-btn active" data-theme-toggle>Chronographie &amp; Mesure <span>▾</span></button>
+        <div class="ste-theme-sub">
+          <a href="#sec-chrono">Chronographe simple</a>
+          <a href="#sec-flyback">Flyback</a>
+          <a href="#sec-rattrapante">Rattrapante</a>
+          <a href="#sec-hf">Haute fréquence</a>
+        </div>
+      </div>
+
+      <div class="ste-theme-group">
+        <button type="button" class="ste-float-btn" data-theme-toggle>Régulation &amp; Acoustique <span>▸</span></button>
+        <div class="ste-theme-sub">
+          <a href="_004D-Complications.html#sec-tourbillon">Tourbillon</a>
+          <a href="_004D-Complications.html#sec-force">Remontoir d'égalité</a>
+          <a href="_004D-Complications.html#sec-foudroyante">Seconde foudroyante</a>
+          <a href="_004D-Complications.html#sec-repetition">Répétition minutes</a>
+        </div>
+      </div>
+
+      <button type="button" class="ste-float-btn" id="ste-top-btn">↑ Haut de page</button>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const KEY = 'ste_theme_mode';
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('ste-theme-toggle');
+      function applyTheme(mode) {
+        if (mode === 'light') {
+          root.setAttribute('data-theme', 'light');
+          themeBtn.textContent = 'Dark';
+        } else {
+          root.removeAttribute('data-theme');
+          themeBtn.textContent = 'Light';
+        }
+      }
+      applyTheme(localStorage.getItem(KEY) || 'dark');
+      themeBtn?.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        localStorage.setItem(KEY, next);
+        applyTheme(next);
+      });
+
+      document.querySelectorAll('[data-dd] .ste-dd-trigger').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const wrap = btn.closest('[data-dd]');
+          document.querySelectorAll('[data-dd]').forEach((el) => {
+            if (el !== wrap) el.classList.remove('open');
+          });
+          wrap.classList.toggle('open');
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('[data-dd]')) {
+          document.querySelectorAll('[data-dd]').forEach((el) => el.classList.remove('open'));
+        }
+      });
+
+      const floatNav = document.getElementById('ste-float-nav');
+      const floatToggle = document.getElementById('ste-float-toggle');
+      floatToggle?.addEventListener('click', () => {
+        const collapsed = floatNav.classList.toggle('collapsed');
+        floatToggle.textContent = collapsed ? '◀' : '▶';
+        floatToggle.setAttribute('aria-expanded', String(!collapsed));
+      });
+
+      document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const group = btn.closest('.ste-theme-group');
+          const open = group.classList.toggle('open');
+          const arrow = btn.querySelector('span');
+          if (arrow) arrow.textContent = open ? '▾' : '▸';
+        });
+      });
+
+      document.getElementById('ste-top-btn')?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>
