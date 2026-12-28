@@ -262,93 +262,7 @@
     }
 
     
-    .explorer-cta-wrap {
-      margin: 6px 0 32px 0;
-    }
-    .explorer-cta-card {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
-      gap: 0;
-      text-decoration: none;
-      color: inherit;
-      background: linear-gradient(135deg, #131c2e 0%, #0d131f 100%);
-      border: 1.5px solid #d4af37;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .explorer-cta-card:hover {
-      transform: translateY(-3px);
-      border-color: #ffd43b;
-      box-shadow: 0 18px 36px rgba(212, 175, 55, 0.18);
-    }
-    .explorer-cta-body {
-      padding: 28px 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 12px;
-    }
-    .explorer-cta-badge {
-      display: inline-block;
-      align-self: flex-start;
-      background: rgba(212, 175, 55, 0.16);
-      color: #ffd43b;
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-    .explorer-cta-body h2 {
-      margin: 0;
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.25;
-    }
-    .explorer-cta-body p {
-      margin: 0;
-      font-size: 0.94rem;
-      color: #cbd5e1;
-      line-height: 1.55;
-    }
-    .explorer-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      align-self: flex-start;
-      margin-top: 6px;
-      background: #d4af37;
-      color: #0d131f;
-      font-weight: 800;
-      font-size: 0.9rem;
-      padding: 10px 20px;
-      border-radius: 8px;
-      transition: background 0.18s ease;
-    }
-    .explorer-cta-card:hover .explorer-cta-btn {
-      background: #ffd43b;
-    }
-    .explorer-cta-img {
-      position: relative;
-      background: #070b14;
-      min-height: 220px;
-      overflow: hidden;
-    }
-    .explorer-cta-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    @media (max-width: 720px) {
-      .explorer-cta-card {
-        grid-template-columns: 1fr;
-      }
+
       .explorer-cta-img {
         order: -1;
         height: 220px;
@@ -448,19 +362,15 @@
           <p>Cage tournante, échappement et balancier-spiral en vue interactive et éclatée.</p>
         </div>
       </a>
-    </section>
-
     
-    <section class="explorer-cta-wrap" aria-label="Explorateur des complications">
-      <a href="_004E-Complications.html" class="explorer-cta-card">
-        <div class="explorer-cta-body">
-          <span class="explorer-cta-badge">Explorateur Interactif</span>
-          <h2>Quelle complication vous correspond&nbsp;?</h2>
-          <p>Explorez 21 complications mécaniques dans la même boîte Swiss Time Expert Le Locle, du quantième simple jusqu'à la répétition minutes, et accédez directement au cours détaillé.</p>
-          <span class="explorer-cta-btn">Lancer l'explorateur ➔</span>
+      <a href="_004E-Complications.html" class="card-link-box">
+        <div class="card-img-wrap">
+          <img src="../solotempo.jpeg" alt="Explorateur des complications">
+          <span class="card-pill">Explorateur</span>
         </div>
-        <div class="explorer-cta-img">
-          <img src="../solotempo.jpeg" alt="Montre Swiss Time Expert Solo Tempo — Découvrez votre complication">
+        <div class="card-content-3d">
+          <h3>Quelle complication vous correspond ?</h3>
+          <p>Comparez 21 complications dans la même boîte et ouvrez le cours.</p>
         </div>
       </a>
     </section>
