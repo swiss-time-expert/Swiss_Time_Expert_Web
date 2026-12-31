@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swiss Time Expert — Explorateur des Complications</title>
+  <link rel="icon" type="image/png" href="../favicon.png?v=3">
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0d131f;
+      --card-2: #131c2e;
+      --border: #24324a;
+      --gold: #d4af37;
+      --gold-bright: #ffd43b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #d9534f;
+      --sub-bg: rgba(7,11,20,0.65);
+    }
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --border: #cbd5e1;
+      --gold: #b8860b;
+      --gold-bright: #1a365d;
+      --text: #1e293b;
+      --muted: #475569;
+      --accent: #d9534f;
+      --sub-bg: #eef2f6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 20px 14px 110px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+    .ste-header, .ste-main, .ste-closing, .ste-footer {
+      max-width: 1120px;
+      margin: 0 auto 22px;
+    }
+    .ste-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+    .ste-header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .ste-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: rgba(212,175,55,0.12);
+      border: 1px solid rgba(212,175,55,0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .ste-title { margin: 0; font-size: 1.65rem; color: #f8fafc; line-height: 1.2; }
+    html[data-theme="light"] .ste-title { color: #1a365d; }
+    .ste-subtitle { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .ste-brand-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .ste-logo-link {
+      display: inline-flex;
+      background: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      text-decoration: none;
+    }
+    .ste-logo-link img { height: 38px; width: auto; display: block; }
+    .ste-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .ste-lang { display: flex; gap: 4px; }
+    .ste-lang a {
+      text-decoration: none; color: var(--text); background: var(--card-2);
+      border: 1px solid var(--border); padding: 5px 10px; border-radius: 6px;
+      font-size: 0.78rem; font-weight: 700;
+    }
+    .ste-lang a.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .ste-btn {
+      text-decoration: none; cursor: pointer; background: var(--card-2);
+      color: var(--text); border: 1px solid var(--border); padding: 6px 12px;
+      border-radius: 7px; font-size: 0.82rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .ste-btn:hover, .ste-lang a:hover { border-color: var(--gold); color: var(--gold-bright); }
+    .ste-home-btn { border-color: rgba(212,175,55,0.6); color: var(--gold-bright); }
+
+    /* Menu a tendina nell'incipit */
+    .ste-incipit-nav {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148,163,184,0.2);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .ste-dd-menu { position: relative; }
+    .ste-dd-trigger {
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .ste-dd-trigger:hover, .ste-dd-menu.open .ste-dd-trigger {
+      border-color: var(--gold); color: var(--gold-bright);
+    }
+    .ste-dd-panel {
+      display: none; position: absolute; left: 0; top: calc(100% + 6px);
+      min-width: 270px; z-index: 900;
+      background: var(--card); border: 1px solid var(--gold);
+      border-radius: 10px; padding: 8px; box-shadow: 0 14px 32px rgba(0,0,0,0.6);
+    }
+    .ste-dd-menu.open .ste-dd-panel { display: flex; flex-direction: column; gap: 3px; }
+    .ste-dd-panel a {
+      text-decoration: none; color: var(--text); font-size: 0.84rem;
+      padding: 7px 11px; border-radius: 6px; font-weight: 600;
+    }
+    .ste-dd-panel a:hover { background: rgba(212,175,55,0.14); color: var(--gold-bright); }
+
+    .ste-main {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+    }
+    .ste-module-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 12px; padding-bottom: 16px; margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ste-module-bar h2 { margin: 0; font-size: 1.4rem; color: var(--gold-bright); }
+    .ste-demo-btn {
+      background: rgba(212,175,55,0.14);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .ste-demo-btn:hover, .ste-demo-btn.playing {
+      background: var(--gold);
+      color: #070b14;
+    }
+
+    /* Configuratore interattivo */
+    .ste-explorer {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .ste-stage-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+    }
+    .ste-watch-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #070b14;
+      border: 1px solid rgba(212,175,55,0.25);
+    }
+    .ste-watch-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .ste-watch-layer.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .ste-stage-info {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .ste-info-text { flex: 1; min-width: 190px; }
+    .ste-info-cat {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+    .ste-info-title {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--gold-bright);
+    }
+    .ste-discover-btn {
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+    .ste-discover-btn:hover { opacity: 0.9; }
+    .ste-discover-btn.hidden { display: none; }
+
+    /* Pannello bottoni (desktop) */
+    .ste-selector-panel {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ste-group-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+    .ste-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .ste-comp-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+    .ste-comp-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+    .ste-comp-btn.active {
+      background: var(--gold);
+      color: #070b14;
+      border-color: var(--gold);
+    }
+
+    /* Chiusura & Footer */
+    .ste-closing { text-align: center; padding-top: 8px; }
+    .ste-closing-banner { font-weight: 700; color: var(--gold-bright); margin-bottom: 14px; font-size: 1.04rem; }
+    .ste-expert-box {
+      background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--gold);
+      border-radius: 12px; padding: 22px 26px; max-width: 740px; margin: 0 auto 20px;
+    }
+    .ste-expert-box h3 { margin: 0 0 8px; color: var(--gold-bright); font-size: 1.08rem; }
+    .ste-expert-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.94rem; }
+    .ste-mail-btn {
+      display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+      padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 0.92rem;
+    }
+    .ste-footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-bottom: 0; }
+
+    /* Menu flottante con 4 tematiche — fix tema light */
+    .ste-float-nav {
+      position: fixed; right: 16px; bottom: 16px; z-index: 950;
+      display: flex; align-items: flex-end; gap: 6px;
+    }
+    .ste-float-toggle {
+      width: 40px; height: 44px; border-radius: 10px; cursor: pointer;
+      background: var(--card); color: var(--gold-bright); border: 1px solid var(--gold);
+      font-weight: 800; box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+    }
+    .ste-float-panel {
+      display: flex; flex-direction: column; gap: 6px;
+      background: var(--card); border: 1px solid var(--gold);
+      border-radius: 10px; padding: 8px; box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+      min-width: 210px;
+    }
+    html[data-theme="light"] .ste-float-panel,
+    html[data-theme="light"] .ste-float-toggle {
+      box-shadow: 0 8px 24px rgba(15,23,42,0.18);
+    }
+    .ste-float-nav.collapsed .ste-float-panel { display: none; }
+    .ste-float-btn {
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 7px 10px; font-size: 0.78rem; font-weight: 700;
+      text-decoration: none; text-align: left; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .ste-float-btn:hover, .ste-float-btn.active { border-color: var(--gold); color: var(--gold-bright); }
+    .ste-float-btn.home { justify-content: center; color: var(--gold-bright); border-color: rgba(212,175,55,0.6); }
+    .ste-theme-group { border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+    .ste-theme-sub { display: none; flex-direction: column; background: var(--sub-bg); padding: 4px 6px; gap: 2px; }
+    .ste-theme-group.open .ste-theme-sub { display: flex; }
+    .ste-theme-sub a {
+      text-decoration: none; color: var(--muted); font-size: 0.74rem;
+      padding: 4px 7px; border-radius: 4px;
+    }
+    .ste-theme-sub a:hover { color: var(--gold-bright); background: rgba(212,175,55,0.14); }
+
+    /* Ottimizzazione mobile: striscia orizzontale a scorrimento col dito */
+    @media (max-width: 860px) {
+      body { padding: 12px 10px 96px; }
+      .ste-header { padding: 16px; }
+      .ste-header-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .ste-brand-right { align-items: flex-start; width: 100%; }
+      .ste-title { font-size: 1.38rem; }
+      .ste-main { padding: 16px 12px; }
+      .ste-explorer { grid-template-columns: 1fr; gap: 14px; }
+      .ste-stage-card { padding: 10px; }
+      .ste-selector-panel {
+        padding: 12px;
+        overflow-x: auto;
+        flex-direction: row;
+        gap: 14px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+      .ste-selector-group {
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+      }
+      .ste-chip-grid {
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+      .ste-comp-btn {
+        white-space: nowrap;
+        scroll-snap-align: start;
+        padding: 9px 14px;
+      }
+      .ste-dd-panel { min-width: 240px; max-width: calc(100vw - 44px); }
+      .ste-float-nav { right: 10px; bottom: 10px; }
+      .ste-float-panel { min-width: 190px; }
+      .ste-expert-box { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="ste-header">
+    <div class="ste-header-inner">
+      <div class="ste-brand-left">
+        <div class="ste-badge">Haute Horlogerie — Explorateur Interactif</div>
+        <h1 class="ste-title">Choisissez votre complication préférée</h1>
+        <p class="ste-subtitle">Comparateur visuel Swiss Time Expert — Même boîte, même cadran, mécaniques multiples</p>
+      </div>
+      <div class="ste-brand-right">
+        <a href="index.html" class="ste-logo-link" title="Accueil Swiss Time Expert">
+          <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
+        </a>
+        <div class="ste-controls">
+          <div class="ste-lang">
+            <a href="#" class="active">FR</a>
+            <a href="../EN/_004E-Complications.html">EN</a>
+            <a href="../DE/_004E-Complications.html">DE</a>
+          </div>
+          <button type="button" class="ste-btn" id="ste-theme-toggle">Light</button>
+          <a href="index.html" class="ste-btn ste-home-btn">🏠 Home</a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="ste-incipit-nav" aria-label="Menu thématique des complications">
+      <div class="ste-dd-menu" data-dd>
+        <button type="button" class="ste-dd-trigger">▾ Quantièmes &amp; Calendriers</button>
+        <div class="ste-dd-panel">
+          <a href="_004A-Complications.html#sec-simple">Quantième simple</a>
+          <a href="_004A-Complications.html#sec-aiguille">À aiguille &amp; lunette interne</a>
+          <a href="_004A-Complications.html#sec-daydate">Jour &amp; Date (Day-Date)</a>
+          <a href="_004A-Complications.html#sec-grandedate">Grande date</a>
+          <a href="_004A-Complications.html#sec-complet">Quantième complet</a>
+          <a href="_004A-Complications.html#sec-annuel">Quantième annuel</a>
+          <a href="_004A-Complications.html#sec-perpetuel">Quantième perpétuel</a>
+          <a href="_004A-Complications.html#sec-seculaire">Quantième séculaire</a>
+        </div>
+      </div>
+      <div class="ste-dd-menu" data-dd>
+        <button type="button" class="ste-dd-trigger">▾ Astronomie &amp; Temps</button>
+        <div class="ste-dd-panel">
+          <a href="_004B-Complications.html#sec-lune">Phases de lune</a>
+          <a href="_004B-Complications.html#sec-equation">Équation du temps</a>
+          <a href="_004B-Complications.html#sec-gmt">GMT &amp; Dual Time</a>
+          <a href="_004B-Complications.html#sec-worldtimer">Heure universelle</a>
+          <a href="_004B-Complications.html#sec-ciel">Lever/coucher &amp; cartes célestes</a>
+        </div>
+      </div>
+      <div class="ste-dd-menu" data-dd>
+        <button type="button" class="ste-dd-trigger">▾ Chronographie &amp; Mesure</button>
+        <div class="ste-dd-panel">
+          <a href="_004C-Complications.html#sec-chrono">Chronographe simple</a>
+          <a href="_004C-Complications.html#sec-flyback">Flyback (retour en vol)</a>
+          <a href="_004C-Complications.html#sec-rattrapante">Rattrapante (split-seconds)</a>
+          <a href="_004C-Complications.html#sec-hf">Haute fréquence</a>
+        </div>
+      </div>
+      <div class="ste-dd-menu" data-dd>
+        <button type="button" class="ste-dd-trigger">▾ Régulation &amp; Acoustique</button>
+        <div class="ste-dd-panel">
+          <a href="_004D-Complications.html#sec-tourbillon">Tourbillon</a>
+          <a href="_004D-Complications.html#sec-force">Force constante</a>
+          <a href="_004D-Complications.html#sec-foudroyante">Seconde foudroyante</a>
+          <a href="_004D-Complications.html#sec-reserve">Réserve de marche</a>
+          <a href="_004D-Complications.html#sec-repetition">Répétition minutes &amp; sonneries</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="ste-main">
+    <div class="ste-module-bar">
+      <h2>Explorateur des Complications</h2>
+      <button type="button" class="ste-demo-btn" id="ste-demo-btn">▶ Lancer la démo auto</button>
+    </div>
+
+    <div class="ste-explorer">
+      <!-- Scena fissa con doppia immagine per dissolvenza fluida -->
+      <div class="ste-stage-card">
+        <div class="ste-watch-stage" id="ste-watch-stage">
+          <img id="ste-img-a" class="ste-watch-layer active" src="../solotempo.jpeg" alt="Modèle de base — Heures &amp; Minutes">
+          <img id="ste-img-b" class="ste-watch-layer" src="../solotempo.jpeg" alt="">
+        </div>
+        <div class="ste-stage-info">
+          <div class="ste-info-text">
+            <div class="ste-info-cat" id="ste-info-cat">Modèle de base</div>
+            <h3 class="ste-info-title" id="ste-info-title">Heures &amp; Minutes (Solo Tempo)</h3>
+          </div>
+          <a href="#" id="ste-discover-btn" class="ste-discover-btn hidden">Découvrir cette complication ➔</a>
+        </div>
+      </div>
+
+      <!-- Selettore bottoni (griglia su desktop, striscia orizzontale su mobile) -->
+      <div class="ste-selector-panel" id="ste-selector-panel">
+        <div class="ste-selector-group">
+          <div class="ste-group-title">Base</div>
+          <div class="ste-chip-grid">
+            <button type="button" class="ste-comp-btn active"
+              data-src="../solotempo.jpeg"
+              data-cat="Modèle de base"
+              data-title="Heures &amp; Minutes (Solo Tempo)"
+              data-link="">Solo Tempo</button>
+          </div>
+        </div>
+
+        <div class="ste-selector-group">
+          <div class="ste-group-title">Quantièmes &amp; Calendriers</div>
+          <div class="ste-chip-grid">
+            <button type="button" class="ste-comp-btn"
+              data-src="../quantieme-simple-ste.jpeg"
+              data-cat="Quantièmes &amp; Calendriers"
+              data-title="Quantième simple"
+              data-link="_004A-Complications.html#sec-simple">Quantième simple</button>
+            <button type="button" class="ste-comp-btn"
+              data-src="../quantieme-aiguille-ste.jpeg"
+              data-cat="Quantièmes &amp; Calendriers"
+              data-title="Quantième à aiguille"
+              data-link="_004A-Complications.html#sec-aiguille">À aiguille</button>
+            <button type="button" class="ste-comp-btn"
+              data-src="../quantieme-daydate-ste.jpeg"
+              data-cat="Quantièmes &amp; Calendriers"
+              data-title="Jour &amp; Date (Day-Date)"
+              data-link="_004A-Complications.html#sec-daydate">Day-Date</button>
+            <button type="button" class="ste-comp-btn"
+              data-src="../grande-date-lineari-ste.jpeg"
+              data-cat="Quantièmes &amp; Calendriers"
+              data-title="Grande date"
+              data-link="_004A-Complications.html#sec-grandedate">Grande date</button>
+            <button type="button" class="ste-comp-btn"
+              data-src="../quantieme-complet-ste.jpeg"
+              data-cat="Quantièmes &amp; Calendriers"
+              data-title="Quantième complet"
+              data-link="_004A-Complications.html#sec-complet">Complet</button>
+          </div>
+        </div>
+
+        <div class="ste-selector-group">
+          <div class="ste-group-title">Astronomie &amp; Temps</div>
+          <div class="ste-chip-grid">
+            <button type="button" class="ste-comp-btn"
+              data-src="../phases-lune-ste.jpeg"
+              data-cat="Astronomie &amp; Temps"
+              data-title="Phases de lune"
+              data-link="_004B-Complications.html#sec-lune">Phases de lune</button>
+            <button type="button" class="ste-comp-btn"
+              data-src="../equation-temps-ste.jpeg"
+              data-cat="Astronomie &amp; Temps"
+              data-title="Équation du temps (aiguille en S)"
+              data-link="_004B-Complications.html#sec-equation">Éq. du temps (S)</button>
+            <button type="button" class="ste-comp-btn"
+              data-src="../equation-temps-retro_ste.jpeg"
+              data-cat="Astronomie &amp; Temps"
+              data-title="Équation du temps (secteur)"
+              data-link="_004B-Complications.html#sec-equation">Éq. du temps (secteur)</button>
+            <button type="button" class="ste-comp-btn"
+              data-src="../gmt-dual-time-ste.jpeg"
+              data-cat="Astronomie &amp; Temps"
+              data-title="GMT &amp; Dual Time"
+              data-link="_004B-Complications.html#sec-gmt">GMT / Dual Time</button>
+            <button type="button" class="ste-comp-btn"
+              data-src="../worldtimer-ste.jpeg"
+              data-cat="Astronomie &amp; Temps"
+              data-title="Heure universelle (Worldtimer)"
+              data-link="_004B-Complications.html#sec-worldtimer">Worldtimer</button>
+            <button type="button" class="ste-comp-btn"
+              data-src="../carte-celeste-ste.jpeg"
+              data-cat="Astronomie &amp; Temps"
+              data-title="Carte céleste &amp; éphémérides"
+              data-link="_004B-Complications.html#sec-ciel">Carte céleste</button>
+          </div>
+        </div>
+
+        <div class="ste-selector-group">
+          <div class="ste-group-title">Chronographie &amp; Mesure</div>
+          <div class="ste-chip-grid">
+            <button type="button" class="ste-comp-btn"
+              data-src="../chrono-roue-colonnes-ste.jpeg"
+              data-cat="Chronographie &amp; Mesure"
+              data-title="Chronographe à roue à colonnes"
+              data-link="_004C-Complications.html#sec-chrono">Chronographe</button>
+            <button type="button" class="ste-comp-btn"
+              data-src="../chrono-flyback-ste.jpeg"
+              data-cat="Chronographie &amp; Mesure"
+              data-title="Chronographe Flyback"
+              data-link="_004C-Complications.html#sec-flyback">Flyback</button>
+            <button type="button" class="ste-comp-btn"
+              data-src="../chrono-rattrapante-ste.jpeg"
+              data-cat="Chronographie &amp; Mesure"
+              data-title="Chronographe Rattrapante"
+              data-link="_004C-Complications.html#sec-rattrapante">Rattrapante</button>
+            <button type="button" class="ste-comp-btn"
+              data-src="../chrono-hf-ste.jpeg"
+              data-cat="Chronographie &amp; Mesure"
+              data-title="Chronographe Haute Fréquence (1/100 s)"
+              data-link="_004C-Complications.html#sec-hf">Haute fréquence</button>
+          </div>
+        </div>
+
+        <div class="ste-selector-group">
+          <div class="ste-group-title">Régulation &amp; Acoustique</div>
+          <div class="ste-chip-grid">
+            <button type="button" class="ste-comp-btn"
+              data-src="../tourbillon-cage-ste.jpeg"
+              data-cat="Régulation &amp; Acoustique"
+              data-title="Tourbillon"
+              data-link="_004D-Complications.html#sec-tourbillon">Tourbillon</button>
+            <button type="button" class="ste-comp-btn"
+              data-src="../remontoir-egalite-ste.jpeg"
+              data-cat="Régulation &amp; Acoustique"
+              data-title="Fusée &amp; Chaîne (force constante)"
+              data-link="_004D-Complications.html#sec-force">Fusée &amp; Chaîne</button>
+            <button type="button" class="ste-comp-btn"
+              data-src="../foudroyante-ste.jpeg"
+              data-cat="Régulation &amp; Acoustique"
+              data-title="Seconde foudroyante (1/8 s)"
+              data-link="_004D-Complications.html#sec-foudroyante">Foudroyante</button>
+            <button type="button" class="ste-comp-btn"
+              data-src="../reserve-marche-ste.jpeg"
+              data-cat="Régulation &amp; Acoustique"
+              data-title="Réserve de marche (72 h)"
+              data-link="_004D-Complications.html#sec-reserve">Réserve de marche</button>
+            <button type="button" class="ste-comp-btn"
+              data-src="../repetition-minutes-ste.jpeg"
+              data-cat="Régulation &amp; Acoustique"
+              data-title="Répétition minutes"
+              data-link="_004D-Complications.html#sec-repetition">Répétition minutes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="ste-closing">
+    <div class="ste-closing-banner">Chaque complication repose sur la même exigence de précision mécanique.</div>
+    <div class="ste-expert-box">
+      <h3>L'univers horloger est infini... Poursuivons la discussion !</h3>
+      <p>Si vous avez des questions ou souhaitez partager vos observations d'atelier, ma porte reste toujours ouverte. Écrivez-moi à <strong>swisstime.expert@gmail.com</strong>.</p>
+      <a href="mailto:swisstime.expert@gmail.com" class="ste-mail-btn">✉️ Contacter l'expert</a>
+    </div>
+  </section>
+
+  <footer class="ste-footer">© 2026 Swiss Time Expert. Tous droits réservés.</footer>
+
+  <!-- Menu flottant : 4 tematiche con sottomenu a scomparsa -->
+  <nav class="ste-float-nav" id="ste-float-nav" aria-label="Navigation thématique flottante">
+    <button type="button" class="ste-float-toggle" id="ste-float-toggle" aria-expanded="true" title="Réduire / Afficher le menu">▶</button>
+    <div class="ste-float-panel">
+      <a href="index.html" class="ste-float-btn home">🏠 Home</a>
+
+      <div class="ste-theme-group">
+        <button type="button" class="ste-float-btn" data-theme-toggle>Quantièmes &amp; Calendriers <span>▸</span></button>
+        <div class="ste-theme-sub">
+          <a href="_004A-Complications.html#sec-simple">Quantième simple</a>
+          <a href="_004A-Complications.html#sec-aiguille">À aiguille</a>
+          <a href="_004A-Complications.html#sec-daydate">Jour &amp; Date</a>
+          <a href="_004A-Complications.html#sec-grandedate">Grande date</a>
+          <a href="_004A-Complications.html#sec-complet">Quantième complet</a>
+          <a href="_004A-Complications.html#sec-annuel">Quantième annuel</a>
+          <a href="_004A-Complications.html#sec-perpetuel">Quantième perpétuel</a>
+          <a href="_004A-Complications.html#sec-seculaire">Quantième séculaire</a>
+        </div>
+      </div>
+
+      <div class="ste-theme-group">
+        <button type="button" class="ste-float-btn" data-theme-toggle>Astronomie &amp; Temps <span>▸</span></button>
+        <div class="ste-theme-sub">
+          <a href="_004B-Complications.html#sec-lune">Phases de lune</a>
+          <a href="_004B-Complications.html#sec-equation">Équation du temps</a>
+          <a href="_004B-Complications.html#sec-gmt">GMT &amp; Dual Time</a>
+          <a href="_004B-Complications.html#sec-worldtimer">Heure universelle</a>
+          <a href="_004B-Complications.html#sec-ciel">Lever/coucher &amp; ciel</a>
+        </div>
+      </div>
+
+      <div class="ste-theme-group">
+        <button type="button" class="ste-float-btn" data-theme-toggle>Chronographie &amp; Mesure <span>▸</span></button>
+        <div class="ste-theme-sub">
+          <a href="_004C-Complications.html#sec-chrono">Chronographe simple</a>
+          <a href="_004C-Complications.html#sec-flyback">Flyback</a>
+          <a href="_004C-Complications.html#sec-rattrapante">Rattrapante</a>
+          <a href="_004C-Complications.html#sec-hf">Haute fréquence</a>
+        </div>
+      </div>
+
+      <div class="ste-theme-group">
+        <button type="button" class="ste-float-btn" data-theme-toggle>Régulation &amp; Acoustique <span>▸</span></button>
+        <div class="ste-theme-sub">
+          <a href="_004D-Complications.html#sec-tourbillon">Tourbillon &amp; Carrousel</a>
+          <a href="_004D-Complications.html#sec-force">Force constante</a>
+          <a href="_004D-Complications.html#sec-foudroyante">Seconde foudroyante</a>
+          <a href="_004D-Complications.html#sec-reserve">Réserve de marche</a>
+          <a href="_004D-Complications.html#sec-repetition">Répétition minutes &amp; sonneries</a>
+        </div>
+      </div>
+
+      <button type="button" class="ste-float-btn" id="ste-top-btn">↑ Haut de page</button>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const KEY = 'ste_theme_mode';
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('ste-theme-toggle');
+      function applyTheme(mode) {
+        if (mode === 'light') {
+          root.setAttribute('data-theme', 'light');
+          themeBtn.textContent = 'Dark';
+        } else {
+          root.removeAttribute('data-theme');
+          themeBtn.textContent = 'Light';
+        }
+      }
+      applyTheme(localStorage.getItem(KEY) || 'dark');
+      themeBtn?.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        localStorage.setItem(KEY, next);
+        applyTheme(next);
+      });
+
+      // Dropdown menu
+      document.querySelectorAll('[data-dd] .ste-dd-trigger').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const wrap = btn.closest('[data-dd]');
+          document.querySelectorAll('[data-dd]').forEach((el) => {
+            if (el !== wrap) el.classList.remove('open');
+          });
+          wrap.classList.toggle('open');
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('[data-dd]')) {
+          document.querySelectorAll('[data-dd]').forEach((el) => el.classList.remove('open'));
+        }
+      });
+
+      // Floating nav
+      const floatNav = document.getElementById('ste-float-nav');
+      const floatToggle = document.getElementById('ste-float-toggle');
+      floatToggle?.addEventListener('click', () => {
+        const collapsed = floatNav.classList.toggle('collapsed');
+        floatToggle.textContent = collapsed ? '◀' : '▶';
+        floatToggle.setAttribute('aria-expanded', String(!collapsed));
+      });
+      document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const group = btn.closest('.ste-theme-group');
+          const open = group.classList.toggle('open');
+          const arrow = btn.querySelector('span');
+          if (arrow) arrow.textContent = open ? '▾' : '▸';
+        });
+      });
+      document.getElementById('ste-top-btn')?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Explorer logic: crossfade double layer + preload + demo mode
+      const buttons = Array.from(document.querySelectorAll('.ste-comp-btn'));
+      const imgA = document.getElementById('ste-img-a');
+      const imgB = document.getElementById('ste-img-b');
+      const infoCat = document.getElementById('ste-info-cat');
+      const infoTitle = document.getElementById('ste-info-title');
+      const discoverBtn = document.getElementById('ste-discover-btn');
+      const demoBtn = document.getElementById('ste-demo-btn');
+
+      let showingA = true;
+      let currentIdx = 0;
+      let demoTimer = null;
+
+      // Preload all images in background for seamless transitions
+      buttons.forEach((btn) => {
+        const im = new Image();
+        im.src = btn.dataset.src;
+      });
+
+      function selectButton(btn, idx) {
+        if (!btn) return;
+        currentIdx = idx;
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const nextSrc = btn.dataset.src;
+        const incoming = showingA ? imgB : imgA;
+        const outgoing = showingA ? imgA : imgB;
+
+        incoming.src = nextSrc;
+        incoming.alt = btn.dataset.title || '';
+        incoming.classList.add('active');
+        outgoing.classList.remove('active');
+        showingA = !showingA;
+
+        infoCat.textContent = btn.dataset.cat || '';
+        infoTitle.textContent = btn.dataset.title || '';
+
+        const link = btn.dataset.link;
+        if (link) {
+          discoverBtn.href = link;
+          discoverBtn.classList.remove('hidden');
+        } else {
+          discoverBtn.classList.add('hidden');
+        }
+
+        // Scroll button into view on mobile strip
+        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+
+      buttons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          stopDemo();
+          selectButton(btn, idx);
+        });
+      });
+
+      function stopDemo() {
+        if (demoTimer) {
+          clearInterval(demoTimer);
+          demoTimer = null;
+        }
+        demoBtn.classList.remove('playing');
+        demoBtn.textContent = '▶ Lancer la démo auto';
+      }
+
+      demoBtn?.addEventListener('click', () => {
+        if (demoTimer) {
+          stopDemo();
+        } else {
+          demoBtn.classList.add('playing');
+          demoBtn.textContent = '⏸ Arrêter la démo';
+          const step = () => {
+            const nextIdx = (currentIdx + 1) % buttons.length;
+            selectButton(buttons[nextIdx], nextIdx);
+          };
+          step();
+          demoTimer = setInterval(step, 2400);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

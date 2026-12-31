@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swiss Time Expert — Régulation, Force Constante &amp; Acoustique</title>
+  <link rel="icon" type="image/png" href="../favicon.png?v=3">
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0d131f;
+      --card-2: #131c2e;
+      --border: #24324a;
+      --gold: #d4af37;
+      --gold-bright: #ffd43b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #d9534f;
+      --sub-bg: rgba(7,11,20,0.65);
+    }
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --border: #cbd5e1;
+      --gold: #b8860b;
+      --gold-bright: #1a365d;
+      --text: #1e293b;
+      --muted: #475569;
+      --accent: #d9534f;
+      --sub-bg: #eef2f6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 20px 14px 110px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+    }
+    .ste-header, .ste-main, .ste-closing, .ste-footer {
+      max-width: 1120px;
+      margin: 0 auto 22px;
+    }
+    .ste-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+    .ste-header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .ste-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: rgba(212,175,55,0.12);
+      border: 1px solid rgba(212,175,55,0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .ste-title { margin: 0; font-size: 1.65rem; color: #f8fafc; line-height: 1.2; }
+    html[data-theme="light"] .ste-title { color: #1a365d; }
+    .ste-subtitle { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .ste-brand-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .ste-logo-link {
+      display: inline-flex;
+      background: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      text-decoration: none;
+    }
+    .ste-logo-link img { height: 38px; width: auto; display: block; }
+    .ste-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .ste-lang { display: flex; gap: 4px; }
+    .ste-lang a {
+      text-decoration: none; color: var(--text); background: var(--card-2);
+      border: 1px solid var(--border); padding: 5px 10px; border-radius: 6px;
+      font-size: 0.78rem; font-weight: 700;
+    }
+    .ste-lang a.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .ste-btn {
+      text-decoration: none; cursor: pointer; background: var(--card-2);
+      color: var(--text); border: 1px solid var(--border); padding: 6px 12px;
+      border-radius: 7px; font-size: 0.82rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .ste-btn:hover, .ste-lang a:hover { border-color: var(--gold); color: var(--gold-bright); }
+    .ste-home-btn { border-color: rgba(212,175,55,0.6); color: var(--gold-bright); }
+
+    /* Menu a tendina nell'incipit */
+    .ste-incipit-nav {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148,163,184,0.2);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .ste-dd-menu { position: relative; }
+    .ste-dd-trigger {
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .ste-dd-trigger:hover, .ste-dd-menu.open .ste-dd-trigger {
+      border-color: var(--gold); color: var(--gold-bright);
+    }
+    .ste-dd-panel {
+      display: none; position: absolute; left: 0; top: calc(100% + 6px);
+      min-width: 270px; z-index: 900;
+      background: var(--card); border: 1px solid var(--gold);
+      border-radius: 10px; padding: 8px; box-shadow: 0 14px 32px rgba(0,0,0,0.6);
+    }
+    .ste-dd-menu.open .ste-dd-panel { display: flex; flex-direction: column; gap: 3px; }
+    .ste-dd-panel a {
+      text-decoration: none; color: var(--text); font-size: 0.84rem;
+      padding: 7px 11px; border-radius: 6px; font-weight: 600;
+    }
+    .ste-dd-panel a:hover { background: rgba(212,175,55,0.14); color: var(--gold-bright); }
+
+    .ste-main {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+    }
+    .ste-module-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 12px; padding-bottom: 16px; margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ste-module-bar h2 { margin: 0; font-size: 1.4rem; color: var(--gold-bright); }
+    .ste-chip {
+      font-size: 0.8rem; font-weight: 700; color: var(--gold-bright);
+      background: rgba(212,175,55,0.12); border: 1px solid rgba(212,175,55,0.4);
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .ste-lead {
+      background: rgba(212,175,55,0.08); border-left: 4px solid var(--gold);
+      border-radius: 8px; padding: 14px 18px; margin-bottom: 24px; font-size: 0.96rem;
+    }
+
+    /* Blocchi a piena larghezza */
+    .ste-section {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 26px;
+      scroll-margin-top: 24px;
+    }
+    .ste-section h3 { margin: 0 0 12px; font-size: 1.24rem; color: var(--gold-bright); }
+    .ste-section h4 { margin: 16px 0 8px; font-size: 1.02rem; color: var(--gold); }
+    .ste-section p { margin: 0 0 12px; font-size: 0.96rem; }
+    .ste-tech-list { margin: 0 0 14px 20px; padding: 0; }
+    .ste-tech-list li { margin-bottom: 7px; font-size: 0.94rem; }
+
+    /* Slot foto pulito */
+    .ste-photo-full {
+      width: 100%;
+      margin: 18px 0 6px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(9,13,22,0.82);
+      padding: 16px;
+      text-align: center;
+      overflow: hidden;
+    }
+    html[data-theme="light"] .ste-photo-full { background: #f1f5f9; }
+    .ste-photo-full img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+    .ste-photo-full .slot-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 12px;
+      text-align: left;
+      max-width: 960px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.65;
+    }
+
+    /* Tabelle tecniche */
+    .ste-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table.ste-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 0.9rem;
+    }
+    table.ste-table th {
+      background: rgba(212,175,55,0.14);
+      color: var(--gold-bright);
+      text-align: left;
+      padding: 11px 13px;
+      border-bottom: 2px solid var(--gold);
+      font-weight: 800;
+    }
+    html[data-theme="light"] table.ste-table th {
+      background: #e2e8f0;
+      color: #1a365d;
+    }
+    table.ste-table td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text);
+    }
+    table.ste-table tr:last-child td { border-bottom: none; }
+    table.ste-table tr:hover td { background: rgba(212,175,55,0.06); }
+
+    /* Nota / Callout d'atelier */
+    .ste-callout {
+      background: rgba(212,175,55,0.08);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+    .ste-callout.warning {
+      background: rgba(217,83,79,0.1);
+      border-left-color: var(--accent);
+    }
+
+    /* Chiusura & Footer */
+    .ste-closing { text-align: center; padding-top: 8px; }
+    .ste-closing-banner { font-weight: 700; color: var(--gold-bright); margin-bottom: 14px; font-size: 1.06rem; }
+    .ste-expert-box {
+      background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--gold);
+      border-radius: 12px; padding: 22px 26px; max-width: 740px; margin: 0 auto 20px;
+    }
+    .ste-expert-box h3 { margin: 0 0 8px; color: var(--gold-bright); font-size: 1.08rem; }
+    .ste-expert-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.94rem; }
+    .ste-mail-btn {
+      display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+      padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 0.92rem;
+    }
+    .ste-next-btn {
+      display: inline-block; background: #1e3a5f; color: #fff; text-decoration: none;
+      padding: 12px 24px; border-radius: 8px; font-weight: 700; border: 1px solid rgba(212,175,55,0.45);
+    }
+    .ste-footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-bottom: 0; }
+
+    /* Menu flottante con 4 tematiche — fix tema light */
+    .ste-float-nav {
+      position: fixed; right: 16px; bottom: 16px; z-index: 950;
+      display: flex; align-items: flex-end; gap: 6px;
+    }
+    .ste-float-toggle {
+      width: 40px; height: 44px; border-radius: 10px; cursor: pointer;
+      background: var(--card); color: var(--gold-bright); border: 1px solid var(--gold);
+      font-weight: 800; box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+    }
+    .ste-float-panel {
+      display: flex; flex-direction: column; gap: 6px;
+      background: var(--card); border: 1px solid var(--gold);
+      border-radius: 10px; padding: 8px; box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+      min-width: 210px;
+    }
+    html[data-theme="light"] .ste-float-panel,
+    html[data-theme="light"] .ste-float-toggle {
+      box-shadow: 0 8px 24px rgba(15,23,42,0.18);
+    }
+    .ste-float-nav.collapsed .ste-float-panel { display: none; }
+    .ste-float-btn {
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 7px 10px; font-size: 0.78rem; font-weight: 700;
+      text-decoration: none; text-align: left; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .ste-float-btn:hover, .ste-float-btn.active { border-color: var(--gold); color: var(--gold-bright); }
+    .ste-float-btn.home { justify-content: center; color: var(--gold-bright); border-color: rgba(212,175,55,0.6); }
+    .ste-theme-group { border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+    .ste-theme-sub { display: none; flex-direction: column; background: var(--sub-bg); padding: 4px 6px; gap: 2px; }
+    .ste-theme-group.open .ste-theme-sub { display: flex; }
+    .ste-theme-sub a {
+      text-decoration: none; color: var(--muted); font-size: 0.74rem;
+      padding: 4px 7px; border-radius: 4px;
+    }
+    .ste-theme-sub a:hover { color: var(--gold-bright); background: rgba(212,175,55,0.14); }
+
+    /* Ottimizzazione mobile */
+    @media (max-width: 780px) {
+      body { padding: 12px 10px 96px; }
+      .ste-header { padding: 16px; }
+      .ste-header-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .ste-brand-right { align-items: flex-start; width: 100%; }
+      .ste-title { font-size: 1.38rem; }
+      .ste-main { padding: 16px 14px; }
+      .ste-section { padding: 16px 14px; }
+      .ste-section h3 { font-size: 1.12rem; }
+      .ste-photo-full { padding: 10px; }
+      .ste-dd-panel { min-width: 240px; max-width: calc(100vw - 44px); }
+      .ste-float-nav { right: 10px; bottom: 10px; }
+      .ste-float-panel { min-width: 190px; }
+      .ste-expert-box { padding: 18px 16px; }
+      table.ste-table { font-size: 0.84rem; }
+      table.ste-table th, table.ste-table td { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="ste-header">
+    <div class="ste-header-inner">
+      <div class="ste-brand-left">
+        <div class="ste-badge">Haute Horlogerie — Brevet Fédéral</div>
+        <h1 class="ste-title">Régulation, Force Constante &amp; Acoustique</h1>
+        <p class="ste-subtitle">Cours d'expertise horlogère — Tourbillon, carrousel, force constante, foudroyante, réserve de marche &amp; sonneries</p>
+      </div>
+      <div class="ste-brand-right">
+        <a href="index.html" class="ste-logo-link" title="Accueil Swiss Time Expert">
+          <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
+        </a>
+        <div class="ste-controls">
+          <div class="ste-lang">
+            <a href="#" class="active">FR</a>
+            <a href="../EN/_004D-Complications.html">EN</a>
+            <a href="../DE/_004D-Complications.html">DE</a>
+          </div>
+          <button type="button" class="ste-btn" id="ste-theme-toggle">Light</button>
+          <a href="index.html" class="ste-btn ste-home-btn">🏠 Home</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu a tendina nell'incipit -->
+    <nav class="ste-incipit-nav" aria-label="Menu thématique des complications">
+      <div class="ste-dd-menu" data-dd>
+        <button type="button" class="ste-dd-trigger">▾ Quantièmes &amp; Calendriers</button>
+        <div class="ste-dd-panel">
+          <a href="_004A-Complications.html#sec-simple">Quantième simple</a>
+          <a href="_004A-Complications.html#sec-aiguille">À aiguille &amp; lunette interne</a>
+          <a href="_004A-Complications.html#sec-daydate">Jour &amp; Date (Day-Date)</a>
+          <a href="_004A-Complications.html#sec-grandedate">Grande date</a>
+          <a href="_004A-Complications.html#sec-complet">Quantième complet</a>
+          <a href="_004A-Complications.html#sec-annuel">Quantième annuel</a>
+          <a href="_004A-Complications.html#sec-perpetuel">Quantième perpétuel</a>
+          <a href="_004A-Complications.html#sec-seculaire">Quantième séculaire</a>
+        </div>
+      </div>
+      <div class="ste-dd-menu" data-dd>
+        <button type="button" class="ste-dd-trigger">▾ Astronomie &amp; Temps</button>
+        <div class="ste-dd-panel">
+          <a href="_004B-Complications.html#sec-lune">Phases de lune</a>
+          <a href="_004B-Complications.html#sec-equation">Équation du temps</a>
+          <a href="_004B-Complications.html#sec-gmt">GMT &amp; Dual Time</a>
+          <a href="_004B-Complications.html#sec-worldtimer">Heure universelle</a>
+          <a href="_004B-Complications.html#sec-ciel">Lever/coucher &amp; cartes célestes</a>
+        </div>
+      </div>
+      <div class="ste-dd-menu" data-dd>
+        <button type="button" class="ste-dd-trigger">▾ Chronographie &amp; Mesure</button>
+        <div class="ste-dd-panel">
+          <a href="_004C-Complications.html#sec-chrono">Chronographe simple</a>
+          <a href="_004C-Complications.html#sec-flyback">Flyback (retour en vol)</a>
+          <a href="_004C-Complications.html#sec-rattrapante">Rattrapante (split-seconds)</a>
+          <a href="_004C-Complications.html#sec-hf">Haute fréquence</a>
+        </div>
+      </div>
+      <div class="ste-dd-menu" data-dd>
+        <button type="button" class="ste-dd-trigger">▾ Régulation &amp; Acoustique</button>
+        <div class="ste-dd-panel">
+          <a href="#sec-tourbillon">Tourbillon &amp; Carrousel</a>
+          <a href="#sec-force">Force constante (Fusée &amp; Chaîne / Remontoir)</a>
+          <a href="#sec-foudroyante">Seconde foudroyante</a>
+          <a href="#sec-reserve">Réserve de marche (Différentiel)</a>
+          <a href="#sec-repetition">Répétition minutes &amp; sonneries</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="ste-main">
+    <div class="ste-module-bar">
+      <h2>Régulation, Force Constante &amp; Acoustique</h2>
+      <span class="ste-chip">Haute Horlogerie &amp; Sonneries</span>
+    </div>
+
+    <div class="ste-lead">
+      <strong>Repère d'atelier :</strong> cette dernière famille rassemble les architectures conçues pour stabiliser la marche face à la gravité et à la baisse de couple du barillet, ainsi que les complications acoustiques capables de traduire mécaniquement l'heure en son.
+    </div>
+
+    <!-- 1. TOURBILLON & CARROUSEL -->
+    <section class="ste-section" id="sec-tourbillon">
+      <h3>Tourbillon (classique, volant, multi-axes) &amp; Carrousel</h3>
+      <p>Breveté par <strong>Abraham-Louis Breguet</strong> en 1801 (<strong>7 messidor an IX</strong> selon le calendrier républicain), le tourbillon loge l'ensemble de l'organe réglant (balancier, spiral, ancre et roue d'échappement) à l'intérieur d'une cage légère accomplissant généralement un tour par minute. Conçu à l'origine pour les <strong>montres de poche</strong> portées verticalement, il ne supprime pas les écarts d'avance/retard propres à chaque position verticale, mais il en réalise la <strong>moyenne mécanique</strong> (ex. <code>(+3)+(+10)+(−3)+(−10) = 0 s/jour</code>).</p>
+      <ul class="ste-tech-list">
+        <li><strong>Chaîne cinématique &amp; pièces caractéristiques :</strong> la <em>cage</em> tourne autour d'une <strong>roue fixe</strong> vissée sur la platine, dont la denture sert d'appui au pignon de la roue d'échappement. Pour réduire l'encombrement, l'ancre est parfois <em>en ligne</em> (fourchette dans l'axe des palettes).</li>
+        <li><strong>Tourbillon classique :</strong> la cage est maintenue par deux pivots opposés (un pont supérieur ou <em>barrette</em> côté cadran, souvent décoré avec grand soin, et un pivot inférieur côté platine).</li>
+        <li><strong>Tourbillon volant (flying tourbillon) :</strong> le pont supérieur est supprimé ; la cage est portée en porte-à-faux par un roulement à billes fixé à la platine, laissant apparaître l'Incabloc® du balancier.</li>
+        <li><strong>Tourbillon multi-axes (bi-axial / tri-axial / Gyrotourbillon) :</strong> imbrique plusieurs cages tournant sur des axes distincts pour compenser les positions dans l'espace tridimensionnel.</li>
+        <li><strong>Le Carrousel (1892) :</strong> inventé par <strong>Bahne Bonniksen</strong> (horloger danois établi à Londres) comme alternative moins coûteuse au tourbillon. En 1900, fabriquer un tourbillon équivalait à <strong>35 mois de salaire</strong> d'un ouvrier, contre « seulement » <strong>19 mois</strong> pour un carrousel.</li>
+      </ul>
+      <div class="ste-photo-full">
+        <img src="../tourbillon-cage-ste.jpeg" alt="Montre Swiss Time Expert Le Locle — Tourbillon à 6 heures">
+        <div class="slot-note">
+          <strong>Lecture au cadran :</strong> ouverture circulaire à 6 heures sur la cage du tourbillon une minute, son pont supérieur fini main, le balancier-spiral, les vis bleuies et le rubis central.
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FORCE CONSTANTE : FUSÉE & CHAÎNE / REMONTOIR D'ÉGALITÉ -->
+    <section class="ste-section" id="sec-force">
+      <h3>Force constante : Fusée &amp; Chaîne et Remontoir d'égalité</h3>
+      <p>Le couple fourni par un ressort de barillet décroît naturellement au fil du désarmement, ce qui fait baisser l'amplitude du balancier. La haute horlogerie dispose de deux grandes architectures historiques pour maintenir une force constante :</p>
+      <ul class="ste-tech-list">
+        <li><strong>Fusée et Chaîne (système illustré ci-dessous) :</strong> un conoïde à gradins hélicoïdaux (la <em>fusée</em>) est relié au tambour de barillet par une fine chaîne articulée. Lorsque le ressort est armé à fond (couple fort), la chaîne tire sur le <em>petit diamètre</em> de la fusée (petit bras de levier) ; lorsque le ressort se détend (couple faible), la chaîne tire sur le <em>grand diamètre</em> (grand bras de levier), délivrant ainsi un couple constant au rouage.</li>
+        <li><strong>Remontoir d'égalité :</strong> intercale un ressort auxiliaire de faible capacité (ressort tampon) entre le rouage principal et l'échappement, réarmé à intervalles réguliers (souvent chaque seconde) par une étoile d'arrêt afin de délivrer une impulsion identique au balancier. Sur certains calibres, ce réarmement s'accompagne d'une <em>seconde morte</em> (sautante).</li>
+      </ul>
+      <div class="ste-photo-full">
+        <img src="../remontoir-egalite-ste.jpeg" alt="Montre Swiss Time Expert Le Locle — Système Fusée et Chaîne (force constante)">
+        <div class="slot-note">
+          <strong>Architecture Fusée &amp; Chaîne à 2–5 heures :</strong> le barillet cylindrique en laiton (en haut) est relié par une chaîne unique en acier articulé au conoïde à gradins (la <em>fusée</em>, en bas), illustrant la régulation mécanique de la force constante.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECONDE FOUDROYANTE -->
+    <section class="ste-section" id="sec-foudroyante">
+      <h3>Seconde foudroyante</h3>
+      <p>La <strong>seconde foudroyante</strong> (ou « seconde foudroyante 1/8 s / 1/10 s ») anime une aiguille dédiée effectuant un tour complet de son sous-cadran en <strong>une seule seconde</strong>. Elle avance par sauts discrets synchronisés sur la fréquence du balancier (par exemple 8 sauts par seconde à 4 Hz / 28'800 Ah).</p>
+      <ul class="ste-tech-list">
+        <li><strong>Précaution d'atelier :</strong> pour limiter la consommation énergétique, les aiguilles de foudroyante sont extrêmement légères et parfois associées à un train dédié.</li>
+      </ul>
+      <div class="ste-photo-full">
+        <img src="../foudroyante-ste.jpeg" alt="Chronographe Swiss Time Expert Le Locle — Seconde foudroyante 1/8 s à 6 heures">
+        <div class="slot-note">
+          <strong>Lecture chronographique :</strong> couplée au chronographe (compteur 30 min à 3 h, petite seconde à 9 h), la seconde foudroyante à 6 heures fractionne chaque seconde en <strong>8 sauts</strong> lisibles instantanément grâce à l'aiguille rouge.
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RÉSERVE DE MARCHE -->
+    <section class="ste-section" id="sec-reserve">
+      <h3>Réserve de marche (le mécanisme différentiel)</h3>
+      <p>L'indicateur de <strong>réserve de marche</strong> affiche l'autonomie restante du ressort moteur — gradué généralement en <strong>heures</strong> jusqu'à 72 h, et en <strong>jours</strong> au-delà de 5 jours. Le défi mécanique consiste à relier sur un même rouage deux mouvements opposés (l'<strong>armage</strong> par le rochet/arbre de barillet et le <strong>désarmement</strong> par le tambour de barillet) et à traduire leur écart en un déplacement d'aiguille lisible.</p>
+      <ul class="ste-tech-list">
+        <li><strong>Le différentiel (analogie automobile) :</strong> exactement comme le <strong>différentiel d'une voiture</strong> qui répartit la rotation entre les deux roues motrices dans un virage, le différentiel horloger possède <strong>2 entrées</strong> (1. le mouvement de remontage / <em>rochet</em> ; 2. le mouvement de désarmement / <em>barillet</em>) et <strong>1 sortie unique</strong> qui entraîne l'aiguille d'indication.</li>
+        <li><strong>Conversion du mouvement :</strong> un <em>pignon satellite</em> convertit la rotation différentielle en un mouvement d'affichage gradué (souvent en <strong>secteur rotatif</strong> ou en <strong>mouvement linéaire</strong> sur certains calibres) qui varie en fonction de la tension restante du ressort.</li>
+      </ul>
+      <div class="ste-photo-full">
+        <img src="../reserve-marche-ste.jpeg" alt="Montre Swiss Time Expert Le Locle — Indicateur de réserve de marche 72 h à 6 heures">
+        <div class="slot-note">
+          <strong>Affichage sectoriel à 6 heures :</strong> secteur gradué de <strong>0 à 72 heures</strong> avec zone d'alerte rouge à l'approche de l'arrêt complet du mouvement.
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RÉPÉTITION MINUTES & SONNERIES -->
+    <section class="ste-section" id="sec-repetition">
+      <h3>Répétition minutes, Sonneries au passage &amp; Réveil</h3>
+      <p>Avant la généralisation de l'électricité et des cadrans luminescents, la <strong>répétition minutes</strong> a été inventée pour permettre de connaître l'heure <strong>dans l'obscurité</strong> simplement à l'oreille. Elle demeure aujourd'hui l'une des complications les plus difficiles à concevoir et à mettre au point : un mouvement à répétition minutes rassemble couramment plusieurs centaines de composants minuscules (souvent <strong>400 à 600+ pièces</strong> selon les fonctions associées), et son assemblage final est confié exclusivement à des maîtres-horlogers spécialistes qui procèdent par réglages acoustiques successifs — un montage complet pouvant exiger <strong>jusqu'à une année entière</strong> de travail et d'essais.</p>
+
+      <h4>Les 4 familles de montres à sonnerie</h4>
+      <ul class="ste-tech-list">
+        <li><strong>Réveil mécanique :</strong> mouvement conçu dès l'origine avec 2 barillets (1 pour l'heure, 1 pour la sonnerie), déclenché par une encoche sur la roue des heures. Le marteau vibre contre une membrane ou un timbre jusqu'à désarmement complet ou arrêt manuel (poussoir ON/OFF).</li>
+        <li><strong>Sonnerie au passage :</strong> sonne automatiquement l'heure (et parfois la demi-heure) en passant, sans action de l'utilisateur. Dispose de 2 corps de rouage et 2 barillets remontés à l'avance par la couronne.</li>
+        <li><strong>Répétition minutes (à la demande) :</strong> son barillet de sonnerie n'est <em>pas</em> armé à l'avance : c'est l'action du <strong>verrou à glissière (à 9 h)</strong> qui arme le ressort au moment où l'on souhaite connaître l'heure. Deux sécurités essentielles protègent le mécanisme : le <em>Tout-ou-rien</em> (la sonnerie ne se déclenche que si le verrou est armé à fond) et la <em>Surprise</em> (dédoublement de la came des minutes évitant les erreurs entre la minute 14 et 0).</li>
+        <li><strong>Grande et Petite Sonnerie :</strong> appartient à la famille des sonneries au passage (2 barillets armés à l'avance) avec sélecteur 3 positions (<em>Silence / Petite Sonnerie / Grande Sonnerie</em>) et levier de répétition à la demande.</li>
+      </ul>
+
+      <h4>Tableau récapitulatif des sonneries &amp; lecture des rintocchi (exemple : 3 h 17)</h4>
+      <div class="ste-table-wrap">
+        <table class="ste-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Instrument</th>
+              <th>Armage</th>
+              <th>Déclenchement</th>
+              <th>Séquence sonore (comment lire l'heure)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Réveil</strong></td>
+              <td>Timbre ou membrane métal</td>
+              <td>À l'avance par la couronne</td>
+              <td>Roue des heures / index réglé (ON/OFF)</td>
+              <td><em>Drriiiing</em> continu jusqu'à désarmement complet du barillet ou arrêt manuel.</td>
+            </tr>
+            <tr>
+              <td><strong>Sonnerie au passage</strong></td>
+              <td>1 timbre</td>
+              <td>À l'avance par la couronne</td>
+              <td>Par la chaussée au passage de l'heure/demi</td>
+              <td>Nombre de coups de l'heure + <strong>1 coup</strong> au passage de la demi-heure.</td>
+            </tr>
+            <tr>
+              <td><strong>Répétition minutes</strong></td>
+              <td>2 timbres (grave &amp; aigu)</td>
+              <td><strong>À la demande</strong> par le verrou (tout-ou-rien)</td>
+              <td>Par le verrou à 9 h</td>
+              <td>Ex. <strong>3 h 17</strong> : <strong>3 coups graves</strong> (<em>Dong-Dong-Dong</em> = 3 h) + <strong>1 double coup</strong> (<em>Ding-Dong</em> = 1 quart / 15 min) + <strong>2 coups aigus</strong> (<em>Ding-Ding</em> = 2 min).</td>
+            </tr>
+            <tr>
+              <td><strong>Grande / Petite Sonnerie</strong></td>
+              <td>2 timbres (grave &amp; aigu)</td>
+              <td>À l'avance par la couronne</td>
+              <td>Automatique (au passage) + répétition à la demande</td>
+              <td><strong>GS :</strong> sonne heures + quarts à chaque quart (et les 4 quarts à l'heure pile).<br><strong>PS :</strong> sonne les heures à l'heure pile, puis uniquement les quarts à chaque quart.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ste-callout warning">
+        <strong>Précaution d'atelier (toutes montres à sonnerie) :</strong> ne <strong>jamais</strong> mettre une montre à sonnerie à l'heure pendant qu'elle sonne, et toujours tourner les aiguilles dans le <strong>sens horaire</strong> afin d'éviter d'endommager les râteaux et les limaçons.
+      </div>
+
+      <div class="ste-photo-full">
+        <img src="../repetition-minutes-ste.jpeg" alt="Montre Swiss Time Expert Le Locle — Répétition minutes avec verrou à glissière à 9 h">
+        <div class="slot-note">
+          <strong>Signature externe &amp; acoustique :</strong> le <strong>verrou à glissière</strong> cannelé sur la carrure à 9 h arme et déclenche la sonnerie à la demande ; l'ouverture à 6 h dévoile les deux marteaux en acier poli et les timbres concentriques.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="ste-closing">
+    <div class="ste-closing-banner">Fin du chapitre sur les complications — l'essentiel de la Haute Horlogerie est désormais posé.</div>
+    <div class="ste-expert-box">
+      <h3>L'univers horloger est infini... Poursuivons la discussion !</h3>
+      <p>Si vous avez des questions ou souhaitez partager vos observations d'atelier, ma porte reste toujours ouverte. Écrivez-moi à <strong>swisstime.expert@gmail.com</strong>.</p>
+      <a href="mailto:swisstime.expert@gmail.com" class="ste-mail-btn">✉️ Contacter l'expert</a>
+    </div>
+    <a href="_005-Familles_Matieres.html" class="ste-next-btn">Poursuivre vers Les Familles de Matières ➔</a>
+  </section>
+
+  <footer class="ste-footer">© 2026 Swiss Time Expert. Tous droits réservés.</footer>
+
+  <!-- Menu flottant : 4 tematiche con sottomenu a scomparsa -->
+  <nav class="ste-float-nav" id="ste-float-nav" aria-label="Navigation thématique flottante">
+    <button type="button" class="ste-float-toggle" id="ste-float-toggle" aria-expanded="true" title="Réduire / Afficher le menu">▶</button>
+    <div class="ste-float-panel">
+      <a href="index.html" class="ste-float-btn home">🏠 Home</a>
+
+      <div class="ste-theme-group">
+        <button type="button" class="ste-float-btn" data-theme-toggle>Quantièmes &amp; Calendriers <span>▸</span></button>
+        <div class="ste-theme-sub">
+          <a href="_004A-Complications.html#sec-simple">Quantième simple</a>
+          <a href="_004A-Complications.html#sec-aiguille">À aiguille &amp; lunette interne</a>
+          <a href="_004A-Complications.html#sec-daydate">Jour &amp; Date</a>
+          <a href="_004A-Complications.html#sec-grandedate">Grande date</a>
+          <a href="_004A-Complications.html#sec-complet">Quantième complet</a>
+          <a href="_004A-Complications.html#sec-annuel">Quantième annuel</a>
+          <a href="_004A-Complications.html#sec-perpetuel">Quantième perpétuel</a>
+          <a href="_004A-Complications.html#sec-seculaire">Quantième séculaire</a>
+        </div>
+      </div>
+
+      <div class="ste-theme-group">
+        <button type="button" class="ste-float-btn" data-theme-toggle>Astronomie &amp; Temps <span>▸</span></button>
+        <div class="ste-theme-sub">
+          <a href="_004B-Complications.html#sec-lune">Phases de lune</a>
+          <a href="_004B-Complications.html#sec-equation">Équation du temps</a>
+          <a href="_004B-Complications.html#sec-gmt">GMT &amp; Dual Time</a>
+          <a href="_004B-Complications.html#sec-worldtimer">Heure universelle</a>
+          <a href="_004B-Complications.html#sec-ciel">Lever/coucher &amp; ciel</a>
+        </div>
+      </div>
+
+      <div class="ste-theme-group">
+        <button type="button" class="ste-float-btn" data-theme-toggle>Chronographie &amp; Mesure <span>▸</span></button>
+        <div class="ste-theme-sub">
+          <a href="_004C-Complications.html#sec-chrono">Chronographe simple</a>
+          <a href="_004C-Complications.html#sec-flyback">Flyback</a>
+          <a href="_004C-Complications.html#sec-rattrapante">Rattrapante</a>
+          <a href="_004C-Complications.html#sec-hf">Haute fréquence</a>
+        </div>
+      </div>
+
+      <div class="ste-theme-group open">
+        <button type="button" class="ste-float-btn active" data-theme-toggle>Régulation &amp; Acoustique <span>▾</span></button>
+        <div class="ste-theme-sub">
+          <a href="#sec-tourbillon">Tourbillon &amp; Carrousel</a>
+          <a href="#sec-force">Force constante</a>
+          <a href="#sec-foudroyante">Seconde foudroyante</a>
+          <a href="#sec-reserve">Réserve de marche</a>
+          <a href="#sec-repetition">Répétition minutes &amp; sonneries</a>
+        </div>
+      </div>
+
+      <button type="button" class="ste-float-btn" id="ste-top-btn">↑ Haut de page</button>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const KEY = 'ste_theme_mode';
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('ste-theme-toggle');
+      function applyTheme(mode) {
+        if (mode === 'light') {
+          root.setAttribute('data-theme', 'light');
+          themeBtn.textContent = 'Dark';
+        } else {
+          root.removeAttribute('data-theme');
+          themeBtn.textContent = 'Light';
+        }
+      }
+      applyTheme(localStorage.getItem(KEY) || 'dark');
+      themeBtn?.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        localStorage.setItem(KEY, next);
+        applyTheme(next);
+      });
+
+      document.querySelectorAll('[data-dd] .ste-dd-trigger').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const wrap = btn.closest('[data-dd]');
+          document.querySelectorAll('[data-dd]').forEach((el) => {
+            if (el !== wrap) el.classList.remove('open');
+          });
+          wrap.classList.toggle('open');
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('[data-dd]')) {
+          document.querySelectorAll('[data-dd]').forEach((el) => el.classList.remove('open'));
+        }
+      });
+
+      const floatNav = document.getElementById('ste-float-nav');
+      const floatToggle = document.getElementById('ste-float-toggle');
+      floatToggle?.addEventListener('click', () => {
+        const collapsed = floatNav.classList.toggle('collapsed');
+        floatToggle.textContent = collapsed ? '◀' : '▶';
+        floatToggle.setAttribute('aria-expanded', String(!collapsed));
+      });
+
+      document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const group = btn.closest('.ste-theme-group');
+          const open = group.classList.toggle('open');
+          const arrow = btn.querySelector('span');
+          if (arrow) arrow.textContent = open ? '▾' : '▸';
+        });
+      });
+
+      document.getElementById('ste-top-btn')?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>
