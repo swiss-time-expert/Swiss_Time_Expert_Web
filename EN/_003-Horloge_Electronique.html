@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert - 3. The Electronic Watch</title>
+  <title>Swiss Time Expert - The Electronic &amp; Quartz Clock</title>
 
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="stylesheet" href="../_stile.css">
@@ -180,33 +180,143 @@
       margin: 2px 0;
     }
 
+
+    /* Thème Atelier Bleu + Or & Contraste Light Mode */
+    .ste-home-top-btn {
+      background: rgba(212, 175, 55, 0.18) !important;
+      border-color: #d4af37 !important;
+      color: #ffd43b !important;
+    }
+    .ste-theme-btn {
+      cursor: pointer;
+      background: #131c2e !important;
+      border-color: #d4af37 !important;
+      color: #ffd43b !important;
+    }
+    html[data-theme="light"] body {
+      background: #f4f7fb !important;
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] .header-card,
+    html[data-theme="light"] .notebook-container {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    }
+    html[data-theme="light"] .header-left-block h1,
+    html[data-theme="light"] .notebook-title-cell h2,
+    html[data-theme="light"] .handwritten-body h2,
+    html[data-theme="light"] .handwritten-body h3 {
+      color: #0f294a !important;
+    }
+    html[data-theme="light"] .header-left-block .subtitle,
+    html[data-theme="light"] .handwritten-body p,
+    html[data-theme="light"] .handwritten-body li {
+      color: #1e293b !important;
+    }
+    html[data-theme="light"] .lang-btn {
+      background: #0f294a !important;
+      color: #f8fafc !important;
+      border-color: #0f294a !important;
+    }
+    html[data-theme="light"] .lang-btn.active {
+      background: #d9534f !important;
+      border-color: #d9534f !important;
+      color: #ffffff !important;
+    }
+    html[data-theme="light"] .ste-home-top-btn,
+    html[data-theme="light"] .ste-theme-btn {
+      background: #fffbeb !important;
+      color: #854d0e !important;
+      border-color: #b8860b !important;
+    }
+    html[data-theme="light"] .table-custom th {
+      background: #0f294a !important;
+      color: #ffd43b !important;
+    }
+    html[data-theme="light"] .table-custom td {
+      background: #ffffff !important;
+      color: #0f172a !important;
+    }
+
+    /* Bloc conclusif élégant : fond bleu, bordure or, lisible en Dark & Light */
+    .ste-closing-panel {
+      max-width: 1100px;
+      margin: 40px auto 24px auto;
+      padding: 28px 24px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #0d1b33 0%, #13284a 100%);
+      border: 2px solid #d4af37;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 212, 59, 0.18);
+      text-align: center;
+      box-sizing: border-box;
+    }
+    .ste-closing-banner {
+      font-family: 'Kalam', cursive, sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffd43b;
+      margin: 0 0 20px 0;
+      letter-spacing: 0.01em;
+    }
+    .ste-expert-card {
+      background: rgba(9, 17, 32, 0.86);
+      border: 1px solid rgba(212, 175, 55, 0.75);
+      border-radius: 12px;
+      padding: 22px 24px;
+      max-width: 680px;
+      margin: 0 auto 24px auto;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+    .ste-expert-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffd43b;
+      margin: 0 0 10px 0;
+    }
+    .ste-expert-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      margin: 0 0 16px 0;
+      line-height: 1.6;
+    }
+    html[data-theme="light"] .ste-closing-panel {
+      background: linear-gradient(145deg, #102a4c 0%, #193b66 100%) !important;
+      border-color: #b8860b !important;
+      box-shadow: 0 10px 26px rgba(15, 42, 74, 0.18) !important;
+    }
+    html[data-theme="light"] .ste-closing-banner {
+      color: #ffe066 !important;
+    }
+    html[data-theme="light"] .ste-expert-card {
+      background: #ffffff !important;
+      border: 1.5px solid #b8860b !important;
+    }
+    html[data-theme="light"] .ste-expert-title {
+      color: #0f294a !important;
+    }
+    html[data-theme="light"] .ste-expert-text {
+      color: #1e293b !important;
+    }
+
   </style>
 </head>
 <body>
 
-  <!-- ================= TWO-COLUMN HEADER ================= -->
+  <!-- ================= HEADER A DUE COLONNE ================= -->
   <div class="header-card">
     
     <div class="header-left-block">
-      <div class="badge">Haute Horlogerie — Federal Diploma</div>
-      <h1>3. The Electronic & Quartz Watch</h1>
-      <p class="subtitle">Horological Expertise Course — Motor, Battery & Thermo-Compensation</p>
+      <div class="badge">Haute Horlogerie — Brevet Fédéral</div>
+      <h1>The Electronic &amp; Quartz Clock</h1>
+      <p class="subtitle">Watchmaking expertise course — Motor, Battery &amp; Thermo-Compensation</p>
       
       <div class="header-controls">
-        <div class="dropdown">
-          <button class="dropbtn">☰ Main Menu</button>
-          <div class="dropdown-content">
-            <a href="_001A-Mouvement_Manuel.html">1. The Manual-Winding Movement</a>
-            <a href="_002-la-montre-automatique.html">2. The Automatic Watch</a>
-            <a href="_003-Horloge_Electronique.html">3. The Electronic & Quartz Watch</a>
-            <a href="_004-Complications.html">4. Complications</a>
-            <a href="_005-Familles_Matieres.html">5. Families of Materials</a>
-            <a href="_006-Fhasses_Fabrication.html">6. Manufacturing Phases & Technologies</a>
-            <a href="_007-Habillage.html">7. Watch Exterior (Habillage)</a>
-            <a href="_008-Histoire_Mesure_Temps.html">8. History of Time Measurement</a>
-          </div>
-        </div>
-
+        <a href="index.html" class="lang-btn ste-home-top-btn">🏠 Home</a>
+        <button type="button" id="ste-theme-toggle" class="lang-btn ste-theme-btn" aria-label="Basculer entre thème sombre et clair">Light</button>
         <div class="lang-switcher">
           <a href="../FR/_003-Horloge_Electronique.html" class="lang-btn">FR</a>
           <a href="#" class="lang-btn active">EN</a>
@@ -226,45 +336,50 @@
     
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Module 03 : The Electronic Watch</h2>
+        <h2 class="handwritten-heading">Module 03: The Electronic Clock</h2>
       </div>
-      <div class="tag-chic">⚡ Electronics & Quartz</div>
+      <div class="tag-chic">⚡ Electronic &amp; Quartz</div>
     </div>
 
     <div class="handwritten-body" id="course-content-area">
 
-      <!-- 1. HISTORY -->
-      <h2 id="e1">1. History of Electronic Horology</h2>
+      <!-- 1. HISTORIQUE -->
+      <h2 id="e1">1. History of Electronic Watchmaking</h2>
       <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 20px;">
         <div style="flex: 1;">
           <ul style="margin-bottom: 0;">
-            <li><strong>1940:</strong> First quartz clock (imposing size, equivalent to a large refrigerator).</li>
+            <li><strong>1940:</strong> First quartz clock (bulky size, equivalent to a large refrigerator).</li>
             <li><strong>1958:</strong> Electromechanical watch (Hamilton 500).</li>
-            <li><strong>1960:</strong> Tuning-fork watch resonating at <strong>300 Hz</strong> (Bulova Accutron): the seconds hand advances in 300 tiny steps per second, creating the illusion of smooth glide.</li>
-            <li><strong>1968:</strong> Beta 21 prototype (Centre Électronique Horloger - CEH), Swiss quartz watch oscillating at <strong>32,768 Hz</strong>.</li>
-            <li><strong>1983:</strong> Launch of the <strong>Swatch®</strong>: simplified quartz watch where gear train and case components are directly integrated and welded into the caseback.</li>
+            <li><strong>1960:</strong> Tuning-fork watch resonating at <strong>300 Hz</strong> (Bulova Accutron): the seconds hand advances in 300 tiny steps per second, giving the illusion of a smooth sweep.</li>
+            <li><strong>1968:</strong> Beta 21 prototype (Centre Électronique Horloger – CEH), Swiss quartz watch oscillating at <strong>32,768 Hz</strong>.</li>
+            <li><strong>1983:</strong> Launch of the <strong>Swatch®</strong>: simplified quartz watch in which gear-train and case components are integrated and welded directly into the caseback.</li>
             <li><strong>1990:</strong> Radio-controlled watch: daily time synchronization via radio signals.</li>
-            <li><strong>2010:</strong> GPS watch (Seiko Astron): quartz timebase automatically adjusted via satellite signals.</li>
+            <li><strong>2010:</strong> GPS watch (Seiko Astron): quartz time base automatically adjusted by satellite signals.</li>
           </ul>
         </div>
         <div style="flex: 0 0 28%; text-align: center; background: #fff; padding: 10px; border: 1px solid #dcdcdc; border-radius: 8px;">
           <img src="../Swatch-1985_hg.jpg" alt="Swatch 1985" style="width: 100%; height: auto; border-radius: 4px;">
           <p style="font-size: 12px; color: #555; margin: 8px 0 0 0;"><i>1983 Revolution: Movement integrated into the Swatch case</i></p>
+          <p style="font-size: 11px; color: #475569; margin: 6px 0 0 0; line-height: 1.4;">
+            Credit: <strong>Hannes Grobe</strong> — <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer" style="color: #1a365d; font-weight: 700;">CC BY 3.0</a> via <a href="https://commons.wikimedia.org/wiki/File:Swatch-1985_hg.jpg" target="_blank" rel="noopener noreferrer" style="color: #1a365d; font-weight: 700;">Wikimedia Commons</a>.<br>
+            <a href="https://commons.wikimedia.org/w/index.php?search=swatch&amp;title=Special%3AMediaSearch&amp;type=image" target="_blank" rel="noopener noreferrer" style="color: #b8860b; font-weight: 700;">Verify on Wikimedia Commons</a><br>
+            <span style="color: #64748b;">Disclaimer: Strictly educational illustration; Swatch® is a registered trademark of Swatch Group SA, with no affiliation.</span>
+          </p>
         </div>
       </div>
 
       <details class="image-popover">
-        <summary>📷 ORIGINAL HANDWRITTEN SHEET (01-46) — History of the Electronic Watch & Principles</summary>
+        <summary>📷 FEUILLET MANUSCRIT ORIGINAL (01-46) — Historique de l'Horloge Électronique & Principes</summary>
         <div class="img-container">
-          <img src="../01-46 Horloge électronique-History.jpg" alt="Sheet 01-46 History">
+          <img src="../01-46 Horloge électronique-History.jpg" alt="Fiche 01-46 Historique">
         </div>
       </details>
 
-      <!-- 2. ANALOG VS LCD ARCHITECTURE -->
-      <h2 id="e2">2. Display Architectures: Analog vs LCD Screen</h2>
+      <!-- 2. ARCHITECTURE ANALOGIQUE VS LCD -->
+      <h2 id="e2">2. Display Architectures: Analog vs. LCD Screen</h2>
       
       <p style="margin-bottom: 20px; font-size: 15px;">
-        <em>Note: The rise of quartz did not only involve mass-market watchmaking. From the 1970s onward, the most prestigious Haute Horlogerie manufactures (Rolex, Omega, Zenith) developed exceptionally finished quartz calibers, proving the nobility of this technology.</em>
+        <em>Note: The advent of quartz did not only affect mass-market watchmaking. Since the 1970s, the most prestigious Haute Horlogerie manufactures (Rolex, Omega, Zenith) have developed exceptionally finished quartz calibers, proving the nobility of this technology.</em>
       </p>
 
       <div style="display: flex; gap: 20px; align-items: flex-start; margin-bottom: 20px;">
@@ -272,150 +387,158 @@
         <div style="flex: 0 0 35%; text-align: center; background: #fff; padding: 15px; border: 1px solid #dcdcdc; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
           <img src="../zenith-futur-1975.jpg" alt="Zenith Futur TimeCommand 1975" style="width: 100%; height: auto; border-radius: 4px;">
           <p style="font-size: 13px; color: #555; margin: 10px 0 0 0; line-height: 1.4;">
-            <i><strong>Zenith Futur TimeCommand (1975)</strong><br>A fine hybrid example of Haute Horlogerie: traditional analog display combined with a digital electronic (LED) module.</i>
+            <i><strong>Zenith Futur TimeCommand (1975)</strong><br>A prime Haute Horlogerie hybrid: traditional analog display combined with a digital electronic module (LED).</i>
+          </p>
+          <p style="font-size: 11px; color: #475569; margin: 8px 0 0 0; line-height: 1.45;">
+            Crédit : <strong>Joe Haupt</strong> — <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer" style="color: #1a365d; font-weight: 700;">CC BY-SA 2.0</a> via <a href="https://commons.wikimedia.org/w/index.php?search=zenith+Quartz&amp;title=Special%3AMediaSearch&amp;type=image" target="_blank" rel="noopener noreferrer" style="color: #1a365d; font-weight: 700;">Wikimedia Commons</a> (<em>Zenith Futur TimeCommand Wrist Watch, Circa 1975</em>).<br>
+            <span style="color: #64748b;">Disclaimer: Strictly educational illustration; Zenith® is a registered trademark, with no affiliation with Swiss Time Expert.</span>
           </p>
         </div>
         
         <div style="flex: 1;">
-          <h3 style="margin-top: 0;">1° Analog Quartz Watch (Hands Display)</h3>
+          <h3 style="margin-top: 0;">1. Analog Quartz Watch (Hands)</h3>
           <p>
-            Energy comes from the battery and powers the <strong>Integrated Circuit (IC)</strong>. The IC drives the <strong>Quartz</strong> oscillating at <strong>32,768 Hz</strong>. The IC divides this frequency and sends one bipolar electrical pulse per second to the <strong>coil</strong>. The coil magnetizes the <strong>stator</strong>, which rotates the <strong>rotor</strong> by a half-turn (180°), driving the gear train and the seconds hand.
+            Energy comes from the battery and powers the <strong>Integrated Circuit (IC)</strong>. The IC drives the <strong>Quartz</strong> oscillating at <strong>32,768 Hz</strong>. The IC divides this frequency and sends a bipolar electrical pulse every second to the <strong>coil</strong>. The coil magnetizes the <strong>stator</strong>, turning the <strong>rotor</strong> by half a turn (180°), driving the gear train and seconds hand.
           </p>
-          <h3>2° All-Electronic Quartz Watch (LCD/LED Display)</h3>
+          <h3>2. All-Electronic Quartz Watch (LCD/LED Display)</h3>
           <p style="margin-bottom: 0;">
-            <strong>No moving mechanical parts!</strong> The IC directly manages the timebase and drives the display segments (liquid crystals or light-emitting diodes), with optional auxiliary illumination and on-demand multi-function readouts.
+            <strong>No moving mechanical parts!</strong> The IC manages the time base directly and drives the display segments (liquid crystals or LEDs), with optional backlighting and on-demand multi-function readouts.
           </p>
         </div>
       </div>
 
-      <!-- 3. COMPONENTS: CIRCUIT, QUARTZ & PIEZOELECTRICITY -->
-      <h2 id="e3">3. Key Components: Printed Circuit Board, Integrated Circuit & Quartz</h2>
+      <!-- 3. COMPOSANTS : CIRCUIT, QUARTZ & PIÉZO-ÉLECTRICITÉ -->
+      <h2 id="e3">3. Key Components: PCB, Integrated Circuit &amp; Quartz</h2>
       
       <div style="background: #fff; padding: 15px; border: 1px solid #dcdcdc; border-radius: 8px; margin-bottom: 20px; text-align: center;">
-         <img src="../eta-955-esploso.jpg" alt="Caliber ETA 955.412" style="width: 100%; max-width: 750px; height: auto; border-radius: 4px;">
-         <p style="font-size: 13.5px; color: #555; margin: 10px 0 0 0; font-style: italic;">Exploded ETA-ESA 955.412 caliber: clear separation between mechanical mainplate, electronic circuit (blue), coil (copper), and time gear train.</p>
-         <p style="font-size: 11px; color: #999; margin: 8px 0 0 0;">* Image: Public domain (CC0). ETA is a registered trademark of Swatch Group SA. Used strictly for educational purposes.</p>
+         <img src="../eta-955-esploso.jpg" alt="Calibre ETA 955.412" style="width: 100%; max-width: 750px; height: auto; border-radius: 4px;">
+         <p style="font-size: 13.5px; color: #555; margin: 10px 0 0 0; font-style: italic;">Calibre ETA-ESA 955.412 éclaté : séparation visible entre la platine mécanique, le circuit électronique (bleu), la bobine (cuivre) et le rouage du temps.</p>
+         <p style="font-size: 11px; color: #999; margin: 8px 0 0 0;">* Image : Domaine public (CC0). ETA est une marque déposée de Swatch Group SA. Utilisation à des fins strictement pédagogiques.</p>
       </div>
 
       <ul>
-        <li><strong>1° Printed Circuit Board (PCB):</strong> Made of <strong>epoxy resin</strong> (insulating material). It serves as the structural carrier and integrates copper conductive traces.</li>
-        <li><strong>2° Integrated Circuit (IC):</strong> Built from pure <strong>Silicon</strong>. Its 4 workshop functions:
+        <li><strong>1° Circuit Imprimé (PCB) :</strong> Réalisé en <strong>résine époxy</strong> (matière isolante). Il sert de structure porteuse et intègre les pistes conductrices en cuivre.</li>
+        <li><strong>2° Circuit Intégré (IC) :</strong> Conçu en <strong>Silicium</strong> pur. Ses 4 fonctions d'atelier :
           <ol>
-            <li>Drive the quartz resonator.</li>
-            <li>Divide and count oscillations (Hz).</li>
-            <li>Deliver the drive pulse to the coil every second.</li>
-            <li>Control additional functions (calendar, thermo-compensation, etc.).</li>
+            <li>Alimenter le résonateur à quartz.</li>
+            <li>Diviser et compter les oscillations (Hz).</li>
+            <li>Délivrer l'impulsion motrice à la bobine chaque seconde.</li>
+            <li>Piloter les fonctions additionnelles (calendrier, thermo-compensation, etc.).</li>
           </ol>
         </li>
-        <li><strong>3° Tuning-Fork Quartz:</strong>
+        <li><strong>3° Le Quartz Diapason :</strong>
           <ul>
-            <li><strong>Material:</strong> Synthetic quartz cut into a miniature tuning fork.</li>
-            <li><strong>Piezoelectric Effect:</strong> 
-              • Under mechanical compression ➔ Electrical voltage appears across the ends.<br>
-              • Conversely, under electrical voltage ➔ Continuous mechanical deformation and vibration at <strong>32,768 Hz</strong>.
+            <li><strong>Matière :</strong> Quartz de synthèse taillé en forme de diapason miniature.</li>
+            <li><strong>Effet Piézo-Électrique :</strong> 
+              • Sous compression mécanique ➔ Apparition d'une tension électrique aux extrémités.<br>
+              • Inversement, sous tension électrique ➔ Déformation et vibration mécanique continue à <strong>32'768 Hz</strong>.
             </li>
-            <li><strong>Sensitivities & Behavior:</strong><br>
-              • <em>Magnetism:</em> Quartz is 100% insensitive to magnetic fields (only the stepping motor can be disturbed).<br>
-              • <em>Shocks:</em> Insensitive.<br>
-              • <em>Temperature:</em> Calibrated precisely for peak accuracy at <strong>25°C</strong>. Any thermal shift (cold or hot) causes a frequency drop resulting in <strong>time loss (running slow)</strong>.
+            <li><strong>Sensibilités & Comportement :</strong><br>
+              • <em>Magnétisme :</em> Le quartz est 100% insensible aux champs magnétiques (seul le moteur pas à pas peut être perturbé).<br>
+              • <em>Chocs :</em> Insensible.<br>
+              • <em>Température :</em> Calibré précisément pour une précision maximale à <strong>25°C</strong>. Tout écart thermique (froid ou chaud) produit une perte de fréquence provoquant un <strong>retard</strong> de la marche.
             </li>
           </ul>
         </li>
       </ul>
       
       <details class="image-popover">
-        <summary>📷 ORIGINAL HANDWRITTEN SHEET (01-48) — Printed Circuit, IC Functions, Piezoelectric Effect & Temperature</summary>
+        <summary>📷 FEUILLET MANUSCRIT ORIGINAL (01-48) — Circuit Imprimé, Fonctions IC, Effet Piézo-Électrique & Température</summary>
         <div class="img-container">
-          <img src="../01-48 Horloge électronique-Montre a Quarz(P342).jpg" alt="Sheet 01-48 Components">
+          <img src="../01-48 Horloge électronique-Montre a Quarz(P342).jpg" alt="Fiche 01-48 Composants">
         </div>
       </details>
 
-      <!-- 4. QUARTZ CHRONOMETER & THERMO-COMPENSATION -->
-      <h2 id="e4">4. Quartz Chronometer & Thermo-Compensation (COSC Certification)</h2>
+      <!-- 4. CHRONOMÈTRE À QUARTZ & THERMO-COMPENSATION -->
+      <h2 id="e4">4. Quartz Chronometer &amp; Thermo-Compensation (COSC Certification)</h2>
       <p>
-        To achieve certified chronometric precision (COSC Quartz), the caliber integrates a thermal sensor:
+        Pour atteindre la précision chronométrique certifiée (COSC Quartz), le calibre intègre un capteur thermique :
       </p>
       <ul>
-        <li><strong>Principle:</strong> A thermometer built into the IC continuously measures the caliber temperature (between -10°C and +60°C). The IC calculates the thermal drift of the quartz and adjusts the drive-pulse count (by inhibition).</li>
-        <li><strong>Performance:</strong> A thermo-compensated movement is <strong>roughly 20 times more accurate</strong> than a standard quartz movement.</li>
+        <li><strong>Principe :</strong> Un thermomètre intégré à l'IC relève en continu la température du calibre (entre -10°C et +60°C). L'IC calcule la dérive thermique du quartz et ajuste le comptage des impulsions motrices (par inhibition).</li>
+        <li><strong>Performance :</strong> Un mouvement thermo-compensé est <strong>environ 20 fois plus précis</strong> qu'un mouvement à quartz standard.</li>
       </ul>
 
-      <!-- 5. WATCH BATTERY AND EOL FUNCTION -->
-      <h2 id="e5">5. The Watch Battery & EOL Alert Function</h2>
+      <!-- 5. LA PILE HORLOGÈRE ET FONCTION EOL -->
+      <h2 id="e5">5. Watch Battery &amp; EOL Alert Function</h2>
       <ul>
-        <li><strong>Electrochemical Principle:</strong> Electricity generation via an irreversible redox reaction between two metals.
+        <li><strong>Principe Électrochimique :</strong> Production d'électricité par réaction d'oxydoréduction irréversible entre deux métaux.
           <ul>
-            <li><strong>Silver Oxide (1.55 V):</strong> Standard for wristwatches (very flat discharge curve).</li>
-            <li><strong>Lithium (3.0 V):</strong> High capacity, large diameter, and flat profile.</li>
+            <li><strong>Oxydes d'Argent (1.55 V) :</strong> Standard des montres bracelets (courbe de décharge très plate).</li>
+            <li><strong>Lithium (3.0 V) :</strong> Grande capacité, grand diamètre et format plat.</li>
           </ul>
         </li>
-        <li><strong>Workshop Handling Rules:</strong>
+        <li><strong>Règles d'Atelier pour la Manipulation :</strong>
           <ul>
-            <li><strong>NEVER with bare fingers!</strong> Always use plastic or insulated tweezers (risk of micro-short-circuit, acidic skin oil residue, and contact oxidation).</li>
-            <li>Store dry at room temperature.</li>
-            <li>Extended watch storage: <strong>Crown pulled out</strong> to cut power to the motor.</li>
+            <li><strong>JAMAIS avec les doigts !</strong> Utiliser obligatoirement des brucelles en plastique ou isolées (risque de micro-court-circuit, dépôt de graisse acide et oxydation des contacts).</li>
+            <li>Stockage au sec à température ambiante.</li>
+            <li>Stockage prolongé des montres : <strong>Tige tirée</strong> pour couper l'alimentation du moteur.</li>
           </ul>
         </li>
-        <li><strong>EOL (End of Life) Function:</strong>
+        <li><strong>Fonction EOL (End of Life) :</strong>
           <ul>
-            <li>When voltage drops from $1.55	ext{ V}$ to around $1.20	ext{ V}$, the seconds hand advances in <strong>4-second jumps</strong> to alert the wearer.</li>
-            <li>Approximately 2 weeks to 1 month of autonomy remains before complete stop ($0.9	ext{ V}$).</li>
-            <li><em>Mandatory feature on dive watches (vital safety).</em></li>
+            <li>Lorsque la tension chute de $1.55\text{ V}$ à environ $1.20\text{ V}$, l'aiguille des secondes avance par <strong>sauts de 4 secondes</strong> pour avertir l'utilisateur.</li>
+            <li>Il reste environ 2 semaines à 1 mois d'autonomie avant l'arrêt complet ($0.9\text{ V}$).</li>
+            <li><em>Fonction obligatoire sur les montres de plongée (sécurité vitale).</em></li>
           </ul>
         </li>
       </ul>
 
       <details class="image-popover">
-        <summary>📷 ORIGINAL HANDWRITTEN SHEET (01-49) — Battery Characteristics, Handling & EOL Discharge Curve</summary>
+        <summary>📷 FEUILLET MANUSCRIT ORIGINAL (01-49) — Caractéristiques des Piles, Manipulation & Courbe de Décharge EOL</summary>
         <div class="img-container">
-          <img src="../01-49 Horloge électronique-Montre a Quarz.jpg" alt="Sheet 01-49 Batteries">
+          <img src="../01-49 Horloge électronique-Montre a Quarz.jpg" alt="Fiche 01-49 Piles">
         </div>
       </details>
 
-      <!-- 6. STEPPER MOTOR AND GEAR TRAIN -->
-      <h2 id="e6">6. Lavet Stepping Motor & Finishing Gear Train</h2>
+      <!-- 6. MOTEUR PAS À PAS ET ROUAGE -->
+      <h2 id="e6">6. Lavet Stepping Motor &amp; Going Train</h2>
       <p>
-        The Lavet electromechanical motor converts each electrical pulse from the IC into mechanical motion:
+        Le moteur électromécanique Lavet transforme chaque impulsion électrique de l'IC en un déplacement mécanique :
       </p>
 
       <div style="display: flex; gap: 20px; margin-bottom: 25px;">
          <div style="flex: 1; text-align: center; background: #fff; padding: 15px; border: 1px solid #dcdcdc; border-radius: 8px;">
-            <img src="../Lavet-schema.png" alt="Lavet Diagram" style="width: 100%; max-width: 250px; height: auto;">
-            <p style="font-size: 13px; color: #555; margin: 10px 0 0 0;"><i>Rotation kinematics of the magnetized rotor</i></p>
+            <img src="../Lavet-schema.png" alt="Schéma Lavet" style="width: 100%; max-width: 250px; height: auto;">
+            <p style="font-size: 13px; color: #555; margin: 10px 0 0 0;"><i>Cinématique de rotation du rotor aimanté</i></p>
          </div>
          <div style="flex: 1; text-align: center; background: #fff; padding: 15px; border: 1px solid #dcdcdc; border-radius: 8px;">
-            <img src="../Quartz_Clock_Motor.jpg" alt="Lavet Coil" style="width: 100%; max-width: 250px; height: auto; border-radius: 4px; object-fit: cover;">
-            <p style="font-size: 13px; color: #555; margin: 10px 0 0 0;"><i>Stator and pure copper wire coil</i></p>
+            <img src="../Quartz_Clock_Motor.jpg" alt="Bobine Lavet" style="width: 100%; max-width: 250px; height: auto; border-radius: 4px; object-fit: cover;">
+            <p style="font-size: 13px; color: #555; margin: 10px 0 0 0;"><i>Stator and pure copper-wire coil</i></p>
+            <p style="font-size: 11px; color: #475569; margin: 8px 0 0 0; line-height: 1.45;">
+              Crédit : <strong>Sergej Medvedev</strong> (<em>Medvedev</em>) — <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer" style="color: #1a365d; font-weight: 700;">CC BY-SA 3.0</a> via <a href="https://commons.wikimedia.org/wiki/File:Quartz_Clock_Motor.jpg" target="_blank" rel="noopener noreferrer" style="color: #1a365d; font-weight: 700;">Wikimedia Commons</a> (<em>Lavet type stepping motor of a quartz clock</em>).<br>
+              <span style="color: #64748b;">Disclaimer: Strictly educational, non-commercial illustration; no affiliation with the manufacturers mentioned.</span>
+            </p>
          </div>
       </div>
 
       <ul>
-        <li><strong>1° Coil:</strong> Wound insulated copper wire generating a magnetic field when a pulse passes through.</li>
-        <li><strong>2° Stator:</strong> Soft iron component guiding and concentrating magnetic field lines toward the rotor.</li>
-        <li><strong>3° Rotor:</strong> Pinion coupled to a bipolar permanent magnet (North/South). The magnetic field turns it by a <strong>half-turn (180°) per second</strong>.</li>
-        <li><strong>4° Reduction Gear Train:</strong>
+        <li><strong>1° Bobine :</strong> Fil de cuivre isolé enroulé générant un champ magnétique lors du passage de l'impulsion.</li>
+        <li><strong>2° Stator :</strong> Pièce en fer doux qui conduit et concentre les lignes de champ magnétique vers le rotor.</li>
+        <li><strong>3° Rotor :</strong> Pignon solidaire d'un aimant permanent bipolaire (Nord/Sud). Le champ magnétique le fait pivoter d'un <strong>demi-tour (180°) par seconde</strong>.</li>
+        <li><strong>4° Rouage réducteur :</strong>
           <br>
-          <b>Rotor pinion ➔ 1<sup>st</sup> wheel || 1<sup>st</sup> wheel pinion ➔ 2<sup>nd</sup> wheel (Seconds) ➔ 3<sup>rd</sup> wheel ➔ Cannon pinion (Minutes display)</b>
+          <b>Pignon du rotor ➔ 1<sup>re</sup> roue || Pignon de 1<sup>re</sup> roue ➔ 2<sup>e</sup> roue (Seconde) ➔ 3<sup>e</sup> roue ➔ Chaussée (Affichage des Minutes)</b>
           <br>
-          <em>Materials:</em> Brass wheels, hardened steel pinions.
+          <em>Matières :</em> Roues en laiton, pignons en acier trempé.
         </li>
       </ul>
 
       <details class="image-popover">
-        <summary>📷 ORIGINAL HANDWRITTEN SHEET (01-52) — Stepper Motor Anatomy (Coil, Stator, Rotor) & Gear Train</summary>
+        <summary>📷 FEUILLET MANUSCRIT ORIGINAL (01-52) — Anatomie du Moteur Pas à Pas (Bobine, Stator, Rotor) & Rouage</summary>
         <div class="img-container">
-          <img src="../01-52 Horloge électronique-Montre a Quarz-Moteur-Rouage.jpg" alt="Sheet 01-52 Motor and Gear Train">
+          <img src="../01-52 Horloge électronique-Montre a Quarz-Moteur-Rouage.jpg" alt="Fiche 01-52 Moteur et Rouage">
         </div>
       </details>
 
-      <!-- 7. DISPLAY, AUTOQUARTZ & SUMMARY -->
-      <h2 id="e7">7. Hand Poising, Hybrid Systems & Workshop Summary</h2>
+      <!-- 7. AFFICHAGE, AUTOQUARTZ & SYNTHÈSE -->
+      <h2 id="e7">7. Hand Balancing, Hybrid Systems &amp; Bench Summary</h2>
       <ul>
-        <li><strong>Seconds Hand Poising (Balancing):</strong> Due to the very low motor torque available, the seconds hand must have a balanced counterweight to avoid excessive power consumption.</li>
-        <li><strong>Hybrid Movements (Autoquartz / Kinetic):</strong>
+        <li><strong>Équilibrage de l'Aiguille des Secondes :</strong> En raison du très faible couple moteur disponible, l'aiguille des secondes doit impérativement posséder un contrepoids équilibré pour éviter toute surconsommation d'énergie.</li>
+        <li><strong>Mouvements Hybrides (Autoquartz / Kinetic) :</strong>
           <ul>
-            <li>Combination of a quartz timebase and a rechargeable accumulator powered by a mechanical oscillating weight via a micro-generator (dynamo).</li>
-            <li>Examples: <i>Seiko Kinetic (Kinetic Direct Drive)</i> and <i>ETA Autoquartz (Swatch Group)</i>.</li>
+            <li>Association d'un quartz et d'un accumulateur rechargeable alimenté par une masse oscillante mécanique via une micro-génératrice (dynamo).</li>
+            <li>Exemples : <i>Seiko Kinetic (Kinetic Direct Drive)</i> et <i>ETA Autoquartz (Swatch Group)</i>.</li>
           </ul>
         </li>
       </ul>
@@ -423,72 +546,67 @@
       <table class="table-custom">
         <thead>
           <tr>
-            <th>Advantages of Quartz</th>
-            <th>Disadvantages of Quartz</th>
+            <th>Avantages du Quartz</th>
+            <th>Inconvénients du Quartz</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>• Exceptional accuracy (30 times higher than a mechanical movement)</td>
-            <td>• Reliance on regular battery replacement</td>
+            <td>• Précision exceptionnelle (30 fois supérieure au mouvement mécanique)</td>
+            <td>• Dépendance au changement régulier de la pile</td>
           </tr>
           <tr>
-            <td>• Very competitive manufacturing cost</td>
-            <td>• Rate sensitivity to temperature shifts (without thermo-compensation)</td>
+            <td>• Coût de fabrication très compétitif</td>
+            <td>• Sensibilité de la marche aux variations thermiques (hors thermo-compensation)</td>
           </tr>
           <tr>
-            <td>• Compact footprint (ultra-thin and space-saving calibers)</td>
-            <td>• Limited long-term service life of electronic components</td>
+            <td>• Encombrement réduit (calibres ultra-plats et compacts)</td>
+            <td>• Durée de vie limitée des composants électroniques sur le long terme</td>
           </tr>
           <tr>
-            <td>• Insensitive to mechanical shocks and direct magnetism</td>
-            <td>• Lack of heritage value and traditional mechanical nobility</td>
+            <td>• Insensible aux chocs mécaniques et au magnétisme direct</td>
+            <td>• Absence de valeur patrimoniale et de noblesse mécanique traditionnelle</td>
           </tr>
         </tbody>
       </table>
 
       <details class="image-popover">
-        <summary>📷 ORIGINAL HANDWRITTEN SHEET (01-53) — Hand Poising, Autoquartz Systems & Workshop Considerations</summary>
+        <summary>📷 FEUILLET MANUSCRIT ORIGINAL (01-53) — Équilibrage des Aiguilles, Systèmes Autoquartz & Considérations d'Atelier</summary>
         <div class="img-container">
-          <img src="../01-53 Horloge électronique-Montre a Quarz-Consideration.jpg" alt="Sheet 01-53 Considerations">
+          <img src="../01-53 Horloge électronique-Montre a Quarz-Consideration.jpg" alt="Fiche 01-53 Considérations">
         </div>
       </details>
 
     </div>
   </div>
 
-  <!-- ================= BOTTOM NAVIGATION & CONTACT ================= -->
-  <div style="margin-top: 40px; padding-top: 24px; border-top: 2px dashed #b0c4de; text-align: center;">
-    
-    <p style="font-family: 'Kalam', cursive, sans-serif; font-size: 15pt; color: #900c3f; font-weight: 700; margin-bottom: 20px;">
-      🏁 End of Module 03 : The foundations of the quartz watch are laid, yet the true exploration is only just beginning.
+  <!-- ================= NAVIGAZIONE INFERIORE E CONTATTO ================= -->
+  <section class="ste-closing-panel" aria-label="Conclusion du Module 03">
+    <p class="ste-closing-banner">
+      🏁 End of Module 03: The foundations of the quartz watch are laid, but the real exploration is just beginning.
     </p>
 
-    <!-- EXPERT SUPPORT BOX -->
-    <div style="background-color: #f4f7fa; border: 1px solid #c8d7e6; border-radius: 8px; padding: 20px; max-width: 650px; margin: 0 auto 28px auto; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
-      <p style="font-family: 'Inter', sans-serif; font-size: 11pt; color: #1b365d; margin: 0 0 8px 0; font-weight: 700;">
-        The horological universe is infinite... Let's continue the conversation!
+    <div class="ste-expert-card">
+      <p class="ste-expert-title">
+        The watchmaking universe is endless... Let's continue the discussion!
       </p>
-      <p style="font-family: 'Inter', sans-serif; font-size: 9.5pt; color: #5a6b7c; margin: 0 0 16px 0; line-height: 1.5;">
-        This manual brings together the core principles of electronic horology, though it would be impossible to sum up the entire richness of this field in just a few chapters. I encourage you to pursue your own research. If along your learning journey you have questions, doubts, or simply wish to share a discovery, my door remains wide open. Write to me at <strong>swisstime.expert@gmail.com</strong>.
+      <p class="ste-expert-text">
+        This manual brings together the fundamentals of electronic watchmaking, though it would be impossible to summarize the full richness of the field in a few chapters. I encourage you to pursue your own research. If along the way you have questions, doubts, or simply wish to share a discovery, my door remains open. Write to me at <strong>swisstime.expert@gmail.com</strong>.
       </p>
-      <a href="mailto:swisstime.expert@gmail.com" style="display: inline-block; background-color: #d9534f; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 9.5pt; font-weight: 600; transition: background-color 0.2s;">
+      <a href="mailto:swisstime.expert@gmail.com" style="display: inline-block; background-color: #d9534f; color: #ffffff; padding: 10px 22px; text-decoration: none; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 700;">
         ✉️ Contact the Expert
       </a>
     </div>
-    
-    <!-- NAVIGATION BUTTONS -->
-    <div class="btn-nav-row" style="justify-content: center; gap: 20px;">
-      <a href="index.html" class="btn-nav" style="background-color: #5a6b7c; color: white; padding: 12px 24px; font-size: 11pt;">📋 Return to Index</a>
-      <a href="_004-Complications.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Proceed to Module 04 : Complications ➔</a>
-    </div>
-    
-  </div>
-  
 
-  <!-- Collapsible floating menu with arrow at bottom-right -->
-  <nav class="ste-floating-nav" id="ste-floating-nav" aria-label="Floating Navigation">
-    <button type="button" class="ste-nav-toggle" id="ste-nav-toggle" aria-expanded="true" aria-label="Collapse or expand floating menu" title="Collapse / Expand menu">▶</button>
+    <div class="btn-nav-row" style="justify-content: center; gap: 18px;">
+      <a href="index.html" class="btn-nav" style="background-color: #334155; color: #f8fafc; border: 1px solid rgba(212,175,55,0.5); padding: 12px 24px; font-size: 10.5pt; border-radius: 8px; text-decoration: none; font-weight: 700;">📋 Back to Index</a>
+      <a href="_004-Complications.html" class="btn-nav" style="background-color: #1d4ed8; color: #ffffff; border: 1px solid #ffd43b; padding: 12px 24px; font-size: 10.5pt; border-radius: 8px; text-decoration: none; font-weight: 700;">Proceed to Module 04: Complications ➔</a>
+    </div>
+  </section>
+
+  <!-- Menu flottante a scomparsa con freccia in basso a destra -->
+  <nav class="ste-floating-nav" id="ste-floating-nav" aria-label="Navigation flottante">
+    <button type="button" class="ste-nav-toggle" id="ste-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Réduire / Afficher le menu">▶</button>
     <div class="ste-nav-panel" id="ste-nav-panel">
       <a href="index.html" class="ste-nav-btn home-btn">🏠 Home</a>
       <a href="#e1" class="ste-nav-btn">1. History</a>
@@ -503,7 +621,7 @@
 
   <footer>© 2026 Swiss Time Expert. All rights reserved.</footer>
   
-  <!-- PROTECTION SCRIPT -->
+  <!-- SCRIPT DE PROTECTION -->
   <script>
     document.addEventListener('contextmenu', event => event.preventDefault());
     document.onkeydown = function(e) {
@@ -538,6 +656,30 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      const KEY = 'ste_theme_mode';
+      const root = document.documentElement;
+      const btn = document.getElementById('ste-theme-toggle');
+      function applyTheme(mode) {
+        if (mode === 'light') {
+          root.setAttribute('data-theme', 'light');
+          if (btn) { btn.textContent = 'Dark'; btn.setAttribute('aria-label', 'Passer au thème sombre'); }
+        } else {
+          root.removeAttribute('data-theme');
+          if (btn) { btn.textContent = 'Light'; btn.setAttribute('aria-label', 'Passer au thème clair'); }
+        }
+      }
+      applyTheme(localStorage.getItem(KEY) || 'dark');
+      btn?.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        localStorage.setItem(KEY, next);
+        applyTheme(next);
+      });
     })();
   </script>
 

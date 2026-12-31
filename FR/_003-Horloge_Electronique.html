@@ -180,6 +180,128 @@
       margin: 2px 0;
     }
 
+
+    /* Thème Atelier Bleu + Or & Contraste Light Mode */
+    .ste-home-top-btn {
+      background: rgba(212, 175, 55, 0.18) !important;
+      border-color: #d4af37 !important;
+      color: #ffd43b !important;
+    }
+    .ste-theme-btn {
+      cursor: pointer;
+      background: #131c2e !important;
+      border-color: #d4af37 !important;
+      color: #ffd43b !important;
+    }
+    html[data-theme="light"] body {
+      background: #f4f7fb !important;
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] .header-card,
+    html[data-theme="light"] .notebook-container {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    }
+    html[data-theme="light"] .header-left-block h1,
+    html[data-theme="light"] .notebook-title-cell h2,
+    html[data-theme="light"] .handwritten-body h2,
+    html[data-theme="light"] .handwritten-body h3 {
+      color: #0f294a !important;
+    }
+    html[data-theme="light"] .header-left-block .subtitle,
+    html[data-theme="light"] .handwritten-body p,
+    html[data-theme="light"] .handwritten-body li {
+      color: #1e293b !important;
+    }
+    html[data-theme="light"] .lang-btn {
+      background: #0f294a !important;
+      color: #f8fafc !important;
+      border-color: #0f294a !important;
+    }
+    html[data-theme="light"] .lang-btn.active {
+      background: #d9534f !important;
+      border-color: #d9534f !important;
+      color: #ffffff !important;
+    }
+    html[data-theme="light"] .ste-home-top-btn,
+    html[data-theme="light"] .ste-theme-btn {
+      background: #fffbeb !important;
+      color: #854d0e !important;
+      border-color: #b8860b !important;
+    }
+    html[data-theme="light"] .table-custom th {
+      background: #0f294a !important;
+      color: #ffd43b !important;
+    }
+    html[data-theme="light"] .table-custom td {
+      background: #ffffff !important;
+      color: #0f172a !important;
+    }
+
+    /* Bloc conclusif élégant : fond bleu, bordure or, lisible en Dark & Light */
+    .ste-closing-panel {
+      max-width: 1100px;
+      margin: 40px auto 24px auto;
+      padding: 28px 24px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #0d1b33 0%, #13284a 100%);
+      border: 2px solid #d4af37;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 212, 59, 0.18);
+      text-align: center;
+      box-sizing: border-box;
+    }
+    .ste-closing-banner {
+      font-family: 'Kalam', cursive, sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffd43b;
+      margin: 0 0 20px 0;
+      letter-spacing: 0.01em;
+    }
+    .ste-expert-card {
+      background: rgba(9, 17, 32, 0.86);
+      border: 1px solid rgba(212, 175, 55, 0.75);
+      border-radius: 12px;
+      padding: 22px 24px;
+      max-width: 680px;
+      margin: 0 auto 24px auto;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+    .ste-expert-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffd43b;
+      margin: 0 0 10px 0;
+    }
+    .ste-expert-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      margin: 0 0 16px 0;
+      line-height: 1.6;
+    }
+    html[data-theme="light"] .ste-closing-panel {
+      background: linear-gradient(145deg, #102a4c 0%, #193b66 100%) !important;
+      border-color: #b8860b !important;
+      box-shadow: 0 10px 26px rgba(15, 42, 74, 0.18) !important;
+    }
+    html[data-theme="light"] .ste-closing-banner {
+      color: #ffe066 !important;
+    }
+    html[data-theme="light"] .ste-expert-card {
+      background: #ffffff !important;
+      border: 1.5px solid #b8860b !important;
+    }
+    html[data-theme="light"] .ste-expert-title {
+      color: #0f294a !important;
+    }
+    html[data-theme="light"] .ste-expert-text {
+      color: #1e293b !important;
+    }
+
   </style>
 </head>
 <body>
@@ -193,7 +315,8 @@
       <p class="subtitle">Cours d'expertise horlogère — Moteur, Pile & Thermo-Compensation</p>
       
       <div class="header-controls">
-        <a href="index.html" class="lang-btn" style="background: rgba(212,175,55,0.2); border-color: #d4af37; color: #ffd43b;">🏠 Accueil</a>
+        <a href="index.html" class="lang-btn ste-home-top-btn">🏠 Accueil</a>
+        <button type="button" id="ste-theme-toggle" class="lang-btn ste-theme-btn" aria-label="Basculer entre thème sombre et clair">Light</button>
         <div class="lang-switcher">
           <a href="#" class="lang-btn active">FR</a>
           <a href="../EN/_003-Horloge_Electronique.html" class="lang-btn">EN</a>
@@ -382,6 +505,10 @@
          <div style="flex: 1; text-align: center; background: #fff; padding: 15px; border: 1px solid #dcdcdc; border-radius: 8px;">
             <img src="../Quartz_Clock_Motor.jpg" alt="Bobine Lavet" style="width: 100%; max-width: 250px; height: auto; border-radius: 4px; object-fit: cover;">
             <p style="font-size: 13px; color: #555; margin: 10px 0 0 0;"><i>Stator et bobine en fil de cuivre pur</i></p>
+            <p style="font-size: 11px; color: #475569; margin: 8px 0 0 0; line-height: 1.45;">
+              Crédit : <strong>Sergej Medvedev</strong> (<em>Medvedev</em>) — <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer" style="color: #1a365d; font-weight: 700;">CC BY-SA 3.0</a> via <a href="https://commons.wikimedia.org/wiki/File:Quartz_Clock_Motor.jpg" target="_blank" rel="noopener noreferrer" style="color: #1a365d; font-weight: 700;">Wikimedia Commons</a> (<em>Lavet type stepping motor of a quartz clock</em>).<br>
+              <span style="color: #64748b;">Disclaimer : Illustration à but strictement pédagogique ; usage non commercial, sans affiliation avec les fabricants cités.</span>
+            </p>
          </div>
       </div>
 
@@ -454,33 +581,28 @@
   </div>
 
   <!-- ================= NAVIGAZIONE INFERIORE E CONTATTO ================= -->
-  <div style="margin-top: 40px; padding-top: 24px; border-top: 2px dashed #b0c4de; text-align: center;">
-    
-    <p style="font-family: 'Kalam', cursive, sans-serif; font-size: 15pt; color: #900c3f; font-weight: 700; margin-bottom: 20px;">
+  <section class="ste-closing-panel" aria-label="Conclusion du Module 03">
+    <p class="ste-closing-banner">
       🏁 Fin du Module 03 : Les fondations de la montre à quartz sont posées, mais la véritable exploration ne fait que commencer.
     </p>
 
-    <!-- BOX SUPPORTO ESPERTO -->
-    <div style="background-color: #f4f7fa; border: 1px solid #c8d7e6; border-radius: 8px; padding: 20px; max-width: 650px; margin: 0 auto 28px auto; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
-      <p style="font-family: 'Inter', sans-serif; font-size: 11pt; color: #1b365d; margin: 0 0 8px 0; font-weight: 700;">
+    <div class="ste-expert-card">
+      <p class="ste-expert-title">
         L'univers horloger est infini... Poursuivons la discussion !
       </p>
-      <p style="font-family: 'Inter', sans-serif; font-size: 9.5pt; color: #5a6b7c; margin: 0 0 16px 0; line-height: 1.5;">
+      <p class="ste-expert-text">
         Ce manuel rassemble les principes fondamentaux de l'horlogerie électronique, mais il serait impossible de résumer toute la richesse de ce domaine en quelques chapitres. Je vous encourage à poursuivre vos propres recherches. Si au fil de votre apprentissage vous avez des questions, des doutes, ou si vous souhaitez simplement partager une découverte, ma porte reste grande ouverte. Écrivez-moi à l'adresse <strong>swisstime.expert@gmail.com</strong>.
       </p>
-      <a href="mailto:swisstime.expert@gmail.com" style="display: inline-block; background-color: #d9534f; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 9.5pt; font-weight: 600; transition: background-color 0.2s;">
+      <a href="mailto:swisstime.expert@gmail.com" style="display: inline-block; background-color: #d9534f; color: #ffffff; padding: 10px 22px; text-decoration: none; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 700;">
         ✉️ Contacter l'Expert
       </a>
     </div>
-    
-    <!-- BOTTONI DI NAVIGAZIONE -->
-    <div class="btn-nav-row" style="justify-content: center; gap: 20px;">
-      <a href="index.html" class="btn-nav" style="background-color: #5a6b7c; color: white; padding: 12px 24px; font-size: 11pt;">📋 Retour à l'Index</a>
-      <a href="_004-Complications.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Passer au Module 04 : Les Complications ➔</a>
+
+    <div class="btn-nav-row" style="justify-content: center; gap: 18px;">
+      <a href="index.html" class="btn-nav" style="background-color: #334155; color: #f8fafc; border: 1px solid rgba(212,175,55,0.5); padding: 12px 24px; font-size: 10.5pt; border-radius: 8px; text-decoration: none; font-weight: 700;">📋 Retour à l'Index</a>
+      <a href="_004-Complications.html" class="btn-nav" style="background-color: #1d4ed8; color: #ffffff; border: 1px solid #ffd43b; padding: 12px 24px; font-size: 10.5pt; border-radius: 8px; text-decoration: none; font-weight: 700;">Passer au Module 04 : Les Complications ➔</a>
     </div>
-    
-  </div>
-  
+  </section>
 
   <!-- Menu flottante a scomparsa con freccia in basso a destra -->
   <nav class="ste-floating-nav" id="ste-floating-nav" aria-label="Navigation flottante">
@@ -534,6 +656,30 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      const KEY = 'ste_theme_mode';
+      const root = document.documentElement;
+      const btn = document.getElementById('ste-theme-toggle');
+      function applyTheme(mode) {
+        if (mode === 'light') {
+          root.setAttribute('data-theme', 'light');
+          if (btn) { btn.textContent = 'Dark'; btn.setAttribute('aria-label', 'Passer au thème sombre'); }
+        } else {
+          root.removeAttribute('data-theme');
+          if (btn) { btn.textContent = 'Light'; btn.setAttribute('aria-label', 'Passer au thème clair'); }
+        }
+      }
+      applyTheme(localStorage.getItem(KEY) || 'dark');
+      btn?.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        localStorage.setItem(KEY, next);
+        applyTheme(next);
+      });
     })();
   </script>
 
