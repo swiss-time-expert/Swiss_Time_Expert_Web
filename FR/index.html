@@ -58,22 +58,85 @@
 
     /* Top Hero / Header */
     .top-banner {
+      position: relative;
       background: linear-gradient(180deg, rgba(25, 35, 58, 0.78) 0%, rgba(16, 22, 37, 0.96) 100%);
       border: 1px solid var(--border-subtle);
       border-top: 2px solid var(--gold);
       border-radius: 12px;
-      padding: 20px 18px 24px;
+      padding: 20px 18px 26px;
       margin-bottom: 32px;
       display: flex;
       flex-direction: column;
       gap: 18px;
+      overflow: hidden;
     }
 
     .banner-top-row {
       display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      width: 100%;
+    }
+
+    .banner-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .banner-left-col {
+      display: flex;
       flex-direction: column;
       align-items: flex-start;
       gap: 14px;
+      min-width: 0;
+    }
+
+    .banner-right-col {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-width: 0;
+    }
+
+    /* Alone blu e oro dietro l'immagine a raggi X */
+    .banner-xray-glow {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 12px;
+    }
+
+    .banner-xray-glow::before {
+      content: "";
+      position: absolute;
+      inset: 6%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 42% 45%, rgba(201, 162, 75, 0.22) 0%, rgba(201, 162, 75, 0.0) 58%),
+        radial-gradient(circle at 58% 55%, rgba(56, 108, 198, 0.28) 0%, rgba(16, 22, 37, 0) 68%);
+      filter: blur(22px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Immagine leggera senza riquadro, bordi sfumati radialmente */
+    .banner-xray-img {
+      position: relative;
+      z-index: 1;
+      width: auto;
+      max-width: 100%;
+      max-height: 260px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      -webkit-mask-image: radial-gradient(ellipse 78% 78% at center, #000 58%, transparent 100%);
+      mask-image: radial-gradient(ellipse 78% 78% at center, #000 58%, transparent 100%);
     }
 
     /* Logo senza riquadro avorio, leggermente ingrandito */
@@ -297,7 +360,7 @@
     /* Anteprime 3D: modello intero, centrato, object-fit: contain + margine interno 24px sullo stesso fondo scuro della card */
     .card-img-wrap.is-3d {
       background: inherit;
-      padding: 24px;
+      padding: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -385,13 +448,21 @@
         padding: 32px 24px 64px;
       }
       .top-banner {
-        padding: 32px 36px 36px;
-        gap: 24px;
+        padding: 24px 36px 38px;
+        gap: 10px;
       }
       .banner-top-row {
-        flex-direction: row;
+        justify-content: flex-end;
+        margin-bottom: 6px;
+      }
+      .banner-hero-grid {
+        grid-template-columns: 55% 45%;
+        gap: 28px;
         align-items: center;
-        justify-content: space-between;
+      }
+      .banner-xray-img {
+        max-height: 360px;
+        width: 100%;
       }
       .banner-brand-box img {
         height: 60px;
@@ -417,26 +488,35 @@
 
     <header class="top-banner">
       <div class="banner-top-row">
-        <div class="banner-brand-box">
-          <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
-        </div>
         <nav class="lang-bar" aria-label="Sélection de la langue">
           <a href="../FR/index.html" class="lang-btn active">FR</a>
           <a href="../EN/index.html" class="lang-btn">EN</a>
           <a href="../DE/index.html" class="lang-btn">DE</a>
         </nav>
       </div>
-      <div class="banner-title-block">
-        <span class="banner-badge">Haute Horlogerie — Brevet Fédéral</span>
-        <h1>Comprendre la haute horlogerie</h1>
-        <p class="banner-lead">Une approche structurée des calibres mécaniques, des complications et des laboratoires 3D pour relier théorie d'atelier et précision chronométrique.</p>
-        <div class="cta-row">
-          <a href="_001A-Mouvement_Manuel.html" class="btn-primary-gold">
-            <span>Commencer le parcours</span>
-            <svg class="icon-line" style="stroke: #101625; width: 16px; height: 16px;" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </a>
+      <div class="banner-hero-grid">
+        <div class="banner-left-col">
+          <div class="banner-brand-box">
+            <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
+          </div>
+          <div class="banner-title-block">
+            <span class="banner-badge">Haute Horlogerie — Brevet Fédéral</span>
+            <h1>Comprendre la haute horlogerie</h1>
+            <p class="banner-lead">Une approche structurée des calibres mécaniques, des complications et des laboratoires 3D pour relier théorie d'atelier et précision chronométrique.</p>
+            <div class="cta-row">
+              <a href="_001A-Mouvement_Manuel.html" class="btn-primary-gold">
+                <span>Commencer le parcours</span>
+                <svg class="icon-line" style="stroke: #101625; width: 16px; height: 16px;" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="banner-right-col">
+          <div class="banner-xray-glow">
+            <img src="../Xray2.jpg" alt="Mouvement animé ETA 6498-1 en vue rayons X" class="banner-xray-img">
+          </div>
         </div>
       </div>
     </header>
