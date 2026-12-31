@@ -20,7 +20,7 @@
       --gold: #C9A24B;
       --gold-soft: rgba(201, 162, 75, 0.14);
       --ivory: #F2EEE3;
-      --ivory-muted: rgba(242, 238, 227, 0.74);
+      --ivory-muted: rgba(242, 238, 227, 0.78);
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -30,6 +30,8 @@
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
+      max-width: 100%;
       background: var(--bg-night);
       color: var(--ivory);
       font-family: var(--font-sans);
@@ -39,12 +41,19 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    h1, h2, h3 {
+      font-variant-numeric: lining-nums;
+      -webkit-font-feature-settings: "lnum" 1;
+      font-feature-settings: "lnum" 1;
+    }
+
     /* Mobile-first container (390px baseline) */
     .page-container {
       width: 100%;
       max-width: 1140px;
       margin: 0 auto;
       padding: 20px 16px 48px;
+      overflow-x: hidden;
     }
 
     /* Top Hero / Header */
@@ -67,23 +76,27 @@
       gap: 14px;
     }
 
+    /* Logo senza riquadro avorio, leggermente ingrandito */
     .banner-brand-box {
-      background: var(--ivory);
-      padding: 8px 14px;
-      border-radius: 8px;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
+      max-width: 100%;
     }
 
     .banner-brand-box img {
-      height: 36px;
+      height: 52px;
+      max-width: 100%;
       width: auto;
       display: block;
     }
 
     .lang-bar {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
       align-items: center;
     }
@@ -117,6 +130,7 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 10px;
+      min-width: 0;
     }
 
     .banner-badge {
@@ -135,6 +149,7 @@
       line-height: 1.08;
       letter-spacing: -0.01em;
       color: var(--ivory);
+      overflow-wrap: break-word;
     }
 
     .banner-lead {
@@ -199,6 +214,11 @@
       color: var(--ivory-muted);
     }
 
+    /* Nasconde la scritta "Cliquez sur une carte pour ouvrir l'outil" */
+    .section-hint-hidden {
+      display: none !important;
+    }
+
     .icon-line {
       width: 20px;
       height: 20px;
@@ -210,13 +230,14 @@
       stroke-linejoin: round;
     }
 
-    /* Equal-height Cards Grids (Mobile 1 col) */
+    /* Equal-height Cards Grids (Mobile 1 col at 390px, no horizontal scroll) */
     .featured-3d-grid,
     .chapters-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 16px;
       margin-bottom: 28px;
+      width: 100%;
     }
 
     .card-link-box,
@@ -224,6 +245,8 @@
       display: flex;
       flex-direction: column;
       height: 100%;
+      min-width: 0;
+      width: 100%;
       text-decoration: none;
       color: var(--ivory);
       background: var(--surface);
@@ -240,28 +263,17 @@
       transform: translateY(-2px);
     }
 
-    .card-img-wrap,
-    .chapter-thumb {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      width: 100%;
-      background: #0b101b;
-      overflow: hidden;
-      border-bottom: 1px solid rgba(201, 162, 75, 0.16);
-    }
-
-    .card-img-wrap img,
-    .chapter-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    /* Spazio riservato sopra l'immagine per l'etichetta (non copre mai il modello 3D) */
+    .card-pill-bar {
+      padding: 12px 16px 0;
+      background: inherit;
+      display: flex;
+      align-items: center;
+      min-height: 36px;
     }
 
     .card-pill {
-      position: absolute;
-      top: 10px;
-      left: 10px;
+      display: inline-block;
       background: rgba(16, 22, 37, 0.9);
       color: var(--gold);
       border: 1px solid rgba(201, 162, 75, 0.55);
@@ -273,31 +285,76 @@
       border-radius: 5px;
     }
 
+    .card-img-wrap,
+    .chapter-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(201, 162, 75, 0.16);
+    }
+
+    /* Anteprime 3D: modello intero, centrato, object-fit: contain + margine interno 24px sullo stesso fondo scuro della card */
+    .card-img-wrap.is-3d {
+      background: inherit;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-img-wrap.is-3d img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+    }
+
+    /* Foto: mantieni object-fit: cover */
+    .card-img-wrap.is-photo,
+    .chapter-thumb {
+      background: #0b101b;
+    }
+
+    .card-img-wrap.is-photo img,
+    .chapter-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
     .card-content-3d,
     .chapter-body {
       padding: 16px 18px 18px;
       display: flex;
       flex-direction: column;
       flex: 1 1 auto;
-      gap: 6px;
+      gap: 8px;
+      min-width: 0;
     }
 
     .card-content-3d h3,
     .chapter-body h3 {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 600;
       line-height: 1.2;
       color: var(--ivory);
+      overflow-wrap: break-word;
     }
 
+    /* Testo card leggermente aumentato (minimo 15px) */
     .card-content-3d p,
     .chapter-body p {
       margin: 0;
-      font-size: 0.88rem;
+      font-size: 15px;
       color: var(--ivory-muted);
-      line-height: 1.52;
+      line-height: 1.55;
+      overflow-wrap: break-word;
     }
 
     .card-meta-foot {
@@ -336,6 +393,9 @@
         align-items: center;
         justify-content: space-between;
       }
+      .banner-brand-box img {
+        height: 60px;
+      }
       .banner-title-block h1 {
         font-size: 3rem;
       }
@@ -344,10 +404,7 @@
         align-items: baseline;
         justify-content: space-between;
       }
-      .featured-3d-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
-      }
+      .featured-3d-grid,
       .chapters-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 20px;
@@ -392,14 +449,16 @@
         </svg>
         Laboratoires 3D
       </h2>
-      <span>Cliquez sur une carte pour ouvrir l'outil</span>
+      <span class="section-hint-hidden">Cliquez sur une carte pour ouvrir l'outil</span>
     </div>
 
     <section class="featured-3d-grid">
       <a href="_001A-Mouvement_Manuel.html#canvas-container-train" class="card-link-box">
-        <div class="card-img-wrap">
-          <img src="../train3d.png" alt="Le train du temps en 3D">
+        <div class="card-pill-bar">
           <span class="card-pill">Train du Temps</span>
+        </div>
+        <div class="card-img-wrap is-3d">
+          <img src="../train3d.png" alt="Le train du temps en 3D">
         </div>
         <div class="card-content-3d">
           <h3>Le Train du Temps</h3>
@@ -409,9 +468,11 @@
       </a>
 
       <a href="explose-eta6498.html" class="card-link-box">
-        <div class="card-img-wrap">
-          <img src="../vueeclatee.png" alt="Vue éclatée 3D du mouvement">
+        <div class="card-pill-bar">
           <span class="card-pill">Vue Éclatée 3D</span>
+        </div>
+        <div class="card-img-wrap is-3d">
+          <img src="../vueeclatee.png" alt="Vue éclatée 3D du mouvement">
         </div>
         <div class="card-content-3d">
           <h3>Vue Éclatée 3D du Mouvement</h3>
@@ -421,9 +482,11 @@
       </a>
 
       <a href="atlas/atlas-cornice-eta6498.html" class="card-link-box">
-        <div class="card-img-wrap">
-          <img src="../Xray2.jpg" alt="Mouvement animé ETA 6498-1 et vue rayons X">
+        <div class="card-pill-bar">
           <span class="card-pill">Cinématique &amp; Rayons X</span>
+        </div>
+        <div class="card-img-wrap is-3d">
+          <img src="../Xray2.jpg" alt="Mouvement animé ETA 6498-1 et vue rayons X">
         </div>
         <div class="card-content-3d">
           <h3>Mouvement Animé ETA 6498-1</h3>
@@ -433,9 +496,11 @@
       </a>
 
       <a href="assemblage-eta6498.html" class="card-link-box">
-        <div class="card-img-wrap">
-          <img src="../atelierassemblage.png" alt="Atelier et quiz de montage ETA 6498-1">
+        <div class="card-pill-bar">
           <span class="card-pill">Atelier &amp; Quiz ETA</span>
+        </div>
+        <div class="card-img-wrap is-3d">
+          <img src="../atelierassemblage.png" alt="Atelier et quiz de montage ETA 6498-1">
         </div>
         <div class="card-content-3d">
           <h3>Montage Interactif ETA 6498-1</h3>
@@ -445,9 +510,11 @@
       </a>
 
       <a href="_008-Histoire_Mesure_Temps.html#tourbillon-wrapper" class="card-link-box">
-        <div class="card-img-wrap">
-          <img src="../tourbillon3d.png" alt="Tourbillon 3D">
+        <div class="card-pill-bar">
           <span class="card-pill">Tourbillon 3D</span>
+        </div>
+        <div class="card-img-wrap is-3d">
+          <img src="../tourbillon3d.png" alt="Tourbillon 3D">
         </div>
         <div class="card-content-3d">
           <h3>Tourbillon 3D</h3>
@@ -457,9 +524,11 @@
       </a>
     
       <a href="_004E-Complications.html" class="card-link-box">
-        <div class="card-img-wrap">
-          <img src="../solotempo.jpeg" alt="Explorateur des complications">
+        <div class="card-pill-bar">
           <span class="card-pill">Explorateur</span>
+        </div>
+        <div class="card-img-wrap is-photo">
+          <img src="../solotempo.jpeg" alt="Explorateur des complications">
         </div>
         <div class="card-content-3d">
           <h3>Quelle complication vous correspond ?</h3>
