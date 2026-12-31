@@ -17,31 +17,6 @@
   </script>
 
   <style>
-    /* Popup Coming Soon per il tasto Play */
-    #ste-coming-soon-toast {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0.95);
-      background: rgba(15, 23, 42, 0.96);
-      color: #ffd43b;
-      border: 1.5px solid #d4af37;
-      border-radius: 12px;
-      padding: 14px 24px;
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      z-index: 9999;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    #ste-coming-soon-toast.show {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
-    }
-
     /* Solo su mobile: interfaccia essenziale con titolo Calibre ETA 6498-1, Rayons X e Home in alto,
        Remontage e Mise à l'heure in basso; nascosti Play, catalogo a sinistra e pop-up/etichette pezzi */
     html.ste-atlas-mobile,
@@ -62,7 +37,6 @@
     html.ste-atlas-mobile .atlas-drawer,
     html.ste-atlas-mobile .drawer-toggle-tab,
     html.ste-atlas-mobile .status-hud-stack,
-    html.ste-atlas-mobile #btn-play-pause,
     html.ste-atlas-mobile #btn-toggle-drawer,
     html.ste-atlas-mobile #btn-show-all,
     html.ste-atlas-mobile .atlas-brand img,
@@ -211,7 +185,7 @@
       <img src="../../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert">
       <div>
         <div class="atlas-title">Atlas Expo 3D — Calibre ETA 6498-1 (81 Composants)</div>
-        <div class="atlas-subtitle">Tige à 12 h · Rayons X platines · Lubrification Moebius · Éclaté séquentiel &amp; Cinématique</div>
+        <div class="atlas-subtitle">Calibre savonnette (couronne à 3 h, petite seconde à 6 h) · Rayons X platines · Lubrification Moebius · Éclaté séquentiel &amp; Cinématique</div>
       </div>
     </a>
     <div class="atlas-top-actions">
@@ -249,7 +223,7 @@
     <div class="ctl-card">
       <div class="ctl-badge">MODÈLE CAO INTERACTIF · 81 PIÈCES</div>
       <h2>Atlas Expo 3D — Calibre ETA 6498-1</h2>
-      <p>Le moteur 3D se charge uniquement à la demande pour préserver la fluidité de votre ordinateur.</p>
+      <p>Le moteur 3D se charge uniquement à la demande pour préserver la fluidité de votre ordinateur.<br><small>Vue pivotée de 90° pour la lisibilité : sur le calibre 6498 (savonnette), la couronne est à 3 h et la petite seconde à 6 h.</small></p>
       <button type="button" class="ctl-start-btn" id="btn-start-3d">▶ Charger la vue 3D interactive</button>
     </div>
   </div>
@@ -290,7 +264,6 @@
   <!-- YOUTUBE-STYLE COMPACT BOTTOM PLAYER BAR -->
   <div class="yt-player-bar" id="yt-player-bar">
     <div class="yt-group">
-      <button type="button" class="yt-btn yt-icon-btn" id="btn-play-pause" title="Marche / Pause (Échappement & Spiral respirant)">▶</button>
       <button type="button" class="yt-btn desktop-only" id="btn-wind-toggle" title="Position 0 : Remontage manuel (armage ressort + flexion cliquet)">🔑 Remontage</button>
       <button type="button" class="yt-btn desktop-only" id="btn-set-toggle" title="Position 1 : Mise à l’heure (traction tige/tirette + minuterie)">🕒 Mise à l’heure</button>
 
@@ -325,28 +298,12 @@
 
 <script type="module" src="./4-moteur-principal-eta6498.js"></script>
 
-<div id="ste-coming-soon-toast" role="status" aria-live="polite">Coming soon</div>
 <script>
   (function () {
     const isMob = document.documentElement.classList.contains('ste-atlas-mobile') ||
       (window.innerWidth <= 900) ||
       (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
       /Android|iPhone|iPod|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent || '');
-
-    // 1. Pop-up "Coming soon" sul tasto Play senza avviare la riproduzione
-    const playBtn = document.getElementById('btn-play-pause');
-    const toast = document.getElementById('ste-coming-soon-toast');
-    let toastTimer = null;
-    if (playBtn && toast) {
-      playBtn.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        e.stopImmediatePropagation();
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove('show'), 1400);
-      }, true);
-    }
 
     // 2. Su mobile: titolo "Calibre ETA 6498-1", Home compatta con icona casetta,
     //    e nessun nome/scheda componente al tocco
