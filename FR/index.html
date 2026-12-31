@@ -7,278 +7,351 @@
   <meta name="description" content="Portail francophone Swiss Time Expert : laboratoires 3D interactifs et modules d'expertise horlogère.">
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="shortcut icon" type="image/png" href="../favicon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --bg-night: #101625;
+      --surface: #151d30;
+      --surface-elevated: #19233a;
+      --border-subtle: rgba(201, 162, 75, 0.24);
+      --border-gold: #C9A24B;
+      --gold: #C9A24B;
+      --gold-soft: rgba(201, 162, 75, 0.14);
+      --ivory: #F2EEE3;
+      --ivory-muted: rgba(242, 238, 227, 0.74);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
     html, body {
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: #0d131f;
-      color: #f8fafc;
-      line-height: 1.5;
+      background: var(--bg-night);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
+    /* Mobile-first container (390px baseline) */
     .page-container {
-      max-width: 1120px;
+      width: 100%;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 16px 14px 42px 14px;
+      padding: 20px 16px 48px;
     }
 
+    /* Top Hero / Header */
     .top-banner {
-      background: #131c2e;
-      border: 1px solid #263652;
-      border-top: 3px solid #d4af37;
+      background: linear-gradient(180deg, rgba(25, 35, 58, 0.78) 0%, rgba(16, 22, 37, 0.96) 100%);
+      border: 1px solid var(--border-subtle);
+      border-top: 2px solid var(--gold);
       border-radius: 12px;
-      padding: 20px 22px;
-      margin-bottom: 24px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      padding: 20px 18px 24px;
+      margin-bottom: 32px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
+
     .banner-top-row {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
     }
+
     .banner-brand-box {
-      background: #ffffff;
-      padding: 10px 16px;
-      border-radius: 10px;
+      background: var(--ivory);
+      padding: 8px 14px;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      max-width: 100%;
     }
+
     .banner-brand-box img {
-      max-height: 54px;
-      max-width: 240px;
+      height: 36px;
       width: auto;
-      height: auto;
       display: block;
     }
+
     .lang-bar {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
     }
+
     .lang-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: #f8fafc;
       text-decoration: none;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      transition: all 0.18s ease;
+      color: var(--ivory-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
     }
+
     .lang-btn:hover {
-      background: rgba(212, 175, 55, 0.2);
-      border-color: #d4af37;
+      color: var(--ivory);
+      border-color: var(--gold);
     }
+
     .lang-btn.active {
-      background: #d4af37;
-      color: #0d131f;
-      border-color: #ffd43b;
+      color: var(--bg-night);
+      background: var(--gold);
+      border-color: var(--gold);
     }
+
     .banner-title-block {
-      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
     }
+
     .banner-badge {
-      display: inline-block;
-      background: rgba(212, 175, 55, 0.15);
-      color: #ffd43b;
-      border: 1px solid rgba(212, 175, 55, 0.45);
       font-size: 0.72rem;
-      font-weight: 800;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
     }
+
     .banner-title-block h1 {
       margin: 0;
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: #ffffff;
-      word-break: normal;
-      overflow-wrap: normal;
+      font-family: var(--font-serif);
+      font-size: 2.15rem;
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--ivory);
     }
 
-    .section-title {
-      margin: 24px 0 14px 0;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #24344d;
+    .banner-lead {
+      margin: 0;
+      max-width: 60ch;
+      font-size: 0.96rem;
+      color: var(--ivory-muted);
+    }
+
+    .cta-row {
+      margin-top: 6px;
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
+      gap: 12px;
     }
+
+    .btn-primary-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      background: var(--gold);
+      color: var(--bg-night);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--gold);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary-gold:hover {
+      background: #d8b563;
+      transform: translateY(-1px);
+    }
+
+    /* Section Headings */
+    .section-title {
+      margin: 34px 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
     .section-title h2 {
       margin: 0;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #f8fafc;
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ivory);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
+
     .section-title span {
       font-size: 0.84rem;
-      color: #94a3b8;
+      color: var(--ivory-muted);
     }
 
-    .featured-3d-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-bottom: 30px;
-    }
-    .card-link-box {
-      display: flex;
-      flex-direction: column;
-      text-decoration: none;
-      color: inherit;
-      background: #141e30;
-      border: 1px solid #263652;
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-    }
-    .card-link-box:hover {
-      transform: translateY(-3px);
-      border-color: #d4af37;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42);
-    }
-    .card-img-wrap {
-      position: relative;
-      height: 158px;
-      background: #0b111c;
-      overflow: hidden;
-    }
-    .card-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .card-pill {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(13, 19, 31, 0.9);
-      color: #ffd43b;
-      border: 1px solid rgba(212, 175, 55, 0.55);
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .card-content-3d {
-      padding: 15px 16px 17px 16px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .card-content-3d h3 {
-      margin: 0 0 6px 0;
-      font-size: 1rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .card-content-3d p {
-      margin: 0;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      line-height: 1.48;
+    .icon-line {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
+    /* Equal-height Cards Grids (Mobile 1 col) */
+    .featured-3d-grid,
     .chapters-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: 1fr;
       gap: 16px;
       margin-bottom: 28px;
     }
+
+    .card-link-box,
     .chapter-card {
       display: flex;
       flex-direction: column;
+      height: 100%;
       text-decoration: none;
-      background: #f8f5ee;
-      color: #1a2639;
-      border: 1px solid #dfd7c5;
+      color: var(--ivory);
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
       border-radius: 10px;
       overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
     }
+
+    .card-link-box:hover,
     .chapter-card:hover {
+      border-color: var(--gold);
+      background: var(--surface-elevated);
       transform: translateY(-2px);
-      border-color: #b8860b;
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.32);
     }
+
+    .card-img-wrap,
     .chapter-thumb {
-      height: 140px;
-      background: #131c2e;
+      position: relative;
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      background: #0b101b;
       overflow: hidden;
+      border-bottom: 1px solid rgba(201, 162, 75, 0.16);
     }
+
+    .card-img-wrap img,
     .chapter-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
+
+    .card-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(16, 22, 37, 0.9);
+      color: var(--gold);
+      border: 1px solid rgba(201, 162, 75, 0.55);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 5px;
+    }
+
+    .card-content-3d,
     .chapter-body {
-      padding: 14px 16px;
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      gap: 6px;
     }
+
+    .card-content-3d h3,
     .chapter-body h3 {
-      margin: 0 0 5px 0;
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: #132238;
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ivory);
     }
+
+    .card-content-3d p,
     .chapter-body p {
       margin: 0;
-      font-size: 0.83rem;
-      color: #3f4e63;
-      line-height: 1.45;
+      font-size: 0.88rem;
+      color: var(--ivory-muted);
+      line-height: 1.52;
+    }
+
+    .card-meta-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
     }
 
     footer {
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid #1e2d44;
-      color: #94a3b8;
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--ivory-muted);
       font-size: 0.82rem;
       text-align: center;
     }
 
-    
-
-      .explorer-cta-img {
-        order: -1;
-        height: 220px;
+    /* Desktop enhancements */
+    @media (min-width: 768px) {
+      .page-container {
+        padding: 32px 24px 64px;
       }
-      .explorer-cta-body {
-        padding: 20px 18px;
+      .top-banner {
+        padding: 32px 36px 36px;
+        gap: 24px;
       }
-      .explorer-cta-body h2 {
-        font-size: 1.3rem;
+      .banner-top-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
       }
-    }
-
-    @media (max-width: 600px) {
-      .top-banner { padding: 16px 14px; }
-      .banner-title-block h1 { font-size: 1.25rem; }
-      .featured-3d-grid, .chapters-grid { grid-template-columns: 1fr; }
+      .banner-title-block h1 {
+        font-size: 3rem;
+      }
+      .section-title {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      .featured-3d-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .chapters-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
     }
   </style>
 </head>
@@ -298,12 +371,27 @@
       </div>
       <div class="banner-title-block">
         <span class="banner-badge">Haute Horlogerie — Brevet Fédéral</span>
-        <h1>Swiss Time Expert — Table des Matières</h1>
+        <h1>Comprendre la haute horlogerie</h1>
+        <p class="banner-lead">Une approche structurée des calibres mécaniques, des complications et des laboratoires 3D pour relier théorie d'atelier et précision chronométrique.</p>
+        <div class="cta-row">
+          <a href="_001A-Mouvement_Manuel.html" class="btn-primary-gold">
+            <span>Commencer le parcours</span>
+            <svg class="icon-line" style="stroke: #101625; width: 16px; height: 16px;" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
       </div>
     </header>
 
     <div class="section-title">
-      <h2>Laboratoires 3D Actifs</h2>
+      <h2>
+        <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.8 20.2 7.5v9L12 21.2 3.8 16.5v-9L12 2.8Z" />
+          <path d="M12 12l8.2-4.5M12 12v9.2M12 12 3.8 7.5" />
+        </svg>
+        Laboratoires 3D
+      </h2>
       <span>Cliquez sur une carte pour ouvrir l'outil</span>
     </div>
 
@@ -316,6 +404,7 @@
         <div class="card-content-3d">
           <h3>Le Train du Temps</h3>
           <p>Transmission du couple et rapports d'engrenage du barillet jusqu'à l'organe régulateur.</p>
+          <span class="card-meta-foot">Ouvrir le laboratoire →</span>
         </div>
       </a>
 
@@ -327,6 +416,7 @@
         <div class="card-content-3d">
           <h3>Vue Éclatée 3D du Mouvement</h3>
           <p>Exploration tridimensionnelle des composants, ponts, rubis et axes du calibre.</p>
+          <span class="card-meta-foot">Ouvrir le laboratoire →</span>
         </div>
       </a>
 
@@ -338,6 +428,7 @@
         <div class="card-content-3d">
           <h3>Mouvement Animé ETA 6498-1</h3>
           <p>Marche interactive au ralenti, échappement TIC/TAC, remontage, mise à l'heure et vue rayons X.</p>
+          <span class="card-meta-foot">Ouvrir le laboratoire →</span>
         </div>
       </a>
 
@@ -349,6 +440,7 @@
         <div class="card-content-3d">
           <h3>Montage Interactif ETA 6498-1</h3>
           <p>Sélectionnez les pièces dans l'ordre d'assemblage et testez votre précision horlogère.</p>
+          <span class="card-meta-foot">Ouvrir le laboratoire →</span>
         </div>
       </a>
 
@@ -360,6 +452,7 @@
         <div class="card-content-3d">
           <h3>Tourbillon 3D</h3>
           <p>Cage tournante, échappement et balancier-spiral en vue interactive et éclatée.</p>
+          <span class="card-meta-foot">Ouvrir le laboratoire →</span>
         </div>
       </a>
     
@@ -371,12 +464,19 @@
         <div class="card-content-3d">
           <h3>Quelle complication vous correspond ?</h3>
           <p>Comparez 21 complications dans la même boîte et ouvrez le cours.</p>
+          <span class="card-meta-foot">Ouvrir l'explorateur →</span>
         </div>
       </a>
     </section>
 
     <div class="section-title">
-      <h2>Modules du Cours d'Expertise</h2>
+      <h2>
+        <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="7.5" />
+          <path d="M12 7.5V12l3.2 2" />
+        </svg>
+        Modules
+      </h2>
       <span>Modules thématiques</span>
     </div>
 
@@ -388,6 +488,7 @@
         <div class="chapter-body">
           <h3>Mouvement à Remontage Manuel</h3>
           <p>Énergie, transmission, échappement, régulation et mécanisme de mise à l'heure.</p>
+          <span class="card-meta-foot">Lire le module →</span>
         </div>
       </a>
 
@@ -398,6 +499,7 @@
         <div class="chapter-body">
           <h3>La Montre Automatique</h3>
           <p>Masses oscillantes, inverseurs, cliquets et systèmes de remontage automatique.</p>
+          <span class="card-meta-foot">Lire le module →</span>
         </div>
       </a>
 
@@ -408,6 +510,7 @@
         <div class="chapter-body">
           <h3>Horloge Électronique &amp; Quartz</h3>
           <p>Quartz, division de fréquence, moteurs pas à pas et compensation thermique.</p>
+          <span class="card-meta-foot">Lire le module →</span>
         </div>
       </a>
 
@@ -418,6 +521,7 @@
         <div class="chapter-body">
           <h3>Complications</h3>
           <p>Quantièmes, chronographe, phases de lune et sonneries.</p>
+          <span class="card-meta-foot">Lire le module →</span>
         </div>
       </a>
 
@@ -428,6 +532,7 @@
         <div class="chapter-body">
           <h3>Familles de Matières</h3>
           <p>Aciers, alliages de cuivre, métaux précieux, silicium et céramiques.</p>
+          <span class="card-meta-foot">Lire le module →</span>
         </div>
       </a>
 
@@ -438,6 +543,7 @@
         <div class="chapter-body">
           <h3>Usinage, Finitions &amp; Décorations</h3>
           <p>Anglage, poli noir, trovalisation, roulage, traitements et micro-usinage.</p>
+          <span class="card-meta-foot">Lire le module →</span>
         </div>
       </a>
 
@@ -448,6 +554,7 @@
         <div class="chapter-body">
           <h3>Histoire de la Mesure du Temps</h3>
           <p>Évolution de la chronométrie et garde-temps historiques.</p>
+          <span class="card-meta-foot">Lire le module →</span>
         </div>
       </a>
     </section>
