@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert - 5. Les Familles de Matières</title>
+  <title>Swiss Time Expert - Les Familles de Matières</title>
 
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="stylesheet" href="../_stile.css">
@@ -31,6 +31,246 @@
     .dropdown-content a:last-child { border-bottom: none; }
     .dropdown-content a:hover { background-color: #e2e6ea; border-radius: 6px; color: #d9534f; }
     .dropdown:hover .dropdown-content { display: block; }
+
+    .header-card, .notebook-container {
+      max-width: 1100px !important;
+      margin: 0 auto !important;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .ste-home-top-btn {
+      background: rgba(212, 175, 55, 0.18) !important;
+      border-color: #d4af37 !important;
+      color: #ffd43b !important;
+    }
+    .ste-theme-btn {
+      cursor: pointer;
+      background: #131c2e !important;
+      border-color: #d4af37 !important;
+      color: #ffd43b !important;
+    }
+
+    /* 5 cartes cliquables */
+    .ste-mat-cards {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(140px, 1fr));
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+    @media (max-width: 900px) {
+      .ste-mat-cards { grid-template-columns: repeat(2, minmax(140px, 1fr)); }
+    }
+    .ste-mat-card {
+      appearance: none;
+      background: #131c2e;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .ste-mat-card:hover {
+      transform: translateY(-3px);
+      border-color: #ffd43b;
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.25);
+    }
+    .ste-mat-card img {
+      width: 100%;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .ste-mat-num { color: #ffd43b; font-weight: 800; font-size: 1rem; }
+    .ste-mat-name { color: #f8fafc; font-weight: 700; font-size: 0.85rem; }
+    .ste-mat-hint { font-size: 0.72rem; color: #94a3b8; text-decoration: underline; }
+
+    /* Encadré Mimotec 4b lisible en Dark & Light */
+    .ste-mimotec-box {
+      background: #162238;
+      border-left: 4px solid #d4af37;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 18px 0;
+      color: #e2e8f0;
+    }
+    .ste-mimotec-box h4 { margin: 0 0 8px 0; color: #ffd43b; font-size: 1rem; }
+    .ste-mimotec-box p, .ste-mimotec-box li { color: #e2e8f0; font-size: 0.92rem; line-height: 1.55; }
+    .ste-mimotec-adv-title { color: #ffd43b !important; font-weight: 700; margin-top: 10px !important; margin-bottom: 4px !important; }
+
+    /* Panneau de conclusion bleu + or */
+    .ste-closing-panel {
+      max-width: 1100px;
+      margin: 40px auto 24px auto;
+      padding: 28px 24px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #0d1b33 0%, #13284a 100%);
+      border: 2px solid #d4af37;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    .ste-closing-banner {
+      font-family: 'Kalam', cursive, sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffd43b;
+      margin: 0 0 20px 0;
+    }
+    .ste-expert-card {
+      background: rgba(9, 17, 32, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.75);
+      border-radius: 12px;
+      padding: 22px 24px;
+      max-width: 680px;
+      margin: 0 auto 24px auto;
+    }
+    .ste-expert-title { font-size: 1.08rem; font-weight: 700; color: #ffd43b; margin: 0 0 10px 0; }
+    .ste-expert-text { font-size: 0.95rem; color: #e2e8f0; margin: 0 0 16px 0; line-height: 1.6; }
+
+    /* Modal popup */
+    .ste-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 9, 18, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1200;
+    }
+    .ste-modal-backdrop[hidden] { display: none; }
+    .ste-modal-card {
+      position: relative;
+      max-width: 520px;
+      width: 100%;
+      background: #0f1b30;
+      border: 2px solid #d4af37;
+      border-radius: 14px;
+      padding: 24px;
+      color: #f8fafc;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
+    }
+    .ste-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffd43b;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+    .ste-modal-badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.18);
+      color: #ffd43b;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .ste-modal-card h3 { margin: 0 0 10px 0; color: #ffd43b; }
+    .ste-modal-card p, .ste-modal-card li { color: #e2e8f0; font-size: 0.92rem; line-height: 1.5; }
+    .ste-modal-actions { margin-top: 18px; text-align: right; }
+    .ste-modal-go {
+      display: inline-block;
+      background: #1d4ed8;
+      color: #ffffff;
+      border: 1px solid #ffd43b;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Menu flottant */
+    .ste-floating-nav {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 950;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .ste-nav-toggle {
+      background: #0d131f;
+      color: #ffd43b;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      width: 38px;
+      height: 42px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ste-nav-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #0d131f;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 8px;
+    }
+    .ste-floating-nav.collapsed .ste-nav-panel { display: none; }
+    .ste-nav-btn {
+      background: #131c2e;
+      color: #f8fafc;
+      border: 1px solid #263652;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ste-nav-btn:hover { border-color: #d4af37; color: #ffd43b; }
+    .ste-nav-btn.home-btn { color: #ffd43b; border-color: rgba(212, 175, 55, 0.65); }
+    .ste-nav-sep { height: 1px; background: rgba(148, 163, 184, 0.25); }
+
+    /* Light Mode */
+    html[data-theme="light"] body { background: #f4f7fb !important; color: #0f172a !important; }
+    html[data-theme="light"] .header-card,
+    html[data-theme="light"] .notebook-container {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+    html[data-theme="light"] .ste-mat-card { background: #f8fafc !important; border-color: #2c4d75 !important; }
+    html[data-theme="light"] .ste-mat-name { color: #0f294a !important; }
+    html[data-theme="light"] .ste-mat-num { color: #b8860b !important; }
+    html[data-theme="light"] .ste-mimotec-box { background: #f1f5f9 !important; color: #0f172a !important; }
+    html[data-theme="light"] .ste-mimotec-box h4,
+    html[data-theme="light"] .ste-mimotec-adv-title { color: #0f294a !important; }
+    html[data-theme="light"] .ste-mimotec-box p,
+    html[data-theme="light"] .ste-mimotec-box li { color: #1e293b !important; }
+    html[data-theme="light"] .ste-expert-card { background: #ffffff !important; }
+    html[data-theme="light"] .ste-expert-title { color: #0f294a !important; }
+    html[data-theme="light"] .ste-expert-text { color: #1e293b !important; }
+    html[data-theme="light"] .table-custom th { background: #0f294a !important; color: #ffd43b !important; }
+    html[data-theme="light"] .table-custom td { background: #ffffff !important; color: #0f172a !important; }
+
   </style>
 </head>
 <body>
@@ -40,7 +280,7 @@
     
     <div class="header-left-block">
       <div class="badge">Haute Horlogerie — Brevet Fédéral</div>
-      <h1>5. Les Familles de Matières</h1>
+      <h1>Les Familles de Matières</h1>
       <p class="subtitle">Cours d'expertise horlogère — Métallurgie, Propriétés & Applications</p>
       
       <div class="header-controls">
@@ -49,15 +289,17 @@
           <div class="dropdown-content">
             <a href="_001A-Mouvement_Manuel.html">1. Le Mouvement à Remontage Manuel</a>
             <a href="_002-la-montre-automatique.html">2. La Montre Automatique</a>
-            <a href="_003-Horloge_Electronique.html">3. L'Horloge Électronique & Quartz</a>
-            <a href="_004-Complications.html">4. Les Complications</a>
+            <a href="_003-Horloge_Electronique.html">3. L'Horloge Électronique &amp; Quartz</a>
+            <a href="_004A-Complications.html">4. Les Complications</a>
             <a href="_005-Familles_Matieres.html">5. Les Familles de Matières</a>
-            <a href="_006-Fhasses_Fabrication.html">6. Phases et Technologies de Fabrication</a>
+            <a href="_006A-Fhasses_Fabrication.html">6. Phases et Technologies de Fabrication</a>
             <a href="_007-Habillage.html">7. L'Habillage de la Montre</a>
-            <a href="#">8. Histoire de la Mesure du Temps</a>
+            <a href="_008-Histoire_Mesure_Temps.html">8. Histoire de la Mesure du Temps</a>
           </div>
         </div>
 
+        <a href="index.html" class="lang-btn ste-home-top-btn">🏠 Accueil</a>
+        <button type="button" id="ste-theme-toggle" class="lang-btn ste-theme-btn" aria-label="Basculer entre thème sombre et clair">Light</button>
         <div class="lang-switcher">
           <a href="#" class="lang-btn active">FR</a>
           <a href="../EN/_005-Familles_Matieres.html" class="lang-btn">EN</a>
@@ -84,41 +326,37 @@
 
     <div class="handwritten-body" id="course-content-area">
 
-      <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 30px;">
-        <!-- 1° Base de Fer -->
-        <div style="flex: 1; min-width: 140px; background: #fff; border: 1px solid #2c4d75; border-radius: 8px; text-align: center; padding: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-          <img src="../mat-01-fer.jpg" alt="Fer" style="width: 100%; height: 65px; object-fit: cover; border-radius: 4px; margin-bottom: 10px;">
-          <div style="color: #d9534f; font-weight: bold; font-size: 15px; margin-bottom: 4px;">1°</div>
-          <div style="color: #2c4d75; font-weight: 600; font-size: 13px;">Base de Fer (Fe)</div>
-        </div>
-
-        <!-- 2° Base de Cuivre -->
-        <div style="flex: 1; min-width: 140px; background: #fff; border: 1px solid #2c4d75; border-radius: 8px; text-align: center; padding: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-          <img src="../Cupper.jpg" alt="Cuivre" style="width: 100%; height: 65px; object-fit: cover; border-radius: 4px; margin-bottom: 10px;">
-          <div style="color: #d9534f; font-weight: bold; font-size: 15px; margin-bottom: 4px;">2°</div>
-          <div style="color: #2c4d75; font-weight: 600; font-size: 13px;">Base de Cuivre (Cu)</div>
-        </div>
-
-        <!-- 3° Corindon -->
-        <div style="flex: 1; min-width: 140px; background: #fff; border: 1px solid #2c4d75; border-radius: 8px; text-align: center; padding: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-          <img src="../Corindon.jpg" alt="Corindon" style="width: 100%; height: 65px; object-fit: cover; border-radius: 4px; margin-bottom: 10px;">
-          <div style="color: #d9534f; font-weight: bold; font-size: 15px; margin-bottom: 4px;">3°</div>
-          <div style="color: #2c4d75; font-weight: 600; font-size: 13px;">Corindon (Al₂O₃)</div>
-        </div>
-        
-        <!-- 4° Base Nickel -->
-        <div style="flex: 1; min-width: 140px; background: #fff; border: 1px solid #2c4d75; border-radius: 8px; text-align: center; padding: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-          <img src="../Nikel.jpg" alt="Nickel" style="width: 100%; height: 65px; object-fit: cover; border-radius: 4px; margin-bottom: 10px;">
-          <div style="color: #d9534f; font-weight: bold; font-size: 15px; margin-bottom: 4px;">4°</div>
-          <div style="color: #2c4d75; font-weight: 600; font-size: 13px;">Base Nickel (Ni / LIGA)</div>
-        </div>
-
-        <!-- 5° Silicium Pur -->
-        <div style="flex: 1; min-width: 140px; background: #fff; border: 1px solid #2c4d75; border-radius: 8px; text-align: center; padding: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-          <img src="../Silicium.jpg" alt="Silicium" style="width: 100%; height: 65px; object-fit: cover; border-radius: 4px; margin-bottom: 10px;">
-          <div style="color: #d9534f; font-weight: bold; font-size: 15px; margin-bottom: 4px;">5°</div>
-          <div style="color: #2c4d75; font-weight: 600; font-size: 13px;">Silicium Pur (Si)</div>
-        </div>
+      <div class="ste-mat-cards" role="list">
+        <button type="button" class="ste-mat-card" data-mat="fe">
+          <img src="../mat-01-fer.jpg" alt="Fer">
+          <div class="ste-mat-num">1°</div>
+          <div class="ste-mat-name">Base de Fer (Fe)</div>
+          <span class="ste-mat-hint">Voir fiche</span>
+        </button>
+        <button type="button" class="ste-mat-card" data-mat="cu">
+          <img src="../Cupper.jpg" alt="Cuivre">
+          <div class="ste-mat-num">2°</div>
+          <div class="ste-mat-name">Base de Cuivre (Cu)</div>
+          <span class="ste-mat-hint">Voir fiche</span>
+        </button>
+        <button type="button" class="ste-mat-card" data-mat="al2o3">
+          <img src="../Corindon.jpg" alt="Corindon">
+          <div class="ste-mat-num">3°</div>
+          <div class="ste-mat-name">Corindon (Al₂O₃)</div>
+          <span class="ste-mat-hint">Voir fiche</span>
+        </button>
+        <button type="button" class="ste-mat-card" data-mat="ni">
+          <img src="../Nikel.jpg" alt="Nickel">
+          <div class="ste-mat-num">4°</div>
+          <div class="ste-mat-name">Base Nickel (Ni / LIGA)</div>
+          <span class="ste-mat-hint">Voir fiche</span>
+        </button>
+        <button type="button" class="ste-mat-card" data-mat="si">
+          <img src="../Silicium.jpg" alt="Silicium">
+          <div class="ste-mat-num">5°</div>
+          <div class="ste-mat-name">Silicium Pur (Si)</div>
+          <span class="ste-mat-hint">Voir fiche</span>
+        </button>
       </div>
 
       <!-- 1. BASE DE FER -->
@@ -228,20 +466,20 @@
       </ul>
 
       <!-- APPROFONDISSEMENT: TECHNOLOGIE MIMOTEC -->
-      <div style="background: #f8f9fa; border-left: 4px solid #2c4d75; padding: 15px; margin: 15px 0;">
-        <h4 style="margin-top: 0; color: #2c4d75;">4b. Focus Technique : La Technologie Mimotec (Procédé UV-LIGA)</h4>
-        <p style="font-size: 14px; margin-bottom: 10px;">
+      <div class="ste-mimotec-box">
+        <h4>4b. Focus Technique : La Technologie Mimotec (Procédé UV-LIGA)</h4>
+        <p>
           Pionnière dans l'horlogerie, l'entreprise suisse Mimotec utilise le procédé <strong>UV-LIGA</strong> (<em>Lithographie, Galvanoformung, Abformung</em> - Lithographie, Électroformage, Moulage). C'est une méthode de micro-fabrication combinant photographie et chimie galvanique, remplaçant totalement le fraisage mécanique traditionnel.
         </p>
-        <ul style="margin-bottom: 10px; font-size: 14px;">
+        <ul>
           <li><strong>1. Photolithographie (Le Moule) :</strong> Une résine photosensible est appliquée sur une plaque conductrice. Exposée aux rayons UV à travers un masque, la résine dessine le contour exact de la pièce. La partie non polymérisée est dissoute, créant un moule vide ultra-précis.</li>
           <li><strong>2. Électroformage (La Croissance) :</strong> La plaque est plongée dans un bain galvanique. Les ions de Nickel (ou Nickel-Phosphore) se déposent atome par atome, "poussant" de bas en haut pour remplir le moule en résine.</li>
           <li><strong>3. Libération de la Pièce :</strong> La résine restante est dissoute chimiquement, libérant le composant métallique solide et parfaitement formé.</li>
         </ul>
-        <p style="font-size: 14px; font-weight: bold; margin-bottom: 0; color: #d9534f;">
+        <p class="ste-mimotec-adv-title">
           Avantages pour la Haute Horlogerie :
         </p>
-        <p style="font-size: 14px; margin-top: 4px; margin-bottom: 0;">
+        <p>
           Précision absolue (tolérances au micron), flancs lisses d'origine (état de surface miroir sans polissage manuel), absence totale de stress mécanique sur la matière, et possibilité de créer des géométries complexes irréalisables en usinage CNC (angles vifs internes parfaits).
         </p>
       </div>
@@ -336,36 +574,157 @@
     </div>
   </div>
 
-  <!-- ================= NAVIGAZIONE INFERIORE E CONTATTO ================= -->
-  <div style="margin-top: 40px; padding-top: 24px; border-top: 2px dashed #b0c4de; text-align: center;">
-    
-    <p style="font-family: 'Kalam', cursive, sans-serif; font-size: 15pt; color: #900c3f; font-weight: 700; margin-bottom: 20px;">
-      🏁 Fin du Module 05 : Les fondations de la métallurgie horlogère sont posées, mais la véritable exploration ne fait que commencer.
+  <!-- ================= CONCLUSION & RETOUR ACCUEIL ================= -->
+  <section class="ste-closing-panel" aria-label="Conclusion">
+    <p class="ste-closing-banner">
+      🏁 Les fondations de la métallurgie horlogère sont posées, mais la véritable exploration ne fait que commencer.
     </p>
 
-    <!-- BOX SUPPORTO ESPERTO -->
-    <div style="background-color: #f4f7fa; border: 1px solid #c8d7e6; border-radius: 8px; padding: 20px; max-width: 650px; margin: 0 auto 28px auto; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
-      <p style="font-family: 'Inter', sans-serif; font-size: 11pt; color: #1b365d; margin: 0 0 8px 0; font-weight: 700;">
+    <div class="ste-expert-card">
+      <p class="ste-expert-title">
         L'univers horloger est infini... Poursuivons la discussion !
       </p>
-      <p style="font-family: 'Inter', sans-serif; font-size: 9.5pt; color: #5a6b7c; margin: 0 0 16px 0; line-height: 1.5;">
+      <p class="ste-expert-text">
         Ce manuel rassemble les principes fondamentaux des matières horlogères, mais il serait impossible de résumer toute la richesse de ce domaine en un seul chapitre. Si au fil de votre apprentissage vous avez des questions, des doutes, ou si vous souhaitez simplement partager une découverte, ma porte reste grande ouverte. Écrivez-moi à l'adresse <strong>swisstime.expert@gmail.com</strong>.
       </p>
-      <a href="mailto:swisstime.expert@gmail.com" style="display: inline-block; background-color: #d9534f; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 9.5pt; font-weight: 600; transition: background-color 0.2s;">
+      <a href="mailto:swisstime.expert@gmail.com" style="display: inline-block; background-color: #d9534f; color: #ffffff; padding: 10px 22px; text-decoration: none; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 700;">
         ✉️ Contacter l'Expert
       </a>
     </div>
-    
-    <!-- BOTTONI DI NAVIGAZIONE -->
-    <div class="btn-nav-row" style="justify-content: center; gap: 20px;">
-      <a href="index.html" class="btn-nav" style="background-color: #5a6b7c; color: white; padding: 12px 24px; font-size: 11pt;">📋 Retour à l'Index</a>
-      <a href="_006-Fhasses_Fabrication.html" class="btn-nav" style="background-color: #2c4d75; color: white; padding: 12px 24px; font-size: 11pt;">Passer au Module 06 : Phases de Fabrication ➔</a>
+
+    <div class="btn-nav-row" style="justify-content: center;">
+      <a href="index.html" class="btn-nav" style="background-color: #1d4ed8; color: #ffffff; border: 1px solid #ffd43b; padding: 12px 26px; font-size: 10.5pt; border-radius: 8px; text-decoration: none; font-weight: 700;">🏠 Accueil</a>
     </div>
-    
+  </section>
+
+  <!-- Popup Modal pour les 5 familles de matières -->
+  <div class="ste-modal-backdrop" id="ste-mat-modal" role="dialog" aria-modal="true" aria-labelledby="ste-modal-title" hidden>
+    <div class="ste-modal-card">
+      <button type="button" class="ste-modal-close" id="ste-modal-close" aria-label="Fermer la fenêtre">✕</button>
+      <div class="ste-modal-badge" id="ste-modal-badge">Famille</div>
+      <h3 id="ste-modal-title"></h3>
+      <p id="ste-modal-summary"></p>
+      <ul id="ste-modal-specs"></ul>
+      <div class="ste-modal-actions">
+        <a href="#m1" id="ste-modal-link" class="ste-modal-go">Aller au chapitre correspondant ➔</a>
+      </div>
+    </div>
   </div>
+
+  <!-- Menu flottant avec thèmes du chapitre + Accueil -->
+  <nav class="ste-floating-nav" id="ste-floating-nav" aria-label="Navigation flottante du chapitre">
+    <button type="button" class="ste-nav-toggle" id="ste-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant">▶</button>
+    <div class="ste-nav-panel">
+      <a href="index.html" class="ste-nav-btn home-btn">🏠 Accueil</a>
+      <a href="#m1" class="ste-nav-btn">Base de Fer</a>
+      <a href="#m2" class="ste-nav-btn">Base de Cuivre</a>
+      <a href="#m3" class="ste-nav-btn">Corindon, Ni &amp; Si</a>
+      <a href="#m4" class="ste-nav-btn">Duretés &amp; Densités</a>
+      <div class="ste-nav-sep"></div>
+      <button type="button" class="ste-nav-btn" id="ste-scroll-top">↑ Haut</button>
+    </div>
+  </nav>
   
   <footer>© 2026 Swiss Time Expert. Tous droits réservés.</footer>
   
+  
+  <script>
+    (function () {
+      const DATA = {
+        fe: {
+          badge: '1° — Métallurgie ferreuse',
+          title: 'Base de Fer (Fe) — Aciers & Durnico®',
+          summary: 'Ossature des composants soumis aux frictions et contraintes mécaniques (acier trempé et revenu).',
+          specs: ['Dureté : 600 – 800 Hv', 'Densité : ~7.85 – 8.0 kg/dm³', 'Pièces : axes de balancier, pignons, tiges, vis'],
+          href: '#m1'
+        },
+        cu: {
+          badge: '2° — Alliages cuivreux',
+          title: 'Base de Cuivre (Cu) — Laiton, Maillechort, Glucydur®',
+          summary: 'Alliages amagnétiques privilégiés pour bâtis, ponts, rouages et balanciers de précision.',
+          specs: ['Dureté : 180 – 380 Hv', 'Densité : ~8.25 – 8.7 kg/dm³', 'Pièces : platines, ponts, roues, serge de balancier'],
+          href: '#m2'
+        },
+        al2o3: {
+          badge: '3° — Corindon synthétique',
+          title: 'Corindon (Al₂O₃) — Rubis & Saphir',
+          summary: 'Friction quasi nulle face à l’acier poli trempé; rubis pour le pivotement, saphir pour les glaces.',
+          specs: ['Dureté : 2200 – 2400 Hv', 'Densité : ~4.0 kg/dm³', 'Pièces : coussinets, palettes d’ancre, glaces'],
+          href: '#m3'
+        },
+        ni: {
+          badge: '4° — Procédé UV-LIGA',
+          title: 'Base Nickel (Ni / Mimotec®)',
+          summary: 'Micro-fabrication galvanique sans contrainte mécanique pour géométries complexes.',
+          specs: ['Dureté : ~580 Hv', 'Densité : ~2.3 – 8.9 kg/dm³', 'Pièces : cames de chronographe, ressorts, roues rétrogrades'],
+          href: '#m3'
+        },
+        si: {
+          badge: '5° — Micro-mécanique',
+          title: 'Silicium Pur (Si)',
+          summary: 'Ultra-léger et amagnétique, insensible aux champs magnétiques modernes.',
+          specs: ['Dureté : ~1100 Hv', 'Densité : ~2.3 kg/dm³', 'Pièces : spiraux, roues d’échappement, ancres'],
+          href: '#m3'
+        }
+      };
+
+      const modal = document.getElementById('ste-mat-modal');
+      const closeBtn = document.getElementById('ste-modal-close');
+      const badgeEl = document.getElementById('ste-modal-badge');
+      const titleEl = document.getElementById('ste-modal-title');
+      const sumEl = document.getElementById('ste-modal-summary');
+      const specsEl = document.getElementById('ste-modal-specs');
+      const linkEl = document.getElementById('ste-modal-link');
+
+      document.querySelectorAll('.ste-mat-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = DATA[btn.dataset.mat];
+          if (!item || !modal) return;
+          badgeEl.textContent = item.badge;
+          titleEl.textContent = item.title;
+          sumEl.textContent = item.summary;
+          specsEl.innerHTML = item.specs.map(s => '<li>' + s + '</li>').join('');
+          linkEl.href = item.href;
+          modal.hidden = false;
+        });
+      });
+
+      function closeModal() { if (modal) modal.hidden = true; }
+      closeBtn?.addEventListener('click', closeModal);
+      modal?.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+      const nav = document.getElementById('ste-floating-nav');
+      const toggleBtn = document.getElementById('ste-nav-toggle');
+      const topBtn = document.getElementById('ste-scroll-top');
+      toggleBtn?.addEventListener('click', () => {
+        const collapsed = nav.classList.toggle('collapsed');
+        toggleBtn.textContent = collapsed ? '◀' : '▶';
+        toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+      });
+      topBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      const KEY = 'ste_theme_mode';
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('ste-theme-toggle');
+      function applyTheme(mode) {
+        if (mode === 'light') {
+          root.setAttribute('data-theme', 'light');
+          if (themeBtn) themeBtn.textContent = 'Dark';
+        } else {
+          root.removeAttribute('data-theme');
+          if (themeBtn) themeBtn.textContent = 'Light';
+        }
+      }
+      applyTheme(localStorage.getItem(KEY) || 'dark');
+      themeBtn?.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        localStorage.setItem(KEY, next);
+        applyTheme(next);
+      });
+    })();
+  </script>
+
   <script src="../_ricerca.js"></script>
 <script src="../script.js"></script>
 </body>

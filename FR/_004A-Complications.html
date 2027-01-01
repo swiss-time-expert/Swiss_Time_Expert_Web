@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Swiss Time Expert — Quantièmes &amp; Calendriers</title>
+    <meta name="description" content="Quantièmes et calendriers en haute horlogerie : quantième simple, aiguille, Day-Date, grande date, annuel, perpétuel et séculaire.">
+  <link rel="canonical" href="https://swiss-time-expert.ch/FR/_004A-Complications.html">
+  <link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_004A-Complications.html">
+  <link rel="alternate" hreflang="en" href="https://swiss-time-expert.ch/EN/_004A-Complications.html">
+  <link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/_004A-Complications.html">
+  <link rel="alternate" hreflang="x-default" href="https://swiss-time-expert.ch/FR/_004A-Complications.html">
   <link rel="icon" type="image/png" href="../favicon.png?v=3">
   <style>
     :root {
@@ -858,6 +864,93 @@
       });
     })();
   </script>
-  <script src="came-48.js"></script>
+  <script src="../came-48.js"></script>
+  <script>
+    (function () {
+      const widget = document.querySelector('[data-ste-cam]');
+      if (!widget) return;
+      const MONTHS = [
+        ['Janvier', 31], ['Février', 28], ['Mars', 31], ['Avril', 30], ['Mai', 31], ['Juin', 30],
+        ['Juillet', 31], ['Août', 31], ['Septembre', 30], ['Octobre', 31], ['Novembre', 30], ['Décembre', 31]
+      ];
+      const cx = 220, cy = 230;
+      const pathEl = widget.querySelector('.ste-cam-path');
+      const rotorEl = widget.querySelector('.ste-cam-rotor');
+      const feelerEl = widget.querySelector('.ste-feeler-group');
+      const readoutEl = widget.querySelector('.ste-cam-readout');
+      const listEl = widget.querySelector('.ste-months-list');
+      const tabs = [...widget.querySelectorAll('.ste-year-tab')];
+      let idx = 1; // Février An 1
+
+      function radiusFor(yearIdx, monthIdx, days) {
+        if (monthIdx === 1) return (yearIdx === 3 && days === 29) ? 132 : 114;
+        return days === 30 ? 148 : 168;
+      }
+
+      function buildCamPath() {
+        if (!pathEl) return;
+        const pts = [];
+        const total = 48;
+        for (let i = 0; i < total; i++) {
+          const y = Math.floor(i / 12);
+          const m = i % 12;
+          const days = (m === 1 && y === 3) ? 29 : MONTHS[m][1];
+          const r = radiusFor(y, m, days);
+          const a0 = ((i - 0.5) / total) * Math.PI * 2 - Math.PI / 2;
+          const a1 = ((i + 0.5) / total) * Math.PI * 2 - Math.PI / 2;
+          const x0 = cx + Math.cos(a0) * r, y0 = cy + Math.sin(a0) * r;
+          const x1 = cx + Math.cos(a1) * r, y1 = cy + Math.sin(a1) * r;
+          pts.push((i === 0 ? `M ${x0.toFixed(1)} ${y0.toFixed(1)} ` : `L ${x0.toFixed(1)} ${y0.toFixed(1)} `) + `A ${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`);
+        }
+        pts.push('Z');
+        pathEl.setAttribute('d', pts.join(' '));
+      }
+
+      function renderYearList(yearIdx) {
+        if (!listEl) return;
+        listEl.innerHTML = '';
+        MONTHS.forEach(([name, baseDays], m) => {
+          const days = (m === 1 && yearIdx === 3) ? 29 : baseDays;
+          const flatIdx = yearIdx * 12 + m;
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'ste-month-row' + (flatIdx === idx ? ' active' : '');
+          const dClass = days === 28 ? 'd28' : days === 29 ? 'd29' : days === 30 ? 'd30' : '';
+          row.innerHTML = `<span class="ste-month-name">${name}</span><span class="ste-month-days ${dClass}">${days} j</span>`;
+          row.addEventListener('click', () => { idx = flatIdx; update(); });
+          listEl.appendChild(row);
+        });
+      }
+
+      function update() {
+        const yearIdx = Math.floor(idx / 12);
+        const monthIdx = idx % 12;
+        const isLeapFeb = (yearIdx === 3 && monthIdx === 1);
+        const days = isLeapFeb ? 29 : MONTHS[monthIdx][1];
+        const deg = -(idx * 7.5);
+        if (rotorEl) rotorEl.setAttribute('transform', `rotate(${deg} ${cx} ${cy})`);
+        const feelerDeg = days === 28 ? 14 : days === 29 ? 9 : days === 30 ? 4 : 0;
+        if (feelerEl) feelerEl.setAttribute('transform', `rotate(${feelerDeg} 378 54)`);
+        tabs.forEach((t, i) => t.classList.toggle('active', i === yearIdx));
+        renderYearList(yearIdx);
+        if (readoutEl) {
+          const note = monthIdx === 1
+            ? (isLeapFeb ? 'Encoche bissextile (−2 crans)' : 'Encoche profonde (−3 crans)')
+            : (days === 30 ? 'Encoche 30 j (−1 cran)' : 'Niveau 31 j (nominal)');
+          readoutEl.textContent = `Année ${yearIdx + 1}${yearIdx === 3 ? ' (B)' : ''} — ${MONTHS[monthIdx][0]} (${days} jours) • ${note}`;
+        }
+      }
+
+      tabs.forEach((t, i) => t.addEventListener('click', () => { idx = i * 12 + (idx % 12); update(); }));
+      widget.querySelector('.ste-cam-prev')?.addEventListener('click', () => { idx = (idx + 47) % 48; update(); });
+      widget.querySelector('.ste-cam-next')?.addEventListener('click', () => { idx = (idx + 1) % 48; update(); });
+      widget.querySelector('.ste-cam-feb28')?.addEventListener('click', () => { idx = 1; update(); });
+      widget.querySelector('.ste-cam-feb29')?.addEventListener('click', () => { idx = 3 * 12 + 1; update(); });
+
+      buildCamPath();
+      update();
+    })();
+  </script>
+
 </body>
 </html>

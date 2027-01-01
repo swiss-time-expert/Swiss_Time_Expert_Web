@@ -163,6 +163,66 @@
       border: 1px solid #3b4c66;
       white-space: nowrap;
     }
+
+    /* Barra lingua desktop e mobile */
+    .atlas-lang-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(13, 19, 31, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 8px;
+      padding: 2px 4px;
+    }
+    .atlas-lang-bar a {
+      text-decoration: none;
+      color: #e2e8f0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 5px;
+      line-height: 1.2;
+      transition: background 0.15s, color 0.15s;
+    }
+    .atlas-lang-bar a:hover {
+      color: #ffd43b;
+    }
+    .atlas-lang-bar a.active {
+      background: #d4af37;
+      color: #0d131f;
+      pointer-events: none;
+    }
+    /* Credito autore modello 3D (Steen Winther, senza licenze non verificate) */
+    .atlas-credit {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+    .atlas-credit strong {
+      color: #e2e8f0;
+    }
+    .ctl-credit {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      line-height: 1.45;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      padding-top: 10px;
+    }
+    html.ste-atlas-mobile .atlas-lang-bar {
+      display: inline-flex !important;
+      padding: 2px 3px;
+      gap: 2px;
+    }
+    html.ste-atlas-mobile .atlas-lang-bar a {
+      font-size: 0.68rem;
+      padding: 3px 5px;
+    }
+    html.ste-atlas-mobile .atlas-credit {
+      display: none !important;
+    }
+
   </style>
   <script>
     (function () {
@@ -186,9 +246,15 @@
       <div>
         <div class="atlas-title">Atlas Expo 3D — Calibre ETA 6498-1 (81 Composants)</div>
         <div class="atlas-subtitle">Calibre savonnette (couronne à 3 h, petite seconde à 6 h) · Rayons X platines · Lubrification Moebius · Éclaté séquentiel &amp; Cinématique</div>
+        <div class="atlas-credit">Modèle 3D : <strong>Steen Winther</strong> · Source : GrabCAD (usage pédagogique — marques et droits appartenant à leurs propriétaires respectifs)</div>
       </div>
     </a>
     <div class="atlas-top-actions">
+      <nav class="atlas-lang-bar" aria-label="Sélection de la langue">
+        <a href="#" class="active" aria-current="page">FR</a>
+        <a href="../../EN/atlas/atlas-cornice-eta6498.html">EN</a>
+        <a href="../../DE/atlas/atlas-cornice-eta6498.html">DE</a>
+      </nav>
       <button type="button" class="yt-btn" id="btn-xray" title="Rendre uniquement les platines transparentes pour inspecter les rouages internes">🩻 X-Ray Platines</button>
       <button type="button" class="yt-btn" id="btn-toggle-drawer">☰ Composants</button>
       <button type="button" class="yt-btn" id="btn-show-all">👁️ Tout afficher</button>
@@ -225,6 +291,7 @@
       <h2>Atlas Expo 3D — Calibre ETA 6498-1</h2>
       <p>Le moteur 3D se charge uniquement à la demande pour préserver la fluidité de votre ordinateur.<br><small>Vue pivotée de 90° pour la lisibilité : sur le calibre 6498 (savonnette), la couronne est à 3 h et la petite seconde à 6 h.</small></p>
       <button type="button" class="ctl-start-btn" id="btn-start-3d">▶ Charger la vue 3D interactive</button>
+      <div class="ctl-credit">Modèle CAO 3D : <strong>Steen Winther</strong> · Source : GrabCAD<br><small>Usage strictement pédagogique. Toutes les marques et références appartiennent à leurs propriétaires respectifs.</small></div>
     </div>
   </div>
 
