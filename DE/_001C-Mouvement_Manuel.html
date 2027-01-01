@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert — Verteilung, Ankerhemmung &amp; Regulierungsorgan</title>
+  <title>Swiss Time Expert — Kraftverteilung, Schweizer Ankerhemmung &amp; Schwingsystem</title>
   
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="stylesheet" href="../_stile.css">
@@ -277,7 +277,7 @@
     }
     @keyframes escSpin { to { transform: rotate(360deg); } }
 
-    /* Tasto Home nascosto su desktop e visibile solo in fullscreen mobile */
+    /* Tasto Start nascosto su desktop e visibile solo in fullscreen mobile */
     #esc-home-btn {
       display: none !important;
       text-decoration: none !important;
@@ -322,7 +322,7 @@
         font-size: 0.8rem !important;
       }
 
-      /* Una volta in Plein Écran su mobile: mostra SOLO Exit e Home */
+      /* Una volta in Plein Écran su mobile: mostra SOLO Exit e Start */
       #canvas-container-escapement.esc-mobile-fullscreen .esc-hud-dock,
       #canvas-container-escapement:fullscreen .esc-hud-dock,
       #canvas-container-escapement:-webkit-full-screen .esc-hud-dock {
@@ -627,13 +627,13 @@
   <!-- ================= HEADER A DUE COLONNE ================= -->
   <div class="header-card">
     <div class="header-left-block">
-      <div class="badge">Haute Horlogerie — Eidgenössischer Fachausweis</div>
+      <div class="badge">Haute Horlogerie — Eidgenössisches Diplom</div>
       <h1>Das Handaufzugswerk</h1>
-      <p class="subtitle">Uhrmacherische Expertenausbildung — Verteilung, Hemmung &amp; Regulierung</p>
+      <p class="subtitle">Uhrmacher-Fachkurs — Kraftverteilung, Hemmung &amp; Regulierung</p>
     </div>
 
     <div class="header-right-block">
-      <a href="index.html" class="header-logo-link" title="Startseite Swiss Time Expert">
+      <a href="index.html" class="header-logo-link" title="Swiss Time Expert Start">
         <img src="../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert Logo">
       </a>
 
@@ -644,19 +644,19 @@
           <a href="#" class="lang-btn active">DE</a>
         </div>
 
-        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Zwischen dunklem und hellem Design wechseln">Light</button>
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle between dark and light theme">Light</button>
 
         <div class="dropdown">
           <button class="dropbtn">☰ Menu</button>
           <div class="dropdown-content">
-            <a href="_001A-Mouvement_Manuel.html">1. Das Handaufzugswerk</a>
-            <a href="_002-la-montre-automatique.html">2. Die Automatikuhr</a>
-            <a href="_003-Horloge_Electronique.html">3. Elektronik- &amp; Quarzuhr</a>
-            <a href="_004-Complications.html">4. Komplikationen</a>
-            <a href="_005-Familles_Matieres.html">5. Werkstofffamilien</a>
-            <a href="_006-Fhasses_Fabrication.html">6. Fertigungsphasen &amp; Technologien</a>
-            <a href="_007-Habillage.html">7. Gehäuse &amp; Ausstattung</a>
-            <a href="_008-Histoire_Mesure_Temps.html">8. Geschichte der Zeitmessung</a>
+            <a href="_001A-Mouvement_Manuel.html">1. The Manual-Wind Movement</a>
+            <a href="_002-la-montre-automatique.html">2. The Automatic Watch</a>
+            <a href="_003-Horloge_Electronique.html">3. Electronic &amp; Quartz Clock</a>
+            <a href="_004-Complications.html">4. Complications</a>
+            <a href="_005-Familles_Matieres.html">5. Material Families</a>
+            <a href="_006-Fhasses_Fabrication.html">6. Manufacturing Phases &amp; Technologies</a>
+            <a href="_007-Habillage.html">7. Watch Case &amp; Exterior</a>
+            <a href="_008-Histoire_Mesure_Temps.html">8. History of Timekeeping</a>
           </div>
         </div>
       </div>
@@ -668,18 +668,18 @@
     
     <div class="notebook-header">
       <div class="notebook-title-cell">
-        <h2 class="handwritten-heading">Verteilung &amp; Regulierung: Hemmung und Unruh-Spirale</h2>
+        <h2 class="handwritten-heading">Kraftverteilung &amp; Regulierung: Hemmung und Unruh-Spirale</h2>
       </div>
-      <div class="tag-chic">✍️ Vorlesungsnotizen &amp; Schemata</div>
+      <div class="tag-chic">✍️ Vorlesungsnotizen &amp; Diagramme</div>
     </div>
 
     <div class="handwritten-body" id="course-content-area">
 
       <!-- CHAPITRE 7 -->
-      <h2 id="p7">7. Verteilung: Funktion der Schweizer Ankerhemmung</h2>
+      <h2 id="p7">7. Kraftverteilung: Funktionsweise der Schweizer Ankerhemmung</h2>
       <ul>
-        <li><strong>Hauptkomponenten:</strong> Hemmrad, Schweizer Anker mit Steinen, Doppelrolle mit Ellipse.</li>
-        <li><strong>Funktion:</strong> Umwandlung der Drehung in Schwingungen und Energieverteilung.</li>
+        <li><strong>Hauptkomponenten:</strong> Ankerrad, Schweizer Anker mit Palettensteinen, Doppelrolle mit Hebestein.</li>
+        <li><strong>Funktion:</strong> Umwandlung von Rotation in Schwingungen und Energieverteilung.</li>
       </ul>
 
       <!-- Modello 3D Interattivo - Scappamento (Three.js Dark Atelier, avvio dall'alto inclinato) -->
@@ -687,7 +687,7 @@
         <div class="esc-studio-header">
           <div>
             <h3 class="esc-studio-title">⚙️ Schweizer Ankerhemmung &amp; Unruh-Spirale (Interaktive 3D-Ansicht)</h3>
-            <p class="esc-studio-hint" id="esc-mode-hint">Ziehen: Drehen • 🔍 + / −: Zoom • Zentrieren: Draufsicht</p>
+            <p class="esc-studio-hint" id="esc-mode-hint">Ziehen: Drehen • 🔍 + / − Tasten: Zoom • Reset: Draufsicht</p>
           </div>
         </div>
 
@@ -698,109 +698,109 @@
           </div>
 
           <div class="esc-hud-dock">
-            <button type="button" class="esc-btn active" id="esc-play-btn" title="Lecture / Pause">⏸ Pause</button>
+            <button type="button" class="esc-btn active" id="esc-play-btn" title="Play / Pause">⏸ Pause</button>
             <span class="esc-hud-sep"></span>
-            <button type="button" class="esc-btn active" id="esc-tool-orbit" title="Pivoter le modèle">⟳ Drehen</button>
-            <button type="button" class="esc-btn" id="esc-tool-pan" title="Déplacer latéralement">✋ Verschieben</button>
+            <button type="button" class="esc-btn active" id="esc-tool-orbit" title="Orbit model">⟳ Orbit</button>
+            <button type="button" class="esc-btn" id="esc-tool-pan" title="Pan laterally">✋ Pan</button>
             <span class="esc-hud-sep"></span>
-            <button type="button" class="esc-btn" id="esc-zoom-in" title="Zoom avant">🔍 +</button>
-            <button type="button" class="esc-btn" id="esc-zoom-out" title="Zoom arrière">🔍 −</button>
+            <button type="button" class="esc-btn" id="esc-zoom-in" title="Zoom in">🔍 +</button>
+            <button type="button" class="esc-btn" id="esc-zoom-out" title="Zoom out">🔍 −</button>
             <span class="esc-hud-sep"></span>
-            <button type="button" class="esc-btn" id="esc-reset-btn" title="Recentrer la vue">Zentrieren</button>
-            <button type="button" class="esc-btn" id="esc-fullscreen-btn" title="Plein écran">⛶ Vollbild</button>
-            <a href="index.html" class="esc-btn" id="esc-home-btn" title="Startseite">🏠 Startseite</a>
+            <button type="button" class="esc-btn" id="esc-reset-btn" title="Reset view">Reset</button>
+            <button type="button" class="esc-btn" id="esc-fullscreen-btn" title="Fullscreen">⛶ Fullscreen</button>
+            <a href="index.html" class="esc-btn" id="esc-home-btn" title="Start">🏠 Start</a>
           </div>
         </div>
 
         <p class="esc-studio-caption">
-          Interaktives 3D-Modell: zum Drehen ziehen. | 3D-Modell: C. Yamahata (Sketchfab)
+          Interaktives 3D-Modell: Ziehen zum Drehen. | 3D-Modell: C. Yamahata (Sketchfab)
         </p>
       </div>
 
       <details class="image-popover">
-        <summary>📷 FEUILLET MANUSCRIT ORIGINAL (01-07) — Échappement à Ancre Suisse</summary>
-        <div class="img-container"><img src="../01-07 Regulation-l echappement.jpg" alt="Fiche 01-07"></div>
+        <summary>📷 ORIGINAL-MANUSKRIPTBLATT (01-07) — Schweizer Ankerhemmung</summary>
+        <div class="img-container"><img src="../01-07 Regulation-l echappement.jpg" alt="Sheet 01-07"></div>
       </details>
       
       <!-- 7B. ORGANE RÉGLANT — SCHÉMA ANATOMIQUE (IMAGE HAUTE RÉSOLUTION) -->
-      <h2 id="f7b">7.1 Funktionsanatomie des Regulierorgans</h2>
+      <h2 id="f7b">7.1 Funktionsanatomie des Schwingsystems</h2>
       <p>
-        L'organe réglant est le cœur isochrone de la montre mécanique. Il assure le découpage rigoureux du temps par ses oscillations régulières. La maîtrise de ses sous-ensembles (liaisons, guidages et impulsion) est indispensable pour comprendre la chronométrie.
+        Das Schwingsystem ist das isochrone Herz der mechanischen Uhr. Es sorgt durch seine gleichmässigen Schwingungen für die präzise Zeitunterteilung. Das Verständnis seiner Baugruppen (Kopplung, Lagerung und Impuls) ist für die Chronometrie unerlässlich.
       </p>
 
       <div class="esc-studio-card" id="organe-reglant-3d-section">
         <div class="esc-studio-header">
           <div>
-            <h3 class="esc-studio-title">🌀 Regulierungsorgan — Unruh &amp; Spirale (Gesamtanatomie)</h3>
-            <p class="esc-studio-hint">Hochauflösendes Schema der Hauptkomponenten von Unruh und Spirale</p>
+            <h3 class="esc-studio-title">🌀 Schwingsystem — Unruh &amp; Spirale (Vollständige Anatomie)</h3>
+            <p class="esc-studio-hint">Hochauflösendes Diagramm der wichtigsten Komponenten von Unruh und Spirale</p>
           </div>
         </div>
 
         <div class="img-always-visible" style="margin: 8px 0 4px 0; text-align: center;">
-          <img src="../organreglantdefr.jpeg" alt="Anatomie fonctionnelle de l'organe réglant : Piton, Raquette, Virole, Pivot, Spiral, Serge du balancier, Bras du balancier, Double plateau, Ellipse" style="width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #263652; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);">
+          <img src="../organreglantdefr.jpeg" alt="Functional anatomy of the regulating organ: Stud, Regulator index, Collet, Pivot, Hairspring, Balance rim, Balance arms, Double roller, Impulse jewel" style="width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #263652; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);">
         </div>
 
         <p class="esc-studio-caption">
-          SCHÉMA TECHNIQUE — Anatomie fonctionnelle de l'organe réglant et de l'ensemble balancier-spiral.
+          TECHNISCHES DIAGRAMM — Funktionsanatomie des Schwingsystems und der Unruh-Spiral-Baugruppe.
         </p>
       </div>
 
-      <p><strong>Description détaillée des composants clés de l'ensemble balancier-spiral :</strong></p>
+      <p><strong>Detaillierte Beschreibung der Schlüsselkomponenten der Unruh-Spiral-Baugruppe:</strong></p>
       <ul>
-        <li><strong>Piton :</strong> Cheville d'ancrage fixe immobilisant l'extrémité extérieure du spiral sur le pont de balancier.</li>
-        <li><strong>Virole :</strong> Petit anneau métallique central serti sur l'axe du balancier, fixant l'extrémité intérieure du spiral.</li>
-        <li><strong>Pivot :</strong> Extrémité extrêmement fine et polie de l'axe du balancier tournant dans des rubis.</li>
-        <li><strong>Spiral :</strong> Ressort élastique fournissant le couple de rappel isochrone.</li>
-        <li><strong>Serge du balancier :</strong> Anneau circulaire périphérique dont la masse détermine le moment d'inertie.</li>
-        <li><strong>Bras du balancier :</strong> Rayons de liaison rigides reliant le moyeu à la serge.</li>
-        <li><strong>Raquette :</strong> Organe de réglage mobile modifiant la longueur active du spiral.</li>
-        <li><strong>Double plateau :</strong> Supportant l'encoche de sécurité et l'ellipse d'impulsion.</li>
-        <li><strong>Ellipse :</strong> Cylindre en rubis recevant et transmettant l'impulsion entre l'ancre et le balancier.</li>
+        <li><strong>Spiralklötzchen (Piton):</strong> Fester Ankerstift, der das äussere Ende der Spirale am Unruhkloben fixiert.</li>
+        <li><strong>Spiralrolle (Virole):</strong> Kleiner zentraler Metallring auf der Unruhwelle, der das innere Ende der Spirale hält.</li>
+        <li><strong>Zapfen:</strong> Extrem feines, poliertes Ende der Unruhwelle, das in Lagersteinen läuft.</li>
+        <li><strong>Spirale:</strong> Elastische Feder, die das isochrone Rückstellmoment liefert.</li>
+        <li><strong>Unruhreif (Serge):</strong> Umlaufender Ring, dessen Masse das Trägheitsmoment bestimmt.</li>
+        <li><strong>Unruhschenkel:</strong> Starre Stege zwischen Nabe und Unruhreif.</li>
+        <li><strong>Rückerzeiger (Raquette):</strong> Bewegliches Organ zur Änderung der aktiven Spirallänge.</li>
+        <li><strong>Doppelrolle:</strong> Trägt die Sicherheitsausnehmung und den Hebestein.</li>
+        <li><strong>Hebestein (Ellipse):</strong> Rubin-Zylinder, der den Impuls zwischen Anker und Unruh überträgt.</li>
       </ul>
 
       <!-- CAPITOLO 7C: INERZIA E IL TIC-TAC -->
       <div class="tech-doc-box">
-        <h3>7.2 Trägheit der Unruh und Ursprung des „Tick-Tack“</h3>
+        <h3>7.2 Unruhträgheit und Ursprung des „Tick-Tack“</h3>
         
-        <h4 style="margin-top: 0; color: #1a365d; font-size: 15px;">1. Comprendre l'Inertie au Banc d'Atelier</h4>
+        <h4 style="margin-top: 0; color: #1a365d; font-size: 15px;">1. Trägheit an der Werkbank verstehen</h4>
         <p style="font-size: 14px;">
-          Lorsqu'on manipule un balancier, on perçoit immédiatement sa résistance à changer de vitesse : c'est <strong>l'inertie</strong>. 
-          Pour un horloger, l'inertie (<span class="formula-math">I = m · R²</span>) signifie que la masse du balancier ne doit pas seulement être lourde, elle doit surtout être répartie le plus loin possible du centre (sur la serge). 
-          Un balancier doté d'une bonne inertie se comporte comme un volant stabilisateur : il est moins vulnérable aux micro-chocs du poignet ou aux soubresauts du train de rouage.
+          Beim Halten einer Unruh spürt man sofort ihren Widerstand gegen Geschwindigkeitsänderungen: das ist <strong>Trägheit</strong>. 
+          Für den Uhrmacher bedeutet Trägheit (<span class="formula-math">I = m · R²</span>), dass die Unruhmasse nicht nur schwer sein muss, sondern vor allem möglichst weit aussen (am Unruhreif) verteilt sein sollte. 
+          Eine Unruh mit hoher Trägheit wirkt wie ein stabilisierendes Schwungrad: Sie ist weniger anfällig für Mikrostösse am Handgelenk oder Schwankungen im Räderwerk.
         </p>
 
-        <h4 style="margin-top: 15px; color: #2980b9; font-size: 15px;">2. Anatomie d'un Battement : D'où vient le "Tic-Tac" ?</h4>
+        <h4 style="margin-top: 15px; color: #2980b9; font-size: 15px;">2. Anatomie eines Schlags: Woher kommt das „Tick-Tack“?</h4>
         <p style="font-size: 14px;">
-          Ce son caractéristique, que l'on écoute au chronocomparateur, n'est pas un bruit unique, mais la somme de deux événements mécaniques ultra-rapides générés à chaque alternance :
+          Dieses charakteristische Geräusch auf der Zeitwaage ist kein einzelner Ton, sondern die Summe zweier extrem schneller mechanischer Ereignisse bei jeder Halbschwingung:
         </p>
         
         <!-- IMAGE UNIQUE COMPARATIVE TIC-TAC -->
         <div style="margin: 20px 0; text-align: center; background: #090d16; padding: 14px; border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 10px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);">
-          <img src="../tictac.jpeg" alt="Comparaison côte à côte du Tic (levée d'entrée) et du Tac (levée de sortie) sur l'échappement à ancre suisse" style="width: 100%; height: auto; display: block; border-radius: 8px;">
+          <img src="../tictac.jpeg" alt="Side-by-side comparison of Tick (entry pallet) and Tock (exit pallet) on the Swiss lever escapement" style="width: 100%; height: auto; display: block; border-radius: 8px;">
           <div style="display: flex; justify-content: space-around; gap: 12px; margin-top: 10px; flex-wrap: wrap; font-size: 13px;">
-            <span style="color: #ffd43b; font-weight: 700;">◀ 1. LE « TIC » — Repos &amp; verrouillage sur la levée d'entrée</span>
-            <span style="color: #cbd5e1; font-weight: 700;">2. LE « TAC » — Repos &amp; verrouillage sur la levée de sortie ▶</span>
+            <span style="color: #ffd43b; font-weight: 700;">◀ 1. DAS „TICK“ — Ruhe &amp; Verriegelung an der Eingangspalette</span>
+            <span style="color: #cbd5e1; font-weight: 700;">2. DAS „TACK“ — Ruhe &amp; Verriegelung an der Ausgangspalette ▶</span>
           </div>
           <div style="margin-top: 8px; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; color: #cbd5e1; background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(212, 175, 55, 0.35);">
-            <strong style="color: #ffd43b;">IA • Usage pédagogique uniquement</strong> — Illustration non commerciale, marque fictive « STE » non affiliée aux manufactures.
+            <strong style="color: #ffd43b;">KI • Nur zu Schulungszwecken</strong> — Nicht-kommerzielle Illustration; fiktive Marke „STE“, nicht mit Herstellern verbunden.
           </div>
         </div>
 
         <p style="font-size: 14px; margin-top: 10px; line-height: 1.65;">
-          Ce son caractéristique, que l'on analyse au <strong>chronocomparateur</strong>, n'est pas un bruit unique mais la succession de deux événements mécaniques ultra-rapides générés à chaque alternance de l'échappement à ancre suisse :
+          Dieses charakteristische Geräusch auf der <strong>Zeitwaage</strong> ist kein einzelner Ton, sondern die Abfolge zweier extrem schneller mechanischer Ereignisse bei jeder Halbschwingung der Schweizer Ankerhemmung:
         </p>
         <ul style="font-size: 14px; line-height: 1.65; margin: 8px 0 14px 20px;">
-          <li><strong>Le « Tic » (phase d'entrée, à gauche) :</strong> Le bras de l'ancre bascule vers la gauche et la dent de la roue d'échappement vient frapper et se verrouiller sur la <em>levée d'entrée</em> en rubis. L'angle de repos et le <em>tirage</em> maintiennent l'ancre appuyée contre sa goupille de limitation.</li>
-          <li><strong>Le « Tac » (phase de sortie, à droite) :</strong> À l'alternance suivante, le balancier dégage l'ancre dans le sens opposé : la roue libère une demi-dent, transmet son impulsion via l'ellipse du double plateau, puis la dent suivante vient se bloquer symétriquement sur la <em>levée de sortie</em>.</li>
-          <li><strong>Enchaînement cinématique complet (3 micro-bruits) :</strong> Chaque demi-oscillation comprend en réalité <em>le dégagement</em> (l'ellipse entre dans la fourchette), <em>l'impulsion</em> (la roue pousse le plan incliné du rubis) et <em>la chute/repos</em> (impact audible contre la levée suivante).</li>
-          <li><strong>Repère d'atelier (le repérage / beat error) :</strong> Un « tic-tac » parfaitement symétrique indique que le point mort du balancier est aligné sur l'axe ancre–roue d'échappement. Au chronocomparateur, un bon réglage vise généralement un écart de repère inférieur à <strong>0,5 ms</strong>.</li>
+          <li><strong>Das „Tick“ (Eingangsphase, links):</strong> Der Anker schwingt nach links, ein Ankerradzahn trifft auf die <em>Eingangspalette</em> aus Rubin und verriegelt. Ruhewinkel und <em>Zug</em> halten den Anker am Begrenzungsstift.</li>
+          <li><strong>Das „Tack“ (Ausgangsphase, rechts):</strong> Bei der nächsten Halbschwingung löst die Unruh den Anker in Gegenrichtung aus: Das Rad rückt einen halben Zahn vor, überträgt den Impuls über den Hebestein, und der nächste Zahn verriegelt symmetrisch an der <em>Ausgangspalette</em>.</li>
+          <li><strong>Vollständige kinematische Abfolge (3 Mikrogeräusche):</strong> Jede Halbschwingung umfasst <em>Auslösung</em> (Hebestein tritt in die Gabel ein), <em>Impuls</em> (Rad drückt auf die Hebefläche) und <em>Fall/Ruhe</em> (hörbarer Aufschlag auf die nächste Palette).</li>
+          <li><strong>Werkbank-Richtwert (Abfallfehler / Beat Error):</strong> Ein symmetrisches „Tick-Tack“ zeigt, dass die Ruhelage der Unruh mit der Anker-Ankerrad-Achse fluchtet. Auf der Zeitwaage liegt ein guter Wert meist unter <strong>0,5 ms</strong>.</li>
         </ul>
 
-        <h4 style="margin-top: 15px; color: #b8860b; font-size: 15px;">3. L'Harmonie de l'Oscillation : La Formule Démystifiée</h4>
+        <h4 style="margin-top: 15px; color: #b8860b; font-size: 15px;">3. Schwingungsharmonie: Die Formel entschlüsselt</h4>
         <p style="font-size: 14px;">
-          La période d'un balancier (<span class="formula-math">T = 2π · √(I / C)</span>) se comprend simplement comme une balance :
-          <strong>I</strong> représente le poids et sa distribution (l'inertie du balancier), tandis que <strong>C</strong> représente la force du ressort (la raideur du spiral). 
-          Pour régler la montre, l'horloger agit soit sur la raquette (pour modifier la longueur active du spiral <i>C</i>), soit sur les masselottes du balancier (pour modifier l'inertie <i>I</i>).
+          Die Schwingungsdauer einer Unruh (<span class="formula-math">T = 2π · √(I / C)</span>) lässt sich wie eine Waage verstehen:
+          <strong>I</strong> steht für Masse und Massenverteilung (Trägheitsmoment der Unruh), während <strong>C</strong> die Federkraft (Direktionsmoment der Spirale) bezeichnet. 
+          Zur Regulierung verstellt der Uhrmacher entweder den Rückerzeiger (aktive Spirallänge <i>C</i>) oder die Unruhgewichte (Trägheitsmoment <i>I</i>).
         </p>
       </div>
       
@@ -812,53 +812,53 @@
         <table class="table-custom">
           <thead><tr><th>Frequenz (A/h)</th><th>Kalibertyp</th><th>Beispiel</th><th>(Hz)</th><th>Schläge/Sek.</th></tr></thead>
           <tbody>
-            <tr><td><strong>18'000 Ah</strong></td><td>Historique / Poche</td><td>ETA 6497-1</td><td>2.5 Hz</td><td>5 tics/sec</td></tr>
-            <tr><td><strong>21'600 Ah</strong></td><td>Intermédiaire</td><td>ETA 6497-2</td><td>3.0 Hz</td><td>6 tics/sec</td></tr>
-            <tr><td><strong>28'800 Ah</strong></td><td>Standard moderne</td><td>ETA 2824-2</td><td>4.0 Hz</td><td>8 tics/sec</td></tr>
-            <tr><td><strong>36'000 Ah</strong></td><td>Haute Fréquence</td><td>Zenith El Primero</td><td>5.0 Hz</td><td>10 tics/sec</td></tr>
+            <tr><td><strong>18'000 Ah</strong></td><td>Historisch / Taschenuhr</td><td>ETA 6497-1</td><td>2.5 Hz</td><td>5 Schläge/Sek.</td></tr>
+            <tr><td><strong>21'600 Ah</strong></td><td>Mittelklasse</td><td>ETA 6497-2</td><td>3.0 Hz</td><td>6 Schläge/Sek.</td></tr>
+            <tr><td><strong>28'800 Ah</strong></td><td>Moderner Standard</td><td>ETA 2824-2</td><td>4.0 Hz</td><td>8 Schläge/Sek.</td></tr>
+            <tr><td><strong>36'000 Ah</strong></td><td>Hochfrequenz</td><td>Zenith El Primero</td><td>5.0 Hz</td><td>10 Schläge/Sek.</td></tr>
           </tbody>
         </table>
       </div>
 
       <!-- APPROFONDISSEMENT 8A: HERTZ E FREQUENZE (SUBITO DOPO LA TABELLA) -->
       <div class="tech-doc-box">
-        <h3>8.1 Frequenz und Chronometrie: Hertz, Halbschwingungen &amp; Zielkonflikte</h3>
+        <h3>8.1 Frequenz und Chronometrie: Hertz, Schläge und Zielkonflikte</h3>
         
         <p style="font-size: 14px;">
-          Dans le langage horloger, on jongle constamment entre les <strong>Alternances par heure (Ah)</strong>, les <strong>Hertz (Hz)</strong> et le nombre de battements audibles. Faisons le point pour dissiper toute confusion :
+          In watchmaking terminology, people constantly switch between <strong>vibrations per hour (vph)</strong>, <strong>Hertz (Hz)</strong>, and audible beats. Let's clarify to avoid any confusion:
         </p>
 
         <ul style="margin: 0 0 15px 20px; padding: 0; font-size: 14px; line-height: 1.5;">
-          <li><strong>Le Hertz (Hz) :</strong> Représente une oscillation complète (aller-retour) par seconde. <em>1 Hz = 1 cycle/seconde</em>.</li>
-          <li><strong>L'Alternance (semi-oscillation) :</strong> Chaque aller ou chaque retour du balancier libère un impact de l'échappement. Comme un cycle complet comprend un aller et un retour, <strong>1 Hz produit exactement 2 alternances</strong> (un "tic" et un "tac").</li>
-          <li><em>Exemple concret :</em> Un mouvement moderne standard oscillant à <strong>4 Hz</strong> effectue 4 cycles par seconde, soit <strong>8 alternances par seconde</strong> (4 × 2 = 8), ce qui donne 28'800 alternances par heure (8 × 3600 sec).</li>
+          <li><strong>Hertz (Hz):</strong> Represents one complete oscillation (back and forth) per second. <em>1 Hz = 1 cycle/second</em>.</li>
+          <li><strong>Vibration / Semi-oscillation:</strong> Each swing in either direction releases one escapement impact. Since a full cycle includes both directions, <strong>1 Hz produces exactly 2 vibrations</strong> (one “tick” and one “tock”).</li>
+          <li><em>Concrete example:</em> A standard modern movement oscillating at <strong>4 Hz</strong> completes 4 cycles per second, or <strong>8 vibrations per second</strong> (4 × 2 = 8), equal to 28,800 vph (8 × 3600 sec).</li>
         </ul>
 
-        <h4 style="margin-top: 15px; color: #1a365d; font-size: 15px;">Avantages et Inconvénients : Le Choix de la Fréquence</h4>
+        <h4 style="margin-top: 15px; color: #1a365d; font-size: 15px;">Pros and Cons: Choosing the Frequency</h4>
         <p style="font-size: 14px;">
-          Le choix de la fréquence d'un calibre n'est jamais le fruit du hasard ; il résulte d'un compromis technique pointu entre stabilité chronométrique, autonomie et usure mécanique :
+          Choosing a caliber's frequency is never arbitrary; it results from a sharp engineering trade-off between chronometric stability, power reserve, and mechanical wear:
         </p>
 
         <div style="display: flex; gap: 15px; margin-top: 10px; flex-wrap: wrap;">
           <div style="flex: 1; min-width: 250px; background: #fff; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px;">
-            <strong style="color: #2980b9;">📉 Basses Fréquences (ex: 18'000 Ah / 2.5 Hz)</strong><br>
+            <strong style="color: #2980b9;">📉 Low Frequencies (e.g. 18,000 vph / 2.5 Hz)</strong><br>
             <span style="font-size: 13px;">
-              <em>Avantages :</em> Moins de frottements, usure réduite des mobiles et excellente réserve de marche (le train d'engrenages consomme moins d'énergie). Visuellement, l'oscillation lente du grand balancier est un spectacle magnifique en Haute Horlogerie traditionnelle.<br>
-              <em>Inconvénients :</em> Plus sensibles aux chocs et aux mouvements du poignet ; un micro-choc perturbe davantage la marche de la montre.
+              <em>Pros:</em> Lower friction, reduced gear wear, and excellent power reserve (the gear train consumes less energy). Visually, the slow oscillation of a large balance is a highlight of traditional Haute Horlogerie.<br>
+              <em>Cons:</em> More sensitive to shocks and wrist motion; a micro-shock affects timekeeping more noticeably.
             </span>
           </div>
           
           <div style="flex: 1; min-width: 250px; background: #fff; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px;">
-            <strong style="color: #b8860b;">📈 Hautes Fréquences (ex: 36'000 Ah / 5 Hz)</strong><br>
+            <strong style="color: #b8860b;">📈 High Frequencies (e.g. 36,000 vph / 5 Hz)</strong><br>
             <span style="font-size: 13px;">
-              <em>Avantages :</em> Stabilité chronométrique exceptionnelle. Grâce à la vitesse et à l'inertie élevée, le balancier récupère sa position d'équilibre de manière fulgurante après une perturbation. Indispensable pour mesurer des fractions courtes de temps (chronographes haute précision).<br>
-              <em>Inconvénients :</em> Consommation d'énergie accrue (nécessite des ressorts-moteurs puissants), lubrification plus sollicitée et usure mécanique accélérée sans des matériaux modernes (silicium, traitements de surface).
+              <em>Pros:</em> Exceptional chronometric stability. Thanks to speed and high inertia, the balance recovers its equilibrium rapidly after a disturbance. Essential for measuring short time intervals (high-precision chronographs).<br>
+              <em>Cons:</em> Higher energy consumption (requiring stronger mainsprings), greater lubricant stress, and faster mechanical wear without modern materials (silicon, surface treatments).
             </span>
           </div>
         </div>
 
         <div style="margin-top: 20px; text-align: center;">
-          <a href="_001B-Mouvement_Manuel.html#banc-essai" class="atelier-btn">🔬 Prüfstand &amp; Frequenzen ansehen</a>
+          <a href="_001B-Mouvement_Manuel.html#banc-essai" class="atelier-btn">🔬 Prüfstand &amp; Frequenzen anzeigen</a>
         </div>
       </div>
 
@@ -868,117 +868,117 @@
           <table class="tech-table">
             <thead>
               <tr>
-                <th>Matériau</th>
-                <th>Base / Procédé</th>
-                <th>Magnétisme</th>
-                <th>Avantages</th>
-                <th>Limites</th>
+                <th>Material</th>
+                <th>Base / Process</th>
+                <th>Magnetism</th>
+                <th>Advantages</th>
+                <th>Limitations</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>Elinvar®</strong> (1930–2010)</td>
-                <td>Fe-Ni, laminage</td>
-                <td>Sensible (rémanence élevée)</td>
-                <td>Compensation thermique historique, réglage/SAV aisé</td>
-                <td>Sensible aux champs magnétiques (collage des spires)</td>
+                <td>Fe-Ni, rolling</td>
+                <td>Sensitive (high remanence)</td>
+                <td>Historic thermal compensation, easy regulation/service</td>
+                <td>Sensitive to magnetic fields (coil sticking)</td>
               </tr>
               <tr>
                 <td><strong>Parachrom®</strong> (Rolex, 2000)</td>
-                <td>Nb-Zr-O, fusion sous vide (~2400 °C) &amp; laminage</td>
-                <td>100 % amagnétique</td>
-                <td>Stabilité thermique, résistance aux chocs, bleuissement maîtrisé</td>
-                <td>Procédé complexe et exclusif</td>
+                <td>Nb-Zr-O, vacuum melting (~2400 °C) &amp; rolling</td>
+                <td>100% non-magnetic</td>
+                <td>Thermal stability, shock resistance, controlled blued finish</td>
+                <td>Complex, proprietary process</td>
               </tr>
               <tr>
                 <td><strong>Silicium</strong> (Consortium)</td>
-                <td>Silicium gravé + couche oxydée (<em>Silinvar®</em>)</td>
-                <td>100 % amagnétique</td>
-                <td>Géométrie à épaisseur variable, masse très faible, baisse des coûts post-2022</td>
-                <td>Fragilité à la manipulation, SAV dépendant du remplacement complet</td>
+                <td>Etched silicon + oxide layer (<em>Silinvar®</em>)</td>
+                <td>100% non-magnetic</td>
+                <td>Variable-thickness geometry, very low mass, lower costs post-2022</td>
+                <td>Fragile to handle, servicing relies on full replacement</td>
               </tr>
               <tr>
                 <td><strong>Nivachron®</strong></td>
-                <td>Alliage à base de titane, laminage</td>
-                <td>Antimagnétique (rémanence 10–20× moindre)</td>
-                <td>Coût maîtrisé, manipulation proche des alliages classiques en atelier</td>
-                <td>Immunité inférieure au silicium en champ extrême</td>
+                <td>Titanium-based alloy, rolling</td>
+                <td>Antimagnetic (10–20× lower remanence)</td>
+                <td>Controlled cost, handling close to classic alloys on the bench</td>
+                <td>Lower immunity than silicon in extreme fields</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h3 id="magnetisme-regulation">8.3 Alltagsmagnetismus &amp; Entmagnetisierung (Regulierorgan)</h3>
+        <h3 id="magnetisme-regulation">8.3 Alltags-Magnetismus &amp; Entmagnetisierung (Schwingsystem)</h3>
         <p>
-          L'omniprésence des aimants (housses, écouteurs, ordinateurs, plaques à induction) rend la résistance magnétique indispensable. Sur un spiral ferromagnétique, l'aimantation provoque le plus souvent une <strong>avance</strong> (spire collée raccourcissant la longueur active et rigidifiant l'ensemble), mais peut aussi entraîner un <strong>retard</strong> ou un blocage par frottement parasite sur l'ancre, la roue d'échappement ou les pivots.
+          The ubiquity of magnets (cases, earbuds, computers, induction cooktops) makes magnetic resistance essential. On a ferromagnetic hairspring, magnetization most often causes a <strong>gain</strong> (sticking coils shorten the active length and stiffen the spring), but can also cause a <strong>loss</strong> or stoppage from parasitic friction on the pallet fork, escape wheel, or pivots.
         </p>
         <p>
-          Le magnétisme résiduel <strong>ne se dissipe pas spontanément avec le temps</strong> : il se contrôle à la boussole ou au chronocomparateur et se corrige par un <strong>champ alternatif décroissant</strong> (démagnétiseur), suivi d'un nouveau contrôle de marche.
+          Residual magnetism <strong>does not dissipate spontaneously over time</strong>: it is checked with a compass or timing machine and corrected with a <strong>decaying alternating magnetic field</strong> (demagnetizer), followed by a new rate check.
         </p>
       </div>
 
       <details class="image-popover">
-        <summary>📷 FEUILLET MANUSCRIT ORIGINAL (01-08) — Balancier-Spiral</summary>
-        <div class="img-container"><img src="../01-08 Regulation-Le balancier Spiral.jpg" alt="Fiche 01-08"></div>
+        <summary>📷 ORIGINAL MANUSCRIPT SHEET (01-08) — Balance-Hairspring</summary>
+        <div class="img-container"><img src="../01-08 Regulation-Le balancier Spiral.jpg" alt="Sheet 01-08"></div>
       </details>
       
       <!-- IMAGE ÉCHELLE BALANCIER / AIGUILLE (UNICA) -->
       <div class="img-always-visible">
-        <img src="../balancierago.jpeg" alt="Échelle de grandeur d'un balancier-spiral comparé au chas d'une aiguille">
-        <div class="img-caption">📷 MISE EN ÉCHELLE — L'organe régulateur (pont, balancier et spiral) à côté du chas d'une aiguille, illustrant l'extrême miniaturisation de la micromécanique horlogère.</div>
+        <img src="../balancierago.jpeg" alt="Scale of a balance-hairspring assembly compared to the eye of a needle">
+        <div class="img-caption">📷 SCALE REFERENCE — The regulating organ (cock, balance, and hairspring) next to the eye of a needle, illustrating the extreme miniaturization of watchmaking micromechanics.</div>
       </div>
      
       <!-- CHAPITRE 9 -->
-      <h2 id="p9">9. Das Regulierungsorgan: Unruhanatomie und Stoßsicherungen</h2>
-      <p>L'évolution majeure réside dans la protection des pivots (0.07mm) contre les chocs mécaniques.</p>
-      <div class="img-always-visible"><img src="../Incabloc_01.jpg" alt="Anatomie Incabloc"></div>
-      <div class="img-always-visible"><img src="../Incabloc_02.jpg" alt="Montage Incabloc"></div>
-      <div class="img-always-visible"><img src="../Incabloc_03.jpg" alt="Dynamique Incabloc"></div>
+      <h2 id="p9">9. Das Schwingsystem: Unruhanatomie und Stosssicherungen</h2>
+      <p>The major advance lies in protecting pivots (0.07 mm) against mechanical shocks.</p>
+      <div class="img-always-visible"><img src="../Incabloc_01.jpg" alt="Incabloc anatomy"></div>
+      <div class="img-always-visible"><img src="../Incabloc_02.jpg" alt="Incabloc assembly"></div>
+      <div class="img-always-visible"><img src="../Incabloc_03.jpg" alt="Incabloc dynamics"></div>
       <ul>
-        <li><strong>Composants de Liaison :</strong> Virole, Piton, Raquette.</li>
+        <li><strong>Verbindungsteile:</strong> Spiralrolle, Spiralklötzchen, Rückerzeiger.</li>
       </ul>
       <details class="image-popover">
-        <summary>📷 FEUILLET MANUSCRIT ORIGINAL (01-09) — Composants du Balancier</summary>
-        <div class="img-container"><img src="../01-09 Regulation-Le balancier Spiral.jpg" alt="Fiche 01-09"></div>
+        <summary>📷 ORIGINAL MANUSCRIPT SHEET (01-09) — Balance Components</summary>
+        <div class="img-container"><img src="../01-09 Regulation-Le balancier Spiral.jpg" alt="Sheet 01-09"></div>
       </details>
 
     </div>
   </div>
 
   <!-- Menu flottant à scomparsa en bas à droite : Freccetta + Accueil + Chapitres 1..12 + Liens 3D -->
-  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Navigation flottante">
-    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Réduire ou afficher le menu flottant" title="Réduire / Afficher le menu">▶</button>
+  <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Floating navigation">
+    <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Collapse or expand floating menu" title="Hide / Show menu">▶</button>
     <div class="mini-nav-panel" id="mini-nav-panel">
-      <a href="index.html" class="mini-nav-btn home-btn">🏠 Startseite</a>
+      <a href="index.html" class="mini-nav-btn home-btn">🏠 Start</a>
       <button type="button" class="mini-nav-btn" id="chapters-menu-btn" aria-expanded="false" aria-controls="chapters-popup-menu">📖 Kapitel 1–12</button>
       <div class="mini-nav-sep"></div>
       <a href="_001A-Mouvement_Manuel.html#train-3d-section" class="mini-nav-btn">⚙️ 3D-Räderwerk</a>
-      <a href="_001A-Mouvement_Manuel.html#eta-6498-section" class="mini-nav-btn">🔧 3D-Explosion</a>
+      <a href="_001A-Mouvement_Manuel.html#eta-6498-section" class="mini-nav-btn">🔧 3D-Explosionsansicht</a>
       <a href="_001A-Mouvement_Manuel.html#atelier-assemblage-section" class="mini-nav-btn">🛠️ 3D-Werkstatt</a>
       <div class="mini-nav-sep"></div>
-      <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Nach oben</button>
+      <button type="button" class="mini-nav-btn" id="scroll-top-btn">↑ Oben</button>
     </div>
   </nav>
 
   <!-- Pop-up sottomenu Chapitres 1..12 -->
-  <div class="chapters-popup-menu" id="chapters-popup-menu" role="region" aria-label="Liste des chapitres 1 à 12">
+  <div class="chapters-popup-menu" id="chapters-popup-menu" role="region" aria-label="Chapters 1 to 12 list">
     <div class="chapters-popup-header">
-      <span>Module 01 — Chapitres 1 à 12</span>
-      <button type="button" class="chapters-popup-close" id="chapters-popup-close" aria-label="Fermer le menu des chapitres">✕</button>
+      <span>Modul 01 — Kapitel 1 bis 12</span>
+      <button type="button" class="chapters-popup-close" id="chapters-popup-close" aria-label="Close chapters menu">✕</button>
     </div>
     <div class="chapters-popup-list" id="chapters-popup-list">
-      <a href="_001A-Mouvement_Manuel.html#p1">1. Schéma Bloc du Mouvement Mécanique</a>
-      <a href="_001A-Mouvement_Manuel.html#barillet">2. Le Barillet &amp; Systèmes de Remontage</a>
-      <a href="_001A-Mouvement_Manuel.html#croix-de-malte">3. Fixation du Ressort, Croix de Malte &amp; Fusée</a>
-      <a href="_001B-Mouvement_Manuel.html#p4">4. Alliages de Ressort (Nivaflex®)</a>
-      <a href="_001B-Mouvement_Manuel.html#p5">5. Transmission &amp; Train de Rouage</a>
-      <a href="_001B-Mouvement_Manuel.html#p5-2">6. Rapports de Transmission &amp; Calculs</a>
-      <a href="#p7">7. Échappement à Ancre Suisse</a>
-      <a href="#p8">8. Organe Réglant (Balancier &amp; Spiral)</a>
-      <a href="#p9">9. Isochronisme &amp; Réglage</a>
-      <a href="_001D-Mouvement_Manuel.html#p10">10. Courbe du Spiral &amp; Raquetterie</a>
-      <a href="_001D-Mouvement_Manuel.html#p11">11. Remontage &amp; Mise à l'Heure</a>
-      <a href="_001D-Mouvement_Manuel.html#p12">12. Couronne de Charge &amp; Finitions</a>
+      <a href="_001A-Mouvement_Manuel.html#p1">1. Block Diagram of the Mechanical Movement</a>
+      <a href="_001A-Mouvement_Manuel.html#barillet">2. The Barrel &amp; Winding Systems</a>
+      <a href="_001A-Mouvement_Manuel.html#croix-de-malte">3. Mainspring Fixation, Maltese Cross &amp; Fusee</a>
+      <a href="_001B-Mouvement_Manuel.html#p4">4. Mainspring Alloys (Nivaflex®)</a>
+      <a href="_001B-Mouvement_Manuel.html#p5">5. Transmission &amp; Going Train</a>
+      <a href="_001B-Mouvement_Manuel.html#p5-2">6. Gear Ratios &amp; Calculations</a>
+      <a href="#p7">7. Swiss Lever Escapement</a>
+      <a href="#p8">8. Regulating Organ (Balance &amp; Hairspring)</a>
+      <a href="#p9">9. Isochronism &amp; Shock Protection</a>
+      <a href="_001D-Mouvement_Manuel.html#p10">10. Hairspring Terminal Curve &amp; Regulator</a>
+      <a href="_001D-Mouvement_Manuel.html#p11">11. Display &amp; Motion Work</a>
+      <a href="_001D-Mouvement_Manuel.html#p12">12. Winding Crown &amp; Yoke Kinematics</a>
     </div>
   </div>
 
@@ -1125,13 +1125,13 @@
         },
         (xhr) => {
           if (xhr.total > 0 && escLoaderText) {
-            escLoaderText.textContent = `Chargement : ${Math.round((xhr.loaded / xhr.total) * 100)}%`;
+            escLoaderText.textContent = `Ladevorgang: ${Math.round((xhr.loaded / xhr.total) * 100)}%`;
           }
         },
         (err) => {
           console.error('Erreur chargement Échappement GLB:', err);
           if (escLoaderText) {
-            escLoaderText.textContent = 'Modèle 3D en attente de chargement.';
+            escLoaderText.textContent = '3D-Modell wartet auf das Laden.';
           }
         }
       );
@@ -1161,12 +1161,12 @@
           controls.enableRotate = true;
           controls.enablePan = true;
           controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
-          if (hintEl) hintEl.textContent = 'Ziehen: Drehen • 🔍 + / −: Zoom • Zentrieren: Draufsicht';
+          if (hintEl) hintEl.textContent = 'Ziehen: Drehen • 🔍 + / − Tasten: Zoom • Reset: Draufsicht';
         } else {
           controls.enableRotate = false;
           controls.enablePan = true;
           controls.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
-          if (hintEl) hintEl.textContent = 'Mode Déplacer actif : glisser pour déplacer latéralement';
+          if (hintEl) hintEl.textContent = 'Verschiebemodus aktiv: Ziehen zum seitlichen Verschieben';
         }
       }
       orbitBtn?.addEventListener('click', () => setMode('orbit'));
@@ -1237,7 +1237,7 @@
       function onResize() {
         const isFs = Boolean(document.fullscreenElement === escContainer || isMobileEscFs());
         if (fsBtn) {
-          fsBtn.textContent = isFs ? '✕ Exit' : '⛶ Vollbild';
+          fsBtn.textContent = isFs ? '✕ Exit' : '⛶ Fullscreen';
           fsBtn.classList.toggle('active', isFs);
         }
         const w = escContainer.clientWidth || window.innerWidth;
