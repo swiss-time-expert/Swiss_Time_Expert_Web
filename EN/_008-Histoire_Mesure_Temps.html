@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert - History of Timekeeping & 3D Tourbillon</title>
+  <title>Swiss Time Expert - History of Timekeeping &amp; 3D Tourbillon</title>
   <meta name="description" content="Explore the history of timekeeping and an interactive 3D model of Abraham-Louis Breguet's Tourbillon with an exploded view along the pinion axis and full-screen mode.">
   <link rel="canonical" href="https://swiss-time-expert.ch/EN/_008-Histoire_Mesure_Temps.html">
   <link rel="alternate" hreflang="fr" href="https://swiss-time-expert.ch/FR/_008-Histoire_Mesure_Temps.html">
   <link rel="alternate" hreflang="en" href="https://swiss-time-expert.ch/EN/_008-Histoire_Mesure_Temps.html">
   <link rel="alternate" hreflang="de" href="https://swiss-time-expert.ch/DE/_008-Histoire_Mesure_Temps.html">
-  <link rel="alternate" hreflang="x-default" href="https://swiss-time-expert.ch/FR/_008-Histoire_Mesure_Temps.html">
+  <link rel="alternate" hreflang="x-default" href="https://swiss-time-expert.ch/EN/_008-Histoire_Mesure_Temps.html">
 
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="stylesheet" href="../_stile.css">
@@ -167,6 +167,59 @@
       color: #fde047;
       text-decoration: underline;
     }
+    .wip-tag {
+      display: inline-block;
+      background: #451a03;
+      color: #fde68a;
+      border: 1px solid #d97706;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.78em;
+      font-weight: bold;
+      margin-left: 6px;
+      text-decoration: none;
+    }
+    .wip-tag:hover {
+      background: #78350f;
+      color: #fffbeb;
+    }
+
+    html[data-theme="light"] .timeline-table {
+      background: #ffffff;
+      color: #1e293b;
+    }
+    html[data-theme="light"] .timeline-table th,
+    html[data-theme="light"] .timeline-table td {
+      border-color: #cbd5e1;
+      color: #1e293b;
+    }
+    html[data-theme="light"] .timeline-table th {
+      background-color: #1a365d;
+      color: #ffffff;
+    }
+    html[data-theme="light"] .timeline-table tbody tr:nth-child(odd) td {
+      background-color: #ffffff;
+    }
+    html[data-theme="light"] .timeline-table tbody tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+    html[data-theme="light"] .timeline-table tbody tr:hover td {
+      background-color: #eef2f6;
+    }
+    html[data-theme="light"] .timeline-table td.year {
+      color: #9a6700;
+    }
+    html[data-theme="light"] .timeline-table a {
+      color: #1a365d;
+    }
+    html[data-theme="light"] .timeline-table a:hover {
+      color: #d9534f;
+    }
+    html[data-theme="light"] .wip-tag {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
 
     #tourbillon-wrapper {
       position: relative;
@@ -215,6 +268,10 @@
 
     #btn-fullscreen:hover {
       background: rgba(30, 41, 59, 0.96);
+    }
+
+    #btn-fullscreen:active {
+      transform: scale(0.98);
     }
 
     .controls-bar {
@@ -291,7 +348,16 @@
       color: #ffd43b;
       font-size: 15px;
     }
+    html[data-theme="light"] .challenge-card {
+      background: #ffffff;
+      border-color: #dcdcdc;
+      color: #2c3e50;
+    }
+    html[data-theme="light"] .challenge-card h4 {
+      color: #1a365d;
+    }
 
+    /* Menu flottant à scomparsa */
     .floating-mini-nav {
       position: fixed;
       right: 16px;
@@ -375,6 +441,7 @@
       scroll-margin-top: 24px;
     }
 
+    /* Ajustements UNIQUEMENT sur mobile */
     @media (max-width: 768px) {
       .header-card {
         display: flex !important;
@@ -400,9 +467,58 @@
         font-size: 1.25rem !important;
         line-height: 1.25 !important;
         margin: 6px 0 !important;
+        word-break: normal !important;
+        overflow-wrap: normal !important;
       }
+      .header-left-block .subtitle {
+        font-size: 0.88rem !important;
+        line-height: 1.4 !important;
+      }
+      .header-controls {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        margin-top: 10px !important;
+      }
+      .dropdown,
+      .lang-switcher {
+        margin-right: 0 !important;
+      }
+
+      .timeline-table th.col-year,
+      .timeline-table td.year {
+        width: 74px !important;
+        padding: 8px 6px !important;
+        font-size: 0.78em !important;
+      }
+      .timeline-table th.col-author,
+      .timeline-table td.col-author {
+        width: 24% !important;
+        padding: 8px 6px !important;
+        font-size: 0.78em !important;
+      }
+      .timeline-table th,
+      .timeline-table td {
+        padding: 8px 8px !important;
+        font-size: 0.82em !important;
+      }
+
       #tourbillon-wrapper {
         height: 360px !important;
+      }
+      .controls-bar {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 16px;
+      }
+      .model-credit-note {
+        margin-top: 16px !important;
+        padding-top: 10px !important;
+        border-top: 1px dashed rgba(212, 175, 55, 0.35) !important;
+        font-size: 12.5px !important;
       }
     }
   </style>
@@ -417,7 +533,7 @@
 
       <div class="header-controls">
         <a href="index.html" class="lang-btn home-header-btn">🏠 Home</a>
-        </div>
+        
 
         <div class="lang-switcher">
           <a href="../FR/_008-Histoire_Mesure_Temps.html" class="lang-btn">FR</a>
@@ -468,14 +584,89 @@
               <td class="col-author">Medieval blacksmiths / 1st monumental clock (~1175)</td>
             </tr>
             <tr>
+              <td class="year">~1450</td>
+              <td><strong>Metallurgy &amp; blast furnaces</strong>: Progressive evolution of metallurgy and melting/heat-treatment temperatures enabling more homogeneous and stronger alloys.</td>
+              <td class="col-author">Metallurgy &amp; blast furnaces</td>
+            </tr>
+            <tr>
+              <td class="year">~1450</td>
+              <td><strong>Mainspring (barrel)</strong>: Invention of the coiled mainspring allowing energy storage without hanging weights and paving the way for portable timepieces.</td>
+              <td class="col-author">Central European watchmaking</td>
+            </tr>
+            <tr>
+              <td class="year">~1480</td>
+              <td><strong>Fusee</strong>: Compensating device equalizing the decreasing force of the mainspring as it unwinds.</td>
+              <td class="col-author">Renaissance watchmaking</td>
+            </tr>
+            <tr>
+              <td class="year">~1480</td>
+              <td><a href="_005-Familles_Matieres.html#m1">Screws as fasteners</a>: Introduction of the threaded screw as a removable and precise mechanical fastening element in watchmaking construction.</td>
+              <td class="col-author">Renaissance master watchmakers</td>
+            </tr>
+            <tr>
+              <td class="year">~1540</td>
+              <td><strong>Appearance of the portable watch (hour hand)</strong>: First portable watches (drum / monstrance) equipped primarily with an hour hand; limited precision (around ±30 min/day to +2 h/day depending on the construction).</td>
+              <td class="col-author">16th-century watchmaking</td>
+            </tr>
+            <tr>
               <td class="year">1656–1657</td>
               <td><strong>Pendulum clock</strong>: Before the pendulum, the best clocks drifted by about fifteen minutes per day. With Huygens (1656–1657), the error dropped to around fifteen seconds per day: a roughly sixty-fold gain in precision. Accompanied by the arrival of the large minute hand on clocks.</td>
               <td class="col-author">Christiaan Huygens</td>
             </tr>
             <tr>
+              <td class="year">1660–1675</td>
+              <td><a href="_001C-Mouvement_Manuel.html#p8">Minute hand and balance-spring</a>: Widespread adoption of the minute hand (from ~1660 on clocks, from ~1675 on watches) and coupling of the balance wheel to the hairspring (1675) to stabilize watch frequency.</td>
+              <td class="col-author">Christiaan Huygens (balance-spring, 1675)</td>
+            </tr>
+            <tr>
+              <td class="year">1704</td>
+              <td><strong>Pierced ruby</strong>: Introduction of the pierced ruby jewel as a pivot bearing to reduce wear and friction on arbors.</td>
+              <td class="col-author">Early 18th century (1704)</td>
+            </tr>
+            <tr>
+              <td class="year">1759 (1700–1830)</td>
+              <td><strong>Marine chronometer and astronomical navigation</strong>: High-precision timepiece (error reduced to a few seconds per day) carried aboard ships; by comparing the time at the reference meridian with observations of celestial bodies/stars, navigators could determine longitude at sea.</td>
+              <td class="col-author">John Harrison</td>
+            </tr>
+            <tr>
+              <td class="year">~1770</td>
+              <td><a href="_002-la-montre-automatique.html#a1">Seconds hand and automatic winding</a>: Appearance of the seconds hand for fine rate reading and development of the first self-winding ("shaker") mechanisms.</td>
+              <td class="col-author">Abraham-Louis Perrelet (automatic) / 18th century</td>
+            </tr>
+            <tr>
+              <td class="year">1770–1777</td>
+              <td><strong>Lépine bridge movement &amp; 1st ébauche mechanization</strong>: Bridge architecture improving organization and servicing, followed by the first mechanization of ébauche manufacturing.</td>
+              <td class="col-author">Jean-Antoine Lépine (1770) / Japy (1777)</td>
+            </tr>
+            <tr>
               <td class="year" id="tourbillon">1801</td>
-              <td><a href="#tourbillon-section">Tourbillon</a>: The tourbillon rotates the regulating organ to average out rate variations in vertical positions; it compensates for them on average, without eliminating them.</td>
+              <td><a href="#tourbillon-section">Tourbillon</a> : The tourbillon rotates the regulating organ to average out rate variations in vertical positions; it compensates for them on average, without eliminating them.</td>
               <td class="col-author">Abraham-Louis Breguet</td>
+            </tr>
+            <tr>
+              <td class="year">1822</td>
+              <td><strong>Chronograph</strong>: Instrument designed to measure intermediate time intervals (evolving into its modern form around 1880).</td>
+              <td class="col-author">Nicolas Rieussec</td>
+            </tr>
+            <tr>
+              <td class="year">1840</td>
+              <td><strong>Electric clock</strong>: Introduction of electrical energy in the measurement and distribution of time.</td>
+              <td class="col-author">Mid-19th century (~1840)</td>
+            </tr>
+            <tr>
+              <td class="year">1845</td>
+              <td><a href="_001D-Mouvement_Manuel.html#p12">Crown winding and time-setting</a>: Patent allowing the mainspring to be wound and the time set directly via the crown, without a separate key.</td>
+              <td class="col-author">Adrien Philippe</td>
+            </tr>
+            <tr>
+              <td class="year">1850</td>
+              <td><strong>1st modern manufacture (USA) &amp; Swiss lever escapement</strong>: Industrialized production with interchangeable parts and widespread adoption of the Swiss lever escapement.</td>
+              <td class="col-author">Waltham (USA, 1850) / Swiss watchmaking</td>
+            </tr>
+            <tr>
+              <td class="year">1868</td>
+              <td><strong>1st modern manufacture in Switzerland</strong>: Establishment of industrialized and streamlined watchmaking production in Switzerland.</td>
+              <td class="col-author">IWC</td>
             </tr>
             <tr>
               <td class="year">1880–1884</td>
@@ -488,14 +679,79 @@
               <td class="col-author">Auguste Verneuil</td>
             </tr>
             <tr>
+              <td class="year">1914</td>
+              <td><a href="_007-Habillage.html">Widespread adoption of the wristwatch</a>: Gradual shift from the pocket to the wrist for practical and operational reasons.</td>
+              <td class="col-author">Military &amp; industrial use</td>
+            </tr>
+            <tr>
               <td class="year">1923–1926</td>
               <td><a href="_002-la-montre-automatique.html">Automatic wristwatch</a>: John Harwood filed his patent for an automatic wristwatch in 1923; series production began at Fortis, in Grenchen, in 1926.</td>
               <td class="col-author">John Harwood / Fortis</td>
             </tr>
             <tr>
+              <td class="year">1926–1927</td>
+              <td><a href="_007-Habillage.html">Water-resistant cases</a>: Gasket systems and screw-down cases protecting the movement against water, dust, and moisture.</td>
+              <td class="col-author">Swiss watch industry</td>
+            </tr>
+            <tr>
+              <td class="year">1928–1933</td>
+              <td><a href="_001C-Mouvement_Manuel.html#p9">Shock-protection system</a>: Elastic suspension protecting the delicate balance pivots against shocks (patented in 1933).</td>
+              <td class="col-author">Porte &amp; Burger (Incabloc)</td>
+            </tr>
+            <tr>
+              <td class="year">1931</td>
+              <td><a href="_004-Complications.html">Reversible case</a>: Design of a pivoting/reversible case protecting the crystal during sporting activities.</td>
+              <td class="col-author">Jaeger-LeCoultre</td>
+            </tr>
+            <tr>
+              <td class="year">1958</td>
+              <td><a href="_003-Horloge_Electronique.html#e1">Electromechanical watch</a>: Combination of an electric battery and a mechanical/electromagnetic system.</td>
+              <td class="col-author">Hamilton (Ventura)</td>
+            </tr>
+            <tr>
+              <td class="year">1960</td>
+              <td><a href="_003-Horloge_Electronique.html">Tuning-fork regulation</a>: High-frequency vibrating tuning-fork resonator to improve rate stability.</td>
+              <td class="col-author">Bulova (Accutron)</td>
+            </tr>
+            <tr>
+              <td class="year">1968–1970</td>
+              <td><a href="_003-Horloge_Electronique.html">Quartz watch</a>: Quartz crystal oscillation (e.g., 32,768 Hz) delivering a major leap in precision (a few seconds per month or per year).</td>
+              <td class="col-author">CEH / Watch industry (1968–1970)</td>
+            </tr>
+            <tr>
               <td class="year">1960 / 1972</td>
               <td><strong>Coordinated Universal Time (UTC)</strong>: Coordinated Universal Time (UTC) has been coordinated worldwide since 1960; its current form, with leap seconds, dates from January 1, 1972.</td>
               <td class="col-author">International coordination / ITU</td>
+            </tr>
+            <tr>
+              <td class="year">1972</td>
+              <td><strong>Steel in haute horlogerie &amp; gem-setting on steel</strong>: Elevation of hand-finished steel to the rank of noble metals in haute horlogerie, paving the way for setting diamonds or gemstones in steel (harder and more demanding than gold).</td>
+              <td class="col-author">Audemars Piguet (Royal Oak) / Haute Horlogerie</td>
+            </tr>
+            <tr>
+              <td class="year">1973</td>
+              <td><strong>Creation of COSC</strong>: Establishment of official, independent testing for chronometric precision.</td>
+              <td class="col-author">COSC (Switzerland)</td>
+            </tr>
+            <tr>
+              <td class="year">1978</td>
+              <td><strong>Ultra-thin architecture</strong>: Pursuit of extreme thinness (0.98 mm thick).</td>
+              <td class="col-author">Swiss horological collection</td>
+            </tr>
+            <tr>
+              <td class="year">1980</td>
+              <td><strong>Gold and rubber/silicone pairing</strong>: Combining a gold case with a rubber/elastomer strap (foreshadowing silicone/rubber straps and mixed materials in luxury watchmaking).</td>
+              <td class="col-author">Hublot (Carlo Crocco)</td>
+            </tr>
+            <tr>
+              <td class="year">1983</td>
+              <td><strong>Swatch watch</strong>: Component simplification and advanced industrialization enabling a reliable and accessible watch.</td>
+              <td class="col-author">Swatch</td>
+            </tr>
+            <tr>
+              <td class="year">2002–2020</td>
+              <td><strong>Silicon, new escapements, materials &amp; power reserves &gt; 72 h</strong>: Use of silicon (2002), new escapements/materials and production techniques, and widespread adoption of power reserves exceeding 72 hours (2020).</td>
+              <td class="col-author">Research &amp; contemporary manufactures</td>
             </tr>
           </tbody>
         </table>
@@ -515,7 +771,7 @@
 
         <h4>2. The Mechanical Solution: The Rotating Cage</h4>
         <p>
-          Breguet conceived enclosing the entire regulating organ (escapement, lever, balance wheel, and hairspring) inside a <strong>mobile carriage that completes one full revolution in one minute</strong>.
+          Breguet conceived enclosing the entire regulating organ (escapement, pallet fork, balance wheel, and hairspring) inside a <strong>rotating cage completing one full turn per minute</strong>.
           The tourbillon rotates the regulating organ to average out rate variations in vertical positions; it compensates for them on average, without eliminating them.
         </p>
 
@@ -550,6 +806,13 @@
         </div>
       </div>
 
+      <div class="tech-doc-box" id="wip-section">
+        <h3>Section in preparation</h3>
+        <p style="font-size: 14px; margin-bottom: 0;">
+          Additional documentation on John Harrison's marine chronometer, medieval public clocks, and historic quartz calibers is currently being written.
+        </p>
+      </div>
+
       <h2 id="sec-conclusion">Conclusion and Outlook</h2>
       <p>
         The history of timekeeping demonstrates that no technological breakthrough has ever erased traditional mechanical watchmaking; on the contrary, it has elevated it to the realm of exceptional Haute Horlogerie.
@@ -558,6 +821,7 @@
     </div>
   </div>
 
+  <!-- Menu flottant à scomparsa en bas à droite -->
   <nav class="floating-mini-nav" id="floating-mini-nav" aria-label="Floating navigation">
     <button type="button" class="mini-nav-toggle" id="mini-nav-toggle" aria-expanded="true" aria-label="Collapse or show floating menu" title="Collapse / Show menu">▶</button>
     <div class="mini-nav-panel" id="mini-nav-panel">
@@ -574,6 +838,51 @@
   <footer>© 2026 Swiss Time Expert. All rights reserved.</footer>
 
   
+
+  <script>
+    (function () {
+      const NAV_STATE_KEY = 'ste_floating_nav_collapsed';
+      const miniNav = document.getElementById('floating-mini-nav');
+      const navToggleBtn = document.getElementById('mini-nav-toggle');
+      const headerEl = document.querySelector('.header-card');
+      const topBtn = document.getElementById('scroll-top-btn');
+
+      function setCollapsedState(collapsed) {
+        if (!miniNav || !navToggleBtn) return;
+        miniNav.classList.toggle('collapsed', collapsed);
+        navToggleBtn.textContent = collapsed ? '◀' : '▶';
+        navToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        navToggleBtn.setAttribute('aria-label', collapsed ? 'Show floating menu' : 'Collapse floating menu');
+      }
+
+      setCollapsedState(localStorage.getItem(NAV_STATE_KEY) === '1');
+
+      if (navToggleBtn) {
+        navToggleBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const nextCollapsed = !miniNav.classList.contains('collapsed');
+          localStorage.setItem(NAV_STATE_KEY, nextCollapsed ? '1' : '0');
+          setCollapsedState(nextCollapsed);
+        });
+      }
+
+      function updateMiniNav() {
+        if (!miniNav) return;
+        const threshold = headerEl ? headerEl.offsetHeight : 180;
+        miniNav.classList.toggle('visible', window.scrollY > threshold);
+      }
+
+      if (topBtn) {
+        topBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      window.addEventListener('scroll', updateMiniNav, { passive: true });
+      window.addEventListener('resize', updateMiniNav);
+      updateMiniNav();
+    })();
+  </script>
 
   <script type="module">
     import * as THREE from 'three';
@@ -618,6 +927,7 @@
       (gltf) => {
         const model = gltf.scene;
         scene.add(model);
+
         model.updateMatrixWorld(true);
 
         const box = new THREE.Box3().setFromObject(model);
@@ -641,6 +951,7 @@
           if (child.isMesh) {
             const meshBox = new THREE.Box3().setFromObject(child);
             const meshCenter = meshBox.getCenter(new THREE.Vector3());
+
             parts.push({
               mesh: child,
               startPos: child.position.clone(),
@@ -661,13 +972,16 @@
     slider.addEventListener('input', () => {
       const pct = Number(slider.value);
       valueLabel.textContent = pct + '%';
+
       const spreadFactor = (pct / 100) * 2.2;
 
       for (const item of parts) {
         item.mesh.position.copy(item.startPos);
         item.mesh.updateMatrixWorld(true);
+
         const targetWorldPos = item.mesh.getWorldPosition(new THREE.Vector3());
         targetWorldPos.z += item.deltaZ * spreadFactor;
+
         if (item.mesh.parent) {
           item.mesh.position.copy(item.mesh.parent.worldToLocal(targetWorldPos));
         } else {

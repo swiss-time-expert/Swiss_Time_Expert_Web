@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert — 3D Expo Atlas ETA Caliber 6498-1 (81 Components)</title>
+  <title>Swiss Time Expert — 3D Expo Atlas Calibre ETA 6498-1 (81 Components)</title>
   <link rel="icon" type="image/png" href="../../favicon.png?v=2">
   <link rel="stylesheet" href="./atlas-style-eta6498.css">
 
@@ -163,6 +163,66 @@
       border: 1px solid #3b4c66;
       white-space: nowrap;
     }
+
+    /* Barra lingua desktop e mobile */
+    .atlas-lang-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(13, 19, 31, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 8px;
+      padding: 2px 4px;
+    }
+    .atlas-lang-bar a {
+      text-decoration: none;
+      color: #e2e8f0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 5px;
+      line-height: 1.2;
+      transition: background 0.15s, color 0.15s;
+    }
+    .atlas-lang-bar a:hover {
+      color: #ffd43b;
+    }
+    .atlas-lang-bar a.active {
+      background: #d4af37;
+      color: #0d131f;
+      pointer-events: none;
+    }
+    /* Credito autore modello 3D (Steen Winther, senza licenze non verificate) */
+    .atlas-credit {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+    .atlas-credit strong {
+      color: #e2e8f0;
+    }
+    .ctl-credit {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      line-height: 1.45;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      padding-top: 10px;
+    }
+    html.ste-atlas-mobile .atlas-lang-bar {
+      display: inline-flex !important;
+      padding: 2px 3px;
+      gap: 2px;
+    }
+    html.ste-atlas-mobile .atlas-lang-bar a {
+      font-size: 0.68rem;
+      padding: 3px 5px;
+    }
+    html.ste-atlas-mobile .atlas-credit {
+      display: none !important;
+    }
+
   </style>
   <script>
     (function () {
@@ -181,17 +241,23 @@
 <div class="atlas-shell" id="atlas-shell">
   <!-- COMPACT HEADER -->
   <header class="atlas-topbar">
-    <a href="../index.html" class="atlas-brand" title="Return to Swiss Time Expert Home">
+    <a href="../index.html" class="atlas-brand" title="Back to Swiss Time Expert Home">
       <img src="../../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert">
       <div>
-        <div class="atlas-title">3D Expo Atlas — ETA Caliber 6498-1 (81 Components)</div>
-        <div class="atlas-subtitle">Hunter-case caliber (crown at 3 o'clock, small seconds at 6 o'clock) · Mainplate X-ray · Moebius lubrication · Sequential exploded view &amp; kinematics</div>
+        <div class="atlas-title">3D Expo Atlas — Calibre ETA 6498-1 (81 Components)</div>
+        <div class="atlas-subtitle">Savonnette calibre (crown at 3 o'clock, small seconds at 6 o'clock) · Mainplate X-Ray · Moebius lubrication · Sequential Exploded View &amp; Kinematics</div>
+        <div class="atlas-credit">3D Model: <strong>Steen Winther</strong> · Source: GrabCAD (educational use — trademarks and rights belong to their respective owners)</div>
       </div>
     </a>
     <div class="atlas-top-actions">
-      <button type="button" class="yt-btn" id="btn-xray" title="Make only the mainplates transparent to inspect internal gear trains">🩻 Mainplate X-Ray</button>
+      <nav class="atlas-lang-bar" aria-label="Language selection">
+        <a href="../../FR/atlas/atlas-cornice-eta6498.html">FR</a>
+        <a href="#" class="active" aria-current="page">EN</a>
+        <a href="../../DE/atlas/atlas-cornice-eta6498.html">DE</a>
+      </nav>
+      <button type="button" class="yt-btn" id="btn-xray" title="Make only mainplates transparent to inspect internal gear trains">🩻 X-Ray Mainplates</button>
       <button type="button" class="yt-btn" id="btn-toggle-drawer">☰ Components</button>
-      <button type="button" class="yt-btn" id="btn-show-all">👁️ Show all</button>
+      <button type="button" class="yt-btn" id="btn-show-all">👁️ Show All</button>
       <a href="../index.html" class="yt-btn">⌂ Home</a>
     </div>
   </header>
@@ -200,18 +266,18 @@
   <aside class="atlas-drawer" id="atlas-drawer">
     <button type="button" class="drawer-toggle-tab" id="drawer-tab" title="Show / Hide catalog">☰</button>
     <div class="sidebar-controls">
-      <input type="search" id="part-search" class="search-input" placeholder="Search (e.g., 710, Ratio, Moebius 9415...)">
+      <input type="search" id="part-search" class="search-input" placeholder="Search (e.g. 710, Ratio, Moebius 9415...)">
       <select id="group-filter" class="group-select">
         <option value="ALL">All sectors (6 groups · 81 parts)</option>
         <option value="01_Platine">01 — Mainplate (6)</option>
         <option value="02_Ponts">02 — Bridges &amp; Bridge Screws (17)</option>
         <option value="03_Barillet">03 — Barrel, Winding &amp; Clickwork (11)</option>
-        <option value="04_Remontoir">04 — Winding, Hand-Setting &amp; Setting Lever (11)</option>
+        <option value="04_Remontoir">04 — Winding Stem, Setting &amp; Setting Lever (11)</option>
         <option value="05_Rouage">05 — Going Train &amp; Motion Work (14)</option>
-        <option value="06_Regulateur">06 — Escapement &amp; Regulating Organ (22)</option>
+        <option value="06_Regulateur">06 — Escapement &amp; Balance Assembly (22)</option>
       </select>
       <div class="sidebar-stats">
-        <span id="visible-count">81 components displayed</span>
+        <span id="visible-count">81 components shown</span>
         <span style="color:#ffd43b;">18,000 vph · 17 Jewels</span>
       </div>
     </div>
@@ -222,9 +288,10 @@
   <div id="atlas-click-to-load">
     <div class="ctl-card">
       <div class="ctl-badge">INTERACTIVE CAD MODEL · 81 PARTS</div>
-      <h2>3D Expo Atlas — ETA Caliber 6498-1</h2>
-      <p>The 3D engine loads only on demand to preserve your computer's smoothness.<br><small>Rotated 90° for readability: on caliber 6498 (hunter case), the crown is at 3 o'clock and small seconds are at 6 o'clock.</small></p>
-      <button type="button" class="ctl-start-btn" id="btn-start-3d">▶ Load interactive 3D view</button>
+      <h2>3D Expo Atlas — Calibre ETA 6498-1</h2>
+      <p>The 3D engine loads on demand to keep your computer smooth.<br><small>Rotated 90° for readability: on calibre 6498 (savonnette), the crown is at 3 o'clock and small seconds at 6 o'clock.</small></p>
+      <button type="button" class="ctl-start-btn" id="btn-start-3d">▶ Load Interactive 3D View</button>
+      <div class="ctl-credit">3D CAD Model: <strong>Steen Winther</strong> · Source: GrabCAD<br><small>Strictly educational use. All trademarks and references belong to their respective owners.</small></div>
     </div>
   </div>
 
@@ -243,7 +310,7 @@
   <!-- RIGHT STATUS HUDS (TIC/TAC & MAINSPRING RESERVE) -->
   <div class="status-hud-stack">
     <div class="tictac-hud" id="tictac-hud" aria-live="polite">
-      <div class="tictac-label">Lever escapement (15 teeth · 44°)</div>
+      <div class="tictac-label">Lever Escapement (15 teeth · 44°)</div>
       <div class="tictac-lamps">
         <div class="lamp-box" id="lamp-tic">TIC</div>
         <div class="lamp-box" id="lamp-tac">TAC</div>
@@ -252,7 +319,7 @@
     </div>
 
     <div class="barrel-hud" id="barrel-hud" aria-live="polite">
-      <div class="tictac-label">Power reserve (Mainspring)</div>
+      <div class="tictac-label">Power Reserve (Mainspring)</div>
       <div class="charge-bar-bg"><div class="charge-bar-fill" id="charge-bar-fill"></div></div>
       <div class="tictac-sub" id="charge-detail">45% (~21 h / 46 h)</div>
     </div>
@@ -265,13 +332,13 @@
   <div class="yt-player-bar" id="yt-player-bar">
     <div class="yt-group">
       <button type="button" class="yt-btn desktop-only" id="btn-wind-toggle" title="Position 0: Manual winding (mainspring tension + click flex)">🔑 Winding</button>
-      <button type="button" class="yt-btn desktop-only" id="btn-set-toggle" title="Position 1: Hand-setting (stem/setting lever pull + motion work)">🕒 Hand-Setting</button>
+      <button type="button" class="yt-btn desktop-only" id="btn-set-toggle" title="Position 1: Hand setting (stem/setting lever pull + motion work)">🕒 Time Setting</button>
 
       <div class="yt-slider-box desktop-only">
         <label for="speed-slider">Speed</label>
         <input type="range" id="speed-slider" min="1" max="20" value="12">
         <span class="yt-readout" id="speed-label">1/12×</span>
-        <button type="button" class="yt-btn fullscreen-extra" id="btn-realtime-burst" style="padding:2px 6px;font-size:0.7rem;" title="Real-time speed 18,000 vph for 15 s">1× (15s)</button>
+        <button type="button" class="yt-btn fullscreen-extra" id="btn-realtime-burst" style="padding:2px 6px;font-size:0.7rem;" title="Real speed 18,000 vph for 15 s">1× (15s)</button>
       </div>
     </div>
 
@@ -286,10 +353,10 @@
     <div class="yt-group desktop-only">
       <button type="button" class="yt-btn yt-icon-btn" id="btn-zoom-in" title="Zoom in (+)">＋</button>
       <button type="button" class="yt-btn yt-icon-btn" id="btn-zoom-out" title="Zoom out (−)">－</button>
-      <button type="button" class="yt-btn yt-icon-btn" id="btn-pan-mode" title="Pan mode: move the movement with mouse / trackpad">✋</button>
-      <button type="button" class="yt-btn yt-icon-btn active" id="btn-pivot-mode" title="Orbit mode: rotate / orbit the movement">🔄</button>
-      <button type="button" class="yt-btn fullscreen-extra" id="btn-view-bridges" title="Bridge-side view">Bridges</button>
-      <button type="button" class="yt-btn fullscreen-extra" id="btn-view-dial" title="Dial-side view (motion work / setting lever)">Dial</button>
+      <button type="button" class="yt-btn yt-icon-btn" id="btn-pan-mode" title="Pan Mode: move movement with mouse / trackpad">✋</button>
+      <button type="button" class="yt-btn yt-icon-btn active" id="btn-pivot-mode" title="Orbit Mode: rotate / orbit movement">🔄</button>
+      <button type="button" class="yt-btn fullscreen-extra" id="btn-view-bridges" title="Bridge side view">Bridges</button>
+      <button type="button" class="yt-btn fullscreen-extra" id="btn-view-dial" title="Dial side view (motion work / setting lever)">Dial</button>
       <span class="yt-sep"></span>
       <button type="button" class="yt-btn" id="btn-fullscreen" title="Fullscreen / Exit fullscreen">⛶ Fullscreen</button>
     </div>
@@ -320,7 +387,7 @@
 
       const xrayBtn = document.getElementById('btn-xray');
       if (xrayBtn) {
-        xrayBtn.textContent = '🩻 X-Ray Plates';
+        xrayBtn.textContent = '🩻 X-Ray Main.';
       }
 
       // Avvia direttamente la vista 3D su mobile se presente il pulsante di avvio
