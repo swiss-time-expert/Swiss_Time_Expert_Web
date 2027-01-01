@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Swiss Time Expert — Virtuelle 3D-Montagewerkstatt (ETA 6498-1)</title>
+  <title>Swiss Time Expert — Virtuelles 3D-Montageatelier (ETA 6498-1)</title>
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="shortcut icon" type="image/png" href="../favicon.png?v=2">
   <style>
@@ -61,6 +61,44 @@
       margin: 3px 0 0 0;
       font-size: 0.83rem;
       color: #cbd5e1;
+    }
+
+    .studio-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lang-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(13, 19, 31, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 10px;
+      padding: 4px 6px;
+    }
+    .lang-btn {
+      text-decoration: none;
+      color: #f8fafc;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid #3b4c66;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.2;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .lang-btn:hover {
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    .lang-btn.active {
+      background: #d4af37;
+      border-color: #ffd43b;
+      color: #0d131f;
+      pointer-events: none;
     }
 
     /* Stage 3D Dark Studio */
@@ -623,17 +661,24 @@
   <div id="portrait-overlay">
     <div class="rotate-icon">📱</div>
     <h2 style="color:#ffd43b; margin:0 0 8px 0;">Drehen Sie Ihr Gerät ins Querformat</h2>
-    <p style="color:#cbd5e1; max-width:340px; margin:0; font-size:0.92rem; line-height:1.5;">Die virtuelle Werkbank ETA 6498-1 benötigt eine breite Queransicht, um das Uhrwerk und die 5 schwebenden Teile anzuzeigen.</p>
+    <p style="color:#cbd5e1; max-width:340px; margin:0; font-size:0.92rem; line-height:1.5;">Die virtuelle Werkbank ETA 6498-1 benötigt eine breite Querformatansicht, um das Uhrwerk und die 5 schwebenden Teile anzuzeigen.</p>
   </div>
 
   <div class="studio-shell">
     <div class="studio-header">
       <div>
-        <span class="studio-badge">Haute Horlogerie — Interaktive 3D-Werkstatt</span>
-        <h1 class="studio-title">Virtuelle 3D-Montagewerkstatt — Kaliber ETA 6498-1</h1>
-        <p class="studio-sub">Offizielle ETA 6498-1 Reihenfolge • 5 schwebende Teile • Magnetische Schrauben</p>
+        <span class="studio-badge">Haute Horlogerie — Interaktives 3D-Atelier</span>
+        <h1 class="studio-title">Virtuelles 3D-Montageatelier — Kaliber ETA 6498-1</h1>
+        <p class="studio-sub">Offizielle ETA 6498-1-Reihenfolge • 5 schwebende Teile • Magnetische Schrauben</p>
       </div>
-      <a href="index.html" class="atelier-home-btn" title="Startseite" aria-label="Zurück zur Startseite">🏠</a>
+      <div class="studio-controls-right">
+        <nav class="lang-bar" aria-label="Sprachauswahl">
+          <a href="../FR/assemblage-eta6498.html" class="lang-btn">FR</a>
+          <a href="../EN/assemblage-eta6498.html" class="lang-btn">EN</a>
+          <a href="#" class="lang-btn active" aria-current="page">DE</a>
+        </nav>
+        <a href="index.html" class="atelier-home-btn" title="Startseite" aria-label="Zur Startseite">🏠</a>
+      </div>
     </div>
 
     <div id="canvas-stage">
@@ -641,9 +686,9 @@
       <div id="preview-gate">
         <div class="preview-card">
           <span class="preview-pill">Vorschaumodus</span>
-          <h2>3D-Montagewerkstatt — Kaliber ETA 6498-1</h2>
-          <p>Wechseln Sie in den Vollbildmodus, um das Kaliber ETA 6498-1 gemäss dem offiziellen technischen Datenblatt zu montieren: Wählen Sie das gesuchte Bauteil unter den 5 schwebenden Komponenten aus und beobachten Sie, wie sich die Schrauben automatisch absenken.</p>
-          <button type="button" class="btn-launch-fs" id="btn-start-fullscreen">⛶ Werkstatt im Vollbild starten</button>
+          <h2>3D-Montageatelier — Kaliber ETA 6498-1</h2>
+          <p>Wechseln Sie in den Vollbildmodus, um das Kaliber ETA 6498-1 gemäss dem offiziellen Datenblatt zu montieren: Wählen Sie das gesuchte Teil unter den 5 schwebenden Komponenten aus und beobachten Sie, wie die Schrauben automatisch einsetzen.</p>
+          <button type="button" class="btn-launch-fs" id="btn-start-fullscreen">⛶ Atelier im Vollbild starten</button>
         </div>
       </div>
 
@@ -656,15 +701,15 @@
           <span class="target-fr-sub" id="target-fr-sub"></span>
         </div>
         <div class="hud-pills">
-          <span class="score-pill" id="score-pill">Score: 0</span>
+          <span class="score-pill" id="score-pill">Punkte: 0</span>
           <span class="progress-pill" id="progress-pill">0 / 30 montiert</span>
-          <span class="progress-pill" id="accuracy-pill">Präzision: 100%</span>
+          <span class="progress-pill" id="accuracy-pill">Genauigkeit: 100%</span>
         </div>
       </div>
 
       <div id="loader-overlay">
         <div class="spinner"></div>
-        <div id="loader-text">Kaliber ETA 6498-1 wird geladen (Materialien & Lagersteine)...</div>
+        <div id="loader-text">Lade Kaliber ETA 6498-1 (neue Materialien & Rubine)...</div>
       </div>
 
       <div id="feedback-banner"></div>
@@ -674,24 +719,24 @@
         <button type="button" class="hud-btn" id="btn-hint">💡 Hinweis</button>
         <button type="button" class="hud-btn" id="btn-auto">⚡ Schritt montieren</button>
         <span class="hud-sep"></span>
-        <button type="button" class="hud-btn gold-action" id="btn-reset" title="Neu starten">↺ <span class="reset-text">Neu starten</span></button>
+        <button type="button" class="hud-btn gold-action" id="btn-reset" title="Recommencer">↺ <span class="reset-text">Neu starten</span></button>
         <button type="button" class="hud-btn" id="btn-fullscreen">⛶ Vollbild</button>
       </div>
     </div>
 
     <div class="info-card">
       <div>
-        <strong>Zuletzt montiertes Bauteil</strong>
-        <div class="info-main-name" id="card-name">Warten auf die erste Montage...</div>
+        <strong>Zuletzt montierte Komponente</strong>
+        <div class="info-main-name" id="card-name">Warte auf erste Montage...</div>
         <div id="card-fr-sub" style="color:#94a3b8; font-size:0.8rem; font-style:italic; margin-top:2px;">—</div>
       </div>
       <div>
         <strong>Uhrmacherische Funktion & ETA-Reihenfolge</strong>
-        <div id="card-role">Tippen Sie auf eines der 5 schwebenden Teile, um es gemäss der offiziellen ETA 6498-1 Reihenfolge zu montieren.</div>
+        <div id="card-role">Tippen Sie auf eines der 5 schwebenden Teile, um es in der offiziellen ETA 6498-1-Reihenfolge zu montieren.</div>
       </div>
       <div>
-        <strong>Schmierung & Verschraubung</strong>
-        <div id="card-lube">Die Befestigungsschrauben senken sich automatisch sanft ab, sobald eine Brücke oder ein Rad gesetzt wurde.</div>
+        <strong>Schmierung & Schrauben</strong>
+        <div id="card-lube">Die Befestigungsschrauben senken sich automatisch sanft ab, sobald eine Brücke oder ein Rad eingesetzt ist.</div>
       </div>
     </div>
   </div>
@@ -714,45 +759,45 @@
       mountedLabel: 'montiert',
       btnExitFs: '✕ Beenden',
       btnEnterFs: '⛶ Vollbild',
-      msgWrong: '❌ Falsches Teil: Sie haben «{wrong}» gewählt (-15 Pkt.) — Gesuchtes Teil: «{target}»',
-      msgOk: '✅ Perfekt! «{target}» montiert (+{pts} Pkt.)',
-      msgDone: '🏆 Kaliber ETA 6498-1 vollständig montiert! Endstand: {score} Pkt. ({acc}% Präzision)',
-      doneTitle: 'Uhrwerk ETA 6498-1 komplett'
+      msgWrong: '❌ Falsches Teil: Sie haben „{wrong}“ gewählt (-15 Pkt.) — Erwartet: „{target}“',
+      msgOk: '✅ Perfekt! „{target}“ montiert (+{pts} Pkt.)',
+      msgDone: '🏆 Kaliber ETA 6498-1 vollständig montiert! Endstand: {score} Pkt. ({acc}% Genauigkeit)',
+      doneTitle: 'Uhrwerk ETA 6498-1 vollständig'
     };
 
     const CATALOG = [
-      { key: 'screw_5443', order: 10, pattern: /5443/i, exclude: null, label: '5443 — Winkelhebelschraube', frSub: '', role: 'Befestigungsschraube für den Winkelhebel.', lube: 'Moebius 9504 Fett auf dem Gewinde.' },
-      { key: 'cannon_pinion', order: 20, pattern: /240\s*driver\s*cannon\s*pinion/i, exclude: null, label: '240 — Minutenrohr', frSub: '', role: 'Minutenrohr auf der Mittelachse zur Aufnahme des Minutenzeigers.', lube: 'Moebius 9504 Fett auf der Mittelachse dieses Minutenrohrs.' },
-      { key: 'hour_wheel', order: 30, pattern: /250\s*hour\s*wheel/i, exclude: null, label: '250 — Stundenrad', frSub: '', role: 'Stundenrad zum Antrieb des Stundenzeigers.', lube: 'Trocken auf dem Rohr dieses Stundenrads.' },
-      { key: 'inter_setting', order: 40, pattern: /453\s*intermediate\s*setting\s*wheel/i, exclude: null, label: '453 — Zwischenzeigerstellrad', frSub: '', role: 'Zwischenrad zur Verbindung zwischen Kupplungstrieb und Zeigerstellrad.', lube: 'Dickflüssiges Moebius HP-1300 Öl auf dem Zapfen dieses Zwischenrads.' },
-      { key: 'setting_wheel', order: 50, pattern: /450\s*setting\s*wheel/i, exclude: /453|intermediate/i, label: '450 — Zeigerstellrad', frSub: '', role: 'Zeigerstellrad zum Antrieb des Wechselrads bei der Zeigerstellung.', lube: 'Dickflüssiges Moebius HP-1300 Öl auf dem Zapfen dieses Zeigerstellrads.' },
-      { key: 'winding_pinion', order: 60, pattern: /407\s*winding\s*pinion/i, exclude: null, label: '407 — Aufzugtrieb', frSub: '', role: 'Aufzugtrieb zur Übertragung des Aufzugsmoments auf das Kronrad.', lube: 'Moebius 9504 Fett in der Bohrung dieses Aufzugtriebs.' },
-      { key: 'sliding_pinion', order: 70, pattern: /410\s*sliding\s*pinion/i, exclude: null, label: '410 — Kupplungstrieb', frSub: '', role: 'Kupplungstrieb, der auf dem Vierkant der Aufzugwelle zwischen Aufzug und Zeigerstellung gleitet.', lube: 'Moebius 9504 Fett in der Nut dieses Kupplungstriebs.' },
-      { key: 'winding_stem', order: 80, pattern: /401\s*winding\s*stem/i, exclude: null, label: '401 — Aufzugwelle', frSub: '', role: 'Steuerwelle für Handaufzug und Zeigerstellung.', lube: 'Moebius 9504 Uhrmacherfett auf den Lagerstellen dieser Welle.' },
-      { key: 'minute_wheel', order: 90, pattern: /260\s*minute\s*wheel/i, exclude: null, label: '260 — Wechselrad', frSub: '', role: 'Wechselrad zur Untersetzung zwischen Minutenrohr und Stundenrad.', lube: 'Dickflüssiges Moebius HP-1300 Öl auf dem Zapfen dieses Wechselrads.' },
-      { key: 'yoke_spring', order: 100, pattern: /440\s*yoke\s*spring/i, exclude: null, label: '440 — Wippenfeder', frSub: '', role: 'Rückstellfeder, die Druck auf die Wippe ausübt.', lube: 'Leichte Schmierung mit Moebius 9504 an dieser Wippenfeder.' },
-      { key: 'yoke', order: 110, pattern: /435\s*yoke/i, exclude: /spring/i, label: '435 — Wippe', frSub: '', role: 'Wippe zur axialen Führung des Kupplungstriebs.', lube: 'Moebius 9504 Fett an den Kontaktpunkten dieser Wippe.' },
-      { key: 'setting_lever', order: 120, pattern: /443m?\s*setting\s*lever/i, exclude: /jumper|screw/i, label: '443M — Winkelhebel', frSub: '', role: 'Winkelhebel zur Wahl der Wellenposition, gefolgt von seiner Schraube 5443.', lube: 'Moebius 9504 Fett auf dem Stift dieses Winkelhebels.' },
-      { key: 'setting_jumper', order: 130, pattern: /445m?\s*setting\s*lever\s*jumper/i, exclude: /screw/i, label: '445M — Winkelhebelfeder', frSub: '', role: 'Rastfeder zur Fixierung der Winkelhebelstellungen, gefolgt von ihrer Schraube 5445.', lube: 'Moebius 9504 Fett an der Rastnase dieser Winkelhebelfeder.' },
-      { key: 'screw_5445', order: 140, pattern: /5445/i, exclude: null, label: '5445 — Winkelhebelfederschraube', frSub: '', role: 'Befestigungsschraube für die Winkelhebelfeder.', lube: 'Moebius 9504 Fett auf dem Gewinde.' },
-      { key: 'barrel', order: 200, pattern: /180\s*movement\s*barrel|barrel\s*complete/i, exclude: /bridge/i, label: '180 — Federhaus komplett', frSub: '', role: 'Trommel, Federkern und Zugfeder als Energiespeicher für die Gangreserve.', lube: 'HP-1300 an den Zapfen des Federkerns; Hochdruckfett an der Innenwand des Federhauses.' },
-      { key: 'centre', order: 210, pattern: /201\s*centre\s*wheel/i, exclude: /bridge/i, label: '201 — Minutenrad', frSub: '', role: 'Erstes Rad des Räderwerks, angetrieben vom Federhaus (1 Umdrehung pro Stunde).', lube: 'Dickflüssiges Moebius HP-1300 Öl an beiden Zapfen des Minutenrads.' },
-      { key: 'third', order: 220, pattern: /210\s*third\s*wheel/i, exclude: /bridge/i, label: '210 — Kleinbodenrad', frSub: '', role: 'Zwischenrad des Räderwerks zur Kraftübertragung auf das Sekundenrad.', lube: 'Feines Moebius 9010 Öl an den Zapfen des Kleinbodenrads.' },
-      { key: 'second', order: 230, pattern: /220\s*second\s*wheel/i, exclude: /bridge/i, label: '220 — Sekundenrad', frSub: '', role: 'Rad mit 1 Umdrehung pro Minute, trägt den kleinen Sekundenzeiger.', lube: 'Feines Moebius 9010 Öl an den Zapfen des Sekundenrads.' },
-      { key: 'click', order: 240, pattern: /425\s*click/i, exclude: /screw/i, label: '425 — Sperrkegel', frSub: '', role: 'Rücklaufsperre zur Blockierung des Sperrrads, gefolgt von seiner Schraube 5425.', lube: 'Hauch von dickflüssigem HP-1300 Öl unter dem Drehpunkt dieses Sperrkegels.' },
-      { key: 'crown_ring', order: 250, pattern: /422\s*crown\s*wheel\s*ring/i, exclude: null, label: '422 — Kronradring', frSub: '', role: 'Führungsring unter dem Kronrad und dessen Befestigungsschraube.', lube: 'Dickflüssiges Moebius HP-1300 SC Öl auf der Auflagefläche dieses Rings.' },
-      { key: 'crown_wheel', order: 260, pattern: /420\s*crown\s*wheel/i, exclude: /ring|screw/i, label: '420 — Kronrad', frSub: '', role: 'Kronrad auf seinem Führungsring, gefolgt von seiner Schraube 5420.', lube: 'Dickflüssiges Moebius HP-1300 SC Öl auf der Auflagefläche dieses Kronrads.' },
-      { key: 'ratchet', order: 270, pattern: /415\s*ratchet\s*wheel/i, exclude: /screw/i, label: '415 — Sperrrad', frSub: '', role: 'Aufzug-Sperrrad auf dem Vierkant des Federkerns, gefolgt von seiner Schraube 5415.', lube: 'Dickflüssiges HP-1300 Öl unter der Auflage des Sperrrads.' },
-      { key: 'escape', order: 280, pattern: /705\s*escape\s*wheel/i, exclude: null, label: '705 — Ankerrad', frSub: '', role: 'Ankerrad zur Übertragung der Impulse an den Anker.', lube: 'Feines Moebius 9010 Öl an den Zapfen dieses Ankerrads.' },
-      { key: 'pallet_fork', order: 290, pattern: /710\s*pallet\s*fork/i, exclude: /bridge/i, label: '710 — Schweizer Anker', frSub: '', role: 'Anker zur Steuerung der Hemmung und Aufrechterhaltung der Unruhschwingung.', lube: 'Spezialöl Moebius 9415 ausschliesslich auf den Rubin-Ankerpaletten.' },
-      { key: 'pallet_bridge', order: 300, pattern: /125\s*pallet\s*bridge/i, exclude: /screw/i, label: '125 — Steinbesetzter Ankerkloben', frSub: '', role: 'Ankerkloben zum Schliessen des Ankerkäfigs, befestigt mit 2 Schrauben 5125.', lube: 'Ankerzapfen unter diesem Kloben strikt trocken lassen.' },
-      { key: 'incabloc_under', order: 310, pattern: /incabloc\s*under/i, exclude: null, label: 'Unteres Incabloc (Werkplatte)', frSub: '', role: 'Untere Stosssicherung, montiert vor dem Einsetzen der Unruh.', lube: 'Winziges Tröpfchen feines Moebius 9010 Öl in dieser unteren Stosssicherung.' },
-      { key: 'balance', order: 320, pattern: /721\s*balance/i, exclude: /bridge/i, label: '721 — Unruh mit Spiralfeder komplett', frSub: '', role: 'Schwingsystem (Unruh und Spiralfeder), eingesetzt nach dem unteren Incabloc.', lube: 'Spiralfeder trocken; feines 9010 Öl in den Decksteinen dieser Unruh.' },
-      { key: 'regulator', order: 330, pattern: /303\s*two/i, exclude: null, label: '303 — ETACHRON-Rücker', frSub: '', role: 'Feinregulierungsrücker, montiert vor dem oberen Incabloc und dem Unruhkloben.', lube: 'Trockene Einstellung dieses Rückers.' },
-      { key: 'incabloc_over', order: 340, pattern: /incabloc\s*over/i, exclude: null, label: 'Oberes Incabloc', frSub: '', role: 'Obere Stosssicherung, montiert nach dem Rücker und vor dem Unruhkloben.', lube: 'Winziges Tröpfchen feines Moebius 9010 Öl in dieser oberen Stosssicherung.' },
-      { key: 'balance_bridge', order: 350, pattern: /121\s*balancing\s*bridge/i, exclude: /screw/i, label: '121 — Unruhkloben', frSub: '', role: 'Unruhkloben zum Abschluss der Schwingsystem-Baugruppe, gefolgt von Schraube 5121.', lube: 'Feines Moebius 9010 Öl im oberen Steinlager dieses Unruhklobens.' },
-      { key: 'train_bridge', order: 360, pattern: /110\s*train\s*wheel\s*bridge/i, exclude: null, label: '110 — Steinbesetzte Räderwerkbrücke', frSub: '', role: 'Brücke zur Lagerung der oberen Zapfen des Räderwerks, befestigt mit 2 Schrauben 5110.', lube: 'Gezielte Schmierung der Lagersteine dieser Räderwerkbrücke nach der Montage.' },
-      { key: 'barrel_bridge', order: 370, pattern: /105m?\s*barrel\s*bridge/i, exclude: null, label: '105M — Steinbesetzte Federhausbrücke', frSub: '', role: 'Brücke über dem Federhaus und den zugehörigen Achsen, befestigt mit 3 Schrauben 5105.', lube: 'Dickflüssiges Moebius HP-1300 Öl am oberen Federhauslager dieser Brücke.' }
+      { key: 'screw_5443', order: 10, pattern: /5443/i, exclude: null, label: '5443 — Vis de tirette', frSub: '', role: 'Vis de fixation de la tirette.', lube: 'Graisse Moebius 9504 sur le filetage.' },
+      { key: 'cannon_pinion', order: 20, pattern: /240\s*driver\s*cannon\s*pinion/i, exclude: null, label: '240 — Chaussée', frSub: '', role: 'Chaussée montée sur l’axe central pour l’aiguille des minutes.', lube: 'Graisse Moebius 9504 sur l’axe central de cette chaussée.' },
+      { key: 'hour_wheel', order: 30, pattern: /250\s*hour\s*wheel/i, exclude: null, label: '250 — Roue des heures', frSub: '', role: 'Roue des heures entraînant l’aiguille des heures.', lube: 'À sec sur le canon de cette roue des heures.' },
+      { key: 'inter_setting', order: 40, pattern: /453\s*intermediate\s*setting\s*wheel/i, exclude: null, label: '453 — Roue intermédiaire de mise à l’heure', frSub: '', role: 'Roue intermédiaire reliant le pignon coulant au renvoi de mise à l’heure.', lube: 'Huile épaisse HP-1300 sur le tenon de cette roue intermédiaire.' },
+      { key: 'setting_wheel', order: 50, pattern: /450\s*setting\s*wheel/i, exclude: /453|intermediate/i, label: '450 — Roue de mise à l’heure', frSub: '', role: 'Roue de mise à l’heure entraînant le renvoi des aiguilles.', lube: 'Huile épaisse HP-1300 sur le tenon de cette roue de mise à l’heure.' },
+      { key: 'winding_pinion', order: 60, pattern: /407\s*winding\s*pinion/i, exclude: null, label: '407 — Pignon de remontoir', frSub: '', role: 'Pignon de remontage assurant la transmission d’armage.', lube: 'Graisse Moebius 9504 dans l’alésage de ce pignon de remontoir.' },
+      { key: 'sliding_pinion', order: 70, pattern: /410\s*sliding\s*pinion/i, exclude: null, label: '410 — Pignon coulant', frSub: '', role: 'Pignon coulant coulissant sur le carré de la tige entre fonctions.', lube: 'Graisse Moebius 9504 dans la gorge de ce pignon coulant.' },
+      { key: 'winding_stem', order: 80, pattern: /401\s*winding\s*stem/i, exclude: null, label: '401 — Tige de remontoir', frSub: '', role: 'Tige de commande du remontage et de la mise à l’heure.', lube: 'Graisse horlogère Moebius 9504 sur les portées de cette tige.' },
+      { key: 'minute_wheel', order: 90, pattern: /260\s*minute\s*wheel/i, exclude: null, label: '260 — Roue de minuterie', frSub: '', role: 'Roue de minuterie assurant la démultiplication vers la roue des heures.', lube: 'Huile épaisse HP-1300 sur le tenon de cette roue de minuterie.' },
+      { key: 'yoke_spring', order: 100, pattern: /440\s*yoke\s*spring/i, exclude: null, label: '440 — Ressort de bascule', frSub: '', role: 'Ressort exerçant la pression de rappel sur la bascule.', lube: 'Légère lubrification Moebius 9504 sur ce ressort de bascule.' },
+      { key: 'yoke', order: 110, pattern: /435\s*yoke/i, exclude: /spring/i, label: '435 — Bascule', frSub: '', role: 'Bascule guidant le déplacement du pignon coulant.', lube: 'Graisse Moebius 9504 aux points de contact de cette bascule.' },
+      { key: 'setting_lever', order: 120, pattern: /443m?\s*setting\s*lever/i, exclude: /jumper|screw/i, label: '443M — Tirette', frSub: '', role: 'Tirette commandant la position axiale, suivie de la descente de sa vis 5443.', lube: 'Graisse Moebius 9504 sur le plot de cette tirette.' },
+      { key: 'setting_jumper', order: 130, pattern: /445m?\s*setting\s*lever\s*jumper/i, exclude: /screw/i, label: '445M — Sautoir de tirette', frSub: '', role: 'Sautoir indexant les crans de la tirette, suivi de la descente de sa vis 5445.', lube: 'Graisse Moebius 9504 sur le bec de ce sautoir.' },
+      { key: 'screw_5445', order: 140, pattern: /5445/i, exclude: null, label: '5445 — Vis de sautoir de tirette', frSub: '', role: 'Vis de fixation du sautoir de tirette.', lube: 'Graisse Moebius 9504 sur le filetage.' },
+      { key: 'barrel', order: 200, pattern: /180\s*movement\s*barrel|barrel\s*complete/i, exclude: /bridge/i, label: '180 — Barillet complet', frSub: '', role: 'Tambour, arbre et ressort moteur assurant la réserve de marche de ce barillet.', lube: 'HP-1300 aux pivots de l’arbre de barillet ; graisse haute pression sur la paroi interne du tambour.' },
+      { key: 'centre', order: 210, pattern: /201\s*centre\s*wheel/i, exclude: /bridge/i, label: '201 — Roue de centre', frSub: '', role: 'Premier mobile du rouage de finissage entraîné par le barillet (1 tour / heure).', lube: 'Huile épaisse Moebius HP-1300 aux deux pivots de la roue de centre.' },
+      { key: 'third', order: 220, pattern: /210\s*third\s*wheel/i, exclude: /bridge/i, label: '210 — Roue moyenne', frSub: '', role: 'Mobile intermédiaire du rouage transmettant le mouvement vers la roue de seconde.', lube: 'Huile fine Moebius 9010 sur les pivots de la roue moyenne.' },
+      { key: 'second', order: 230, pattern: /220\s*second\s*wheel/i, exclude: /bridge/i, label: '220 — Roue de seconde', frSub: '', role: 'Mobile effectuant 1 tour par minute et portant la petite seconde.', lube: 'Huile fine Moebius 9010 sur les pivots de la roue de seconde.' },
+      { key: 'click', order: 240, pattern: /425\s*click/i, exclude: /screw/i, label: '425 — Cliquet', frSub: '', role: 'Cliquet d’anti-retour bloquant le rochet, suivi de la descente de sa vis 5425.', lube: 'Légère trace d’huile épaisse HP-1300 sous l’articulation de ce cliquet.' },
+      { key: 'crown_ring', order: 250, pattern: /422\s*crown\s*wheel\s*ring/i, exclude: null, label: '422 — Bague de roue de couronne', frSub: '', role: 'Bague de guidage posée avant la roue de couronne et sa vis de fixation.', lube: 'Huile épaisse Moebius HP-1300 SC sur la portée de cette bague.' },
+      { key: 'crown_wheel', order: 260, pattern: /420\s*crown\s*wheel/i, exclude: /ring|screw/i, label: '420 — Roue de couronne', frSub: '', role: 'Roue de couronne posée sur sa bague, suivie de la descente de sa vis 5420 dans son logement.', lube: 'Huile épaisse Moebius HP-1300 SC sur l’appui de cette roue de couronne.' },
+      { key: 'ratchet', order: 270, pattern: /415\s*ratchet\s*wheel/i, exclude: /screw/i, label: '415 — Rochet', frSub: '', role: 'Rochet de remontage monté sur le carré de barillet, suivi de la descente de sa vis 5415.', lube: 'Huile épaisse HP-1300 sous la portée de ce rochet.' },
+      { key: 'escape', order: 280, pattern: /705\s*escape\s*wheel/i, exclude: null, label: '705 — Roue d’échappement', frSub: '', role: 'Roue d’échappement délivrant les impulsions à l’ancre.', lube: 'Huile fine Moebius 9010 aux pivots de cette roue d’échappement.' },
+      { key: 'pallet_fork', order: 290, pattern: /710\s*pallet\s*fork/i, exclude: /bridge/i, label: '710 — Ancre suisse', frSub: '', role: 'Ancre régulant l’échappement et entretenant l’oscillation du balancier.', lube: 'Huile spéciale Moebius 9415 uniquement sur les levées en rubis de cette ancre.' },
+      { key: 'pallet_bridge', order: 300, pattern: /125\s*pallet\s*bridge/i, exclude: /screw/i, label: '125 — Pont d’ancre empierré', frSub: '', role: 'Pont d’ancre fermant la cage de l’ancre, verrouillé ensuite par ses 2 vis 5125.', lube: 'Pivots d’ancre strictement à sec sous ce pont.' },
+      { key: 'incabloc_under', order: 310, pattern: /incabloc\s*under/i, exclude: null, label: 'Incabloc inférieur (Platine)', frSub: '', role: 'Système antichoc inférieur monté en amont du balancier-spiral.', lube: 'Gouttelette d’huile fine Moebius 9010 sur ce dispositif antichoc inférieur.' },
+      { key: 'balance', order: 320, pattern: /721\s*balance/i, exclude: /bridge/i, label: '721 — Balancier-spiral complet', frSub: '', role: 'Organe régulateur (balancier et spiral) mis en place après l’Incabloc inférieur.', lube: 'Spiral à sec ; huile fine 9010 dans les contre-pivots de ce balancier.' },
+      { key: 'regulator', order: 330, pattern: /303\s*two/i, exclude: null, label: '303 — Raquette ETACHRON', frSub: '', role: 'Raquette de réglage fin posée avant l’Incabloc supérieur et le pont de balancier.', lube: 'Ajustement à sec de cette raquette.' },
+      { key: 'incabloc_over', order: 340, pattern: /incabloc\s*over/i, exclude: null, label: 'Incabloc supérieur', frSub: '', role: 'Système antichoc supérieur monté après la raquette et avant le pont de balancier.', lube: 'Gouttelette d’huile fine Moebius 9010 sur cet antichoc supérieur.' },
+      { key: 'balance_bridge', order: 350, pattern: /121\s*balancing\s*bridge/i, exclude: /screw/i, label: '121 — Pont de balancier', frSub: '', role: 'Pont de balancier posé en fermeture sur l’ensemble régulateur, suivi de sa vis 5121.', lube: 'Huile fine Moebius 9010 sur le palier de ce pont de balancier.' },
+      { key: 'train_bridge', order: 360, pattern: /110\s*train\s*wheel\s*bridge/i, exclude: null, label: '110 — Pont de rouage empierré', frSub: '', role: 'Pont maintenant l’axe des mobiles du rouage, verrouillé ensuite par ses 2 vis 5110.', lube: 'Lubrification spécifique des coussinets/rubis de ce pont de rouage après pose.' },
+      { key: 'barrel_bridge', order: 370, pattern: /105m?\s*barrel\s*bridge/i, exclude: null, label: '105M — Pont de barillet empierré', frSub: '', role: 'Pont coiffant le barillet et supportant les axes associés, verrouillé par ses 3 vis 5105.', lube: 'Huile épaisse Moebius HP-1300 au palier supérieur du barillet sur ce pont.' }
     ];
 
     const SCREW_RE = /5105|5110|5121|5125|5415|5420|5425|screw|vis|schraube/i;
@@ -893,7 +938,7 @@
       const liveAcc = attemptsTotal > 0 ? Math.round((firstTryHits / attemptsTotal) * 100) : 100;
       scorePillEl.textContent = `${TXT.scoreLabel}: ${score}`;
       progressPillEl.textContent = `${mountedCount} / ${total} ${TXT.mountedLabel}`;
-      if (accuracyPillEl) accuracyPillEl.textContent = `Präzision: ${liveAcc}%`;
+      if (accuracyPillEl) accuracyPillEl.textContent = `Genauigkeit: ${liveAcc}%`;
 
       const currentItem = mountableItems[currentStepIndex];
       if (!currentItem) {
@@ -1112,7 +1157,7 @@
         1800
       );
 
-      cardNameEl.textContent = item.meta.label + (item.meta.teeth ? ` (${item.meta.teeth} Zähne)` : '');
+      cardNameEl.textContent = item.meta.label + (item.meta.teeth ? ` (${item.meta.teeth} dents)` : '');
       cardFrSubEl.textContent = item.meta.frSub ? item.meta.frSub : 'ETA 6498-1';
       cardRoleEl.textContent = item.meta.role;
       cardLubeEl.textContent = item.meta.lube;
@@ -1156,7 +1201,7 @@
         const cleanTarget = correctLabel.replace(/^\S+\s*[—-]\s*/, '').replace(/\s*\([^)]*\)/g, '');
         flashStrip('error-strip', 2000);
         showBanner(
-          `❌ ${cleanWrong} (-15) → Gesucht: ${cleanTarget}`,
+          `❌ ${cleanWrong} (-15) → Erwartet: ${cleanTarget}`,
           'error',
           2000
         );

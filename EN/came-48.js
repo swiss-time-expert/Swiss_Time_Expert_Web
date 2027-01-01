@@ -3,8 +3,8 @@
     const cx = 220, cy = 230;
     const radii = { 31: 158, 30: 146, 29: 134, 28: 120 };
     const monthNames = [
-      "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
-      "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
     ];
     const baseYear = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
     const months = [];
@@ -43,10 +43,10 @@
     let activeYear = 1;
 
     const noteByDays = {
-      31: "Niveau haut (périphérie)",
-      30: "Encoche légère (−1 jour)",
-      29: "Encoche moyenne (−2 jours, bissextile)",
-      28: "Encoche profonde (−3 jours)"
+      31: "High level (outer edge)",
+      30: "Shallow notch (−1 day)",
+      29: "Medium notch (−2 days, leap year)",
+      28: "Deep notch (−3 days)"
     };
     const angleByDays = { 31: 0, 30: -4.2, 29: -8.6, 28: -13.5 };
 
@@ -59,22 +59,22 @@
         const isAct = item.index === currentIndex ? "active" : "";
         return `<button type="button" class="ste-month-row ${isAct}" data-idx="${item.index}">
           <span class="ste-month-name">${item.month}</span>
-          <span class="ste-month-days ${cls}">${item.days} j</span>
+          <span class="ste-month-days ${cls}">${item.days} d</span>
         </button>`;
       }).join("");
 
       listWrap.querySelectorAll(".ste-month-row").forEach((row) => {
-        row.addEventListener("click", () => update(Number(row.dataset.idx)));
+        row.addEventListener("click", () => update(Number(row.dataset.idx), true));
       });
     }
 
-    function update(idx) {
+    function update(idx, userTriggered = false) {
       currentIndex = (idx + 48) % 48;
       const item = months[currentIndex];
       const rot = -(currentIndex + 0.5) * 7.5;
-      rotor.setAttribute("transform", `rotate(${rot.toFixed(2)} ${cx} ${cy})`);
-      feeler.setAttribute("transform", `rotate(${angleByDays[item.days]} 378 54)`);
-      readout.textContent = `Année ${item.year}${item.leap ? " (B)" : ""} — ${item.month} (${item.days} jours) • ${noteByDays[item.days]}`;
+      if (rotor) rotor.setAttribute("transform", `rotate(${rot.toFixed(2)} ${cx} ${cy})`);
+      if (feeler) feeler.setAttribute("transform", `rotate(${angleByDays[item.days]} 378 54)`);
+      if (readout) readout.textContent = `Year ${item.year}${item.leap ? " (Leap)" : ""} — ${item.month} (${item.days} days) • ${noteByDays[item.days]}`;
 
       if (item.year !== activeYear) {
         renderMonthsList(item.year);
@@ -82,7 +82,12 @@
         listWrap.querySelectorAll(".ste-month-row").forEach((row) => {
           const isAct = Number(row.dataset.idx) === currentIndex;
           row.classList.toggle("active", isAct);
-          if (isAct) row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          if (isAct && userTriggered && listWrap) {
+            listWrap.scrollTo({
+              top: row.offsetTop - listWrap.clientHeight / 2 + row.clientHeight / 2,
+              behavior: "smooth"
+            });
+          }
         });
       }
     }
@@ -91,13 +96,13 @@
       tab.addEventListener("click", () => renderMonthsList(Number(tab.dataset.year)));
     });
 
-    widget.querySelector(".ste-cam-prev")?.addEventListener("click", () => update(currentIndex - 1));
-    widget.querySelector(".ste-cam-next")?.addEventListener("click", () => update(currentIndex + 1));
-    widget.querySelector(".ste-cam-feb28")?.addEventListener("click", () => update(1));
-    widget.querySelector(".ste-cam-feb29")?.addEventListener("click", () => update(37));
+    widget.querySelector(".ste-cam-prev")?.addEventListener("click", () => update(currentIndex - 1, true));
+    widget.querySelector(".ste-cam-next")?.addEventListener("click", () => update(currentIndex + 1, true));
+    widget.querySelector(".ste-cam-feb28")?.addEventListener("click", () => update(1, true));
+    widget.querySelector(".ste-cam-feb29")?.addEventListener("click", () => update(37, true));
 
     renderMonthsList(1);
-    update(1);
+    update(1, false);
   }
 
   document.addEventListener("DOMContentLoaded", function () {

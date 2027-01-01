@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Swiss Time Expert — 3D Exploded View "Sandwich" (ETA 6498-1)</title>
+  <title>Swiss Time Expert — 3D Exploded View "Panino" (ETA 6498-1)</title>
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="shortcut icon" type="image/png" href="../favicon.png?v=2">
   <style>
@@ -116,6 +116,60 @@
       border-color: #f3c64f;
     }
 
+    /* Barra superiore lingua + Home (desktop & mobile) */
+    #top-nav-bar {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(13, 19, 31, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 6px 8px;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+    }
+    #top-nav-bar a {
+      text-decoration: none;
+      color: #f8fafc;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid #3b4c66;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #top-nav-bar a:hover {
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    #top-nav-bar a.active {
+      background: #d4af37;
+      border-color: #ffd43b;
+      color: #0d131f;
+      pointer-events: none;
+    }
+    #top-nav-bar a.home-link {
+      border-color: rgba(212, 175, 55, 0.65);
+      color: #ffd43b;
+      padding: 5px 9px;
+      font-size: 13px;
+    }
+    #top-nav-bar .nav-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(148, 163, 184, 0.3);
+      margin: 0 2px;
+    }
+
     /* Modalità Mobile Standalone: solo slider Vue Éclatée + tasto Home in alto a destra */
     .mobile-home-btn {
       display: none;
@@ -133,7 +187,8 @@
     html.ste-mobile-explose .slider-row {
       font-size: 13.5px;
     }
-    html.ste-mobile-explose .mobile-home-btn {
+    html.ste-mobile-explose .mobile-home-btn { display: none !important; }
+    .mobile-home-btn-unused {
       position: fixed;
       top: calc(env(safe-area-inset-top, 10px) + 10px);
       right: 14px;
@@ -156,6 +211,12 @@
     html.ste-mobile-explose .mobile-home-btn:active {
       transform: scale(0.94);
       background: #19253c;
+    }
+    html.ste-mobile-explose #top-nav-bar {
+      top: calc(env(safe-area-inset-top, 10px) + 10px);
+      right: 12px;
+      padding: 5px 7px;
+      gap: 5px;
     }
   </style>
   <script>
@@ -181,7 +242,13 @@
   </script>
 </head>
 <body>
-  <a href="index.html" class="mobile-home-btn" title="Home" aria-label="Back to home">🏠</a>
+  <nav id="top-nav-bar" aria-label="Navigation and language">
+    <a href="../FR/explose-eta6498.html">FR</a>
+    <a href="#" class="active" aria-current="page">EN</a>
+    <a href="../DE/explose-eta6498.html">DE</a>
+    <span class="nav-sep" aria-hidden="true"></span>
+    <a href="index.html" class="home-link" title="Home" aria-label="Back to home">Home</a>
+  </nav>
   <div id="status">Loading <code>../ETA_6498-1_Movement_parts.glb</code>...</div>
   <div id="viewer"></div>
 
@@ -192,13 +259,13 @@
       <span id="explodeValue">0%</span>
     </div>
     <div class="btn-row">
-      <button id="btnRotate" class="active">⟳ Rotate</button>
+      <button id="btnRotate" class="active">⟳ Orbit</button>
       <button id="btnPan">✋ Pan</button>
       <button id="btnZoomIn">🔍 +</button>
       <button id="btnZoomOut">🔍 −</button>
       <button id="btnAuto">↻ Auto</button>
       <button id="btnReset">Center</button>
-      <button id="btnFullscreen" style="display:none;">⛶ Full Screen</button>
+      <button id="btnFullscreen" style="display:none;">⛶ Fullscreen</button>
     </div>
   </div>
 
@@ -463,8 +530,8 @@
       });
 
       statusEl.innerHTML =
-        `<strong>ETA 6498-1 — 3D Exploded View "Sandwich"</strong> (${registeredNodes.size} parts · ${meshCount} meshes)` +
-        `<br><span style="font-size:11px;color:#cbd5e1;">View rotated 90° for mobile readability: on the caliber 6498 (savonnette/hunter), the crown is at 3 o'clock and the small seconds at 6 o'clock.</span>`;
+        `<strong>ETA 6498-1 — "Panino" Exploded View</strong> (${registeredNodes.size} parts · ${meshCount} meshes)` +
+        `<br><span style="font-size:11px;color:#cbd5e1;">Rotated 90° for mobile readability: on calibre 6498 (savonnette), the crown is at 3 o'clock and small seconds at 6 o'clock.</span>`;
     }
 
     function tryLoadFromIndex(index) {
@@ -588,7 +655,7 @@
       };
       document.addEventListener('fullscreenchange', () => {
         const isFs = Boolean(document.fullscreenElement);
-        btnFullscreen.textContent = isFs ? '✕ Exit' : '⛶ Full Screen';
+        btnFullscreen.textContent = isFs ? '✕ Exit' : '⛶ Fullscreen';
         btnFullscreen.classList.toggle('active', isFs);
       });
     }

@@ -64,17 +64,17 @@
       }).join("");
 
       listWrap.querySelectorAll(".ste-month-row").forEach((row) => {
-        row.addEventListener("click", () => update(Number(row.dataset.idx)));
+        row.addEventListener("click", () => update(Number(row.dataset.idx), true));
       });
     }
 
-    function update(idx) {
+    function update(idx, userTriggered = false) {
       currentIndex = (idx + 48) % 48;
       const item = months[currentIndex];
       const rot = -(currentIndex + 0.5) * 7.5;
-      rotor.setAttribute("transform", `rotate(${rot.toFixed(2)} ${cx} ${cy})`);
-      feeler.setAttribute("transform", `rotate(${angleByDays[item.days]} 378 54)`);
-      readout.textContent = `Année ${item.year}${item.leap ? " (B)" : ""} — ${item.month} (${item.days} jours) • ${noteByDays[item.days]}`;
+      if (rotor) rotor.setAttribute("transform", `rotate(${rot.toFixed(2)} ${cx} ${cy})`);
+      if (feeler) feeler.setAttribute("transform", `rotate(${angleByDays[item.days]} 378 54)`);
+      if (readout) readout.textContent = `Année ${item.year}${item.leap ? " (B)" : ""} — ${item.month} (${item.days} jours) • ${noteByDays[item.days]}`;
 
       if (item.year !== activeYear) {
         renderMonthsList(item.year);
@@ -82,7 +82,12 @@
         listWrap.querySelectorAll(".ste-month-row").forEach((row) => {
           const isAct = Number(row.dataset.idx) === currentIndex;
           row.classList.toggle("active", isAct);
-          if (isAct) row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          if (isAct && userTriggered && listWrap) {
+            listWrap.scrollTo({
+              top: row.offsetTop - listWrap.clientHeight / 2 + row.clientHeight / 2,
+              behavior: "smooth"
+            });
+          }
         });
       }
     }
@@ -91,13 +96,13 @@
       tab.addEventListener("click", () => renderMonthsList(Number(tab.dataset.year)));
     });
 
-    widget.querySelector(".ste-cam-prev")?.addEventListener("click", () => update(currentIndex - 1));
-    widget.querySelector(".ste-cam-next")?.addEventListener("click", () => update(currentIndex + 1));
-    widget.querySelector(".ste-cam-feb28")?.addEventListener("click", () => update(1));
-    widget.querySelector(".ste-cam-feb29")?.addEventListener("click", () => update(37));
+    widget.querySelector(".ste-cam-prev")?.addEventListener("click", () => update(currentIndex - 1, true));
+    widget.querySelector(".ste-cam-next")?.addEventListener("click", () => update(currentIndex + 1, true));
+    widget.querySelector(".ste-cam-feb28")?.addEventListener("click", () => update(1, true));
+    widget.querySelector(".ste-cam-feb29")?.addEventListener("click", () => update(37, true));
 
     renderMonthsList(1);
-    update(1);
+    update(1, false);
   }
 
   document.addEventListener("DOMContentLoaded", function () {

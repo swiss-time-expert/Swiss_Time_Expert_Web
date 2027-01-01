@@ -63,6 +63,44 @@
       color: #cbd5e1;
     }
 
+    .studio-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lang-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(13, 19, 31, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 10px;
+      padding: 4px 6px;
+    }
+    .lang-btn {
+      text-decoration: none;
+      color: #f8fafc;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid #3b4c66;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.2;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .lang-btn:hover {
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    .lang-btn.active {
+      background: #d4af37;
+      border-color: #ffd43b;
+      color: #0d131f;
+      pointer-events: none;
+    }
+
     /* Stage 3D Dark Studio */
     .atelier-home-btn {
       display: inline-flex;
@@ -633,7 +671,14 @@
         <h1 class="studio-title">Atelier Virtuel d’Assemblage — Calibre ETA 6498-1</h1>
         <p class="studio-sub">Séquence officielle ETA 6498-1 • 5 pièces flottantes • Visserie aimantée</p>
       </div>
-      <a href="index.html" class="atelier-home-btn" title="Accueil" aria-label="Retour à l'accueil">🏠</a>
+      <div class="studio-controls-right">
+        <nav class="lang-bar" aria-label="Sélection de la langue">
+          <a href="#" class="lang-btn active" aria-current="page">FR</a>
+          <a href="../EN/assemblage-eta6498.html" class="lang-btn">EN</a>
+          <a href="../DE/assemblage-eta6498.html" class="lang-btn">DE</a>
+        </nav>
+        <a href="index.html" class="atelier-home-btn" title="Accueil" aria-label="Retour à l'accueil">🏠</a>
+      </div>
     </div>
 
     <div id="canvas-stage">

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Swiss Time Expert — 3D Virtual Assembly Workshop (ETA 6498-1)</title>
+  <title>Swiss Time Expert — 3D Virtual Assembly Studio (ETA 6498-1)</title>
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="shortcut icon" type="image/png" href="../favicon.png?v=2">
   <style>
@@ -61,6 +61,44 @@
       margin: 3px 0 0 0;
       font-size: 0.83rem;
       color: #cbd5e1;
+    }
+
+    .studio-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lang-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(13, 19, 31, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 10px;
+      padding: 4px 6px;
+    }
+    .lang-btn {
+      text-decoration: none;
+      color: #f8fafc;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid #3b4c66;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.2;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .lang-btn:hover {
+      border-color: #d4af37;
+      color: #ffd43b;
+    }
+    .lang-btn.active {
+      background: #d4af37;
+      border-color: #ffd43b;
+      color: #0d131f;
+      pointer-events: none;
     }
 
     /* Stage 3D Dark Studio */
@@ -623,17 +661,24 @@
   <div id="portrait-overlay">
     <div class="rotate-icon">📱</div>
     <h2 style="color:#ffd43b; margin:0 0 8px 0;">Rotate your device to landscape mode</h2>
-    <p style="color:#cbd5e1; max-width:340px; margin:0; font-size:0.92rem; line-height:1.5;">The ETA 6498-1 virtual workbench requires a wide horizontal view to display the movement and the 5 floating parts.</p>
+    <p style="color:#cbd5e1; max-width:340px; margin:0; font-size:0.92rem; line-height:1.5;">The ETA 6498-1 virtual bench requires a wide horizontal view to display the movement and the 5 floating parts.</p>
   </div>
 
   <div class="studio-shell">
     <div class="studio-header">
       <div>
-        <span class="studio-badge">Haute Horlogerie — Interactive 3D Workshop</span>
-        <h1 class="studio-title">3D Virtual Assembly Workshop — Calibre ETA 6498-1</h1>
+        <span class="studio-badge">Haute Horlogerie — 3D Interactive Studio</span>
+        <h1 class="studio-title">3D Virtual Assembly Studio — Calibre ETA 6498-1</h1>
         <p class="studio-sub">Official ETA 6498-1 sequence • 5 floating parts • Magnetic screws</p>
       </div>
-      <a href="index.html" class="atelier-home-btn" title="Home" aria-label="Back to home">🏠</a>
+      <div class="studio-controls-right">
+        <nav class="lang-bar" aria-label="Language selection">
+          <a href="../FR/assemblage-eta6498.html" class="lang-btn">FR</a>
+          <a href="#" class="lang-btn active" aria-current="page">EN</a>
+          <a href="../DE/assemblage-eta6498.html" class="lang-btn">DE</a>
+        </nav>
+        <a href="index.html" class="atelier-home-btn" title="Home" aria-label="Back to home">🏠</a>
+      </div>
     </div>
 
     <div id="canvas-stage">
@@ -641,30 +686,30 @@
       <div id="preview-gate">
         <div class="preview-card">
           <span class="preview-pill">Preview Mode</span>
-          <h2>3D Assembly Workshop — Calibre ETA 6498-1</h2>
-          <p>Switch to full-screen mode to assemble the ETA 6498-1 calibre according to the official technical sheet: select the requested part among the 5 floating components and watch the screws drop into place automatically.</p>
-          <button type="button" class="btn-launch-fs" id="btn-start-fullscreen">⛶ Launch Workshop in Full Screen</button>
+          <h2>3D Assembly Studio — Calibre ETA 6498-1</h2>
+          <p>Enter fullscreen mode to assemble the ETA 6498-1 calibre according to the official technical sheet: select the requested part among the 5 floating components and watch the screws drop automatically.</p>
+          <button type="button" class="btn-launch-fs" id="btn-start-fullscreen">⛶ Launch Studio in Fullscreen</button>
         </div>
       </div>
 
       <!-- Barra superiore HUD -->
       <div class="stage-top-bar" id="status-strip">
         <div>
-          <span class="step-badge" id="step-badge">Step 1/30</span>
+          <span class="step-badge" id="step-badge">Étape 1/30</span>
           <span class="target-label">Part to fit:</span>
           <span class="target-piece-name" id="target-name">...</span>
           <span class="target-fr-sub" id="target-fr-sub"></span>
         </div>
         <div class="hud-pills">
           <span class="score-pill" id="score-pill">Score: 0</span>
-          <span class="progress-pill" id="progress-pill">0 / 30 fitted</span>
+          <span class="progress-pill" id="progress-pill">0 / 30 montés</span>
           <span class="progress-pill" id="accuracy-pill">Accuracy: 100%</span>
         </div>
       </div>
 
       <div id="loader-overlay">
         <div class="spinner"></div>
-        <div id="loader-text">Loading calibre ETA 6498-1 (materials & jewels)...</div>
+        <div id="loader-text">Loading ETA 6498-1 calibre (updated materials & jewels)...</div>
       </div>
 
       <div id="feedback-banner"></div>
@@ -674,24 +719,24 @@
         <button type="button" class="hud-btn" id="btn-hint">💡 Hint</button>
         <button type="button" class="hud-btn" id="btn-auto">⚡ Fit step</button>
         <span class="hud-sep"></span>
-        <button type="button" class="hud-btn gold-action" id="btn-reset" title="Restart">↺ <span class="reset-text">Restart</span></button>
-        <button type="button" class="hud-btn" id="btn-fullscreen">⛶ Full Screen</button>
+        <button type="button" class="hud-btn gold-action" id="btn-reset" title="Recommencer">↺ <span class="reset-text">Restart</span></button>
+        <button type="button" class="hud-btn" id="btn-fullscreen">⛶ Fullscreen</button>
       </div>
     </div>
 
     <div class="info-card">
       <div>
-        <strong>Last fitted component</strong>
-        <div class="info-main-name" id="card-name">Waiting for the first component...</div>
+        <strong>Last assembled component</strong>
+        <div class="info-main-name" id="card-name">Waiting for first assembly...</div>
         <div id="card-fr-sub" style="color:#94a3b8; font-size:0.8rem; font-style:italic; margin-top:2px;">—</div>
       </div>
       <div>
-        <strong>Horological Function & ETA Sequence</strong>
-        <div id="card-role">Tap one of the 5 floating parts to fit it according to the official ETA 6498-1 sequence.</div>
+        <strong>Horological function & ETA order</strong>
+        <div id="card-role">Tap one of the 5 floating parts to assemble it in the official ETA 6498-1 order.</div>
       </div>
       <div>
-        <strong>Lubrication & Fasteners</strong>
-        <div id="card-lube">Fixing screws smoothly drop into place automatically as soon as a bridge or wheel is positioned.</div>
+        <strong>Lubrication & Screws</strong>
+        <div id="card-lube">Fastening screws smoothly drop into place automatically once a bridge or wheel is fitted.</div>
       </div>
     </div>
   </div>
@@ -713,46 +758,46 @@
       scoreLabel: 'Score',
       mountedLabel: 'fitted',
       btnExitFs: '✕ Exit',
-      btnEnterFs: '⛶ Full Screen',
-      msgWrong: '❌ Wrong part: you clicked “{wrong}” (-15 pts) — Expected part: “{target}”',
-      msgOk: '✅ Perfect! “{target}” fitted (+{pts} pts)',
-      msgDone: '🏆 Calibre ETA 6498-1 fully assembled! Final score: {score} pts ({acc}% accuracy)',
-      doneTitle: 'Complete ETA 6498-1 Movement'
+      btnEnterFs: '⛶ Fullscreen',
+      msgWrong: '❌ Wrong part: you clicked “{wrong}” (-15 pts) — Expected: “{target}”',
+      msgOk: '✅ Great! “{target}” fitted (+{pts} pts)',
+      msgDone: '🏆 ETA 6498-1 calibre fully assembled! Final score: {score} pts ({acc}% accuracy)',
+      doneTitle: 'ETA 6498-1 movement complete'
     };
 
     const CATALOG = [
-      { key: 'screw_5443', order: 10, pattern: /5443/i, exclude: null, label: '5443 — Setting lever screw', frSub: '', role: 'Fixing screw for the setting lever.', lube: 'Moebius 9504 grease on the thread.' },
-      { key: 'cannon_pinion', order: 20, pattern: /240\s*driver\s*cannon\s*pinion/i, exclude: null, label: '240 — Cannon pinion', frSub: '', role: 'Cannon pinion fitted on the center arbor to carry the minute hand.', lube: 'Moebius 9504 grease on the center arbor of this cannon pinion.' },
-      { key: 'hour_wheel', order: 30, pattern: /250\s*hour\s*wheel/i, exclude: null, label: '250 — Hour wheel', frSub: '', role: 'Hour wheel driving the hour hand.', lube: 'Dry on the pipe of this hour wheel.' },
-      { key: 'inter_setting', order: 40, pattern: /453\s*intermediate\s*setting\s*wheel/i, exclude: null, label: '453 — Intermediate setting wheel', frSub: '', role: 'Intermediate wheel linking the sliding pinion to the setting wheel.', lube: 'Heavy Moebius HP-1300 oil on the stud of this intermediate wheel.' },
-      { key: 'setting_wheel', order: 50, pattern: /450\s*setting\s*wheel/i, exclude: /453|intermediate/i, label: '450 — Setting wheel', frSub: '', role: 'Setting wheel driving the minute wheel during hand-setting.', lube: 'Heavy Moebius HP-1300 oil on the stud of this setting wheel.' },
-      { key: 'winding_pinion', order: 60, pattern: /407\s*winding\s*pinion/i, exclude: null, label: '407 — Winding pinion', frSub: '', role: 'Winding pinion transmitting winding torque to the crown wheel.', lube: 'Moebius 9504 grease inside the bore of this winding pinion.' },
-      { key: 'sliding_pinion', order: 70, pattern: /410\s*sliding\s*pinion/i, exclude: null, label: '410 — Sliding pinion', frSub: '', role: 'Clutch pinion sliding along the square of the winding stem between winding and setting.', lube: 'Moebius 9504 grease in the groove of this sliding pinion.' },
-      { key: 'winding_stem', order: 80, pattern: /401\s*winding\s*stem/i, exclude: null, label: '401 — Winding stem', frSub: '', role: 'Control stem for manual winding and hand-setting.', lube: 'Moebius 9504 watchmaker grease on the bearing surfaces of this stem.' },
-      { key: 'minute_wheel', order: 90, pattern: /260\s*minute\s*wheel/i, exclude: null, label: '260 — Minute wheel', frSub: '', role: 'Minute wheel providing gear reduction to the hour wheel.', lube: 'Heavy Moebius HP-1300 oil on the stud of this minute wheel.' },
-      { key: 'yoke_spring', order: 100, pattern: /440\s*yoke\s*spring/i, exclude: null, label: '440 — Yoke spring', frSub: '', role: 'Return spring applying tension against the yoke.', lube: 'Light Moebius 9504 lubrication on this yoke spring.' },
-      { key: 'yoke', order: 110, pattern: /435\s*yoke/i, exclude: /spring/i, label: '435 — Yoke', frSub: '', role: 'Yoke guiding the axial travel of the sliding pinion.', lube: 'Moebius 9504 grease at the contact points of this yoke.' },
-      { key: 'setting_lever', order: 120, pattern: /443m?\s*setting\s*lever/i, exclude: /jumper|screw/i, label: '443M — Setting lever', frSub: '', role: 'Setting lever selecting the stem position, followed by its screw 5443.', lube: 'Moebius 9504 grease on the post of this setting lever.' },
-      { key: 'setting_jumper', order: 130, pattern: /445m?\s*setting\s*lever\s*jumper/i, exclude: /screw/i, label: '445M — Setting lever jumper', frSub: '', role: 'Jumper indexing the notches of the setting lever, followed by its screw 5445.', lube: 'Moebius 9504 grease on the beak of this jumper.' },
-      { key: 'screw_5445', order: 140, pattern: /5445/i, exclude: null, label: '5445 — Setting lever jumper screw', frSub: '', role: 'Fixing screw for the setting lever jumper.', lube: 'Moebius 9504 grease on the thread.' },
-      { key: 'barrel', order: 200, pattern: /180\s*movement\s*barrel|barrel\s*complete/i, exclude: /bridge/i, label: '180 — Complete barrel', frSub: '', role: 'Drum, arbor, and mainspring storing power reserve for the movement.', lube: 'HP-1300 at barrel arbor pivots; high-pressure grease on the inner barrel wall.' },
-      { key: 'centre', order: 210, pattern: /201\s*centre\s*wheel/i, exclude: /bridge/i, label: '201 — Center wheel', frSub: '', role: 'First gear-train wheel driven by the barrel (1 revolution per hour).', lube: 'Heavy Moebius HP-1300 oil at both pivots of the center wheel.' },
-      { key: 'third', order: 220, pattern: /210\s*third\s*wheel/i, exclude: /bridge/i, label: '210 — Third wheel', frSub: '', role: 'Intermediate gear-train wheel transmitting torque to the fourth wheel.', lube: 'Fine Moebius 9010 oil on the pivots of the third wheel.' },
-      { key: 'second', order: 230, pattern: /220\s*second\s*wheel/i, exclude: /bridge/i, label: '220 — Fourth (seconds) wheel', frSub: '', role: 'Wheel rotating once per minute and carrying the small seconds hand.', lube: 'Fine Moebius 9010 oil on the pivots of the fourth wheel.' },
-      { key: 'click', order: 240, pattern: /425\s*click/i, exclude: /screw/i, label: '425 — Click', frSub: '', role: 'Non-return click locking the ratchet wheel, followed by its screw 5425.', lube: 'Light trace of heavy HP-1300 oil beneath the pivot of this click.' },
-      { key: 'crown_ring', order: 250, pattern: /422\s*crown\s*wheel\s*ring/i, exclude: null, label: '422 — Crown wheel ring', frSub: '', role: 'Guide ring fitted beneath the crown wheel and its fixing screw.', lube: 'Heavy Moebius HP-1300 SC oil on the bearing surface of this ring.' },
-      { key: 'crown_wheel', order: 260, pattern: /420\s*crown\s*wheel/i, exclude: /ring|screw/i, label: '420 — Crown wheel', frSub: '', role: 'Crown wheel seated on its ring, followed by its screw 5420.', lube: 'Heavy Moebius HP-1300 SC oil on the seating surface of this crown wheel.' },
-      { key: 'ratchet', order: 270, pattern: /415\s*ratchet\s*wheel/i, exclude: /screw/i, label: '415 — Ratchet wheel', frSub: '', role: 'Winding ratchet wheel mounted on the barrel arbor square, followed by its screw 5415.', lube: 'Heavy HP-1300 oil beneath the seating of this ratchet wheel.' },
-      { key: 'escape', order: 280, pattern: /705\s*escape\s*wheel/i, exclude: null, label: '705 — Escape wheel', frSub: '', role: 'Escape wheel delivering impulses to the pallet fork.', lube: 'Fine Moebius 9010 oil at the pivots of this escape wheel.' },
-      { key: 'pallet_fork', order: 290, pattern: /710\s*pallet\s*fork/i, exclude: /bridge/i, label: '710 — Swiss lever pallet fork', frSub: '', role: 'Pallet fork regulating the escapement and sustaining balance oscillation.', lube: 'Special Moebius 9415 oil strictly on the ruby pallet stones.' },
-      { key: 'pallet_bridge', order: 300, pattern: /125\s*pallet\s*bridge/i, exclude: /screw/i, label: '125 — Jeweled pallet bridge', frSub: '', role: 'Pallet cock enclosing the pallet fork, secured by its 2 screws 5125.', lube: 'Pallet fork pivots strictly dry beneath this bridge.' },
-      { key: 'incabloc_under', order: 310, pattern: /incabloc\s*under/i, exclude: null, label: 'Lower Incabloc (Mainplate)', frSub: '', role: 'Lower shock-absorber setting fitted prior to the balance assembly.', lube: 'Tiny droplet of fine Moebius 9010 oil in this lower shock setting.' },
-      { key: 'balance', order: 320, pattern: /721\s*balance/i, exclude: /bridge/i, label: '721 — Complete balance with hairspring', frSub: '', role: 'Regulating organ (balance wheel and hairspring) fitted after the lower Incabloc.', lube: 'Hairspring dry; fine 9010 oil in the cap jewels of this balance.' },
-      { key: 'regulator', order: 330, pattern: /303\s*two/i, exclude: null, label: '303 — ETACHRON regulator', frSub: '', role: 'Fine-regulation index fitted before the upper Incabloc and balance cock.', lube: 'Dry adjustment of this regulator.' },
-      { key: 'incabloc_over', order: 340, pattern: /incabloc\s*over/i, exclude: null, label: 'Upper Incabloc', frSub: '', role: 'Upper shock-absorber setting fitted after the regulator and before the balance cock.', lube: 'Tiny droplet of fine Moebius 9010 oil in this upper shock setting.' },
-      { key: 'balance_bridge', order: 350, pattern: /121\s*balancing\s*bridge/i, exclude: /screw/i, label: '121 — Balance cock', frSub: '', role: 'Balance cock closing the regulating assembly, followed by its screw 5121.', lube: 'Fine Moebius 9010 oil in the upper jewel bearing of this balance cock.' },
-      { key: 'train_bridge', order: 360, pattern: /110\s*train\s*wheel\s*bridge/i, exclude: null, label: '110 — Jeweled train wheel bridge', frSub: '', role: 'Bridge holding the upper pivots of the gear train, secured by its 2 screws 5110.', lube: 'Specific lubrication of the jewel bearings on this train bridge after fitting.' },
-      { key: 'barrel_bridge', order: 370, pattern: /105m?\s*barrel\s*bridge/i, exclude: null, label: '105M — Jeweled barrel bridge', frSub: '', role: 'Bridge covering the barrel and supporting associated arbors, secured by its 3 screws 5105.', lube: 'Heavy Moebius HP-1300 oil at the upper barrel bearing on this bridge.' }
+      { key: 'screw_5443', order: 10, pattern: /5443/i, exclude: null, label: '5443 — Vis de tirette', frSub: '', role: 'Vis de fixation de la tirette.', lube: 'Graisse Moebius 9504 sur le filetage.' },
+      { key: 'cannon_pinion', order: 20, pattern: /240\s*driver\s*cannon\s*pinion/i, exclude: null, label: '240 — Chaussée', frSub: '', role: 'Chaussée montée sur l’axe central pour l’aiguille des minutes.', lube: 'Graisse Moebius 9504 sur l’axe central de cette chaussée.' },
+      { key: 'hour_wheel', order: 30, pattern: /250\s*hour\s*wheel/i, exclude: null, label: '250 — Roue des heures', frSub: '', role: 'Roue des heures entraînant l’aiguille des heures.', lube: 'À sec sur le canon de cette roue des heures.' },
+      { key: 'inter_setting', order: 40, pattern: /453\s*intermediate\s*setting\s*wheel/i, exclude: null, label: '453 — Roue intermédiaire de mise à l’heure', frSub: '', role: 'Roue intermédiaire reliant le pignon coulant au renvoi de mise à l’heure.', lube: 'Huile épaisse HP-1300 sur le tenon de cette roue intermédiaire.' },
+      { key: 'setting_wheel', order: 50, pattern: /450\s*setting\s*wheel/i, exclude: /453|intermediate/i, label: '450 — Roue de mise à l’heure', frSub: '', role: 'Roue de mise à l’heure entraînant le renvoi des aiguilles.', lube: 'Huile épaisse HP-1300 sur le tenon de cette roue de mise à l’heure.' },
+      { key: 'winding_pinion', order: 60, pattern: /407\s*winding\s*pinion/i, exclude: null, label: '407 — Pignon de remontoir', frSub: '', role: 'Pignon de remontage assurant la transmission d’armage.', lube: 'Graisse Moebius 9504 dans l’alésage de ce pignon de remontoir.' },
+      { key: 'sliding_pinion', order: 70, pattern: /410\s*sliding\s*pinion/i, exclude: null, label: '410 — Pignon coulant', frSub: '', role: 'Pignon coulant coulissant sur le carré de la tige entre fonctions.', lube: 'Graisse Moebius 9504 dans la gorge de ce pignon coulant.' },
+      { key: 'winding_stem', order: 80, pattern: /401\s*winding\s*stem/i, exclude: null, label: '401 — Tige de remontoir', frSub: '', role: 'Tige de commande du remontage et de la mise à l’heure.', lube: 'Graisse horlogère Moebius 9504 sur les portées de cette tige.' },
+      { key: 'minute_wheel', order: 90, pattern: /260\s*minute\s*wheel/i, exclude: null, label: '260 — Roue de minuterie', frSub: '', role: 'Roue de minuterie assurant la démultiplication vers la roue des heures.', lube: 'Huile épaisse HP-1300 sur le tenon de cette roue de minuterie.' },
+      { key: 'yoke_spring', order: 100, pattern: /440\s*yoke\s*spring/i, exclude: null, label: '440 — Ressort de bascule', frSub: '', role: 'Ressort exerçant la pression de rappel sur la bascule.', lube: 'Légère lubrification Moebius 9504 sur ce ressort de bascule.' },
+      { key: 'yoke', order: 110, pattern: /435\s*yoke/i, exclude: /spring/i, label: '435 — Bascule', frSub: '', role: 'Bascule guidant le déplacement du pignon coulant.', lube: 'Graisse Moebius 9504 aux points de contact de cette bascule.' },
+      { key: 'setting_lever', order: 120, pattern: /443m?\s*setting\s*lever/i, exclude: /jumper|screw/i, label: '443M — Tirette', frSub: '', role: 'Tirette commandant la position axiale, suivie de la descente de sa vis 5443.', lube: 'Graisse Moebius 9504 sur le plot de cette tirette.' },
+      { key: 'setting_jumper', order: 130, pattern: /445m?\s*setting\s*lever\s*jumper/i, exclude: /screw/i, label: '445M — Sautoir de tirette', frSub: '', role: 'Sautoir indexant les crans de la tirette, suivi de la descente de sa vis 5445.', lube: 'Graisse Moebius 9504 sur le bec de ce sautoir.' },
+      { key: 'screw_5445', order: 140, pattern: /5445/i, exclude: null, label: '5445 — Vis de sautoir de tirette', frSub: '', role: 'Vis de fixation du sautoir de tirette.', lube: 'Graisse Moebius 9504 sur le filetage.' },
+      { key: 'barrel', order: 200, pattern: /180\s*movement\s*barrel|barrel\s*complete/i, exclude: /bridge/i, label: '180 — Barillet complet', frSub: '', role: 'Tambour, arbre et ressort moteur assurant la réserve de marche de ce barillet.', lube: 'HP-1300 aux pivots de l’arbre de barillet ; graisse haute pression sur la paroi interne du tambour.' },
+      { key: 'centre', order: 210, pattern: /201\s*centre\s*wheel/i, exclude: /bridge/i, label: '201 — Roue de centre', frSub: '', role: 'Premier mobile du rouage de finissage entraîné par le barillet (1 tour / heure).', lube: 'Huile épaisse Moebius HP-1300 aux deux pivots de la roue de centre.' },
+      { key: 'third', order: 220, pattern: /210\s*third\s*wheel/i, exclude: /bridge/i, label: '210 — Roue moyenne', frSub: '', role: 'Mobile intermédiaire du rouage transmettant le mouvement vers la roue de seconde.', lube: 'Huile fine Moebius 9010 sur les pivots de la roue moyenne.' },
+      { key: 'second', order: 230, pattern: /220\s*second\s*wheel/i, exclude: /bridge/i, label: '220 — Roue de seconde', frSub: '', role: 'Mobile effectuant 1 tour par minute et portant la petite seconde.', lube: 'Huile fine Moebius 9010 sur les pivots de la roue de seconde.' },
+      { key: 'click', order: 240, pattern: /425\s*click/i, exclude: /screw/i, label: '425 — Cliquet', frSub: '', role: 'Cliquet d’anti-retour bloquant le rochet, suivi de la descente de sa vis 5425.', lube: 'Légère trace d’huile épaisse HP-1300 sous l’articulation de ce cliquet.' },
+      { key: 'crown_ring', order: 250, pattern: /422\s*crown\s*wheel\s*ring/i, exclude: null, label: '422 — Bague de roue de couronne', frSub: '', role: 'Bague de guidage posée avant la roue de couronne et sa vis de fixation.', lube: 'Huile épaisse Moebius HP-1300 SC sur la portée de cette bague.' },
+      { key: 'crown_wheel', order: 260, pattern: /420\s*crown\s*wheel/i, exclude: /ring|screw/i, label: '420 — Roue de couronne', frSub: '', role: 'Roue de couronne posée sur sa bague, suivie de la descente de sa vis 5420 dans son logement.', lube: 'Huile épaisse Moebius HP-1300 SC sur l’appui de cette roue de couronne.' },
+      { key: 'ratchet', order: 270, pattern: /415\s*ratchet\s*wheel/i, exclude: /screw/i, label: '415 — Rochet', frSub: '', role: 'Rochet de remontage monté sur le carré de barillet, suivi de la descente de sa vis 5415.', lube: 'Huile épaisse HP-1300 sous la portée de ce rochet.' },
+      { key: 'escape', order: 280, pattern: /705\s*escape\s*wheel/i, exclude: null, label: '705 — Roue d’échappement', frSub: '', role: 'Roue d’échappement délivrant les impulsions à l’ancre.', lube: 'Huile fine Moebius 9010 aux pivots de cette roue d’échappement.' },
+      { key: 'pallet_fork', order: 290, pattern: /710\s*pallet\s*fork/i, exclude: /bridge/i, label: '710 — Ancre suisse', frSub: '', role: 'Ancre régulant l’échappement et entretenant l’oscillation du balancier.', lube: 'Huile spéciale Moebius 9415 uniquement sur les levées en rubis de cette ancre.' },
+      { key: 'pallet_bridge', order: 300, pattern: /125\s*pallet\s*bridge/i, exclude: /screw/i, label: '125 — Pont d’ancre empierré', frSub: '', role: 'Pont d’ancre fermant la cage de l’ancre, verrouillé ensuite par ses 2 vis 5125.', lube: 'Pivots d’ancre strictement à sec sous ce pont.' },
+      { key: 'incabloc_under', order: 310, pattern: /incabloc\s*under/i, exclude: null, label: 'Incabloc inférieur (Platine)', frSub: '', role: 'Système antichoc inférieur monté en amont du balancier-spiral.', lube: 'Gouttelette d’huile fine Moebius 9010 sur ce dispositif antichoc inférieur.' },
+      { key: 'balance', order: 320, pattern: /721\s*balance/i, exclude: /bridge/i, label: '721 — Balancier-spiral complet', frSub: '', role: 'Organe régulateur (balancier et spiral) mis en place après l’Incabloc inférieur.', lube: 'Spiral à sec ; huile fine 9010 dans les contre-pivots de ce balancier.' },
+      { key: 'regulator', order: 330, pattern: /303\s*two/i, exclude: null, label: '303 — Raquette ETACHRON', frSub: '', role: 'Raquette de réglage fin posée avant l’Incabloc supérieur et le pont de balancier.', lube: 'Ajustement à sec de cette raquette.' },
+      { key: 'incabloc_over', order: 340, pattern: /incabloc\s*over/i, exclude: null, label: 'Incabloc supérieur', frSub: '', role: 'Système antichoc supérieur monté après la raquette et avant le pont de balancier.', lube: 'Gouttelette d’huile fine Moebius 9010 sur cet antichoc supérieur.' },
+      { key: 'balance_bridge', order: 350, pattern: /121\s*balancing\s*bridge/i, exclude: /screw/i, label: '121 — Pont de balancier', frSub: '', role: 'Pont de balancier posé en fermeture sur l’ensemble régulateur, suivi de sa vis 5121.', lube: 'Huile fine Moebius 9010 sur le palier de ce pont de balancier.' },
+      { key: 'train_bridge', order: 360, pattern: /110\s*train\s*wheel\s*bridge/i, exclude: null, label: '110 — Pont de rouage empierré', frSub: '', role: 'Pont maintenant l’axe des mobiles du rouage, verrouillé ensuite par ses 2 vis 5110.', lube: 'Lubrification spécifique des coussinets/rubis de ce pont de rouage après pose.' },
+      { key: 'barrel_bridge', order: 370, pattern: /105m?\s*barrel\s*bridge/i, exclude: null, label: '105M — Pont de barillet empierré', frSub: '', role: 'Pont coiffant le barillet et supportant les axes associés, verrouillé par ses 3 vis 5105.', lube: 'Huile épaisse Moebius HP-1300 au palier supérieur du barillet sur ce pont.' }
     ];
 
     const SCREW_RE = /5105|5110|5121|5125|5415|5420|5425|screw|vis|schraube/i;
@@ -1112,7 +1157,7 @@
         1800
       );
 
-      cardNameEl.textContent = item.meta.label + (item.meta.teeth ? ` (${item.meta.teeth} teeth)` : '');
+      cardNameEl.textContent = item.meta.label + (item.meta.teeth ? ` (${item.meta.teeth} dents)` : '');
       cardFrSubEl.textContent = item.meta.frSub ? item.meta.frSub : 'ETA 6498-1';
       cardRoleEl.textContent = item.meta.role;
       cardLubeEl.textContent = item.meta.lube;

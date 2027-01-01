@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert — Calendars &amp; Dates</title>
+  <title>Swiss Time Expert — Calendars &amp; Date Complications</title>
   <link rel="icon" type="image/png" href="../favicon.png?v=3">
   <style>
     :root {
@@ -29,7 +29,7 @@
       --accent: #d9534f;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: auto; }
     body {
       margin: 0;
       padding: 20px 14px 110px;
@@ -393,12 +393,28 @@
   </style>
 </head>
 <body>
+  <script>
+    (function () {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      if (!window.location.hash) {
+        window.scrollTo(0, 0);
+        window.addEventListener('DOMContentLoaded', function () {
+          if (!window.location.hash) window.scrollTo(0, 0);
+        });
+        window.addEventListener('pageshow', function (ev) {
+          if (!window.location.hash && ev.persisted) window.scrollTo(0, 0);
+        });
+      }
+    })();
+  </script>
   <header class="ste-header">
     <div class="ste-header-inner">
       <div class="ste-brand-left">
-        <div class="ste-badge">Haute Horlogerie — Federal Diploma</div>
-        <h1 class="ste-title">Calendars &amp; Dates</h1>
-        <p class="ste-subtitle">Horological Expertise Course — Switching types, display modes, big date &amp; complex calendars</p>
+        <div class="ste-badge">Haute Horlogerie — Brevet Fédéral</div>
+        <h1 class="ste-title">Calendars &amp; Date Complications</h1>
+        <p class="ste-subtitle">Watchmaking Expertise Course — Switching types, display modes, big date &amp; complex calendars</p>
       </div>
       <div class="ste-brand-right">
         <a href="index.html" class="ste-logo-link" title="Swiss Time Expert Home">
@@ -418,35 +434,35 @@
 
     <nav class="ste-incipit-nav" aria-label="Complications thematic menu">
       <div class="ste-dd-menu" data-dd>
-        <button type="button" class="ste-dd-trigger">▾ Calendars &amp; Dates</button>
+        <button type="button" class="ste-dd-trigger">▾ Calendars &amp; Date</button>
         <div class="ste-dd-panel">
-          <a href="#sec-simple">Simple date (switching types &amp; correction)</a>
-          <a href="#sec-aiguille">Pointer date &amp; inner bezel</a>
-          <a href="#sec-daydate">Day &amp; Date (Day-Date)</a>
-          <a href="#sec-grandedate">Big date (coplanar vs. stacked)</a>
-          <a href="#sec-complet">Complete calendar</a>
-          <a href="#sec-annuel">Annual calendar</a>
-          <a href="#sec-perpetuel">Perpetual calendar</a>
-          <a href="#sec-seculaire">Secular calendar</a>
+          <a href="#sec-simple">Quantième simple (types de passage &amp; correction)</a>
+          <a href="#sec-aiguille">Quantième à aiguille &amp; lunette interne</a>
+          <a href="#sec-daydate">Jour &amp; Date (Day-Date)</a>
+          <a href="#sec-grandedate">Grande date (coplanaires vs superposés)</a>
+          <a href="#sec-complet">Quantième complet</a>
+          <a href="#sec-annuel">Quantième annuel</a>
+          <a href="#sec-perpetuel">Quantième perpétuel</a>
+          <a href="#sec-seculaire">Quantième séculaire</a>
         </div>
       </div>
       <div class="ste-dd-menu" data-dd>
         <button type="button" class="ste-dd-trigger">▾ Astronomy &amp; Time</button>
         <div class="ste-dd-panel">
-          <a href="_004B-Complications.html#sec-lune">Moon phases</a>
-          <a href="_004B-Complications.html#sec-equation">Equation of time</a>
+          <a href="_004B-Complications.html#sec-lune">Phases de lune</a>
+          <a href="_004B-Complications.html#sec-equation">Équation du temps</a>
           <a href="_004B-Complications.html#sec-gmt">GMT &amp; Dual Time</a>
-          <a href="_004B-Complications.html#sec-worldtimer">World time</a>
-          <a href="_004B-Complications.html#sec-ciel">Sunrise/sunset &amp; sky charts</a>
+          <a href="_004B-Complications.html#sec-worldtimer">Heure universelle</a>
+          <a href="_004B-Complications.html#sec-ciel">Lever/coucher &amp; cartes célestes</a>
         </div>
       </div>
       <div class="ste-dd-menu" data-dd>
-        <button type="button" class="ste-dd-trigger">▾ Chronography &amp; Measurement</button>
+        <button type="button" class="ste-dd-trigger">▾ Chronograph &amp; Measurement</button>
         <div class="ste-dd-panel">
-          <a href="_004C-Complications.html#sec-chrono">Simple chronograph</a>
-          <a href="_004C-Complications.html#sec-flyback">Flyback</a>
-          <a href="_004C-Complications.html#sec-rattrapante">Split-seconds (Rattrapante)</a>
-          <a href="_004C-Complications.html#sec-hf">High frequency</a>
+          <a href="_004C-Complications.html#sec-chrono">Chronographe simple</a>
+          <a href="_004C-Complications.html#sec-flyback">Flyback (retour en vol)</a>
+          <a href="_004C-Complications.html#sec-rattrapante">Rattrapante (split-seconds)</a>
+          <a href="_004C-Complications.html#sec-hf">Haute fréquence</a>
         </div>
       </div>
       <div class="ste-dd-menu" data-dd>
@@ -454,9 +470,9 @@
         <div class="ste-dd-panel">
           <a href="_004D-Complications.html#sec-tourbillon">Tourbillon</a>
           <a href="_004D-Complications.html#sec-force">Remontoir d'égalité</a>
-          <a href="_004D-Complications.html#sec-foudroyante">Foudroyante</a>
-          <a href="_004D-Complications.html#sec-reserve">Power reserve</a>
-          <a href="_004D-Complications.html#sec-repetition">Minute repeater &amp; striking watches</a>
+          <a href="_004D-Complications.html#sec-foudroyante">Seconde foudroyante</a>
+          <a href="_004D-Complications.html#sec-reserve">Réserve de marche</a>
+          <a href="_004D-Complications.html#sec-repetition">Répétition minutes &amp; sonneries</a>
         </div>
       </div>
     </nav>
@@ -464,156 +480,156 @@
 
   <main class="ste-main">
     <div class="ste-module-bar">
-      <h2>Calendars &amp; Dates</h2>
+      <h2>Calendars &amp; Date Complications</h2>
       <span class="ste-chip">Calendar complications</span>
     </div>
 
     <div class="ste-lead">
-      <strong>Workshop definition:</strong> a complication refers to any additional function or indication beyond the basic time display (hours, minutes, seconds). In horology, a watch is called a <strong>calendar (quantième)</strong> whenever it displays calendar or astronomical information (day, date, month, year, zodiac, moon phase and age, equation of time, sky chart, sunrise/sunset).<br>
-      <em>Rule common to all calendars:</em> never perform a quick manual correction during the automatic switching phase (generally between 8:00 PM and 3:00 AM) to avoid straining the driving finger or the mechanism's levers.
+      <strong>Définition d'atelier :</strong> une complication désigne toute fonction ou indication supplémentaire au-delà de l'affichage de l'heure de base (heures, minutes, secondes). En horlogerie, on parle de <strong>quantième</strong> dès qu'une montre affiche des informations calendaires ou astronomiques (jour, date, mois, année, zodiaque, phase et âge de la lune, équation du temps, carte du ciel, lever/coucher du soleil).<br>
+      <em>Règle commune à tous les quantièmes :</em> ne jamais effectuer de correction manuelle rapide pendant la phase d'engagement automatique (généralement entre 20 h 00 et 3 h 00) afin d'éviter de contraindre le doigt d'entraînement ou les leviers du mécanisme.
     </div>
 
     <!-- 1. Quantième simple & 3 types de passage -->
     <section class="ste-section" id="sec-simple">
-      <h3>Simple Date (kinematic chain, 3 switching modes &amp; correction)</h3>
-      <p>The simple date is the first calendar complication: it displays the date from 1 to 31 via a rotating disc visible through an aperture (or via a hand). Its kinematic chain starts from the <strong>hour wheel</strong> (which makes 1 turn in 12 h) and, via an intermediate wheel and pinion reducing speed from <strong>1/12 to 1/24</strong> (1/2 ratio), drives a <strong>24-hour wheel</strong> equipped with a finger that advances the date disc by one step each day. Because the mechanism has no memory of varying month lengths, it requires manual correction at the end of months with fewer than 31 days (February, April, June, September, and November).</p>
-      <h4>The 3 Date-Switching Modes</h4>
+      <h3>Quantième simple (chaîne cinématique, 3 passages &amp; correction)</h3>
+      <p>Le quantième simple est la première complication calendaire : il affiche la date de 1 à 31 par l'intermédiaire d'un disque rotatif visible à travers un guichet (ou d'une aiguille). Sa chaîne cinématique part de la <strong>roue des heures</strong> (qui effectue 1 tour en 12 h) et, via une roue et un pignon intermédiaires servant à réduire la vitesse de <strong>1/12 à 1/24</strong> (rapport de 1/2), entraîne une <strong>roue de 24 heures</strong> munie d'un doigt qui fait avancer le disque de date d'un cran chaque jour. Le mécanisme ne disposant d'aucune mémoire de la durée variable des mois, il impose une correction manuelle à la fin des mois de moins de 31 jours (février, avril, juin, septembre et novembre).</p>
+      <h4>Les 3 modes de passage de la date</h4>
       <ul class="ste-tech-list">
-        <li><strong>Creeping / dragging change (lento):</strong> the disc advances gradually and continuously by gearing over about <strong>2 hours</strong> around midnight (generally between 10 PM and midnight/1 AM). It produces no jolt, requires less force, and disturbs the precision of the regulating organ less (e.g., Swatch).</li>
-        <li><strong>Semi-instantaneous change:</strong> the mechanism begins slowly moving in the last hour (about <strong>45 minutes</strong> visible) in three phases: the finger pushes the disc's teeth, then when the tooth passes the tip of the jumper spring, spring tension causes a crisp, rapid jump.</li>
-        <li><strong>Instantaneous change:</strong> the 24-hour finger gradually winds a lever and its accumulating spring during the day/evening (about <strong>7 hours</strong> of tensioning), then suddenly releases the energy right at midnight: the numeral changes in a fraction of a second (e.g., Rolex).</li>
+        <li><strong>Passage traînant (lento) :</strong> le disque avance progressivement et de manière continue par engrenage sur une plage d'environ <strong>2 heures</strong> autour de minuit (généralement entre 22 h et minuit/1 h). Il ne produit aucun à-coup, demande moins de force et perturbe moins la précision de l'organe réglant (ex. Swatch).</li>
+        <li><strong>Passage semi-instantané (semi-traînant) :</strong> le mécanisme amorce lentement le déplacement dans la dernière heure (environ <strong>45 minutes</strong> visibles) en trois phases : le doigt pousse la denture du disque, puis lorsque la dent franchit le sommet du sautoir, la tension du ressort fait effectuer un saut franc et rapide.</li>
+        <li><strong>Passage instantané (immediato) :</strong> le doigt de 24 h arme progressivement une bascule et son ressort d'accumulation pendant la journée/soirée (environ <strong>7 heures</strong> d'armage), puis libère brusquement l'énergie exactement à minuit : le chiffre change en une fraction de seconde (ex. Rolex).</li>
       </ul>
-      <h4>The 2 Quick-Set Correction Systems</h4>
+      <h4>Les 2 systèmes de correction rapide</h4>
       <ul class="ste-tech-list">
-        <li><strong>By lateral pusher / corrector:</strong> operated with a small tool on the side of the caseband. Advantages: simple and economical to build, though less practical daily and more sensitive in terms of water resistance.</li>
-        <li><strong>By the winding stem (crown):</strong> a dedicated intermediate position allows quick date correction without moving the time hands.</li>
+        <li><strong>Par poussoir / correcteur latéral :</strong> actionné par un petit outil sur le flanc de la carrure. Avantages : simple et économique à construire, mais moins pratique au quotidien et plus sensible sur le plan de l'étanchéité.</li>
+        <li><strong>Par la tige de remontoir (couronne) :</strong> une position intermédiaire dédiée permet de corriger rapidement la date sans déplacer les aiguilles de l'heure.</li>
       </ul>
       <div class="ste-photo-full">
-        <img src="../quantieme-simple-ste.jpeg" alt="Simple date — STE Le Locle watch dial side">
+        <img src="../quantieme-simple-ste.jpeg" alt="Quantième simple — montre STE Le Locle côté cadran">
       </div>
     </section>
 
     <!-- 2. Quantième à aiguille & lunette interne -->
     <section class="ste-section" id="sec-aiguille">
-      <h3>Pointer Date (Pointer hand &amp; inner bezel)</h3>
-      <p>Instead of a disc hidden beneath the dial, the date is indicated by a <strong>dedicated hand</strong> pointing to a 1–31 scale. Two architectures are common in watchmaking:</p>
+      <h3>Quantième à aiguille (Pointeur date &amp; lunette interne)</h3>
+      <p>Au lieu d'un disque caché sous le cadran, la date est indiquée par une <strong>aiguille dédiée</strong> pointant vers une graduation de 1 à 31. Deux architectures sont courantes en horlogerie :</p>
       <ul class="ste-tech-list">
-        <li><strong>Peripheral scale or inner bezel (graduated flange):</strong> numerals 1 to 31 are printed around the dial perimeter or on the angled inner bezel. The central hand (often tipped with a crescent moon or red arrow) reads the date directly without cutting an aperture in the dial.</li>
-        <li><strong>Sub-dial (auxiliary counter):</strong> the date is read on a small dedicated counter (often placed at 6 o'clock or 3 o'clock), freeing the center of the dial and aiding symmetrical balance with the small seconds.</li>
+        <li><strong>Échelle périphérique ou lunette interne (rehaut gradué) :</strong> les chiffres de 1 à 31 sont imprimés sur le pourtour du cadran ou sur la lunette interne inclinée. L'aiguille centrale (souvent terminée par un croissant de lune ou une flèche rouge) lit la date directement sans percer le cadran.</li>
+        <li><strong>Sous-cadran (compteur auxiliaire) :</strong> la date est lue dans un petit compteur dédié (souvent placé à 6 h ou 3 h), libérant le centre du cadran et facilitant l'équilibre symétrique avec la petite seconde.</li>
       </ul>
       <div class="ste-photo-full">
-        <img src="../quantieme-aiguille-ste.jpeg" alt="Pointer date and inner bezel STE">
+        <img src="../quantieme-aiguille-ste.jpeg" alt="Quantième à aiguille et lunette interne STE">
       </div>
     </section>
 
     <!-- 3. Day-Date -->
     <section class="ste-section" id="sec-daydate">
-      <h3>Day &amp; Date (Day-Date)</h3>
-      <p>This complication pairs the simple date with a day-of-the-week display, spelled out in full or abbreviated, on a second independent disc. The two apertures can be juxtaposed at 3 o'clock or separated (e.g., arc-shaped day at 12 o'clock and date at 3 o'clock). The first wristwatch combining the spelled-out day and instantaneous midnight date jump is the famous Rolex Day-Date.</p>
+      <h3>Jour &amp; Date (Day-Date)</h3>
+      <p>Cette complication associe au quantième simple l'affichage du jour de la semaine, en toutes lettres ou en abrégé, sur un second disque indépendant. Les deux guichets peuvent être juxtaposés à 3 h ou séparés (par exemple, jour en arc de cercle à 12 h et date à 3 h). La première montre-bracelet réunissant le jour en toutes lettres et la date à saut instantané à minuit est la célèbre Day-Date de Rolex.</p>
       <div class="ste-photo-full">
-        <img src="../quantieme-daydate-ste.jpeg" alt="Day &amp; Date (Day-Date) — STE Le Locle watch dial side">
+        <img src="../quantieme-daydate-ste.jpeg" alt="Jour &amp; Date (Day-Date) — montre STE Le Locle côté cadran">
       </div>
     </section>
 
     <!-- 4. Grande date -->
     <section class="ste-section" id="sec-grandedate">
-      <h3>Big Date (Two-Disc)</h3>
-      <p>A display complication designed to offer immediate legibility without a magnifier on the crystal, the <strong>big date</strong> relies on two independent discs: one for the <strong>tens</strong> (0 to 3) and the other for the <strong>units</strong> (0 to 9). Popularized in the contemporary era by A. Lange &amp; Söhne (1995), it requires precise synchronization when transitioning from 31 to 01 to prevent an incorrect tens jump.</p>
+      <h3>Grande date (à deux disques)</h3>
+      <p>Complication d'affichage pensée pour offrir une lisibilité immédiate sans recourir à une loupe sur le verre, la <strong>grande date</strong> repose sur deux disques indépendants : l'un pour les <strong>dizaines</strong> (0 à 3) et l'autre pour les <strong>unités</strong> (0 à 9). Popularisée à l'époque contemporaine par A. Lange &amp; Söhne (1995), elle demande une synchronisation précise lors du passage du 31 au 01 afin de bloquer le saut incorrect des dizaines.</p>
       <ul class="ste-tech-list">
-        <li><strong>Juxtaposed / coplanar discs (same plane):</strong> both discs operate strictly in the same plane, with no step or central shadow between the numerals (e.g., ETA 2896, IWC, F.P. Journe, Pequignet). In exchange, <strong>not all dial positions are possible</strong>: the lack of overlap imposes stricter geometry and footprint around the rotational axes.</li>
-        <li><strong>Stacked opaque discs (level difference):</strong> the tens disc passes physically over the units disc (e.g., A. Lange &amp; Söhne, Audemars Piguet cal. 2869 where the 7-position tens disc covers and reveals the 9-position units disc). This architecture is very compact in diameter, but creates a slight <em>step</em>—and therefore a <strong>micro depth shadow</strong>—visible under raking light.</li>
-        <li><strong>Transparent sapphire disc variant:</strong> some calibers (e.g., Girard-Perregaux) stack a sapphire tens disc printed on its upper face to reduce the vertical offset effect and create the visual illusion of a single-plane display.</li>
+        <li><strong>Disques juxtaposés / coplanaires (au même plan) :</strong> les deux disques évoluent strictement dans le même plan, sans aucune marche ni ombre centrale entre les chiffres (ex. ETA 2896, IWC, F.P. Journe, Pequignet). En contrepartie, <strong>toutes les positions sur le cadran ne sont pas possibles</strong> : l'absence de chevauchement impose une géométrie et un encombrement plus stricts autour des axes de rotation.</li>
+        <li><strong>Disques superposés non transparents (différence de niveau) :</strong> le disque des dizaines passe physiquement au-dessus du disque des unités (ex. A. Lange &amp; Söhne, Audemars Piguet cal. 2869 où le disque des dizaines à 7 positions recouvre et dévoile le disque des unités à 9 positions). Cette architecture est très compacte en diamètre, mais crée une légère <em>marche</em> — et donc une <strong>micro-ombre de profondeur</strong> — perceptible sous lumière rasante.</li>
+        <li><strong>Variante à disque transparent en saphir :</strong> certains calibres (ex. Girard-Perregaux) superposent un disque des dizaines en saphir décalqué sur sa face supérieure afin d'atténuer l'effet de décalage vertical et de donner l'illusion visuelle d'un affichage sur un même plan.</li>
       </ul>
       <div class="ste-photo-full">
-        <img src="../grande-date-lineari-ste.jpeg" alt="Big date — STE Le Locle watch Ref. 1972">
+        <img src="../grande-date-lineari-ste.jpeg" alt="Grande date — montre STE Le Locle Réf. 1972">
       </div>
 
       <div class="ste-photo-full">
-        <img src="../grandedatacomplanare.jpeg" alt="Mechanical diagram — Two-disc coplanar big date (single plane)">
+        <img src="../grandedatacomplanare.jpeg" alt="Schéma mécanique — Grande date à deux disques coplanaires (plan unique)">
         <div class="slot-note">
-          <strong>Coplanar architecture:</strong> both discs operate strictly in the <strong>same horizontal plane</strong> (e.g., ETA 2896, IWC, F.P. Journe, Pequignet). Left: the <em>tens disc</em> (octagonal cross carrying 1, 2, 3, and a blank position); right: the <em>units disc</em> ring (0 to 9). Perfectly flat aesthetic with no step or central shadow between numerals, but a larger footprint.
+          <strong>Architecture coplanaire :</strong> les deux disques évoluent strictement dans le <strong>même plan horizontal</strong> (ex. ETA 2896, IWC, F.P. Journe, Pequignet). À gauche, le <em>disque des dizaines</em> (croix octogonale portant 1, 2, 3 et une position vide) ; à droite, l'anneau du <em>disque des unités</em> (0 à 9). Esthétique parfaitement plane, sans marche ni ombre centrale entre les chiffres, mais encombrement plus important.
         </div>
       </div>
 
       <div class="ste-photo-full">
-        <img src="../grandedatasovrapposta.jpeg" alt="Mechanical diagram — Two-disc stacked big date">
+        <img src="../grandedatasovrapposta.jpeg" alt="Schéma mécanique — Grande date à deux disques superposés">
         <div class="slot-note">
-          <strong>Stacked architecture:</strong> the <em>tens disc</em> (upper, Maltese cross) physically overlaps the <em>units disc</em> (lower, 0–9 ring). Very compact, it allows larger numerals while creating a slight step visible under raking light (mitigated on some calibers via a transparent sapphire upper disc).
+          <strong>Architecture superposée :</strong> le <em>disque des dizaines</em> (supérieur, en croix de Malte) se superpose physiquement au <em>disque des unités</em> (inférieur, anneau 0–9). Très compacte, elle permet des chiffres plus grands tout en créant une légère marche perceptible sous lumière rasante (atténuée sur certains calibres via un disque supérieur en saphir transparent).
         </div>
       </div>
     </section>
 
     <!-- 5. Quantième complet -->
     <section class="ste-section" id="sec-complet">
-      <h3>Complete Calendar (Triple Calendar)</h3>
-      <p>The complete calendar simultaneously displays the day of the week, the date (often by a central hand or aperture), and the month. Although the calendar information is complete, the movement does not distinguish month lengths and therefore requires five manual corrections per year (after each month with fewer than 31 days).</p>
+      <h3>Quantième complet (Triplo Calendario)</h3>
+      <p>Le quantième complet affiche simultanément le jour de la semaine, la date (souvent par aiguille centrale ou guichet) et le mois. Bien que l'information calendaire soit complète, le mouvement ne distingue pas la longueur des mois et exige donc cinq corrections manuelles par an (après chaque mois de moins de 31 jours).</p>
       <div class="ste-photo-full">
-        <img src="../quantieme-complet-ste.jpeg" alt="STE Complete Calendar">
+        <img src="../quantieme-complet-ste.jpeg" alt="Quantième complet STE">
       </div>
     </section>
 
     <!-- 6. Quantième annuel -->
     <section class="ste-section" id="sec-annuel">
-      <h3>Annual Calendar</h3>
-      <p>Positioned between the <strong>complete calendar</strong> (requiring five manual corrections per year) and the <strong>perpetual calendar</strong> (requiring none before the non-leap secular year 2100), the annual calendar (AC) features a mechanical memory enabling it to automatically recognize <strong>30-day</strong> and <strong>31-day</strong> months. It requires only <strong>one manual correction per year, on the morning of March 1</strong>, to account for February's length (28 or 29 days).</p>
+      <h3>Quantième annuel</h3>
+      <p>Situé entre le <strong>quantième complet</strong> (qui exige cinq corrections manuelles par an) et le <strong>quantième perpétuel</strong> (qui n'en demande aucune avant l'année séculaire non bissextile 2100), le quantième annuel (QA) est doté d'une mémoire mécanique lui permettant de reconnaître automatiquement les mois de <strong>30 jours</strong> et de <strong>31 jours</strong>. Il ne nécessite qu'<strong>une seule correction manuelle par an, le matin du 1er mars</strong>, pour compenser la durée particulière du mois de février (28 ou 29 jours).</p>
 
-      <h4>Mechanical principle: 4 automatic jumps &amp; 1 single correction</h4>
+      <h4>Principe mécanique : 4 passages automatiques &amp; 1 correction unique</h4>
       <ul class="ste-tech-list">
-        <li><strong>4 automatic jumps (30 → 1st):</strong> at the end of <strong>April</strong>, <strong>June</strong>, <strong>September</strong>, and <strong>November</strong>, the movement recognizes the 30-day month and jumps the date directly from the 30th to the 1st of the following month without manual intervention.</li>
-        <li><strong>1 single manual intervention (end of February → March 1):</strong> lacking the 48-month cam and leap-year wheel of a perpetual calendar, the caliber treats February as a 30-day month. On the morning of March 1, the user manually corrects the date to display the 1st (advancing two days in ordinary years after the 28th, or one day in leap years after the 29th).</li>
-        <li><strong>Simplified architecture:</strong> unlike perpetual calendars based on numerous pivoting levers, most modern annual calendars rely on an add-on module composed mainly of <strong>wheels, pinions, and pivots</strong> (or concentric discs in minimalist designs), reducing component count, development cost, and adjustment complexity.</li>
+        <li><strong>4 passages automatiques (30 → 1er) :</strong> fin <strong>avril</strong>, fin <strong>juin</strong>, fin <strong>septembre</strong> et fin <strong>novembre</strong>, le mouvement reconnaît que le mois compte 30 jours et fait sauter directement la date du 30 au 1er du mois suivant sans aucune intervention manuelle.</li>
+        <li><strong>1 unique intervention manuelle (fin février → 1er mars) :</strong> dépourvu de la came de 48 mois et de la roue des années bissextiles propres au quantième perpétuel, le calibre traite février comme un mois de 30 jours. Le 1er mars au matin, l'utilisateur corrige manuellement la date pour afficher le 1er (deux jours à avancer les années ordinaires après le 28, ou un jour les années bissextiles après le 29).</li>
+        <li><strong>Architecture simplifiée :</strong> à l'inverse des quantièmes perpétuels fondés sur de nombreuses bascules pivotantes, la plupart des quantièmes annuels modernes reposent sur un module additionnel composé principalement de <strong>roues, pignons et pivots</strong> (ou de disques concentriques dans des conceptions épurées), ce qui réduit le nombre de composants, le coût de mise au point et la complexité de réglage.</li>
       </ul>
 
-      <h4>Historical milestones: a discreet invention that became a phenomenon after 2006</h4>
-      <p>Emerging in the <strong>1980s</strong> (notably thanks to supplier <strong>Dubois Dépraz</strong> in Le Lieu, supplying the brand <strong>Kelek</strong>, later absorbed by Breitling), the annual calendar initially went relatively unnoticed. In <strong>1996</strong>, <strong>Patek Philippe</strong> relaunched the complication with a patented mechanism redesigned around wheels and pivots (developed under technical director Jean-Pierre Musy from a diploma project at the Geneva School of Engineering), simpler to build and more reliable than a perpetual calendar.</p>
-      <p>True commercial growth began in <strong>2006</strong>—when Patek Philippe's patent expired: the complication became free of patent constraints and was rapidly adopted by more than twenty-five manufactures.</p>
+      <h4>Repères historiques : une invention discrète devenue un phénomène après 2006</h4>
+      <p>Apparu dans les <strong>années 1980</strong> (notamment grâce au sous-traitant <strong>Dubois Dépraz</strong> installé au Lieu, qui en fournit à la marque <strong>Kelek</strong>, absorbée ensuite par Breitling), le quantième annuel passe d'abord relativement inaperçu et ne connaît pas un grand succès immédiat. C'est en <strong>1996</strong> que <strong>Patek Philippe</strong> relance la complication en présentant un mécanisme breveté entièrement repensé autour de roues et de pivots (conçu sous la direction technique de Jean-Pierre Musy à partir d'un travail de diplôme de l'École d'ingénieurs de Genève), plus simple à construire et plus fiable qu'un quantième perpétuel.</p>
+      <p>Le véritable essor commercial intervient à partir de <strong>2006</strong> — date correspondant à l'expiration du brevet Patek Philippe : la complication devient libre de contraintes de brevet et est rapidement adoptée par plus de vingt-cinq manufactures.</p>
 
-      <h4>Key calibers &amp; iconic examples</h4>
+      <h4>Principaux calibres &amp; exemples emblématiques</h4>
       <ul class="ste-tech-list">
-        <li><strong>Omega (caliber 8500 / 8601 &amp; 8611):</strong> COSC-certified automatic chronometer movement designed from the ground up to accept complications, used in the <em>De Ville Hour Vision Annual Calendar</em> (2008) and the <em>Seamaster Aqua Terra Annual Calendar</em> (2010).</li>
-        <li><strong>Zenith (El Primero Annual Calendar):</strong> innovative mechanism developed with <strong>Ludwig Oechslin</strong>, based on <strong>three concentric discs</strong> with very few components and paired with the El Primero chronograph.</li>
-        <li><strong>Cartier (caliber 1904-MC):</strong> mechanism integrated directly into the mainplate with a two-digit independent big date and cascading quick-set via the crown.</li>
-        <li><strong>Vacheron Constantin (caliber 2460 QRA):</strong> paired with a retrograde-date annual calendar and precision moon phase (1-day deviation every 122 years) in the <em>Quai de l'Île</em> (2011).</li>
-        <li><strong>Other notable creations:</strong> <strong>Dubois Dépraz</strong> (Baume &amp; Mercier <em>Classima</em> 2011, Pierre DeRoche <em>GrandCliff</em> 2007), <strong>A. Lange &amp; Söhne</strong> (<em>Saxonia</em> 2011), <strong>Parmigiani</strong> (<em>Tonda Quantième Annuel Rétrograde</em>). A related variant is the <strong>leap-year calendar</strong> (<em>1461-day calendar</em>, e.g., <strong>Breitling Navitimer 1461</strong>).</li>
+        <li><strong>Omega (calibre 8500 / 8601 &amp; 8611) :</strong> mouvement automatique certifié chronomètre COSC conçu dès l'origine pour accueillir des complications, utilisé sur la <em>De Ville Hour Vision Annual Calendar</em> (2008) puis la <em>Seamaster Aqua Terra Annual Calendar</em> (2010).</li>
+        <li><strong>Zenith (El Primero Annual Calendar) :</strong> mécanisme innovant développé avec <strong>Ludwig Oechslin</strong>, fondé sur <strong>trois disques concentriques</strong> avec très peu de composants et associé au chronographe El Primero.</li>
+        <li><strong>Cartier (calibre 1904-MC) :</strong> mécanisme directement intégré à la platine avec grande date à deux chiffres indépendants et réglage rapide en cascade par la couronne.</li>
+        <li><strong>Vacheron Constantin (calibre 2460 QRA) :</strong> associé à un quantième annuel à date rétrograde et phase de lune de précision (1 jour de décalage tous les 122 ans) sur la <em>Quai de l'Île</em> (2011).</li>
+        <li><strong>Autres réalisations notables :</strong> <strong>Dubois Dépraz</strong> (Baume &amp; Mercier <em>Classima</em> 2011, Pierre DeRoche <em>GrandCliff</em> 2007), <strong>A. Lange &amp; Söhne</strong> (<em>Saxonia</em> 2011), <strong>Parmigiani</strong> (<em>Tonda Quantième Annuel Rétrograde</em>). Une variante voisine est le <strong>calendrier bissextile</strong> (<em>quantième 1461 jours</em>, ex. <strong>Breitling Navitimer 1461</strong>).</li>
       </ul>
 
       <div class="ste-photo-full">
-        <img src="../quantieme-annuel-ste.jpeg" alt="STE Annual Calendar — Operating principle and single March 1 correction">
+        <img src="../quantieme-annuel-ste.jpeg" alt="Quantième annuel STE — Principe de fonctionnement et correction unique du 1er mars">
         <div class="slot-note">
-          <strong>Center — The single manual intervention (March 1):</strong> annual correction for February (28 or 29 days). <strong>Four corners — The 4 automatic jumps (30 → 1st):</strong> April, June, September, and November.
+          <strong>Au centre — L'unique intervention manuelle (1er mars) :</strong> correction annuelle pour février (28 ou 29 jours). <strong>Aux quatre angles — Les 4 passages automatiques (30 → 1er) :</strong> avril, juin, septembre et novembre.
         </div>
       </div>
     </section>
 
     <!-- 7. Quantième perpétuel -->
     <section class="ste-section" id="sec-perpetuel">
-      <h3>Perpetual Calendar (PC)</h3>
-      <p>A true pinnacle of micromechanics, the <strong>perpetual calendar</strong> mechanically reproduces the irregularities of the Gregorian calendar over a complete four-year cycle: it automatically distinguishes months of <strong>28, 29, 30, and 31 days</strong>, including leap years, without manual intervention.</p>
+      <h3>Quantième perpétuel (QP)</h3>
+      <p>Véritable sommet de la micromécanique, le <strong>quantième perpétuel</strong> reproduit mécaniquement les irrégularités du calendrier grégorien sur un cycle quadriennal complet : il distingue automatiquement les mois de <strong>28, 29, 30 et 31 jours</strong>, années bissextiles comprises, sans aucune intervention manuelle.</p>
 
-      <h4>The mechanical "brain": the 48-month cam</h4>
-      <p>The intelligence of the mechanism relies on a <strong>four-year program cam (48-month cam)</strong>, fixed to a 48-tooth star that completes exactly <strong>one full revolution in 4 years</strong> (1 tooth = 1 month):</p>
+      <h4>Le « cerveau » mécanique : la came de 48 mois</h4>
+      <p>L'intelligence du mécanisme repose sur une <strong>came de programme quadriennale (came de 48 mois)</strong>, solidaire d'une étoile à 48 dents qui accomplit exactement <strong>un tour complet en 4 ans</strong> (1 dent = 1 mois) :</p>
       <ul class="ste-tech-list">
-        <li><strong>Upper level (periphery):</strong> <strong>31-day</strong> months (7 months per year). The feeler rests high; the lever commands a standard transition at the 31st.</li>
-        <li><strong>Intermediate level:</strong> <strong>30-day</strong> months (April, June, September, November). The notch allows the feeler to drop slightly: the mechanism jumps the date directly from the 30th to the 1st.</li>
-        <li><strong>Leap-year February notch (29 days):</strong> present once per 4-year cycle (Year 4 / L). The feeler drops one step further to jump from the 29th to the 1st.</li>
-        <li><strong>Deep notch for ordinary February (28 days):</strong> present 3 times per cycle (Years 1, 2, 3). The feeler drops deepest, triggering the lever for an automatic jump from the 28th directly to March 1.</li>
+        <li><strong>Niveau supérieur (périphérie) :</strong> mois de <strong>31 jours</strong> (7 mois par an). Le palpeur reste en appui haut, la bascule commande un passage ordinaire au 31.</li>
+        <li><strong>Niveau intermédiaire :</strong> mois de <strong>30 jours</strong> (avril, juin, septembre, novembre). L'encoche permet au palpeur de s'enfoncer légèrement : le mécanisme fait sauter la date directement du 30 au 1er.</li>
+        <li><strong>Encoche de février bissextile (29 jours) :</strong> présente une seule fois sur le cycle de 4 ans (Année 4 / B). Le palpeur descend d'un cran supplémentaire pour sauter du 29 au 1er.</li>
+        <li><strong>Encoche profonde de février ordinaire (28 jours) :</strong> présente 3 fois sur le cycle (Années 1, 2, 3). Le palpeur pénètre au plus profond, actionnant la bascule pour un saut automatique du 28 directement au 1er mars.</li>
       </ul>
 
-      <h4>Workshop variants &amp; Dial display</h4>
-      <p>Some calibers (such as <em>Thomas Mudge's</em> historic system or modern modules) use a 12-month cam coupled with a Maltese cross or 4-pointed star to manage leap years. On the dial, this complication adds a dedicated sub-dial or aperture: the <strong>four-year cycle indicator (1 - 2 - 3 - L)</strong>.</p>
+      <h4>Variantes d'atelier &amp; Affichage au cadran</h4>
+      <p>Certains calibres (comme le système historique de <em>Thomas Mudge</em> ou les modules modernes) utilisent une came de 12 mois couplée à une croix de Malte ou étoile à 4 branches pour gérer l'année bissextile. Au cadran, cette complication ajoute un sous-cadran ou guichet spécifique : l'<strong>indicateur de cycle quadriennal (1 - 2 - 3 - B)</strong>.</p>
 
-      <h4>Why 2100? The bridge to the secular calendar</h4>
-      <p>Although called "perpetual," the classic mechanism does not account for the Gregorian secular-year rule: <em>years ending in 00 are leap years only if divisible by 400</em>. The year <strong>2100</strong> (not divisible by 400) will not be a leap year, yet a standard PC will treat it as one (29 days). It will therefore need a one-day correction on March 1, 2100—a mechanical limit surpassed only by the <strong>secular calendar</strong>.</p>
+      <h4>Pourquoi 2100 ? Le pont vers le calendrier séculaire</h4>
+      <p>Bien que qualifié de « perpétuel », le mécanisme classique ne tient pas compte de la règle grégorienne des années séculaires : <em>les années se terminant par 00 ne sont bissextiles que si elles sont divisibles par 400</em>. L'année <strong>2100</strong> (non divisible par 400) ne sera pas bissextile, mais le QP la traitera par défaut comme bissextile (29 jours). Il devra donc être corrigé d'un jour le 1er mars 2100 — une limite mécanique franchie uniquement par le <strong>quantième séculaire</strong>.</p>
 
       <div class="ste-cam-widget" data-ste-cam>
         <div class="ste-cam-header">
-          <div class="ste-cam-title">📐 48-month cam — Interactive vector diagram (1 turn = 4 years)</div>
-          <div class="ste-cam-legend">48 sectors (7.5°) • <strong>31</strong> / <strong>30</strong> / <strong>29 (L)</strong> / <strong>28 d</strong></div>
+          <div class="ste-cam-title">📐 Came de 48 mois — Schéma vectoriel interactif (1 tour = 4 ans)</div>
+          <div class="ste-cam-legend">48 secteurs (7,5°) • <strong>31</strong> / <strong>30</strong> / <strong>29 (B)</strong> / <strong>28 j</strong></div>
         </div>
         <div class="ste-cam-layout">
           <div class="ste-cam-stage">
             <div class="ste-cam-svg-wrap">
-              <svg class="ste-cam-svg" viewBox="0 0 460 440" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive 48-month cam">
+              <svg class="ste-cam-svg" viewBox="0 0 460 440" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Came de 48 mois interactive">
                 <defs>
                   <radialGradient id="steBrassGradA" cx="40%" cy="35%" r="70%">
                     <stop offset="0%" stop-color="#f5d76e"/>
@@ -657,24 +673,24 @@
                   <circle cx="378" cy="54" r="14" fill="url(#steSteelGradA)" stroke="#0f172a" stroke-width="1.2"/>
                   <circle cx="378" cy="54" r="6" fill="url(#steRubyGradA)" stroke="#4c0519" stroke-width="1"/>
                 </g>
-                <text x="378" y="32" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">FEELER PIVOT</text>
-                <text x="220" y="32" fill="#ffd43b" font-size="12" font-weight="800" text-anchor="middle" font-family="Segoe UI, sans-serif">READING ZONE (12 O'CLOCK)</text>
+                <text x="378" y="32" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">PIVOT DU PALPEUR</text>
+                <text x="220" y="32" fill="#ffd43b" font-size="12" font-weight="800" text-anchor="middle" font-family="Segoe UI, sans-serif">ZONE DE LECTURE (12 H)</text>
               </svg>
             </div>
-            <div class="ste-cam-readout">Year 1 — February (28 days) • Deep notch (−3 days)</div>
+            <div class="ste-cam-readout">Année 1 — Février (28 jours) • Encoche profonde (−3 jours)</div>
             <div class="ste-cam-controls">
-              <button type="button" class="ste-cam-btn ste-cam-prev">◀ Prev.</button>
-              <button type="button" class="ste-cam-btn primary ste-cam-next">Next ▶</button>
-              <button type="button" class="ste-cam-btn feb28 ste-cam-feb28">Feb. 28 d</button>
-              <button type="button" class="ste-cam-btn feb29 ste-cam-feb29">Feb. 29 d (L)</button>
+              <button type="button" class="ste-cam-btn ste-cam-prev">◀ Préc.</button>
+              <button type="button" class="ste-cam-btn primary ste-cam-next">Suiv. ▶</button>
+              <button type="button" class="ste-cam-btn feb28 ste-cam-feb28">Fév. 28 j</button>
+              <button type="button" class="ste-cam-btn feb29 ste-cam-feb29">Fév. 29 j (B)</button>
             </div>
           </div>
-          <aside class="ste-cam-side" aria-label="List of months in the 48-month cycle">
+          <aside class="ste-cam-side" aria-label="Liste des mois du cycle de 48 mois">
             <div class="ste-cam-year-tabs" role="tablist">
-              <button type="button" class="ste-year-tab active" data-year="1">Yr 1</button>
-              <button type="button" class="ste-year-tab" data-year="2">Yr 2</button>
-              <button type="button" class="ste-year-tab" data-year="3">Yr 3</button>
-              <button type="button" class="ste-year-tab" data-year="4">Yr 4 (L)</button>
+              <button type="button" class="ste-year-tab active" data-year="1">An 1</button>
+              <button type="button" class="ste-year-tab" data-year="2">An 2</button>
+              <button type="button" class="ste-year-tab" data-year="3">An 3</button>
+              <button type="button" class="ste-year-tab" data-year="4">An 4 (B)</button>
             </div>
             <div class="ste-months-list"></div>
           </aside>
@@ -684,40 +700,40 @@
 
     <!-- 8. Quantième séculaire -->
     <section class="ste-section" id="sec-seculaire">
-      <h3>Secular Calendar</h3>
-      <p>The secular perpetual calendar is the ultimate culmination of mechanical calendars. In addition to the classic four-year cycle, it integrates a <strong>400-year secular wheel</strong> (completing one full revolution every 400 years). For 397 out of 400 years, this wheel remains inactive and the caliber behaves like a standard perpetual calendar; it intervenes only during the cycle's three non-leap secular years (2100, 2200, 2300) to omit February 29. Major historic and contemporary secular-correction achievements include <strong>Andersen Genève</strong>, the <strong>Patek Philippe Caliber 89 (1989)</strong>, the <strong>Vacheron Constantin 57260</strong>, and the <strong>IWC Portugieser Eternal Calendar</strong>.</p>
+      <h3>Quantième séculaire</h3>
+      <p>Le quantième perpétuel séculaire est l'aboutissement ultime des calendriers mécaniques. En plus du cycle quadriennal classique, il intègre une <strong>roue séculaire quadricentenaire</strong> (effectuant un tour complet en 400 ans). Durant 397 années sur 400, cette roue reste inactive et le calibre se comporte comme un quantième perpétuel ordinaire ; elle n'intervient que lors des trois années séculaires non bissextiles du cycle (2100, 2200, 2300) pour supprimer le 29 février. Parmi les réalisations historiques et contemporaines majeures de correction séculaire figurent notamment <strong>Andersen Genève</strong>, le <strong>Calibre 89 de Patek Philippe (1989)</strong>, la <strong>Vacheron Constantin 57260</strong> et l'<strong>IWC Portugieser Eternal Calendar</strong>.</p>
 
       <div class="ste-photo-full">
-        <img src="../quantieme-seculaire-ste.jpeg" alt="Conceptual diagram of the 400-year Gregorian cycle">
+        <img src="../quantieme-seculaire-ste.jpeg" alt="Schéma conceptuel du cycle grégorien de 400 ans">
         <div class="slot-note">
-          <strong>How to read this conceptual diagram:</strong><br>
-          • <strong>Inner ring (4-year cycle: 1–2–3–L):</strong> represents the ordinary operation of a perpetual calendar, adding February 29 every four years.<br>
-          • <strong>Middle ring (centuries):</strong> highlights the Gregorian rule: secular years <strong>2100, 2200, and 2300</strong> are <em>not</em> leap years (February 29 omitted).<br>
-          • <strong>Outer ring (400-year secular wheel):</strong> restores the leap year in <strong>2400</strong> (divisible by 400).<br>
-          <em>Note:</em> the dial shown on the right with the "2100" aperture is purely illustrative to visualize the logic of the secular exception.
+          <strong>Comment lire ce schéma conceptuel :</strong><br>
+          • <strong>Anneau intérieur (cycle de 4 ans : 1–2–3–B) :</strong> représente le fonctionnement ordinaire d'un quantième perpétuel, qui ajoute un 29 février tous les quatre ans.<br>
+          • <strong>Anneau intermédiaire (les siècles) :</strong> met en évidence la règle grégorienne : les années séculaires <strong>2100, 2200 et 2300</strong> ne sont <em>pas</em> bissextiles (suppression du 29 février).<br>
+          • <strong>Anneau extérieur (roue séculaire de 400 ans) :</strong> rétablit l'année bissextile en <strong>2400</strong> (divisible par 400).<br>
+          <em>Note :</em> le cadran présenté à droite avec le guichet « 2100 » est purement illustratif afin de visualiser la logique de l'exception séculaire.
         </div>
       </div>
 
       <div class="ste-lead" style="margin-top:18px;">
-        <h4>Epilogue: a brief history of a compromise (from the 10 Roman months to the atomic clock)</h4>
-        <p>Behind the precision of the gears lies a long series of human adjustments to align the civil year with the true <strong>tropical year</strong> (approximately <strong>365.2422 days</strong>, or ≈ 365 d 5 h 48 min 46 s):</p>
+        <h4>Épilogue : petite histoire d'un compromis (des 10 mois romains à l'horloge atomique)</h4>
+        <p>Derrière la précision des rouages se cache une longue série d'ajustements humains pour faire coïncider l'année civile avec l'<strong>année tropique</strong> réelle (environ <strong>365,2422 jours</strong>, soit ≈ 365 j 5 h 48 min 46 s) :</p>
         <ul class="ste-tech-list">
-          <li><strong>The Roman heritage:</strong> the archaic calendar had only <strong>10 months</strong>, which explains why <em>September</em> (7th), <em>October</em> (8th), <em>November</em> (9th), and <em>December</em> (10th) kept their numerical names despite the later addition of January and February. Later, Julius Caesar gave his name to July (<em>Iulius</em>) and Augustus to August (<em>Augustus</em>)—the famous anecdote claiming Augustus demanded 31 days like his adoptive father remains a charming nod to the political dimension of time.</li>
-          <li><strong>From the Julian calendar (46 BC) to the Gregorian reform (1582):</strong> the Julian system (a leap year every 4 years, averaging 365.25 days) accumulated about 11 minutes of drift per year. In 1582, Pope Gregory XIII corrected this offset by omitting days and introducing the century exception (averaging 365.2425 days). The reform was adopted gradually by country (Russia switched for civil use in 1918), and some Orthodox liturgical traditions still keep different dates for Christmas or Easter today.</li>
-          <li><strong>When the clock catches up with the cosmos:</strong> in the contemporary era, <strong>atomic clocks</strong> have made timekeeping (TAI) even more regular than Earth's rotation (UT1), slightly slowed by tides. To keep civil time (UTC) aligned with the globe, Coordinated Universal Time (UTC) has been coordinated worldwide since 1960; its current form, with leap seconds, dates from January 1, 1972—ultimate proof that even in the atomic age, timekeeping remains a compromise between the sky and mechanics.</li>
+          <li><strong>L'héritage romain :</strong> le calendrier archaïque ne comptait que <strong>10 mois</strong>, ce qui explique pourquoi <em>septembre</em> (7e), <em>octobre</em> (8e), <em>novembre</em> (9e) et <em>décembre</em> (10e) ont conservé leurs noms numériques malgré l'ajout ultérieur de janvier et février. Plus tard, Jules César donna son nom au mois de juillet (<em>Iulius</em>) et Auguste à août (<em>Augustus</em>) — la célèbre anecdote voulant qu'Auguste ait exigé 31 jours comme son père adoptif reste un clin d'œil savoureux sur la dimension politique du temps.</li>
+          <li><strong>Du calendrier julien (46 av. J.-C.) à la réforme grégorienne (1582) :</strong> le système julien (un bissextile tous les 4 ans, moyenne de 365,25 jours) accumulait environ 11 minutes de dérive par an. En 1582, le pape Grégoire XIII corrigea ce décalage en supprimant des jours et en instaurant l'exception des siècles (moyenne de 365,2425 jours). La réforme fut adoptée progressivement selon les pays (la Russie y passa pour l'usage civil en 1918), et certaines traditions liturgiques orthodoxes conservent aujourd'hui encore des dates différentes pour Noël ou Pâques.</li>
+          <li><strong>Quand l'horloge rattrape le cosmos :</strong> à l'époque contemporaine, les <strong>horloges atomiques</strong> ont rendu la mesure du temps (TAI) encore plus régulière que la rotation de la Terre (UT1), légèrement freinée par les marées. Pour maintenir l'heure civile (UTC) alignée avec le globe, le temps universel coordonné (UTC) est coordonné à l'échelle mondiale depuis 1960 ; sa forme actuelle, avec les secondes intercalaires, date du 1er janvier 1972 — preuve ultime que même à l'ère atomique, la mesure du temps demeure un compromis entre le ciel et la mécanique.</li>
         </ul>
       </div>
     </section>
   </main>
 
   <section class="ste-closing">
-    <div class="ste-closing-banner">End of the calendars and dates chapter — the next chapter is ready to explore.</div>
+    <div class="ste-closing-banner">Fin du chapitre sur les quantièmes et calendriers — la suite est prête à être explorée.</div>
     <div class="ste-expert-box">
-      <h3>The world of watchmaking is endless... Let's keep the conversation going!</h3>
-      <p>If you have any questions or would like to share your workshop observations, my door is always open. Write to me at <strong>swisstime.expert@gmail.com</strong>.</p>
-      <a href="mailto:swisstime.expert@gmail.com" class="ste-mail-btn">✉️ Contact the Expert</a>
+      <h3>L'univers horloger est infini... Poursuivons la discussion !</h3>
+      <p>Si vous avez des questions ou souhaitez partager vos observations d'atelier, ma porte reste toujours ouverte. Écrivez-moi à <strong>swisstime.expert@gmail.com</strong>.</p>
+      <a href="mailto:swisstime.expert@gmail.com" class="ste-mail-btn">✉️ Contacter l'expert</a>
     </div>
-    <a href="_004B-Complications.html" class="ste-next-btn">Continue to Astronomy &amp; Time ➔</a>
+    <a href="_004B-Complications.html" class="ste-next-btn">Poursuivre vers Astronomie &amp; Temps ➔</a>
   </section>
 
   <footer class="ste-footer">© 2026 Swiss Time Expert. All rights reserved.</footer>
@@ -728,37 +744,37 @@
       <a href="index.html" class="ste-float-btn home">🏠 Home</a>
 
       <div class="ste-theme-group open">
-        <button type="button" class="ste-float-btn active" data-theme-toggle>Calendars &amp; Dates <span>▾</span></button>
+        <button type="button" class="ste-float-btn active" data-theme-toggle>Calendars &amp; Date <span>▾</span></button>
         <div class="ste-theme-sub">
-          <a href="#sec-simple">Simple date (3 modes)</a>
-          <a href="#sec-aiguille">Pointer date &amp; inner bezel</a>
-          <a href="#sec-daydate">Day &amp; Date (Day-Date)</a>
-          <a href="#sec-grandedate">Big date (coplanar / stacked)</a>
-          <a href="#sec-complet">Complete calendar</a>
-          <a href="#sec-annuel">Annual calendar</a>
-          <a href="#sec-perpetuel">Perpetual calendar</a>
-          <a href="#sec-seculaire">Secular calendar</a>
+          <a href="#sec-simple">Quantième simple (3 passages)</a>
+          <a href="#sec-aiguille">À aiguille &amp; lunette interne</a>
+          <a href="#sec-daydate">Jour &amp; Date (Day-Date)</a>
+          <a href="#sec-grandedate">Grande date (coplanaires / superposés)</a>
+          <a href="#sec-complet">Quantième complet</a>
+          <a href="#sec-annuel">Quantième annuel</a>
+          <a href="#sec-perpetuel">Quantième perpétuel</a>
+          <a href="#sec-seculaire">Quantième séculaire</a>
         </div>
       </div>
 
       <div class="ste-theme-group">
         <button type="button" class="ste-float-btn" data-theme-toggle>Astronomy &amp; Time <span>▸</span></button>
         <div class="ste-theme-sub">
-          <a href="_004B-Complications.html#sec-lune">Moon phases</a>
-          <a href="_004B-Complications.html#sec-equation">Equation of time</a>
+          <a href="_004B-Complications.html#sec-lune">Phases de lune</a>
+          <a href="_004B-Complications.html#sec-equation">Équation du temps</a>
           <a href="_004B-Complications.html#sec-gmt">GMT &amp; Dual Time</a>
-          <a href="_004B-Complications.html#sec-worldtimer">World time</a>
-          <a href="_004B-Complications.html#sec-ciel">Sunrise/sunset &amp; sky</a>
+          <a href="_004B-Complications.html#sec-worldtimer">Heure universelle</a>
+          <a href="_004B-Complications.html#sec-ciel">Lever/coucher &amp; ciel</a>
         </div>
       </div>
 
       <div class="ste-theme-group">
-        <button type="button" class="ste-float-btn" data-theme-toggle>Chronography &amp; Measurement <span>▸</span></button>
+        <button type="button" class="ste-float-btn" data-theme-toggle>Chronograph &amp; Measurement <span>▸</span></button>
         <div class="ste-theme-sub">
-          <a href="_004C-Complications.html#sec-chrono">Simple chronograph</a>
+          <a href="_004C-Complications.html#sec-chrono">Chronographe simple</a>
           <a href="_004C-Complications.html#sec-flyback">Flyback</a>
           <a href="_004C-Complications.html#sec-rattrapante">Rattrapante</a>
-          <a href="_004C-Complications.html#sec-hf">High frequency</a>
+          <a href="_004C-Complications.html#sec-hf">Haute fréquence</a>
         </div>
       </div>
 
@@ -767,9 +783,9 @@
         <div class="ste-theme-sub">
           <a href="_004D-Complications.html#sec-tourbillon">Tourbillon</a>
           <a href="_004D-Complications.html#sec-force">Remontoir d'égalité</a>
-          <a href="_004D-Complications.html#sec-foudroyante">Foudroyante</a>
-          <a href="_004D-Complications.html#sec-reserve">Power reserve</a>
-          <a href="_004D-Complications.html#sec-repetition">Minute repeater &amp; striking watches</a>
+          <a href="_004D-Complications.html#sec-foudroyante">Seconde foudroyante</a>
+          <a href="_004D-Complications.html#sec-reserve">Réserve de marche</a>
+          <a href="_004D-Complications.html#sec-repetition">Répétition minutes &amp; sonneries</a>
         </div>
       </div>
 
@@ -833,6 +849,12 @@
 
       document.getElementById('ste-top-btn')?.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.querySelectorAll('.ste-cam-widget button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          try { btn.blur(); } catch (_) {}
+        });
       });
     })();
   </script>
