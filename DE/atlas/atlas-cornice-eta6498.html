@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiss Time Expert — 3D-Expo-Atlas ETA Kaliber 6498-1 (81 Bauteile)</title>
+  <title>Swiss Time Expert — 3D-Expo-Atlas Kaliber ETA 6498-1 (81 Komponenten)</title>
   <link rel="icon" type="image/png" href="../../favicon.png?v=2">
   <link rel="stylesheet" href="./atlas-style-eta6498.css">
 
@@ -163,6 +163,66 @@
       border: 1px solid #3b4c66;
       white-space: nowrap;
     }
+
+    /* Barra lingua desktop e mobile */
+    .atlas-lang-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(13, 19, 31, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 8px;
+      padding: 2px 4px;
+    }
+    .atlas-lang-bar a {
+      text-decoration: none;
+      color: #e2e8f0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 5px;
+      line-height: 1.2;
+      transition: background 0.15s, color 0.15s;
+    }
+    .atlas-lang-bar a:hover {
+      color: #ffd43b;
+    }
+    .atlas-lang-bar a.active {
+      background: #d4af37;
+      color: #0d131f;
+      pointer-events: none;
+    }
+    /* Credito autore modello 3D (Steen Winther, senza licenze non verificate) */
+    .atlas-credit {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+    .atlas-credit strong {
+      color: #e2e8f0;
+    }
+    .ctl-credit {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      line-height: 1.45;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      padding-top: 10px;
+    }
+    html.ste-atlas-mobile .atlas-lang-bar {
+      display: inline-flex !important;
+      padding: 2px 3px;
+      gap: 2px;
+    }
+    html.ste-atlas-mobile .atlas-lang-bar a {
+      font-size: 0.68rem;
+      padding: 3px 5px;
+    }
+    html.ste-atlas-mobile .atlas-credit {
+      display: none !important;
+    }
+
   </style>
   <script>
     (function () {
@@ -181,16 +241,22 @@
 <div class="atlas-shell" id="atlas-shell">
   <!-- COMPACT HEADER -->
   <header class="atlas-topbar">
-    <a href="../index.html" class="atlas-brand" title="Zurück zur Swiss Time Expert Startseite">
+    <a href="../index.html" class="atlas-brand" title="Zurück zur Swiss-Time-Expert-Startseite">
       <img src="../../Swiss_Time_Expert_Logo.png?v=3" alt="Swiss Time Expert">
       <div>
-        <div class="atlas-title">3D-Expo-Atlas — ETA Kaliber 6498-1 (81 Bauteile)</div>
-        <div class="atlas-subtitle">Savonnette-Kaliber (Krone bei 3 Uhr, kleine Sekunde bei 6 Uhr) · Röntgen-Platinen · Moebius-Schmierung · Sequenzielle Explosionsansicht &amp; Kinematik</div>
+        <div class="atlas-title">3D-Expo-Atlas — Kaliber ETA 6498-1 (81 Komponenten)</div>
+        <div class="atlas-subtitle">Savonnette-Kaliber (Krone bei 3 Uhr, kleine Sekunde bei 6 Uhr) · Werkplatten-Röntgen · Moebius-Schmierung · Sequenzielle Explosionsansicht &amp; Kinematik</div>
+        <div class="atlas-credit">3D-Modell: <strong>Steen Winther</strong> · Quelle: GrabCAD (zu Lehrzwecken — Marken und Rechte verbleiben bei ihren jeweiligen Eigentümern)</div>
       </div>
     </a>
     <div class="atlas-top-actions">
-      <button type="button" class="yt-btn" id="btn-xray" title="Nur die Platinen transparent schalten, um die inneren Räderwerke zu prüfen">🩻 Röntgen-Platinen</button>
-      <button type="button" class="yt-btn" id="btn-toggle-drawer">☰ Bauteile</button>
+      <nav class="atlas-lang-bar" aria-label="Sprachauswahl">
+        <a href="../../FR/atlas/atlas-cornice-eta6498.html">FR</a>
+        <a href="../../EN/atlas/atlas-cornice-eta6498.html">EN</a>
+        <a href="#" class="active" aria-current="page">DE</a>
+      </nav>
+      <button type="button" class="yt-btn" id="btn-xray" title="Werkplatten transparent schalten, um das Räderwerk zu prüfen">🩻 Röntgen Werkplatten</button>
+      <button type="button" class="yt-btn" id="btn-toggle-drawer">☰ Komponenten</button>
       <button type="button" class="yt-btn" id="btn-show-all">👁️ Alle anzeigen</button>
       <a href="../index.html" class="yt-btn">⌂ Startseite</a>
     </div>
@@ -205,14 +271,14 @@
         <option value="ALL">Alle Bereiche (6 Gruppen · 81 Teile)</option>
         <option value="01_Platine">01 — Werkplatte (6)</option>
         <option value="02_Ponts">02 — Brücken &amp; Brückenschrauben (17)</option>
-        <option value="03_Barillet">03 — Federhaus, Aufzug &amp; Gesperr (11)</option>
-        <option value="04_Remontoir">04 — Aufzug, Zeigerstellung &amp; Winkelhebel (11)</option>
-        <option value="05_Rouage">05 — Räderwerk &amp; Zeigerwerk (14)</option>
-        <option value="06_Regulateur">06 — Hemmung &amp; Regulierorgan (22)</option>
+        <option value="03_Barillet">03 — Federhaus, Aufzug &amp; Sperrwerk (11)</option>
+        <option value="04_Remontoir">04 — Aufzugswelle, Zeigerstellung &amp; Winkelhebel (11)</option>
+        <option value="05_Rouage">05 — Gehwerk &amp; Zeigerwerk (14)</option>
+        <option value="06_Regulateur">06 — Hemmung &amp; Unruh (22)</option>
       </select>
       <div class="sidebar-stats">
-        <span id="visible-count">81 Bauteile angezeigt</span>
-        <span style="color:#ffd43b;">18'000 A/h · 17 Steine</span>
+        <span id="visible-count">81 Komponenten angezeigt</span>
+        <span style="color:#ffd43b;">18.000 A/h · 17 Steine</span>
       </div>
     </div>
     <div class="parts-list" id="parts-list"></div>
@@ -222,9 +288,10 @@
   <div id="atlas-click-to-load">
     <div class="ctl-card">
       <div class="ctl-badge">INTERAKTIVES CAD-MODELL · 81 TEILE</div>
-      <h2>3D-Expo-Atlas — ETA Kaliber 6498-1</h2>
-      <p>Die 3D-Engine wird nur bei Bedarf geladen, um die Flüssig­keit Ihres Computers zu schonen.<br><small>Um 90° gedrehte Ansicht für bessere Lesbarkeit: Beim Kaliber 6498 (Savonnette) liegt die Krone bei 3 Uhr und die kleine Sekunde bei 6 Uhr.</small></p>
+      <h2>3D-Expo-Atlas — Kaliber ETA 6498-1</h2>
+      <p>Die 3D-Engine wird erst bei Bedarf geladen, um Ihren Rechner flüssig zu halten.<br><small>Für bessere Lesbarkeit um 90° gedreht: Beim Kaliber 6498 (Savonnette) liegt die Krone bei 3 Uhr und die kleine Sekunde bei 6 Uhr.</small></p>
       <button type="button" class="ctl-start-btn" id="btn-start-3d">▶ Interaktive 3D-Ansicht laden</button>
+      <div class="ctl-credit">3D-CAD-Modell: <strong>Steen Winther</strong> · Quelle: GrabCAD<br><small>Ausschließlich zu Lehrzwecken. Alle Marken und Referenzen gehören ihren jeweiligen Eigentümern.</small></div>
     </div>
   </div>
 
@@ -237,7 +304,7 @@
       </svg>
       <span id="loader-percent" class="loader-percent">0%</span>
     </div>
-    <div id="loader-text">3D-Expo-Atlas wird geladen — ETA 6498-1...</div>
+    <div id="loader-text">Lade Expo-Atlas — ETA 6498-1...</div>
   </div>
 
   <!-- RIGHT STATUS HUDS (TIC/TAC & MAINSPRING RESERVE) -->
@@ -254,7 +321,7 @@
     <div class="barrel-hud" id="barrel-hud" aria-live="polite">
       <div class="tictac-label">Gangreserve (Zugfeder)</div>
       <div class="charge-bar-bg"><div class="charge-bar-fill" id="charge-bar-fill"></div></div>
-      <div class="tictac-sub" id="charge-detail">45% (~21 h / 46 h)</div>
+      <div class="tictac-sub" id="charge-detail">45% (~21 Std. / 46 Std.)</div>
     </div>
   </div>
 
@@ -264,14 +331,14 @@
   <!-- YOUTUBE-STYLE COMPACT BOTTOM PLAYER BAR -->
   <div class="yt-player-bar" id="yt-player-bar">
     <div class="yt-group">
-      <button type="button" class="yt-btn desktop-only" id="btn-wind-toggle" title="Position 0: Handaufzug (Zugfeder spannen + Sperrklinke)">🔑 Aufzug</button>
+      <button type="button" class="yt-btn desktop-only" id="btn-wind-toggle" title="Position 0: Handaufzug (Zugfeder spannen + Sperrkegel)">🔑 Aufzug</button>
       <button type="button" class="yt-btn desktop-only" id="btn-set-toggle" title="Position 1: Zeigerstellung (Welle/Winkelhebel + Zeigerwerk)">🕒 Zeigerstellung</button>
 
       <div class="yt-slider-box desktop-only">
         <label for="speed-slider">Tempo</label>
         <input type="range" id="speed-slider" min="1" max="20" value="12">
         <span class="yt-readout" id="speed-label">1/12×</span>
-        <button type="button" class="yt-btn fullscreen-extra" id="btn-realtime-burst" style="padding:2px 6px;font-size:0.7rem;" title="Echtzeit 18'000 A/h für 15 s">1× (15s)</button>
+        <button type="button" class="yt-btn fullscreen-extra" id="btn-realtime-burst" style="padding:2px 6px;font-size:0.7rem;" title="Echtzeit 18.000 A/h für 15 s">1× (15s)</button>
       </div>
     </div>
 
@@ -286,10 +353,10 @@
     <div class="yt-group desktop-only">
       <button type="button" class="yt-btn yt-icon-btn" id="btn-zoom-in" title="Vergrößern (+)">＋</button>
       <button type="button" class="yt-btn yt-icon-btn" id="btn-zoom-out" title="Verkleinern (−)">－</button>
-      <button type="button" class="yt-btn yt-icon-btn" id="btn-pan-mode" title="Handmodus: Werk mit Maus / Trackpad verschieben">✋</button>
+      <button type="button" class="yt-btn yt-icon-btn" id="btn-pan-mode" title="Handmodus: Werk mit Maus / Touchpad verschieben">✋</button>
       <button type="button" class="yt-btn yt-icon-btn active" id="btn-pivot-mode" title="Drehmodus: Werk drehen / umkreisen">🔄</button>
-      <button type="button" class="yt-btn fullscreen-extra" id="btn-view-bridges" title="Ansicht Brückenseite">Brücken</button>
-      <button type="button" class="yt-btn fullscreen-extra" id="btn-view-dial" title="Ansicht Zifferblattseite (Zeigerwerk / Winkelhebel)">Zifferblatt</button>
+      <button type="button" class="yt-btn fullscreen-extra" id="btn-view-bridges" title="Brückenseite">Brücken</button>
+      <button type="button" class="yt-btn fullscreen-extra" id="btn-view-dial" title="Zifferblattseite (Zeigerwerk / Winkelhebel)">Zifferblatt</button>
       <span class="yt-sep"></span>
       <button type="button" class="yt-btn" id="btn-fullscreen" title="Vollbild / Vollbild beenden">⛶ Vollbild</button>
     </div>
@@ -309,7 +376,7 @@
     //    e nessun nome/scheda componente al tocco
     if (isMob) {
       const titleEl = document.querySelector('.atlas-title');
-      if (titleEl) titleEl.textContent = 'Calibre ETA 6498-1';
+      if (titleEl) titleEl.textContent = 'Kaliber ETA 6498-1';
 
       const homeLink = document.querySelector('a.yt-btn[href*="index.html"]');
       if (homeLink) {
@@ -320,7 +387,7 @@
 
       const xrayBtn = document.getElementById('btn-xray');
       if (xrayBtn) {
-        xrayBtn.textContent = '🩻 Röntgen-Pl.';
+        xrayBtn.textContent = '🩻 Röntgen Werkpl.';
       }
 
       // Avvia direttamente la vista 3D su mobile se presente il pulsante di avvio
